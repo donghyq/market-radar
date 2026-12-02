@@ -106,7 +106,7 @@ function scoreText(p) {
 
 function renderProjects() {
   const list = getAllProjects();
-  const signals = DATA.signals || [];
+  const signals = (DATA.signals || []).filter(record => record.record_type !== 'comment');
   const valid = signals.filter(s => !s.is_noise).length;
   if (!list.some(p => p.code === selectedCode)) selectedCode = list[0]?.code || '';
   const archived = (DATA.archives || []).length;
@@ -114,7 +114,7 @@ function renderProjects() {
     <div class="research-heading">
       <div>
         <div class="research-kicker"><span aria-hidden="true"></span> 商机研究 / 本期观察</div>
-        <h2>市场机会工作台<span>.</span></h2>
+        <h2>机会工作台</h2>
         <p>从市场信号出发，找到下一个值得验证的方向。</p>
       </div>
       <div class="mode-select" aria-label="查看方式">
@@ -126,7 +126,7 @@ function renderProjects() {
     <div class="research-stats" aria-label="本期数据概况">
       <div><span>候选方向</span><strong id="kpiProjects">${list.length}</strong><small>包含本机提报</small></div>
       <div><span>有效信号</span><strong>${valid}</strong><small>采集 ${signals.length} · 过滤 ${signals.length - valid}</small></div>
-      <div><span>实际来源渠道</span><strong>${new Set(signals.map(s => s.channel).filter(Boolean)).size}</strong><small>按入库渠道统计</small></div>
+      <div><span>实际来源渠道</span><strong>${new Set(signals.map(s => channelLabel(s.channel)).filter(Boolean)).size}</strong><small>按来源平台统计</small></div>
       <div><span>已归档批次</span><strong>${archived}</strong><small>按采集批次归档</small></div>
     </div>
     ${list.length ? workMode === 'matrix' ? renderMatrix(list) : `
@@ -328,10 +328,10 @@ function renderLinkedEvidence(p) {
   const evidence = evidenceFor(p);
   const missing = new Set(p.evidence_ids || []).size - evidence.length;
   const active = evidence.filter(s => !s.is_noise);
-  const kinds = new Set(active.map(s => s.channel).filter(Boolean));
+  const kinds = new Set(active.map(s => channelLabel(s.channel)).filter(Boolean));
   const rows = evidence.map(s => `
     <button type="button" class="evidence-item" onclick="openSnap(${Number(s.id)})">
-      <span class="evidence-meta">#${Number(s.id)} · 时间 ${esc(signalPublishedText(s))}${signalTiming(s).tier === 'stale_archive' ? ' (超半年旧帖)' : ''} · ${esc(s.audience_tag || evidenceKind(s))}</span>
+      <span class="evidence-meta">${escapeHtml(recordIdLabel(s))} · 时间 ${esc(signalPublishedText(s))}${signalTiming(s).tier === 'stale_archive' ? ' (超半年旧帖)' : ''} · ${esc(s.audience_tag || evidenceKind(s))}</span>
       <strong>${esc(s.title)}</strong>
       <small>${[s.author_or_app, s.metric_primary].filter(Boolean).map(esc).join(' · ')}</small>
       <span class="evidence-arrow" aria-hidden="true">↗</span>

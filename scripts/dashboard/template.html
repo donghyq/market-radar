@@ -120,13 +120,9 @@
   input:focus, select:focus { outline: none; border-color: var(--accent); }
   .field-lbl { display: block; font-size: 12px; color: var(--text-secondary); margin-bottom: 6px; }
 
-  /* Modal */
-  .modal-mask { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.75); z-index: 999; align-items: center; justify-content: center; padding: 20px; }
-  .modal { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; max-width: 680px; width: 100%; padding: 24px; }
-  .modal-pre { background: var(--bg); padding: 14px; border-radius: 6px; border: 1px solid var(--border); white-space: pre-wrap; font-size: 13px; color: var(--text-secondary); margin: 14px 0; max-height: 380px; overflow-y: auto; }
   code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; background: var(--bg); padding: 2px 6px; border-radius: 4px; border: 1px solid var(--border); color: var(--text-secondary); }
 </style>
-<link rel="stylesheet" href="scripts/workstation.css">
+<link rel="stylesheet" href="workstation.css">
 </head>
 <body>
 <div class="shell">
@@ -142,37 +138,58 @@
     </div>
   </header>
 
-  <div class="subbar">
-    <nav class="nav" aria-label="主导航">
-      <button class="nav-btn active" aria-current="page" onclick="switchTab('tab-projects', this)">研究工作台</button>
-      <button class="nav-btn" onclick="switchTab('tab-persona', this)">人群与时效</button>
-      <button class="nav-btn" onclick="switchTab('tab-signals', this)">信号库 <span id="lblSigCnt">0</span></button>
-      <button class="nav-btn" onclick="switchTab('tab-tech', this)">技术雷达 <span id="lblTechCnt">0</span></button>
-      <button class="nav-btn" onclick="switchTab('tab-toolkit', this)">团队工具</button>
-      <button class="nav-btn" onclick="switchTab('tab-submit', this)">录入方向</button>
-      <button class="nav-btn" onclick="switchTab('tab-whitepaper', this)">数据方法</button>
-      <button class="nav-btn" onclick="switchTab('tab-roadmap', this)">战略与演进</button>
+  <div class="subbar" id="dashboardNav">
+    <nav class="nav nav-primary" aria-label="主导航">
+      <button type="button" class="nav-btn active" data-section="market" data-default-panel="tab-projects" aria-current="true" aria-controls="nav-market">市场信息</button>
+      <button type="button" class="nav-btn" id="navTech" data-section="tech" data-default-panel="tab-tech" data-panel="tab-tech" aria-controls="tab-tech">技术雷达 <span id="lblTechCnt">0</span></button>
+      <button type="button" class="nav-btn" data-section="team" data-default-panel="tab-toolkit" aria-controls="nav-team">团队信息</button>
+    </nav>
+    <nav class="nav nav-secondary" id="nav-market" data-section="market" aria-label="市场信息">
+      <button type="button" class="nav-btn" id="navHeat" data-panel="tab-heat" aria-controls="tab-heat">市场热度</button>
+      <button type="button" class="nav-btn" id="navProductAggregation" data-panel="tab-product-aggregation" aria-controls="tab-product-aggregation">产品聚合图</button>
+      <button type="button" class="nav-btn" data-panel="tab-persona" aria-controls="tab-persona">人群与时效</button>
+      <button type="button" class="nav-btn" id="navRecords" data-panel="tab-signals" aria-controls="tab-signals">信号与评论</button>
+      <button type="button" class="nav-btn active" data-panel="tab-projects" aria-current="page" aria-controls="tab-projects">机会工作台</button>
+    </nav>
+    <nav class="nav nav-secondary" id="nav-team" data-section="team" aria-label="团队信息" hidden>
+      <button type="button" class="nav-btn" data-panel="tab-toolkit" aria-controls="tab-toolkit">团队工具</button>
+      <button type="button" class="nav-btn" data-panel="tab-submit" aria-controls="tab-submit">录入方向</button>
+      <button type="button" class="nav-btn" data-panel="tab-whitepaper" aria-controls="tab-whitepaper">数据方法</button>
+      <button type="button" class="nav-btn" data-panel="tab-roadmap" aria-controls="tab-roadmap">战略与演进</button>
     </nav>
   </div>
 
   <div id="tab-projects"></div>
-  <div id="tab-persona" style="display:none;"></div>
-  <div id="tab-signals" style="display:none;"></div>
-  <div id="tab-tech" style="display:none;"></div>
-  <div id="tab-toolkit" style="display:none;"></div>
-  <div id="tab-submit" style="display:none;"></div>
-  <div id="tab-whitepaper" style="display:none;"></div>
-  <div id="tab-roadmap" style="display:none;"></div>
+  <div id="tab-heat" hidden></div>
+  <div id="tab-product-aggregation" hidden></div>
+  <div id="tab-persona" hidden></div>
+  <div id="tab-signals" hidden></div>
+  <div id="tab-tech" hidden></div>
+  <div id="tab-toolkit" hidden></div>
+  <div id="tab-submit" hidden></div>
+  <div id="tab-whitepaper" hidden></div>
+  <div id="tab-roadmap" hidden></div>
 </div>
 
 <dialog class="modal-mask" id="snapModal" aria-labelledby="mTitle" onclick="if(event.target===this)this.close()">
   <div class="modal">
     <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;">
       <strong id="mTitle" style="font-size:15px;">证据快照</strong>
-      <form method="dialog"><button class="btn">关闭</button></form>
+      <form method="dialog"><button class="btn" autofocus>关闭</button></form>
     </div>
     <div id="mMeta" style="font-size:12px;color:var(--text-muted);margin-top:6px;"></div>
-    <div class="modal-pre" id="mBody"></div>
+    <div class="modal-pre" id="mBody" role="region" aria-label="快照正文" tabindex="0"></div>
+    <section class="snapshot-comments" id="mCommentPanel" aria-labelledby="mCommentHeading" hidden>
+      <div class="snapshot-comments-header">
+        <h3 id="mCommentHeading"></h3>
+        <select id="mCommentSort" aria-label="评论排序">
+          <option value="time">时间最新</option>
+          <option value="labels">标签明确优先</option>
+          <option value="length">字数最多</option>
+        </select>
+      </div>
+      <div class="snapshot-comment-list" id="mCommentList" role="region" aria-label="评论列表" tabindex="0"></div>
+    </section>
     <div class="modal-links">
       <span id="mHint" style="color:var(--text-muted);"></span>
       <a id="mLink" target="_blank" rel="noopener noreferrer" style="color:var(--accent);text-decoration:none;"></a>
@@ -183,7 +200,9 @@
 <script>
 const DATA = __RADAR_DATA_JSON__;
 </script>
-<script src="scripts/dashboard_app.js"></script>
-<script src="scripts/research_workstation.js"></script>
+<script src="dashboard_app.js"></script>
+<script src="research_workstation.js"></script>
+<script src="market_heat.js"></script>
+<script src="product_aggregation.js"></script>
 </body>
 </html>
