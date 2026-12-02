@@ -104,6 +104,13 @@ class InstitutionHttpTest(unittest.TestCase):
             self.client().fetch(FIRST)
         self.assertEqual(self.sent, [(FIRST, 100)])
 
+    def test_public_job_lookup_stops_at_a_login_redirect(self):
+        self.responses[FIRST] = response_error(FIRST, 302, Location=SECOND)
+        with self.assertRaises(HTTPError) as raised:
+            self.client().fetch(FIRST, data=b"keyword=logistics", follow_redirects=False)
+        self.assertEqual(raised.exception.code, 302)
+        self.assertEqual(self.sent, [(FIRST, 100)])
+
     def test_redirect_respects_destination_budget(self):
         self.limits["hosts"]["second.example"] = {"interval_seconds": 3, "requests_per_day": 1}
         self.responses[FIRST] = response_error(FIRST, 302, Location=SECOND)

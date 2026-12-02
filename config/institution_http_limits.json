@@ -4,15 +4,20 @@
     "data.sec.gov": {"interval_seconds": 1, "requests_per_day": 120},
     "www.gov.cn": {"interval_seconds": 3, "requests_per_day": 64},
     "www.federalreserve.gov": {"interval_seconds": 3, "requests_per_day": 128},
-    "itunes.apple.com": {"interval_seconds": 3, "requests_per_day": 96}
+    "itunes.apple.com": {"interval_seconds": 3, "requests_per_day": 96},
+    "hr.xiaomi.com": {"interval_seconds": 15, "requests_per_day": 1},
+    "zhaopin.jd.com": {"interval_seconds": 15, "requests_per_day": 1},
+    "zhaopin.meituan.com": {"interval_seconds": 15, "requests_per_day": 1}
   },
   "disabled_hosts": [
     "careers.tencent.com",
-    "hr.xiaomi.com",
-    "zhaopin.jd.com",
-    "zhaopin.meituan.com",
     "www.cninfo.com.cn",
     "www.minimax.io"
   ],
-  "allowed_paths": {"www.apple.com": ["/newsroom/rss-feed.rss"]}
+  "allowed_paths": {
+    "www.apple.com": ["/newsroom/rss-feed.rss"],
+    "hr.xiaomi.com": ["/website/api/agent/searchJobPage"],
+    "zhaopin.jd.com": ["/web/job/job_list"],
+    "zhaopin.meituan.com": ["/api/official/job/getJobList"]
+  }
 }

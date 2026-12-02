@@ -5,14 +5,14 @@ import tempfile
 import unittest
 from concurrent.futures import ThreadPoolExecutor
 from contextlib import closing
-from datetime import date
+from datetime import date, timedelta
 from pathlib import Path
 from unittest.mock import patch
 from zipfile import ZipFile
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 import radar_cli
-from collectors.china_hiring import deepseek_jobs, sample as sample_china_jobs
+from collectors.china_hiring import deepseek_jobs, sample as sample_china_jobs, sources as china_job_sources
 from collectors.enterprise_news import earnings_row
 from collectors.public_institutions import ashby_jobs, greenhouse
 from collectors.sec_financials import consolidated_reports
@@ -27,6 +27,14 @@ class DomainLibrariesTest(unittest.TestCase):
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
         self.root = Path(tmp.name)
+
+    def test_china_job_sources_rotate_one_public_query_per_site_each_day(self):
+        with patch.multiple("collectors.china_hiring", meituan=lambda _: (), xiaomi=lambda _: (), jd=lambda _: ()):
+            days = [list(china_job_sources(self.root, today=date(2026, 12, 2) + timedelta(days=offset)))
+                    for offset in range(10)]
+        self.assertTrue(all(len(day) == 3 for day in days))
+        self.assertTrue(all(len(read.args[2]) == 1 for day in days for _, read in day))
+        self.assertEqual([len({day[site][0] for day in days}) for site in range(3)], [6, 10, 6])
 
     def test_market_cap_is_replayed_without_becoming_revenue(self):
         rules = self.root / "rules" / "enterprise"

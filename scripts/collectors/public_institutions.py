@@ -11,8 +11,8 @@ from email.utils import parsedate_to_datetime
 from urllib.parse import urlencode, urljoin
 
 
-def fetch(url, *, data=None, headers=None):
-    return client.fetch(url, data=data, headers=headers)
+def fetch(url, *, data=None, headers=None, follow_redirects=True):
+    return client.fetch(url, data=data, headers=headers, follow_redirects=follow_redirects)
 
 
 def plain(value):

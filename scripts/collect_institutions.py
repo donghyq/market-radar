@@ -42,6 +42,7 @@ def collect(domain, root=ROOT):
         sources_to_read.extend(("economic_policies", read, None, label) for label, read in policy_notices.sources(root))
     if domain == "enterprise":
         profiles = enterprise_profiles(root)
+        sources_to_read.extend(("job_postings", read, None, label) for label, read in china_hiring.sources(root))
         sources_to_read.extend(
             ("job_postings", partial(sources.greenhouse, profile["greenhouse"], company), company + " 招聘", company + " 招聘")
             for company, profile in profiles.items() if profile.get("greenhouse"))

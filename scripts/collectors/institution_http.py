@@ -49,13 +49,13 @@ class InstitutionHttp:
         self.sleep = sleep
         self.send = send if send is not None else build_opener(ManualRedirects()).open
 
-    def fetch(self, url, *, data=None, headers=None):
+    def fetch(self, url, *, data=None, headers=None, follow_redirects=True):
         request = Request(url, data=data, headers={"User-Agent": USER_AGENT, **(headers or {})})
         for _ in range(4):
             try:
                 return self.read(request)
             except HTTPError as error:
-                location = error.headers.get("Location") if error.code in REDIRECTS else None
+                location = error.headers.get("Location") if follow_redirects and error.code in REDIRECTS else None
                 error.close()
                 if not location:
                     raise

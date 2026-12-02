@@ -62,7 +62,7 @@ def deepseek_jobs(code):
 
 def read_public_json(url, data=None, content_type=None):
     headers = {"Content-Type": content_type} if content_type else None
-    return json.loads(fetch(url, data=data, headers=headers))
+    return json.loads(fetch(url, data=data, headers=headers, follow_redirects=False))
 
 
 def meituan(keyword):
@@ -133,7 +133,8 @@ def sample(company, read, keywords, known):
     return list(jobs.values())
 
 
-def sources(root):
+def sources(root, *, today=None):
+    day = today if today is not None else dt.datetime.now(dt.timezone.utc).date()
     prior = employment_disclosures(employment_refresh(root)).get("job_postings", [])
     settings = (("美团", meituan, ("物流", "零售", "商家", "客服", "产品经理", "财务")),
                 ("小米", xiaomi, ("零售", "供应链", "家电", "手机", "汽车", "芯片", "影像", "操作系统", "端侧", "物联网")),
@@ -152,4 +153,5 @@ def sources(root):
                 continue
             if native_id:
                 known[native_id] = row
-        yield company + " 官网岗位采样", partial(sample, company, read, keywords, known)
+        keyword = keywords[day.toordinal() % len(keywords)]
+        yield f"{company} 官网岗位采样 · {keyword}", partial(sample, company, read, (keyword,), known)
