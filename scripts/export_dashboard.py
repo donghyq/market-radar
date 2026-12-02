@@ -28,7 +28,8 @@ ASSESSMENT_FIELDS = ("rule_version", "evidence_status", "counts_as_demand", "mat
 def render_page(bundle):
     page = TPL_PATH.read_text(encoding="utf-8")
     for name in ("dashboard_app.js", "research_workstation.js", "market_heat.js", "product_aggregation.js",
-                 "institution_overview.js", "enterprise_directory.js", "institution_pages.js"):
+                 "institution_overview.js", "enterprise_directory.js", "enterprise_finance.js",
+                 "enterprise_products.js", "institution_pages.js"):
         code = TPL_PATH.with_name(name).read_text(encoding="utf-8")
         page = page.replace(f'<script src="{name}"></script>', f"<script>\n{code}\n</script>")
     css = TPL_PATH.with_name("workstation.css").read_text(encoding="utf-8")

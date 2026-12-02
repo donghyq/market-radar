@@ -1,15 +1,12 @@
 const INSTITUTION_PAGES = {
   'tab-economic': ['economic_policies', '经济政策', []],
   'tab-events': ['political_events', '政治事件', []],
-  'tab-products': ['research_directions', '产品发布', ['entity', 'industry', 'region']],
-  'tab-finance': ['financial_reports', '财务与营收', ['entity', 'region']],
-  'tab-discussions': ['public_discussions', '舆论动态', ['entity', 'region','publisher']],
 };
 
 function institutionPageRows(id) {
   const [table] = INSTITUTION_PAGES[id];
   const rows = DATA.institutions?.[table] || [];
-  return id === 'tab-products' ? rows.filter(row=>row.classification.category==='产品发布') : rows;
+  return rows;
 }
 
 function showDashboardNavCounts() {
@@ -36,6 +33,8 @@ function showDashboardNavCounts() {
   const developmentCount=jobs.filter(row=>!surveyYear||employmentDate(row,surveyYear)).length+
     (DATA.institutions?.research_directions || []).filter(row=>row.classification.category!=='产品发布').length;
   addCount(dashboardNav.querySelector('[data-panel="tab-directions"]'),developmentCount);
+  addCount(dashboardNav.querySelector('[data-panel="tab-products"]'),DATA.enterprise_directory?.products?.length || 0);
+  addCount(dashboardNav.querySelector('[data-panel="tab-finance"]'),DATA.institutions?.financial_reports?.length || 0);
   for (const [id,[table]] of Object.entries(INSTITUTION_PAGES)) {
     const button = dashboardNav.querySelector('[data-panel="'+id+'"]');
     sources[button.closest('nav').dataset.section].add(table);

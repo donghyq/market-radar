@@ -53,6 +53,7 @@ class SyncFilesTest(unittest.TestCase):
         page = render_page({"signals": []})
         remote = {path: git_blob_sha(page.encode("utf-8")) for path in PAGE_FILES}
         fixtures = {name: b"{}\n" if name.endswith(".json") else b"fixture\n" for name in RENDERER_FILES}
+        fixtures["rules/enterprise/products.json"] = b'{"products":[],"review_window_pages":2,"reviews_per_product":30}\n'
         remote.update({path: git_blob_sha(data) for path, data in fixtures.items()})
         content = b"x" * 400_001
         with tempfile.TemporaryDirectory() as folder, patch("sync_github.api") as api:

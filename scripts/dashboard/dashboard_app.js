@@ -1073,6 +1073,8 @@ function switchTab(id) {
   if (id === 'tab-heat') renderMarketHeat();
   if (id === 'tab-product-aggregation') renderProductAggregation();
   if (id === 'tab-directions') renderEnterpriseDirectory();
+  if (id === 'tab-finance') renderEnterpriseFinance();
+  if (id === 'tab-products') renderEnterpriseProducts();
   if (Object.hasOwn(INSTITUTION_PAGES, id)) renderInstitutionPage(id);
 }
 

@@ -1,4 +1,4 @@
-const ENTERPRISE_TABLES = ['research_directions','job_postings','financial_reports','public_discussions'];
+const ENTERPRISE_TABLES = ['research_directions','job_postings','financial_reports'];
 const ENTERPRISE_PARTITIONS = {domestic:'国内企业',international:'国外企业',unresolved:'归属待核验'};
 const ENTERPRISE_CURRENCIES = {domestic:'CNY',international:'USD'};
 const UNKNOWN_INDUSTRY = {id:'unclassified',name:'行业待核验',sector:'unclassified'};
