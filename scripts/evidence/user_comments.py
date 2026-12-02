@@ -1,8 +1,10 @@
 """Local comment records associated with their original posts."""
 
+import gzip
 import json
 from datetime import timedelta
 from pathlib import Path
+from tempfile import NamedTemporaryFile
 from urllib.parse import urlsplit
 
 from collab_utils import atomic_text
@@ -15,9 +17,15 @@ from .record_identity import comment_duplicate_rows, comment_number, discard_com
 
 
 COMMENT_ARCHIVE = Path(".market-radar/comments.jsonl")
+PUBLISHED_COMMENT_ARCHIVE = Path("data/market_comments.jsonl.gz")
 PUBLIC_REVIEW_LIMIT = 200
 DAILY_REVIEWS_PER_SOURCE_DAY = 6
 CONTEXT_FIELDS = ("thread_id", "reply_to_id", "author_id", "app_version", "source_updated_at")
+PUBLISHED_COMMENT_FIELDS = (
+    "channel", "comment_id", "parent_url", "source_url", "content", "author_or_app",
+    "commented_at", "comment_time_precision", "comment_time_source", "observed_at",
+    "source_metric", "thread_id", "reply_to_id", "app_version", "source_updated_at",
+)
 
 
 def sample_public_reviews(reviews, limit=PUBLIC_REVIEW_LIMIT):
@@ -211,3 +219,44 @@ def archive_comments(conn, base_dir):
         with atomic_text(base_dir / COMMENT_ARCHIVE) as stream:
             for comment in comments:
                 stream.write(json.dumps(comment, ensure_ascii=False) + "\n")
+
+
+def load_published_comments(base_dir):
+    path = base_dir / PUBLISHED_COMMENT_ARCHIVE
+    if not path.is_file():
+        return []
+    with gzip.open(path, "rt", encoding="utf-8") as stream:
+        return [
+            {**{field: row[field] for field in PUBLISHED_COMMENT_FIELDS},
+             "author_id": "", "author_profile_url": "", "profile_evidence": {}}
+            for line in stream if line.strip() for row in (json.loads(line),)
+        ]
+
+
+def restore_published_comments(conn, base_dir):
+    columns = ", ".join(PUBLISHED_COMMENT_FIELDS)
+    placeholders = ", ".join("?" for _ in PUBLISHED_COMMENT_FIELDS)
+    rows = load_published_comments(base_dir)
+    with conn:
+        conn.executemany(f"INSERT OR IGNORE INTO raw_comments ({columns}) VALUES ({placeholders})",
+                         (tuple(row[field] for field in PUBLISHED_COMMENT_FIELDS) for row in rows))
+    return len(rows)
+
+
+def archive_published_comments(conn, base_dir):
+    path = base_dir / PUBLISHED_COMMENT_ARCHIVE
+    columns = ", ".join(PUBLISHED_COMMENT_FIELDS)
+    rows = conn.execute(f"SELECT {columns} FROM raw_comments ORDER BY channel, comment_id")
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with NamedTemporaryFile(dir=path.parent, delete=False) as scratch:
+        temporary = Path(scratch.name)
+        try:
+            with gzip.GzipFile(fileobj=scratch, filename="", mode="wb", mtime=0) as stream:
+                for row in rows:
+                    data = json.dumps(dict(zip(PUBLISHED_COMMENT_FIELDS, row)), ensure_ascii=False, separators=(",", ":"))
+                    stream.write((data + "\n").encode("utf-8"))
+            scratch.close()
+            temporary.replace(path)
+        finally:
+            scratch.close()
+            temporary.unlink(missing_ok=True)

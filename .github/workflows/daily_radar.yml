@@ -37,7 +37,7 @@ jobs:
       - name: Run incremental collection, cleaning, archive and dashboard build
         env:
           MARKET_RADAR_SEC_CONTACT: ${{ vars.MARKET_RADAR_SEC_CONTACT }}
-        run: python3 run_radar.py run-all --allow-partial
+        run: python3 run_radar.py run-all --allow-partial --publish-comments
 
       - name: Save institution request budgets
         if: ${{ always() && steps.institution-budget.outputs.cache-hit != 'true' && hashFiles('.market-radar/institution-http/*.sqlite3') != '' }}
@@ -50,6 +50,6 @@ jobs:
         run: |
           git config user.name "market-radar-bot"
           git config user.email "bot@market-radar.local"
-          git add data/ docs/ index.html exports/
+          git add data/ docs/ index.html market-comments.js exports/
           git diff --staged --quiet || git commit -m "chore(routine): daily incremental market signals and dashboard update"
           git push

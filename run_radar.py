@@ -46,7 +46,11 @@ def collect_market():
     return discovery_status or market_status
 
 
-def collect_domains(*, daily=False, history=False, allow_partial=False):
+def collect_domains(*, daily=False, history=False, allow_partial=False, publish_comments=False):
+    if publish_comments:
+        restore_status = run_script("radar_cli.py", ["restore-published-comments"])
+        if restore_status:
+            return restore_status
     with ThreadPoolExecutor(max_workers=4) as pool:
         tasks = [pool.submit(run_script, "collect_institutions.py", [domain] + (["--history"] if history else [])) for domain in ("policy", "enterprise")]
         if daily:
@@ -55,7 +59,8 @@ def collect_domains(*, daily=False, history=False, allow_partial=False):
     if not history:
         product_args = ["collect-product-feedback"] + (["--daily-sample"] if daily else [])
         statuses.append(run_script("radar_cli.py", product_args))
-    export_status = run_script("radar_cli.py", ["export"])
+    export_args = ["export", "--publish-comments"] if publish_comments else ["export"]
+    export_status = run_script("radar_cli.py", export_args)
     if export_status:
         return export_status
     failed = next((code for code in statuses if code), 0)
@@ -162,14 +167,18 @@ def main(argv=None):
                                                       "collect-institutions", "backfill-institutions", "import-employment", "collect-product-feedback"),
                         help="日常采集、免登录补采消费评价、导出本地看板或闲鱼单轮采样")
     parser.add_argument("--allow-partial", action="store_true", help="来源失败时仍导出已入库资料，导出失败仍返回错误")
+    parser.add_argument("--publish-comments", action="store_true", help="托管采集时恢复和更新公开评论归档")
     args = parser.parse_args(argv)
+    if args.publish_comments and args.action != "run-all":
+        parser.error("--publish-comments 仅适用于 run-all")
     if args.action is None:
         menu()
         return 0
     if args.action == "xianyu-once":
         return run_xianyu_once()
     if args.action in ("run-all", "collect-institutions"):
-        return collect_domains(daily=args.action == "run-all", allow_partial=args.allow_partial)
+        return collect_domains(daily=args.action == "run-all", allow_partial=args.allow_partial,
+                               publish_comments=args.publish_comments)
     if args.action == "backfill-institutions":
         return collect_domains(history=True, allow_partial=args.allow_partial)
     if args.action == "collect-product-feedback":

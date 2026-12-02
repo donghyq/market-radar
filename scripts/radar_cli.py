@@ -687,7 +687,7 @@ def collect_public_comments(conn):
 def main() -> None:
     parser = argparse.ArgumentParser(description="Market Radar CLI (多渠道采集 + AI锐评评估 + 团队人脉提报)")
     parser.add_argument("action", choices=["run-all", "update-market", "collect", "collect-comments", "collect-consumer-reviews", "collect-product-feedback", "import-csv", "clean",
-                                           "evaluate", "export", "submit-idea"], default="run-all", nargs="?")
+                                           "evaluate", "export", "restore-published-comments", "submit-idea"], default="run-all", nargs="?")
     parser.add_argument("--title", default="", help="人脉新方向标题")
     parser.add_argument("--proposer", default="团队成员", help="提报人姓名/人脉来源")
     parser.add_argument("--what", default="", help="一句话说明具体做什么产品")
@@ -696,11 +696,13 @@ def main() -> None:
     parser.add_argument("--channel", default="人脉私域+小红书/闲鱼", help="首批客户获客渠道")
     parser.add_argument("--mvp-days", type=int, default=7, help="预计最小可用产品研发天数")
     parser.add_argument("--unpaid", action="store_true", help="若仅有口头意向尚无付费验证则加上此参数")
-    parser.add_argument("--with-comments", action="store_true", help="本地导出信号、评论和标签到 .market-radar")
+    comment_mode = parser.add_mutually_exclusive_group()
+    comment_mode.add_argument("--with-comments", action="store_true", help="本地导出信号、评论和标签到 .market-radar")
+    comment_mode.add_argument("--publish-comments", action="store_true", help="用当前托管库更新公开评论归档")
     parser.add_argument("--daily-sample", action="store_true", help="按日常采集窗口采样评价")
     args = parser.parse_args()
-    if args.with_comments and args.action != "export":
-        parser.error("--with-comments 仅适用于 export")
+    if (args.with_comments or args.publish_comments) and args.action != "export":
+        parser.error("--with-comments 和 --publish-comments 仅适用于 export")
     if args.daily_sample and args.action not in ("update-market", "collect-product-feedback"):
         parser.error("--daily-sample 仅适用于 update-market 和 collect-product-feedback")
     if args.action == "run-all":
@@ -710,10 +712,16 @@ def main() -> None:
     conn = get_conn()
     init_db(conn)
     from collab_utils import sync_db_from_jsonl, dump_db_to_jsonl, submit_custom_idea
-    from evidence.user_comments import archive_comments, restore_comments
+    from evidence.user_comments import archive_comments, archive_published_comments, restore_comments, restore_published_comments
     sync_db_from_jsonl(conn, BASE_WORKSPACE, insert_signal)
+    if args.action == "restore-published-comments":
+        total = restore_published_comments(conn, BASE_WORKSPACE)
+        print(f"[COMMENTS] 已恢复公开评论 {total} 条")
+        return
     if args.action != "export" or args.with_comments:
         restore_comments(conn, BASE_WORKSPACE)
+    if args.with_comments:
+        restore_published_comments(conn, BASE_WORKSPACE)
 
     if args.action == "submit-idea":
         if not args.title or not args.what:
@@ -797,6 +805,9 @@ def main() -> None:
 
     if args.action == "export":
         from export_dashboard import export_all
+        if args.publish_comments:
+            restore_published_comments(conn, BASE_WORKSPACE)
+            archive_published_comments(conn, BASE_WORKSPACE)
         page = export_all(conn, BASE_WORKSPACE, with_comments=args.with_comments)
         print(f"[EXPORT] 交互式看板已生成: {page}")
         if args.with_comments:

@@ -849,6 +849,7 @@ function evidenceAssessment(s) {
 }
 
 function commentTagLines(s, includeSource = false) {
+  if (!s.profile_tags) return [];
   return Object.entries(COMMENT_LABEL_NAMES).map(([key, name]) => {
     const tag = s.profile_tags[key];
     const evidence = includeSource && tag.source ? `（${tag.source}${tag.quote ? ' · ' + tag.quote : ''}）` : '';
@@ -1189,6 +1190,7 @@ document.addEventListener('DOMContentLoaded', () => {
   });
   document.getElementById('lblUpdated').textContent = DATA.updated_at || '未记录';
   document.getElementById('lblBatches').textContent = DATA.archives?.[0]?.date || '暂无';
+  document.getElementById('lblMarketCnt').textContent = (DATA.signals || []).length.toLocaleString('zh-CN');
   renderProjects();
   renderPersonaAndFreshness();
   renderSignals();

@@ -11,8 +11,11 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / "scripts"))
 
 import radar_cli
 from evidence.comment_profiles import label_comment
-from evidence.user_comments import COMMENT_ARCHIVE, archive_comments, load_comments, restore_comments, save_comment
-from export_dashboard import comment_signals, export_all
+from evidence.user_comments import (
+    COMMENT_ARCHIVE, archive_comments, archive_published_comments, load_comments,
+    load_published_comments, restore_comments, restore_published_comments, save_comment,
+)
+from export_dashboard import PUBLISHED_COMMENT_ASSET, comment_signals, export_all
 
 
 class UserCommentTest(unittest.TestCase):
@@ -184,6 +187,29 @@ class UserCommentTest(unittest.TestCase):
         self.assertEqual(rows[0]["occupation_source"], "评论自述")
         self.assertEqual(rows[0]["age_band"], "未知")
         self.assertEqual(rows[1]["content"], "'=1+1")
+
+    def test_public_dashboard_loads_only_archived_comments_and_preserves_them_across_runs(self):
+        self.assertTrue(save_comment(self.conn, {**self.sample, "author_id": "hidden-user-id"}))
+        archive_published_comments(self.conn, self.root)
+        self.assertTrue(save_comment(self.conn, {**self.sample, "comment_id": "14", "content": "本地评论样本"}))
+        page = export_all(self.conn, self.root)
+        self.assertIn(f'<script src="{PUBLISHED_COMMENT_ASSET}?v=', page.read_text(encoding="utf-8"))
+        asset_path = self.root / PUBLISHED_COMMENT_ASSET
+        asset = asset_path.read_text(encoding="utf-8")
+        self.assertEqual(asset, (self.root / "docs" / PUBLISHED_COMMENT_ASSET).read_text(encoding="utf-8"))
+        self.assertIn('"comment_id":"13"', asset)
+        self.assertNotIn("本地评论样本", asset)
+        self.assertNotIn("hidden-user-id", asset)
+        self.assertNotIn(self.sample["author_profile_url"], asset)
+
+        fresh = radar_cli.get_conn(self.root / "fresh.db")
+        self.addCleanup(fresh.close)
+        radar_cli.init_db(fresh)
+        self.assertEqual(restore_published_comments(fresh, self.root), 1)
+        self.assertEqual(restore_published_comments(fresh, self.root), 1)
+        self.assertTrue(save_comment(fresh, {**self.sample, "comment_id": "15", "content": "托管新增样本"}))
+        archive_published_comments(fresh, self.root)
+        self.assertEqual([row["comment_id"] for row in load_published_comments(self.root)], ["13", "15"])
 
 
 if __name__ == "__main__":

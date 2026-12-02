@@ -2,6 +2,7 @@
 # -*- coding: utf-8 -*-
 import csv
 import datetime
+import hashlib
 import json
 import pathlib
 import shutil
@@ -11,7 +12,10 @@ from domain_libraries import domain_snapshot, technology_snapshot
 from enterprise_profiles import enterprise_directory
 from evidence.evidence_cache import signal_record
 from evidence.record_identity import comment_number
-from evidence.user_comments import COMMENT_ARCHIVE, assess_comments, load_comments, restore_comments
+from evidence.user_comments import (
+    COMMENT_ARCHIVE, assess_comments, load_comments, load_published_comments,
+    restore_comments, restore_published_comments,
+)
 from evidence_rules import PROFILE_FIELDS, default_rules
 from market_heat import build_market_heat
 from persona_and_freshness import enrich_signal_rows
@@ -23,6 +27,7 @@ CFG_PATH = DASHBOARD_DIR / "dashboard_config.json"
 WP_PATH = DASHBOARD_DIR / "whitepaper_config.json"
 TPL_PATH = DASHBOARD_DIR / "template.html"
 ASSESSMENT_FIELDS = ("rule_version", "evidence_status", "counts_as_demand", "matches", "is_noise", "noise_reason", "market")
+PUBLISHED_COMMENT_ASSET = "market-comments.js"
 
 
 def render_page(bundle):
@@ -47,13 +52,17 @@ def render_page(bundle):
     atlas["world"] = json.loads(TPL_PATH.with_name("world_atlas.json").read_text(encoding="utf-8"))
     page = page.replace("__RADAR_INSTITUTION_ATLAS__", json.dumps(atlas, ensure_ascii=False).replace("<", r"\u003c"))
     data = json.dumps(bundle, ensure_ascii=False).replace("<", r"\u003c")
+    version = bundle.get("published_comment_version")
+    comment_script = f'<script src="{PUBLISHED_COMMENT_ASSET}?v={version}"></script>' if version else ""
+    page = page.replace("<!-- PUBLISHED_COMMENT_SCRIPT -->", comment_script)
     return page.replace("__RADAR_DATA_JSON__", data)
 
 
-def comment_signals(conn):
+def comment_signals(conn, comments=None):
     """Project comments onto the existing signal view without changing any stored signal ID."""
     rows = []
-    comments = load_comments(conn)
+    if comments is None:
+        comments = load_comments(conn)
     results = assess_comments(conn, comments)
     for comment, result in zip(comments, results):
         labels = {field: result[field] for field in ("profile_tags", "stance", "intents", "topic_tags", *ASSESSMENT_FIELDS)}
@@ -103,6 +112,27 @@ def attach_market_heat(bundle):
     for row in records:
         row["classification"] = {**groups[row["display_id"]], "rule_version": heat["classification_version"]}
     bundle["market_heat"] = heat
+
+
+def comment_coverage(comments):
+    return {"total": len(comments),
+            "counts": {name: sum(bool(row.get("profile_tags", {}).get(name, {}).get("source")) for row in comments)
+                       for name in PROFILE_FIELDS}}
+
+
+def write_published_comment_asset(base_dir, comments):
+    # Loading this script before the dashboard makes the records available to its existing views.
+    records = [{key: value for key, value in row.items() if value not in ("", None, [], {})} for row in comments]
+    payload = json.dumps(records, ensure_ascii=False, separators=(",", ":")).replace("<", r"\u003c")
+    version = hashlib.sha256(payload.encode("utf-8")).hexdigest()[:16]
+    asset = base_dir / PUBLISHED_COMMENT_ASSET
+    with atomic_text(asset) as stream:
+        stream.write(f"DATA.signals = DATA.signals.concat({payload});\n")
+        stream.write(f"DATA.comment_coverage = {json.dumps(comment_coverage(comments))};\n")
+    docs = base_dir / "docs"
+    docs.mkdir(parents=True, exist_ok=True)
+    shutil.copy2(asset, docs / PUBLISHED_COMMENT_ASSET)
+    return version
 
 
 def write_local_csv(path, signals):
@@ -159,6 +189,7 @@ def export_all(conn=None, base_dir=BASE_DIR, *, with_comments=False):
             sync_db_from_jsonl(conn, base_dir, radar_cli.insert_signal)
             if with_comments:
                 restore_comments(conn, base_dir)
+                restore_published_comments(conn, base_dir)
             return export_all(conn, base_dir, with_comments=with_comments)
         finally:
             conn.close()
@@ -166,10 +197,11 @@ def export_all(conn=None, base_dir=BASE_DIR, *, with_comments=False):
     signals = [dict(r) for r in conn.execute("SELECT * FROM raw_signals ORDER BY is_noise ASC, id ASC").fetchall()]
     for signal in signals:
         signal.pop("origin_key", None)
+    published_comments = [] if with_comments else load_published_comments(base_dir)
     rules = default_rules()
     for row in signals:
         result = rules.evaluate(signal_record(row))
-        fields = (*ASSESSMENT_FIELDS, "intents") if with_comments else ("market", "counts_as_demand", "evidence_status")
+        fields = (*ASSESSMENT_FIELDS, "intents") if with_comments or published_comments else ("market", "counts_as_demand", "evidence_status")
         row.update({field: result[field] for field in fields})
         if with_comments:
             row["pain_tags"] = ",".join(result["pain_tags"])
@@ -218,13 +250,7 @@ def export_all(conn=None, base_dir=BASE_DIR, *, with_comments=False):
     if with_comments:
         comments = comment_signals(conn)
         conn.commit()
-        bundle["comment_coverage"] = {
-            "total": len(comments),
-            "counts": {
-                name: sum(bool(row["profile_tags"][name]["source"]) for row in comments)
-                for name in PROFILE_FIELDS
-            },
-        }
+        bundle["comment_coverage"] = comment_coverage(comments)
         signals.extend(comments)
         attach_market_heat(bundle)
         local_dir = base_dir / COMMENT_ARCHIVE.parent
@@ -234,7 +260,19 @@ def export_all(conn=None, base_dir=BASE_DIR, *, with_comments=False):
             stream.write(render_page(bundle))
         return out
 
-    attach_market_heat(bundle)
+    if published_comments:
+        comments = comment_signals(conn, published_comments)
+        conn.commit()
+        for comment in comments:
+            for field in ("author_profile_url", "author_id", "profile_tags", "thread_id", "reply_to_id", "source_updated_at"):
+                comment.pop(field, None)
+        bundle["signals"] = signals + comments
+        attach_market_heat(bundle)
+        bundle["signals"] = signals
+        bundle["published_comments"] = len(comments)
+        bundle["published_comment_version"] = write_published_comment_asset(base_dir, comments)
+    else:
+        attach_market_heat(bundle)
     out = base_dir / "index.html"
     docs = base_dir / "docs/index.html"
     out.write_text(render_page(bundle), encoding="utf-8")

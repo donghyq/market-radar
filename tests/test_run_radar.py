@@ -65,6 +65,12 @@ class RadarMenuTest(unittest.TestCase):
         with patch("run_radar.run_script", return_value=1):
             self.assertEqual(run_radar.main(["collect-institutions","--allow-partial"]),1)
 
+    def test_hosted_collection_restores_before_sampling_and_publishes_after(self):
+        with patch("run_radar.run_script", return_value=0) as runner:
+            self.assertEqual(run_radar.main(["run-all", "--allow-partial", "--publish-comments"]), 0)
+        self.assertEqual(runner.call_args_list[0], call("radar_cli.py", ["restore-published-comments"]))
+        self.assertEqual(runner.call_args_list[-1], call("radar_cli.py", ["export", "--publish-comments"]))
+
     def test_collect_then_open_local_comments(self):
         with tempfile.TemporaryDirectory() as folder:
             root = pathlib.Path(folder)
