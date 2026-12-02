@@ -996,6 +996,60 @@
         }
       },
       {
+        "source_url": "https://shca.miit.gov.cn/zwgk/zcwj/wjfb/art/2026/art_dcc64e7f5f35420b9382bca389d81d5c.html",
+        "source_id": "",
+        "title": "新一代通信网建设实施方案",
+        "publisher": "工业和信息化部",
+        "entity": "工业和信息化部",
+        "region": "中国",
+        "category": "",
+        "published_at": "2026-11-26",
+        "observed_at": "2026-12-02T05:27:03+00:00",
+        "summary": "部署 5G-A、6G 和卫星互联网建设，提出适时开展 6G 网络建设，推进低轨卫星互联网组网和终端直连卫星应用。",
+        "status": "已发布",
+        "reference_date": "",
+        "source_topic": "",
+        "document_no": "",
+        "industry": "信息产业与通信",
+        "scope": "国家级",
+        "effective_on": "",
+        "geo": "",
+        "geo_basis": "",
+        "decision_excerpt": "",
+        "classification": {
+          "rule_version": "0.3.2.8",
+          "partition": "domestic",
+          "countries": [
+            "CN"
+          ],
+          "places": [],
+          "jurisdiction": "中央发文",
+          "matches": [
+            {
+              "rule": "region.name",
+              "evidence": "中国"
+            },
+            {
+              "rule": "geo.central_issuer",
+              "evidence": "发文主体 · 工业和信息化部"
+            },
+            {
+              "rule": "orientation.通信与网络基础设施",
+              "evidence": "标题 · 通信网建设"
+            }
+          ],
+          "industry": "产业待核验",
+          "category": "待核验",
+          "sector": "归属待核验",
+          "orientation": [
+            "通信与网络基础设施"
+          ],
+          "policy_actions": [],
+          "event_types": [],
+          "case_stages": []
+        }
+      },
+      {
         "source_url": "https://tyjrsw.yn.gov.cn/hdjl/bszn/202404/t20240420_1206934.html",
         "source_id": "",
         "title": "2024年昆明市创业担保贷款政策指南",
@@ -275099,6 +275153,76 @@
         }
       },
       {
+        "source_url": "https://www.miit.gov.cn/zwgk/zcwj/wjfb/yj/art/2025/art_84617e8497d84a3d8b8b3ef847f648d2.html",
+        "source_id": "",
+        "title": "工业和信息化部关于优化业务准入促进卫星通信产业发展的指导意见",
+        "publisher": "工业和信息化部",
+        "entity": "工业和信息化部",
+        "region": "中国",
+        "category": "",
+        "published_at": "2025-08-27",
+        "observed_at": "2026-12-02T05:27:03+00:00",
+        "summary": "提出优化卫星通信业务准入和许可，推动手机直连卫星、卫星物联网等应用。",
+        "status": "已发布",
+        "reference_date": "",
+        "source_topic": "",
+        "document_no": "工信部信管〔2025〕180号",
+        "industry": "信息产业与通信",
+        "scope": "国家级",
+        "effective_on": "",
+        "geo": "",
+        "geo_basis": "",
+        "decision_excerpt": "",
+        "classification": {
+          "rule_version": "0.3.2.8",
+          "partition": "domestic",
+          "countries": [
+            "CN"
+          ],
+          "places": [],
+          "jurisdiction": "中央发文",
+          "matches": [
+            {
+              "rule": "region.name",
+              "evidence": "中国"
+            },
+            {
+              "rule": "geo.central_issuer",
+              "evidence": "发文主体 · 工业和信息化部"
+            },
+            {
+              "rule": "orientation.产业与创新",
+              "evidence": "标题 · 产业"
+            },
+            {
+              "rule": "orientation.数字经济与软件",
+              "evidence": "标题 · 信息化"
+            },
+            {
+              "rule": "orientation.航空航天与卫星",
+              "evidence": "标题 · 卫星通信"
+            },
+            {
+              "rule": "policy_actions.扶持与促进",
+              "evidence": "标题 · 促进卫星通信产业发展"
+            }
+          ],
+          "industry": "产业待核验",
+          "category": "待核验",
+          "sector": "归属待核验",
+          "orientation": [
+            "产业与创新",
+            "数字经济与软件",
+            "航空航天与卫星"
+          ],
+          "policy_actions": [
+            "扶持与促进"
+          ],
+          "event_types": [],
+          "case_stages": []
+        }
+      },
+      {
         "source_url": "https://www.ndrc.gov.cn/xxgk/zcfb/tz/202512/t20251230_1402851.html",
         "source_id": "",
         "title": "关于2026年实施大规模设备更新和消费品以旧换新政策的通知(发改环资〔2025〕1745号)",
@@ -283347,6 +283471,56 @@
   },
   "international": {
     "economic_policies": [
+      {
+        "source_url": "https://docs.fcc.gov/public/attachments/FCC-24-28A1.pdf#page=1",
+        "source_id": "",
+        "title": "Supplemental Coverage from Space（SCS）监管框架",
+        "publisher": "美国联邦通信委员会（FCC）",
+        "entity": "美国联邦通信委员会（FCC）",
+        "region": "美国",
+        "category": "",
+        "published_at": "2024-03-15",
+        "observed_at": "2026-12-02T05:27:03+00:00",
+        "summary": "建立美国地面运营商和卫星运营商合作提供卫星补充覆盖的许可框架。",
+        "status": "已发布",
+        "reference_date": "",
+        "source_topic": "",
+        "document_no": "FCC 24-28",
+        "industry": "信息产业与通信",
+        "scope": "国家级",
+        "effective_on": "",
+        "geo": "",
+        "geo_basis": "",
+        "decision_excerpt": "",
+        "classification": {
+          "rule_version": "0.3.2.8",
+          "partition": "international",
+          "countries": [
+            "US"
+          ],
+          "places": [],
+          "jurisdiction": "",
+          "matches": [
+            {
+              "rule": "region.name",
+              "evidence": "美国"
+            },
+            {
+              "rule": "orientation.航空航天与卫星",
+              "evidence": "标题 · Supplemental Coverage from Space"
+            }
+          ],
+          "industry": "产业待核验",
+          "category": "待核验",
+          "sector": "归属待核验",
+          "orientation": [
+            "航空航天与卫星"
+          ],
+          "policy_actions": [],
+          "event_types": [],
+          "case_stages": []
+        }
+      },
       {
         "source_url": "https://www.energy.ca.gov/programs-and-topics/programs/building-energy-efficiency-standards/2025-building-energy-efficiency",
         "source_id": "",
