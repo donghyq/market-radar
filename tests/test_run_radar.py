@@ -3,6 +3,7 @@ import pathlib
 import sys
 import tempfile
 import unittest
+from threading import Barrier
 from contextlib import redirect_stdout
 from unittest.mock import call, patch
 
@@ -24,10 +25,31 @@ class RadarMenuTest(unittest.TestCase):
             call("auto_browser_collector.py", ["--login", "--collect", "--consumer-once"]),
         ])
 
-    def test_daily_command_stops_on_first_failed_step(self):
-        with patch("run_radar.run_script", side_effect=[0, 7]) as runner:
+    def test_daily_failure_preserves_independent_domains_and_exports_after_collection(self):
+        def script(name, args=None):
+            return 7 if name == "auto_discover_ideas.py" else 0
+        with patch("run_radar.run_script", side_effect=script) as runner:
             self.assertEqual(run_radar.main(["run-all"]), 7)
-        self.assertEqual(runner.call_args_list, [call("tech_radar.py"), call("auto_discover_ideas.py")])
+        self.assertCountEqual(runner.call_args_list[:-1], [call("tech_radar.py"), call("auto_discover_ideas.py"),
+                              call("collect_institutions.py", ["policy"]), call("collect_institutions.py", ["enterprise"])])
+        self.assertEqual(runner.call_args_list[-1], call("radar_cli.py", ["export"]))
+
+    def test_four_daily_domains_can_collect_simultaneously(self):
+        simultaneous = Barrier(4, timeout=5)
+        def script(name, args=None):
+            if name in ("tech_radar.py", "auto_discover_ideas.py", "collect_institutions.py"):
+                simultaneous.wait()
+            return 0
+        with patch("run_radar.run_script", side_effect=script) as runner:
+            self.assertEqual(run_radar.main(["run-all"]), 0)
+        self.assertEqual(runner.call_args_list[-1], call("radar_cli.py", ["export"]))
+
+    def test_historical_action_backfills_both_domains_then_exports(self):
+        with patch("run_radar.run_script",return_value=0) as runner:
+            self.assertEqual(run_radar.main(["backfill-institutions"]),0)
+        self.assertCountEqual(runner.call_args_list[:-1],[call("collect_institutions.py",["policy","--history"]),
+                                                         call("collect_institutions.py",["enterprise","--history"])])
+        self.assertEqual(runner.call_args_list[-1],call("radar_cli.py",["export"]))
 
     def test_collect_then_open_local_comments(self):
         with tempfile.TemporaryDirectory() as folder:
@@ -49,12 +71,14 @@ class RadarMenuTest(unittest.TestCase):
             ):
                 run_radar.menu()
 
-            self.assertEqual(runner.call_args_list, [
+            self.assertCountEqual(runner.call_args_list[:-2], [
                 call("tech_radar.py"),
+                call("collect_institutions.py", ["policy"]), call("collect_institutions.py", ["enterprise"]),
                 call("auto_discover_ideas.py"),
-                call("radar_cli.py", ["run-all"]),
-                call("radar_cli.py", ["export", "--with-comments"]),
+                call("radar_cli.py", ["update-market"]),
             ])
+            self.assertEqual(runner.call_args_list[-2:], [call("radar_cli.py", ["export"]),
+                                                         call("radar_cli.py", ["export", "--with-comments"])])
             browser.assert_called_once_with(page.as_uri())
 
     def test_failed_export_does_not_open_previous_page(self):

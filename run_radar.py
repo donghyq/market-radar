@@ -11,6 +11,7 @@ import pathlib
 import subprocess
 import sys
 import webbrowser
+from concurrent.futures import ThreadPoolExecutor
 
 ROOT = pathlib.Path(__file__).resolve().parent
 SCRIPTS = ROOT / "scripts"
@@ -18,7 +19,7 @@ PY = sys.executable
 
 
 def run_script(script_name: str, extra_args=None) -> int:
-    cmd = [PY, str(SCRIPTS / script_name)] + (extra_args or [])
+    cmd = [PY, "-X", "utf8", str(SCRIPTS / script_name)] + (extra_args or [])
     print("\n>>> 执行:", " ".join(cmd))
     return subprocess.run(cmd, cwd=str(ROOT)).returncode
 
@@ -39,16 +40,18 @@ def run_xianyu_once():
     return run_script("auto_browser_collector.py", ["--login", "--collect", "--consumer-once"])
 
 
-def run_daily():
-    for script, args in (
-        ("tech_radar.py", None),
-        ("auto_discover_ideas.py", None),
-        ("radar_cli.py", ["run-all"]),
-    ):
-        status = run_script(script) if args is None else run_script(script, args)
-        if status:
-            return status
-    return 0
+def collect_market():
+    return run_script("auto_discover_ideas.py") or run_script("radar_cli.py", ["update-market"])
+
+
+def collect_domains(*, daily=False, history=False):
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        tasks = [pool.submit(run_script, "collect_institutions.py", [domain] + (["--history"] if history else [])) for domain in ("policy", "enterprise")]
+        if daily:
+            tasks.extend((pool.submit(run_script, "tech_radar.py"), pool.submit(collect_market)))
+        statuses = [task.result() for task in tasks]
+    export_status = run_script("radar_cli.py", ["export"])
+    return next((code for code in statuses if code), export_status)
 
 
 def open_local_workbench():
@@ -77,15 +80,18 @@ def menu():
         print("  [7] 免登录补采库内 V2EX / GitHub Issues 的公开评论并打开本地工作台")
         print("  [8] 闲鱼消费服务单轮采样（在同一窗口登录并采集）")
         print("  [9] 免登录补采已收录消费产品的公开评价")
+        print("  [10] 更新国内与国外政策、政治事件和企业公开信息")
+        print("  [11] 导入 2025 年就业调研并打开本地工作台")
+        print("  [12] 回补 1978 年以来的政策与企业档案")
         print("  [0] 退出")
         print("------------------------------------------------------------")
-        choice = input("请输入功能编号 [0-9] 并回车: ").strip()
+        choice = input("请输入功能编号 [0-12] 并回车: ").strip()
 
         if choice == "0":
             print("已退出。")
             break
         elif choice == "1":
-            run_daily()
+            collect_domains(daily=True)
         elif choice == "2":
             if ensure_playwright():
                 run_script("auto_browser_collector.py", ["--login"])
@@ -124,13 +130,21 @@ def menu():
         elif choice == "9":
             if run_script("radar_cli.py", ["collect-consumer-reviews"]) == 0:
                 webbrowser.open((ROOT / ".market-radar" / "index.html").as_uri())
+        elif choice == "10":
+            collect_domains()
+        elif choice == "11":
+            if not run_script("import_employment.py"):
+                open_local_workbench()
+        elif choice == "12":
+            collect_domains(history=True)
         else:
-            print("无效选项，请输入 0~9。")
+            print("无效选项，请输入 0~12。")
 
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description="Market Radar 采集向导。省略命令打开交互菜单。")
-    parser.add_argument("action", nargs="?", choices=("run-all", "collect-consumer-reviews", "export-local", "xianyu-once"),
+    parser.add_argument("action", nargs="?", choices=("run-all", "collect-consumer-reviews", "export-local", "xianyu-once",
+                                                      "collect-institutions", "backfill-institutions", "import-employment"),
                         help="日常采集、免登录补采消费评价、导出本地看板或闲鱼单轮采样")
     args = parser.parse_args(argv)
     if args.action is None:
@@ -138,8 +152,12 @@ def main(argv=None):
         return 0
     if args.action == "xianyu-once":
         return run_xianyu_once()
-    if args.action == "run-all":
-        return run_daily()
+    if args.action in ("run-all", "collect-institutions"):
+        return collect_domains(daily=args.action == "run-all")
+    if args.action == "backfill-institutions":
+        return collect_domains(history=True)
+    if args.action == "import-employment":
+        return run_script("import_employment.py") or run_script("radar_cli.py", ["export", "--with-comments"])
     command = ["export", "--with-comments"] if args.action == "export-local" else [args.action]
     return run_script("radar_cli.py", command)
 

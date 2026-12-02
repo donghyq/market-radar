@@ -4,6 +4,7 @@ on:
   schedule:
     # 每天北京时间 08:30 (UTC 00:30) 自动执行增量采集、去重归档与看板发布
     - cron: '30 0 * * *'
+    - cron: '15 2 1 * *'
   workflow_dispatch:
 
 permissions:
@@ -22,7 +23,12 @@ jobs:
           python-version: '3.11'
 
       - name: Run incremental collection, cleaning, archive and dashboard build
+        if: github.event.schedule != '15 2 1 * *'
         run: python3 run_radar.py run-all
+
+      - name: Refresh historical policy and enterprise archives
+        if: github.event.schedule == '15 2 1 * *'
+        run: python3 run_radar.py backfill-institutions
 
       - name: Commit and push incremental JSONL, archive and updated dashboard
         run: |

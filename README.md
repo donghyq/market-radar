@@ -49,7 +49,7 @@ Roadmap 追踪（GitHub Issue #2）：`https://github.com/donghyq/market-radar/i
 |  - 多人零冲突存储 (scripts/collab_utils.py)：                                     |
 |    * Git 仅追踪纯文本按行追加的 data/signals/signals_master.jsonl                 |
 |    * 每个立项方向独立存储为 data/ideas/<CODE>.json，多人并行修改物理零冲突        |
-|    * 本地运行时 0.1 秒派生重建 SQLite (radar.db，已列入 .gitignore)               |
+|    * 市场归档可重建本地 SQLite（db/market.db）                                    |
 |    * 每次运行自动生成按日快照 data/archives/YYYY-MM-DD.json，历史数据永久保留     |
 +-----------------------------------------------------------------------------------+
                                          |
@@ -107,7 +107,7 @@ market-radar/
 ## 三、数据处理流水线说明（从采集到立项）
 
 1. **历史基线恢复（`sync_db_from_jsonl`）**  
-   每次执行命令时，先读取 `data/signals/signals_master.jsonl` 重建或合并至本地 `radar.db`，确保多人协作时老数据不丢失。
+   每次执行市场采集命令时，先读取 `data/signals/signals_master.jsonl` 重建或合并至本地 `db/market.db`，确保多人协作时老数据不丢失。
 2. **多源增量抓取（`collect` / `discovery_scanner.py` / `auto_browser_collector.py`）**  
    默认采集 App Store 各星级评价、Google Play 美国区与 TapTap 的网页可见评价、Steam 与 Notion 的公开评价、京东公开服务目录及社区求助。搜词和来源在 `config/consumer_queries.json`。授权评论可用 `inbox/*.csv` 导入，评论行填写 `record_type=comment`、`channel`、`comment_id`、`parent_url` 和 `content`。
 3. **硬规则去噪与痛点打标（`clean_and_tag_signals`）**  
@@ -141,7 +141,19 @@ python3 scripts/radar_cli.py export --with-comments
 
 「产品聚合图」沿用用途分类，可切换用户反馈、用户画像和竞品线索。点击产品形态查看关联证据或同类产品，按编号定位记录。用户画像可以切换字段并查看覆盖率。
 
-顶部导航分为「市场信息」「技术雷达」「团队信息」。机会工作台、市场热度和产品聚合图可从「市场信息」进入。参见 [0.3.1 导航与信号补采](docs/DEV_PLAN_0.3.1.md) 和 [0.3.2 政策与企业信息计划](docs/DEV_PLAN_0.3.2.md)。
+顶部导航依次为「市场信息」「企业信息」「政策信息」「团队信息」「技术雷达」。打开看板默认进入「机会工作台」。市场信息子页依次为机会工作台、市场热度、产品聚合图、人群与时效、信号与评论。
+
+### 0.3.2 国内与国外政策及企业信息
+
+根目录 `db/` 下的 `market.db`、`policy.db`、`enterprise.db`、`technology.db` 分别保存市场、政策、企业和技术资料。首次使用新版入口时会自动迁移旧版根目录的同类文件，含原 `radar.db`。迁移时请先结束旧版采集进程。若新旧位置均有库，入口会报告冲突并保留两个文件。升级后备份整个 `db/` 目录即可保存四个本地库。
+
+- `python run_radar.py collect-institutions` 更新政策与企业的公开来源并生成根目录看板。`run-all` 并行采集四个领域，完成后统一导出。公开政策、企业和技术归档位于 `data/policy.json`、`data/enterprise.json`、`data/tech_radar.json`。
+- 经济政策页支持按年或五年查看 1978 年以来的主题热图，并用条形图比较两期的占比。政治事件页顶部按日期倒序展示最新 10 条。两页均提供近 30 天的精简记录列表及原文链接。地域图默认展开，国内显示中国地图，国外显示世界地图，目前以美国资料为主。
+- 政策、政治事件和各类企业资料分别写入同库内的 `*_domestic`、`*_international`、`*_unresolved` 实表，原表名提供联合只读视图。岗位以工作地划分，涉及境外的跨境记录归国外表。公开 JSON 按同样分区发布。
+- `python run_radar.py backfill-institutions`（向导选项 12）回补历史资料。国内经济政策使用国务院办公厅年度目录的成文日期和文号，国外使用美联储决策档案。企业历史包括企业行史、年报和股东信。原文只披露年份时保留年度精度。定时任务每天更新近期来源，每月回补历史。
+- 企业页分别展示研发、产品发布、财务与营收、舆论动态、招聘岗位。季度营收按企业和原币比较，社区讨论保留帖子和回复数。产品发布是研发资料的子集。企业地图和招聘地图分别使用公开办公地和岗位工作地。
+- `python run_radar.py import-employment` 从仓库根目录的三份 25 届秋招表和 AI 就业调查报告重建本地历史岗位及抽样统计。打开 `.market-radar/index.html` 的「企业信息 → 招聘岗位」，可按状态筛选历史记录并查看原始文件与行号。抽样表中的每组 20 条是抽样分母。历史岗位和调查资料仅随本地完整看板导出。
+- Windows BAT 和 macOS 向导支持相同参数，交互菜单的 `10`、`11` 分别对应公开信息采集和就业调研导入。详见 [0.3.2 开发计划](docs/DEV_PLAN_0.3.2.md)。
 
 ### 4.3 蝉妈妈 / 闲鱼 / 小红书全自动 XHR 抓包（免手动导 CSV）
 ```bash

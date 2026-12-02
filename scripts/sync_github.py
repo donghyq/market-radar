@@ -21,6 +21,7 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import radar_cli
 from collab_utils import dump_db_to_jsonl, restore_signal, sync_db_from_jsonl
 from export_dashboard import export_all, render_page
+from domain_libraries import TABLES, archive_rows, domain_snapshot, technology_snapshot
 from persona_and_freshness import ensure_columns, enrich_all_signals
 
 BASE = pathlib.Path(__file__).resolve().parent.parent
@@ -30,6 +31,16 @@ REPO = f"repos/{REPO_SLUG}"
 PAGE_FILES = ("index.html", "docs/index.html")
 RENDERER_FILES = (
     "scripts/export_dashboard.py",
+    "scripts/domain_libraries.py",
+    "scripts/database_paths.py",
+    "scripts/dashboard/institution_pages.js",
+    "scripts/dashboard/institution_overview.js",
+    "scripts/dashboard/institution_atlas.json",
+    "scripts/dashboard/china_vector_map.json",
+    "data/enterprise_locations.json",
+    "rules/institutions/rules.json", "rules/institutions/countries.json", "rules/institutions/classifier.py",
+    "rules/institutions/policy_verification.json",
+    "scripts/institution_rules.py", "scripts/dashboard/world_atlas.json",
     "scripts/market_heat.py",
     "scripts/signal_time.py",
     "scripts/evidence/record_identity.py",
@@ -47,6 +58,7 @@ RENDERER_FILES = (
 )
 DATA_FILES = (
     "config/watch_keywords.json",
+    "data/policy.json", "data/enterprise.json",
     "config/consumer_queries.json",
     "inbox/chanmama_xianyu_xhs_signals.csv", "exports/signals_full.csv",
     "data/signals/signals_master.jsonl", "data/signals/retired_ids.json", "data/tech_radar.json", "data/persona_stats.json",
@@ -81,6 +93,26 @@ def git_text_matches(content, sha):
 
 def pull_and_merge_remote_data(remote_map: dict):
     """拉取远端最新信号流与立项文件，与本地数据做无损并集合并，防止多人覆盖"""
+    changed_domains = False
+    for domain in TABLES:
+        name = f"data/{domain}.json"
+        sha = remote_map.get(name)
+        path = BASE / name
+        if sha and (not path.exists() or not git_text_matches(path.read_bytes(), sha)):
+            remote = json.loads(base64.b64decode(api(f"git/blobs/{sha}")["content"]))
+            domain_snapshot(BASE, domain, imported=remote)
+            changed_domains = True
+    tech_path = BASE / "data/tech_radar.json"
+    tech_sha = remote_map.get("data/tech_radar.json")
+    if tech_sha and (not tech_path.exists() or not git_text_matches(tech_path.read_bytes(), tech_sha)):
+        remote = json.loads(base64.b64decode(api(f"git/blobs/{tech_sha}")["content"]))
+        local = json.loads(tech_path.read_text(encoding="utf-8")) if tech_path.exists() else {}
+        current = {row["url"]: row for row in local.get("items", [])}
+        incoming = [row for row in remote.get("items", []) if row["url"] not in current
+                    or remote.get("updated_at", "") > local.get("updated_at", "")]
+        if incoming:
+            technology_snapshot(BASE, incoming)
+            changed_domains = True
     remote_jsonl_sha = remote_map.get("data/signals/signals_master.jsonl")
     local_jsonl = BASE / "data/signals/signals_master.jsonl"
     if remote_jsonl_sha and (not local_jsonl.exists() or not git_text_matches(local_jsonl.read_bytes(), remote_jsonl_sha)):
@@ -123,6 +155,8 @@ def pull_and_merge_remote_data(remote_map: dict):
         conn.close()
         if merged_new:
             print(f"[MERGE] 已无损合入队友在远端新增的 {merged_new} 条信号并重编译看板。")
+    elif changed_domains:
+        export_all(None, BASE)
 
 
 def prepare_files(root, remote, include_code=False, *, check_only=False):
@@ -135,7 +169,18 @@ def prepare_files(root, remote, include_code=False, *, check_only=False):
     html = (root / PAGE_FILES[0]).read_text(encoding="utf-8")
     bundle = json.loads(html.split("const DATA = ", 1)[1].split(";\n</script>", 1)[0])
     has_local_comments = "comment_coverage" in bundle or any(row.get("record_type") == "comment" for row in bundle["signals"])
-    if has_local_comments or html != render_page(bundle) or html != (root / PAGE_FILES[1]).read_text(encoding="utf-8"):
+    current_domains = bundle.get("institutions", {})
+    private_jobs = any(r.get("cohort") for r in current_domains.get("job_postings", []))
+    stale = False
+    for domain,tables in TABLES.items():
+        archive = root / "data" / f"{domain}.json"
+        if archive.exists():
+            snapshot = json.loads(archive.read_text(encoding="utf-8"))
+            for table in tables:
+                key = lambda row: (row["source_url"],row.get("source_id",""),row["title"])
+                stale |= sorted(current_domains.get(table,[]),key=key) != sorted(archive_rows(snapshot,table),key=key)
+    if (has_local_comments or private_jobs or "employment_surveys" in current_domains or stale
+            or html != render_page(bundle) or html != (root / PAGE_FILES[1]).read_text(encoding="utf-8")):
         export_all(None, root)
 
     files = list(DATA_FILES) + list(PAGE_FILES)
