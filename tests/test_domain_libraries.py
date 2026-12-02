@@ -116,8 +116,9 @@ class DomainLibrariesTest(unittest.TestCase):
     def test_small_business_theme_collects_subsidies_and_explicit_support(self):
         rules = default_rules()
         classify = lambda **fields: rules.classify("economic_policies", fields)["orientation"]
-        topics = rules.policy_topic_groups["orientation"]["小微企业扶持"]
+        topics = rules.policy_focus["micro_business_support"]["topics"]
         self.assertEqual(topics, ["小微企业补贴", "小微企业综合扶持"])
+        self.assertTrue(set(topics) <= set(rules.policy_topic_groups["orientation"]["消费、流通与市场"]))
         self.assertIn("小微企业补贴", classify(title="关于发放小微企业就业补贴的通知"))
         self.assertIn("小微企业综合扶持", classify(title="加强信用信息共享应用促进中小微企业融资实施方案"))
         self.assertIn("小微企业综合扶持", classify(

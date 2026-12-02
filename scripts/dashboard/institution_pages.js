@@ -101,6 +101,7 @@ function renderInstitutionPage(id, requestedPartition) {
   let stopTimelineResize;
   const facetMap = new Map(rows.map(row=>[row,institutionFacets(row,table)]));
   const orientationGroups = table==='economic_policies' ? policyTopicGroupIndex('orientation') : null;
+  const orientationFocus = orientationGroups ? Object.values(INSTITUTION_ATLAS.policyFocus) : [];
   const selects = {};
   let limit = 25;
   panel.querySelector('.inst-partitions').onclick = event => {
@@ -186,6 +187,7 @@ function renderInstitutionPage(id, requestedPartition) {
         (!from.value || (date && (date.length===4 ? date+'-12-31' : date) >= from.value)) && (!to.value || (date && date <= to.value)) &&
         (!q || [row.title,row.entity,row.publisher,row.skills,row.document_no,row.summary,row.scope,
           row.classification.orientation.join('、'), ...row.classification.orientation.map(topic=>orientationGroups?.get(topic)),
+          ...orientationFocus.filter(item=>row.classification.orientation.some(topic=>item.topics.includes(topic))).map(item=>item.label),
           ...facetMap.get(row).places.map(place=>AREA_BY_KEY.get(place)?.name || place.replace(/^city:/,''))].join(' ').toLowerCase().includes(q));
     });
     entries = filtered.map(row=>({row,facets:facetMap.get(row)}));

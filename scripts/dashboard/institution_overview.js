@@ -247,7 +247,11 @@ function bindPolicyThemeCurves(section, periods, names, key) {
   let positions = [], hitSeries = [], hovered = null;
   function showHover(index) {
     hovered = index;
-    Array.from(layer.children).forEach((trace,i)=>trace.toggleAttribute('hidden',!enabled(i) || (index !== null && index !== i)));
+    Array.from(layer.children).forEach((trace,i) => {
+      trace.toggleAttribute('hidden',!enabled(i));
+      trace.classList.toggle('inst-theme-muted',index !== null && index !== i);
+      trace.classList.toggle('inst-theme-active',index === i);
+    });
     if (index === null) hint.hidden = true;
   }
   function draw() {
@@ -477,7 +481,7 @@ function drawPolicyTimeline(container,rows,key,step,today,selected,dated,policyF
         '<tr><th scope="row"><div class="inst-theme-axis"><span>100%</span><span>75%</span><span>50%</span><span>25%</span><span>0%</span></div></th>'+
         periods.map((period,index)=>policyThemeCell(period,groupNames,index===0)).join('')+'</tr></tbody></table></div>'+
         '<div class="heat-hint inst-theme-hint" hidden></div>'+
-        '<p>圆点表示各期实际占比，斜纹表示当期暂无收录。鼠标靠近曲线时单独显示该主题。</p>'
+        '<p>圆点表示各期实际占比，斜纹表示当期暂无收录。鼠标靠近曲线时高亮该主题。</p>'
       : '<p>当前范围暂无可绘制的大主题记录。</p>')+'</section>';
   const recentTopics = topics.filter(topic=>recent.counts.has(topic)).map(topic=>[topic, recent.counts.get(topic)]);
   const recentPanel='<section class="inst-recent-summary"><div class="inst-recent"><h4>近 30 天收录</h4><strong>'+

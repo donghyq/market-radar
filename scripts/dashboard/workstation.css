@@ -196,6 +196,8 @@
   stroke-linejoin:round; vector-effect:non-scaling-stroke; }
 .inst-theme-layer .inst-theme-halo { stroke-width:7px; opacity:.13; }
 .inst-theme-layer .inst-theme-line { stroke-width:2px; }
+.inst-theme-layer .inst-theme-muted { opacity:.26; }
+.inst-theme-layer .inst-theme-active .inst-theme-line { stroke-width:2.8px; }
 .inst-theme-layer ellipse { fill:var(--theme-line); stroke:#182638; stroke-width:1px; vector-effect:non-scaling-stroke; }
 .inst-theme-chart td.inst-theme-gap { background:var(--bg); }
 .inst-theme-gap .inst-theme-plot-cell { border-color:transparent; background:repeating-linear-gradient(-45deg,transparent 0 5px,#273444 5px 6px); }
