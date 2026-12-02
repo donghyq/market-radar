@@ -1190,7 +1190,6 @@ document.addEventListener('DOMContentLoaded', () => {
   });
   document.getElementById('lblUpdated').textContent = DATA.updated_at || '未记录';
   document.getElementById('lblBatches').textContent = DATA.archives?.[0]?.date || '暂无';
-  document.getElementById('lblMarketCnt').textContent = (DATA.signals || []).length.toLocaleString('zh-CN');
   renderProjects();
   renderPersonaAndFreshness();
   renderSignals();

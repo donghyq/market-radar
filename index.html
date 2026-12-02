@@ -985,7 +985,7 @@ body { background: radial-gradient(ellipse at 52% -25%, #1c304a 0%, var(--bg) 46
 
   <div class="subbar" id="dashboardNav">
     <nav class="nav nav-primary" aria-label="主导航">
-      <button type="button" class="nav-btn active" data-section="market" data-default-panel="tab-projects" aria-current="true" aria-controls="nav-market">市场信息 <span id="lblMarketCnt"></span></button>
+      <button type="button" class="nav-btn active" data-section="market" data-default-panel="tab-projects" aria-current="true" aria-controls="nav-market">市场信息</button>
       <button type="button" class="nav-btn" data-section="enterprise" data-default-panel="tab-directions" aria-controls="nav-enterprise">企业信息</button>
       <button type="button" class="nav-btn" data-section="policy" data-default-panel="tab-economic" aria-controls="nav-policy">政策信息</button>
       <button type="button" class="nav-btn" data-section="team" data-default-panel="tab-toolkit" aria-controls="nav-team">团队信息</button>
@@ -2255,7 +2255,6 @@ document.addEventListener('DOMContentLoaded', () => {
   });
   document.getElementById('lblUpdated').textContent = DATA.updated_at || '未记录';
   document.getElementById('lblBatches').textContent = DATA.archives?.[0]?.date || '暂无';
-  document.getElementById('lblMarketCnt').textContent = (DATA.signals || []).length.toLocaleString('zh-CN');
   renderProjects();
   renderPersonaAndFreshness();
   renderSignals();
