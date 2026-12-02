@@ -4,6 +4,7 @@ from decimal import Decimal
 
 from employment_refresh import employment_coverage, employment_refresh
 from institution_rules import default_rules
+from rules.institutions.classifier import normalized
 
 
 def profile_archive(root):
@@ -29,10 +30,32 @@ def enterprise_directory(root):
         topics = json.loads(topics_path.read_text(encoding="utf-8"))
         if topics:
             directory["development_topics"] = topics
+    from collectors.product_feedback import product_manifest
+    products = product_manifest(root)["products"]
+    if products:
+        directory["products"] = products
     hiring = employment_coverage(employment_refresh(root))
     if hiring:
         directory["employment"] = hiring
     return directory
+
+
+def enterprise_industry_index(root):
+    path = root / "rules" / "enterprise" / "industries.json"
+    if not path.is_file():
+        return {}
+    spec = json.loads(path.read_text(encoding="utf-8"))
+    industries = {key: label for sector in spec["sectors"].values()
+                  for key, label in sector["industries"].items()}
+    index = {}
+    for company, profile in enterprise_profiles(root).items():
+        industry = industries.get(profile.get("industry"))
+        if industry:
+            for name in [company, *profile.get("aliases", [])]:
+                key = normalized(name)
+                # Leave an alias shared by different industries unassigned.
+                index[key] = industry if index.get(key, industry) == industry else ""
+    return index
 
 
 def enterprise_disclosures(root):

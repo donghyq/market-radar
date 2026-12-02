@@ -24,6 +24,8 @@ import pathlib
 import re
 import sqlite3
 import ssl
+import subprocess
+import sys
 import urllib.parse
 import urllib.request
 from urllib.error import HTTPError
@@ -274,7 +276,7 @@ def save_appstore_reviews(conn, app_id, reviews):
     return added
 
 
-def save_appstore_feedback(conn, app, category, term, reviews):
+def save_appstore_feedback(conn, app, category, term, reviews, *, include_comment_count=False):
     app_id = app["trackId"]
     channel = "AppStore应用(实时API)"
     parent_url = f"https://apps.apple.com/cn/app/id{app_id}"
@@ -294,11 +296,11 @@ def save_appstore_feedback(conn, app, category, term, reviews):
             source_url=parent_url, source_published_at=app.get("releaseDate") or "",
             published_time_source="appstore_release_date",
         )
-    save_appstore_reviews(conn, app_id, reviews)
-    return int(added)
+    comments = save_appstore_reviews(conn, app_id, reviews)
+    return (int(added), comments) if include_comment_count else int(added)
 
 
-def fetch_appstore_reviews(app_id, *, page_limit=6, review_sample=sample_public_reviews):
+def fetch_appstore_reviews(app_id, *, page_limit=6, review_sample=sample_public_reviews, strict=False):
     """Read a bounded window from the latest public review feed."""
     reviews = {}
     for page in range(1, page_limit + 1):
@@ -308,11 +310,13 @@ def fetch_appstore_reviews(app_id, *, page_limit=6, review_sample=sample_public_
             with urllib.request.urlopen(request, timeout=8) as response:
                 entries = (json.load(response).get("feed") or {}).get("entry") or []
         except HTTPError as exc:
-            if exc.code in (401, 403, 429) and not reviews:
+            if not reviews and (strict or exc.code in (401, 403, 429)):
                 raise
             print(f"[WARN] App Store 评价分页结束 ({app_id}, HTTP {exc.code})")
             break
         except (OSError, ValueError):
+            if strict and not reviews:
+                raise
             print(f"[WARN] App Store 评价页未获取 ({app_id}, 第 {page} 页)")
             break
         if isinstance(entries, dict):
@@ -675,7 +679,7 @@ def collect_public_comments(conn):
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Market Radar CLI (多渠道采集 + AI锐评评估 + 团队人脉提报)")
-    parser.add_argument("action", choices=["run-all", "update-market", "collect", "collect-comments", "collect-consumer-reviews", "import-csv", "clean",
+    parser.add_argument("action", choices=["run-all", "update-market", "collect", "collect-comments", "collect-consumer-reviews", "collect-product-feedback", "import-csv", "clean",
                                            "evaluate", "export", "submit-idea"], default="run-all", nargs="?")
     parser.add_argument("--title", default="", help="人脉新方向标题")
     parser.add_argument("--proposer", default="团队成员", help="提报人姓名/人脉来源")
@@ -689,6 +693,9 @@ def main() -> None:
     args = parser.parse_args()
     if args.with_comments and args.action != "export":
         parser.error("--with-comments 仅适用于 export")
+    if args.action == "run-all":
+        return subprocess.run([sys.executable, "-X", "utf8", str(BASE_WORKSPACE / "run_radar.py"), "run-all"],
+                              cwd=BASE_WORKSPACE).returncode
 
     conn = get_conn()
     init_db(conn)
@@ -743,7 +750,22 @@ def main() -> None:
         print(f"[COMMENTS] 公开消费品评价补采: {totals}")
         return
 
-    if args.action in ("run-all", "update-market", "collect"):
+    if args.action == "collect-product-feedback":
+        from collectors.product_feedback import collect_feedback
+        from domain_libraries import domain_snapshot
+        from signal_time import observed_now
+
+        releases, totals = collect_feedback(conn, BASE_WORKSPACE)
+        if totals["signals"]:
+            clean_and_tag_signals(conn)
+        dump_db_to_jsonl(conn, BASE_WORKSPACE)
+        archive_comments(conn, BASE_WORKSPACE)
+        if releases:
+            domain_snapshot(BASE_WORKSPACE, "enterprise", [("research_directions", releases, None, observed_now())])
+        print(f"[产品反响] {totals}，获取版本公告 {len(releases)} 条")
+        return int(bool(totals["failures"]))
+
+    if args.action in ("update-market", "collect"):
         from discovery_scanner import collect_discovery
 
         c_csv = ingest_inbox_csv(conn)
@@ -752,17 +774,17 @@ def main() -> None:
             archive_comments(conn, BASE_WORKSPACE)
         print(f"[COLLECT] 本地导表={c_csv}，各渠道新增信号: {added}")
 
-    if args.action in ("run-all", "update-market", "clean"):
+    if args.action in ("update-market", "clean"):
         stats = clean_and_tag_signals(conn)
         dump_db_to_jsonl(conn, BASE_WORKSPACE)
         archive_comments(conn, BASE_WORKSPACE)
         print(f"[CLEAN & ARCHIVE] 信号清洗与历史归档完成: 总计={stats['total']}, 有效={stats['valid']}, 拦截噪音={stats['noise']}")
 
-    if args.action in ("run-all", "update-market", "evaluate"):
+    if args.action in ("update-market", "evaluate"):
         opp_cnt = evaluate_opportunities(conn)
         print(f"[EVALUATE] 已评估并更新立项卡: {opp_cnt} 个")
 
-    if args.action in ("run-all", "export"):
+    if args.action == "export":
         from export_dashboard import export_all
         page = export_all(conn, BASE_WORKSPACE, with_comments=args.with_comments)
         print(f"[EXPORT] 交互式看板已生成: {page}")
@@ -771,4 +793,4 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())

@@ -1,0 +1,27 @@
+{
+  "review_window_pages": 2,
+  "reviews_per_product": 30,
+  "products": [
+    {"id":"wechat-ios","company":"腾讯","name":"微信","form":"社交通信 App（iOS）","app_id":414478124,"store_name":"微信|WeChat"},
+    {"id":"doubao-ios","company":"字节跳动","name":"豆包","form":"AI 助手 App（iOS）","app_id":6459478672,"store_name":"^豆包(?:$|[ -])"},
+    {"id":"doubao-study-ios","company":"字节跳动","name":"豆包爱学","form":"学习辅导 App（iOS）","app_id":6469102455,"store_name":"^豆包爱学"},
+    {"id":"qwen-ios","company":"阿里巴巴","name":"千问","form":"AI 助手 App（iOS）","app_id":6466733523,"store_name":"^千问|通义千问"},
+    {"id":"deepseek-ios","company":"深度求索","name":"DeepSeek","form":"AI 助手 App（iOS）","app_id":6737597349,"store_name":"^DeepSeek"},
+    {"id":"duolingo-ios","company":"Duolingo","name":"多邻国","form":"语言学习 App（iOS）","app_id":570060128,"store_name":"多邻国|Duolingo"},
+    {"id":"bilibili-ios","company":"哔哩哔哩","name":"哔哩哔哩","form":"视频社区 App（iOS）","app_id":736536022,"store_name":"^哔哩哔哩"},
+    {"id":"netease-cloudmusic-ios","company":"网易","name":"网易云音乐","form":"流媒体音乐 App（iOS）","app_id":590338362,"store_name":"^网易云音乐"},
+    {"id":"tencent-mmkv","company":"腾讯","name":"MMKV","form":"开源存储组件","release_title":"^MMKV\\s"},
+    {"id":"tencent-ncnn","company":"腾讯","name":"ncnn","form":"开源端侧推理框架","release_title":"^ncnn\\s"},
+    {"id":"qwen-image","company":"阿里巴巴","name":"Qwen-Image","form":"图像生成与编辑模型","release_title":"^Qwen-Image(?:-Edit)?\\b"},
+    {"id":"qwen-mt","company":"阿里巴巴","name":"Qwen-MT","form":"机器翻译模型","release_title":"^Qwen-MT\\b"},
+    {"id":"qwen-coder","company":"阿里巴巴","name":"Qwen3-Coder","form":"代码模型","release_title":"^Qwen3-Coder\\b"},
+    {"id":"qwen-embed","company":"阿里巴巴","name":"Qwen3 Embedding","form":"向量检索模型","release_title":"^Qwen3 Embedding\\b"},
+    {"id":"deepseek-api","company":"深度求索","name":"DeepSeek API","form":"模型 API 服务","release_title":"发布应用 API|DeepSeek.+ API"},
+    {"id":"gpt55-api","company":"OpenAI","name":"GPT-5.5 API","form":"模型 API 服务","release_title":"^GPT-5\\.5.+API"},
+    {"id":"apple-macbook-pro","company":"Apple","name":"MacBook Pro","form":"笔记本电脑","release_title":"MacBook Pro"},
+    {"id":"apple-imac","company":"Apple","name":"iMac","form":"一体式台式电脑","release_title":"\\biMac\\b"},
+    {"id":"honor-magic-v6","company":"荣耀","name":"Magic V6","form":"折叠屏手机","release_title":"\\bMagic V6\\b"},
+    {"id":"atlas-electric","company":"Boston Dynamics","name":"电动 Atlas","form":"工业人形机器人","release_title":"^电动 Atlas"},
+    {"id":"byd-atto8","company":"比亚迪","name":"ATTO 8","form":"乘用车","release_title":"\\bATTO 8\\b"}
+  ]
+}

@@ -1,0 +1,105 @@
+"""Resolve public product feedback by verified storefront identity."""
+import json
+import re
+from concurrent.futures import ThreadPoolExecutor
+from urllib.parse import urlencode
+
+from collectors.public_institutions import fetch
+from evidence.user_comments import sample_public_reviews
+from enterprise_profiles import enterprise_profiles
+from institution_rules import default_rules
+from signal_time import source_day
+
+
+def product_manifest(root):
+    path = root / "rules" / "enterprise" / "products.json"
+    if not path.is_file():
+        return {"products": []}
+    rules = json.loads(path.read_text(encoding="utf-8"))
+    companies = enterprise_profiles(root)
+    products = rules["products"]
+    if len({row["id"] for row in products}) != len(products):
+        raise ValueError("产品 ID 重复")
+    apps = [row for row in products if "app_id" in row]
+    if len({row["app_id"] for row in apps}) != len(apps):
+        raise ValueError("App Store ID 重复")
+    if not (1 <= rules["review_window_pages"] <= 10 and 1 <= rules["reviews_per_product"] <= 200):
+        raise ValueError("应用评价采样超出范围")
+    for product in products:
+        if product["company"] not in companies or not re.fullmatch(r"[a-z0-9-]+", product["id"]):
+            raise ValueError(f"无效的产品主体或 ID {product['id']}")
+        if not product["name"].strip() or not product["form"].strip():
+            raise ValueError(f"缺少产品名称或形态 {product['id']}")
+        for field in ("store_name", "release_title"):
+            if field in product:
+                re.compile(product[field], re.I)
+    return rules
+
+
+def read_app(product, *, fetch_page=fetch):
+    app_id = product["app_id"]
+    query = urlencode({"id": app_id, "country": "cn", "entity": "software"})
+    result = json.loads(fetch_page("https://itunes.apple.com/lookup?" + query))
+    app = next((row for row in result["results"] if row.get("trackId") == app_id), None)
+    if not app or not re.search(product["store_name"], app.get("trackName", ""), re.I):
+        raise ValueError(f"应用目录的 ID 或名称无法确认 {app_id}")
+    return app
+
+
+def store_release(product, app):
+    app_id = product["app_id"]
+    version = app.get("version", "").strip()
+    published = source_day(app.get("currentVersionReleaseDate", ""))
+    if not version or not published:
+        return None
+    return dict(
+        entity=product["company"], region=product["region"], publisher="App Store 应用目录",
+        source_id=f"appstore-{app_id}-{version}", source_url=f"https://apps.apple.com/cn/app/id{app_id}",
+        title=f"{product['name']} · {version}", source_topic="应用商店版本发布", published_at=published,
+        status="版本已发布", summary=(app.get("releaseNotes") or "").strip()[:500],
+    )
+
+
+def collect_feedback(conn, root, *, read=read_app, reviews=None):
+    from radar_cli import fetch_appstore_reviews, save_appstore_feedback
+
+    reviews = reviews or fetch_appstore_reviews
+    rules = product_manifest(root)
+    profiles = enterprise_profiles(root)
+    products = [p for p in rules["products"] if p.get("app_id")]
+    country_names = default_rules().country_names
+    totals = {"products": 0, "signals": 0, "comments": 0, "failures": []}
+    releases = []
+
+    def read_product(product):
+        app = read(product)
+        try:
+            sample = reviews(product["app_id"], page_limit=rules["review_window_pages"], strict=True,
+                             review_sample=lambda rows: sample_public_reviews(rows, rules["reviews_per_product"]))
+            return app, sample, None
+        except (OSError, ValueError) as exc:
+            return app, [], exc
+
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        work = [(p, pool.submit(read_product, p)) for p in products]
+        for product, task in work:
+            try:
+                app, sample, review_error = task.result()
+            except (OSError, ValueError) as exc:
+                totals["failures"].append(product["id"])
+                print(f"[产品反响] {product['name']} 应用目录未获取：{exc}", flush=True)
+                continue
+            if review_error:
+                totals["failures"].append(product["id"])
+                print(f"[产品反响] {product['name']} 评价未获取：{review_error}", flush=True)
+            region = country_names[profiles[product["company"]]["country"]]
+            release = store_release({**product, "region": region}, app)
+            if release:
+                releases.append(release)
+            with conn:
+                added, comments_added = save_appstore_feedback(conn, app, "消费级软件", product["name"], sample,
+                                                              include_comment_count=True)
+                totals["signals"] += added
+                totals["comments"] += comments_added
+                totals["products"] += 1
+    return releases, totals
