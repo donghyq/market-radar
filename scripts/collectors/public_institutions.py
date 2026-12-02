@@ -1,31 +1,18 @@
 """Public Chinese and US policy, official event, product and hiring sources."""
 from institution_rules import default_rules
+from collectors.institution_http import client
 
 import datetime as dt
 import html
 import json
 import re
-import time
-import urllib.error
-import urllib.request
 import xml.etree.ElementTree as ET
 from email.utils import parsedate_to_datetime
 from urllib.parse import urlencode, urljoin
 
 
-def fetch(url):
-    req = urllib.request.Request(url, headers={"User-Agent": "MarketRadar/0.3.2"})
-    for attempt in range(2):
-        try:
-            with urllib.request.urlopen(req, timeout=20) as response:
-                return response.read()
-        except urllib.error.HTTPError as exc:
-            if attempt or exc.code not in (502,503,504):
-                raise
-        except (TimeoutError,urllib.error.URLError) as exc:
-            if attempt or not isinstance(getattr(exc,"reason",exc), TimeoutError):
-                raise
-        time.sleep(1)
+def fetch(url, *, data=None, headers=None):
+    return client.fetch(url, data=data, headers=headers)
 
 
 def plain(value):

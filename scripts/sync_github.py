@@ -198,7 +198,7 @@ def prepare_files(root, remote, include_code=False, *, check_only=False):
         files.extend(RENDERER_FILES)
         files.extend([
             "README.md", "run_radar.py", "Mac一键采集向导.command", "Windows一键采集向导.bat",
-            ".github/workflows/daily_radar.yml",
+            ".github/workflows/daily_radar.yml", "config/institution_http_limits.json",
             *[p.relative_to(root).as_posix() for folder in ("scripts", "rules")
               for p in sorted((root / folder).rglob("*"))
               if p.is_file() and p.suffix in (".py", ".json", ".md")],

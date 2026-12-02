@@ -1,0 +1,18 @@
+{
+  "default": {"interval_seconds": 3, "requests_per_day": 32},
+  "hosts": {
+    "data.sec.gov": {"interval_seconds": 1, "requests_per_day": 120},
+    "www.gov.cn": {"interval_seconds": 3, "requests_per_day": 64},
+    "www.federalreserve.gov": {"interval_seconds": 3, "requests_per_day": 128},
+    "itunes.apple.com": {"interval_seconds": 3, "requests_per_day": 96}
+  },
+  "disabled_hosts": [
+    "careers.tencent.com",
+    "hr.xiaomi.com",
+    "zhaopin.jd.com",
+    "zhaopin.meituan.com",
+    "www.cninfo.com.cn",
+    "www.minimax.io"
+  ],
+  "allowed_paths": {"www.apple.com": ["/newsroom/rss-feed.rss"]}
+}

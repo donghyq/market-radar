@@ -5,7 +5,6 @@ import json
 import re
 from functools import partial
 from urllib.parse import parse_qs, urlencode, urljoin, urlsplit
-from urllib.request import Request, urlopen
 
 from collectors.public_institutions import fetch, plain
 from employment_refresh import employment_disclosures, employment_refresh
@@ -62,12 +61,8 @@ def deepseek_jobs(code):
 
 
 def read_public_json(url, data=None, content_type=None):
-    headers = {"User-Agent": "MarketRadar/0.3.3"}
-    if content_type:
-        headers["Content-Type"] = content_type
-    request = Request(url, data=data, headers=headers)
-    with urlopen(request, timeout=20) as response:
-        return json.load(response)
+    headers = {"Content-Type": content_type} if content_type else None
+    return json.loads(fetch(url, data=data, headers=headers))
 
 
 def meituan(keyword):

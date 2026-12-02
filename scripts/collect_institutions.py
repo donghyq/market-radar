@@ -6,7 +6,6 @@ from functools import partial
 from pathlib import Path
 
 from collectors import public_institutions as sources
-from collectors import china_financials
 from collectors import china_hiring
 from collectors import enterprise_news as news
 from collectors import institution_history as history
@@ -29,9 +28,8 @@ SOURCES = {
                ("political_events", events.apec_leaders, None)),
     "enterprise": (("research_directions", sources.tencent_releases, None),
                    ("research_directions", news.qwen_announcements, None), ("research_directions", news.product_announcements, None),
-                   ("research_directions", news.deepseek_announcements, None), ("research_directions", news.minimax_announcements, None),
-                   ("financial_reports", news.apple_earnings, None), ("financial_reports", news.nio_earnings, None),
-                   ("research_directions", sources.brave_news, None), ("job_postings", sources.tencent_jobs, None)),
+                   ("research_directions", news.deepseek_announcements, None),
+                   ("financial_reports", news.nio_earnings, None), ("research_directions", sources.brave_news, None)),
 }
 
 
@@ -45,8 +43,6 @@ def collect(domain, root=ROOT):
     if domain == "enterprise":
         profiles = enterprise_profiles(root)
         sources_to_read.extend(
-            ("job_postings", read, None, label) for label, read in china_hiring.sources(root))
-        sources_to_read.extend(
             ("job_postings", partial(sources.greenhouse, profile["greenhouse"], company), company + " 招聘", company + " 招聘")
             for company, profile in profiles.items() if profile.get("greenhouse"))
         sources_to_read.extend(
@@ -59,7 +55,6 @@ def collect(domain, root=ROOT):
         sources_to_read.extend(
             ("financial_reports", partial(sec.financial_reports, company, profile["sec"]), None, company + " SEC 财报")
             for company, profile in profiles.items() if profile.get("sec"))
-        sources_to_read.extend(("financial_reports", read, None, label) for label, read in china_financials.sources(root, profiles))
     with ThreadPoolExecutor(max_workers=4) as pool:
         work = [(table, pool.submit(read), board, label) for table, read, board, label in sources_to_read]
         for table, task, board, label in work:
