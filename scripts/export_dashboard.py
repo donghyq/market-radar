@@ -76,6 +76,7 @@ def build_hosted_split(bundle):
         "directions": dev_cnt,
         "products": len(ed.get("products") or []),
         "finance": len(inst.get("financial_reports") or []),
+        "enterprise_total": len(rd) + len(jobs) + len(inst.get("financial_reports") or []),
         "economic": len(inst.get("economic_policies") or []),
         "events": len(inst.get("political_events") or []),
         "policy_total": len(inst.get("economic_policies") or []) + len(inst.get("political_events") or []),

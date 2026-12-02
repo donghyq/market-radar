@@ -92,6 +92,10 @@ def check_data_integrity(base_dir: pathlib.Path, max_docs_html_kb: int = 1500) -
                 errors.append("公开企业载荷混入了内部 cohort 字段")
             if "employment_surveys" in inst_obj:
                 errors.append("公开企业载荷混入了内部 employment_surveys 字段")
+            enterprise_total = sum(len(inst_obj.get(table) or [])
+                                   for table in ("research_directions", "job_postings", "financial_reports"))
+            if (bundle.get("nav_counts") or {}).get("enterprise_total") != enterprise_total:
+                errors.append("首屏企业信息计数与企业载荷记录总数不一致")
 
     for row in all_public_signals:
         if row.get("author_profile_url"):
@@ -147,6 +151,11 @@ def check_browser_smoke(base_dir: pathlib.Path, chrome_path: str = "") -> dict:
                 page.goto(f"http://127.0.0.1:{port}/index.html", wait_until="domcontentloaded")
                 page.wait_for_selector("#watchList .watch-item", timeout=10000)
                 timings["first_paint_ms"] = round((time.perf_counter() - t0) * 1000, 1)
+                enterprise_badge = page.locator('.nav-primary [data-section="enterprise"] .nav-record-count')
+                initial_count = enterprise_badge.inner_text()
+                expected_count = page.evaluate("DATA.nav_counts.enterprise_total.toLocaleString('zh-CN')")
+                if initial_count != expected_count:
+                    errors.append(f"企业数据加载前的导航计数为 {initial_count}，预期为 {expected_count}")
 
                 # 1. 市场信息全部子页（验证懒加载市场信号、热力双图与桑基图）
                 page.locator('button[data-panel="tab-heat"]').click()
@@ -167,6 +176,11 @@ def check_browser_smoke(base_dir: pathlib.Path, chrome_path: str = "") -> dict:
                 page.locator('button[data-section="enterprise"]').click()
                 page.wait_for_selector("#tab-directions:not([hidden])", timeout=15000)
                 page.wait_for_function("() => window.__INST_LOADED__ === true", timeout=15000)
+                loaded_count = page.evaluate(
+                    "ENTERPRISE_TABLES.reduce((total, table) => total + (DATA.institutions[table]?.length || 0), 0).toLocaleString('zh-CN')"
+                )
+                if enterprise_badge.inner_text() != loaded_count:
+                    errors.append(f"企业数据加载后的导航计数与实际 {loaded_count} 条记录不一致")
                 for panel in ("tab-products", "tab-finance", "tab-directions"):
                     page.locator(f'button[data-panel="{panel}"]').click()
                     page.wait_for_timeout(150)
