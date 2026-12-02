@@ -659,11 +659,13 @@ function renderEnterpriseDirectory() {
   function drawTree() {
     const official = !scope.sector && directory.rules.sector_output?.[scope.partition];
     const observed=enterpriseChildren(directory,scope);
-    const children=official?enterpriseOutputCells(directory,observed,official):observed;
+    const output=official?enterpriseOutputCells(directory,observed,official):null;
+    const children=output?output.filter(cell=>cell.firms.length):observed;
     treeFirms=new Map(children.map(cell=>[cell.id,cell.firms]));
     const valued=children.filter(cell=>cell.value>0);
-    const total=valued.reduce((sum,item)=>sum+item.value,0), measured=valued.reduce((sum,item)=>sum+item.weighted,0);
-    const countOnly=!total&&children.some(cell=>cell.firms.length);
+    const total=(output || valued).reduce((sum,item)=>sum+item.value,0);
+    const measured=valued.reduce((sum,item)=>sum+item.weighted,0);
+    const countOnly=!valued.length&&children.length>0;
     const blocks=countOnly?children.filter(cell=>cell.firms.length).map(cell=>({...cell,value:cell.firms.length})):valued;
     const money=value=>institutionRevenue({revenue:value,currency:official?.currency || ENTERPRISE_CURRENCIES[scope.partition]});
     const share=cell=>(cell.value/total*100).toLocaleString('zh-CN',{maximumFractionDigits:2})+'%';
@@ -692,7 +694,7 @@ function renderEnterpriseDirectory() {
         (showValuation?'<small>'+esc(equity(cell))+'</small>':'')+'</span></button>';
     },'当前层级暂无企业档案。',(cells,width,height)=>fixedEnterpriseTiles(cells,width,height,!countOnly));
     const note=get('.enterprise-company-content .enterprise-tree + .enterprise-note');
-    note.textContent=official ? official.year+' 年'+official.region+'总产出。占比以图中覆盖的官方分组合计为分母。'+
+    note.textContent=official ? official.year+' 年'+official.region+'总产出。图中展示已收录企业的产业，份额以全部官方分组合计为分母。'+
       official.note+' 下钻后按所选财年和同币种的公司披露估算。' : countOnly ?
       '当前范围暂无可比较的年度营收。面积按收录企业数绘制。' :
       '采用 '+(scope.year || '所选年度')+' 财年 '+(ENTERPRISE_CURRENCIES[scope.partition] || '')+' 合并营收。占比以当前层可估算样本营收合计为分母。'+
