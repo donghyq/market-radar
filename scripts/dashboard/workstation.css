@@ -169,8 +169,9 @@
 .inst-theme-trend .inst-theme-hint { z-index:4; }
 .inst-theme-legend { display:flex; flex-wrap:wrap; gap:5px; margin:8px 0; }
 .inst-theme-legend button { display:inline-flex; align-items:center; gap:6px; }
-.inst-theme-legend button::before { content:''; width:12px; height:3px; border-radius:2px; background:var(--theme-line); }
-.inst-theme-legend button[aria-pressed=false] { opacity:.55; }
+.inst-theme-legend button[data-series]::before { content:''; width:12px; height:3px; border-radius:2px; background:var(--theme-line); }
+.inst-theme-legend button:is([aria-pressed=false],:disabled) { opacity:.55; }
+.inst-theme-legend button:disabled { cursor:default; }
 .inst-theme-chart { width:max-content; min-width:100%; border-collapse:separate; border-spacing:0; font-size:12px; }
 .inst-theme-chart th,.inst-theme-chart td { padding:5px 6px; border-bottom:1px solid var(--border); text-align:center; }
 .inst-theme-chart thead th { background:var(--bg); }

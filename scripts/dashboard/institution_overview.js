@@ -269,6 +269,7 @@ function bindPolicyThemeCurves(section, periods, names, key) {
   const viewport = section.querySelector('.inst-scroll');
   const hint = section.querySelector('.inst-theme-hint');
   const legend = section.querySelector('.inst-theme-legend');
+  const showAll = legend.querySelector('[data-series-all]');
   const buttons = Array.from(legend.querySelectorAll('[data-series]'));
   const enabled = index => buttons[index].getAttribute('aria-pressed')==='true';
   let positions = [], hitSeries = [], hovered = null;
@@ -280,6 +281,14 @@ function bindPolicyThemeCurves(section, periods, names, key) {
       trace.classList.toggle('inst-theme-active',index === i);
     });
     if (index === null) hint.hidden = true;
+  }
+  function syncLegend() {
+    showAll.disabled = buttons.every((_,index)=>enabled(index));
+    showHover(null);
+  }
+  function selectSeries(index) {
+    buttons.forEach((button,i)=>button.setAttribute('aria-pressed',String(index === null || index === i)));
+    syncLegend();
   }
   function draw() {
     if (!table.clientWidth) return;
@@ -311,20 +320,25 @@ function bindPolicyThemeCurves(section, periods, names, key) {
         '<defs><linearGradient id="'+gradient+'" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="100">'+
         '<stop offset="0" stop-opacity=".36"/><stop offset="1" stop-opacity=".045"/></linearGradient></defs>'+curves+dots+'</g>';
     }).join('');
-    showHover(null);
+    syncLegend();
   }
   function clearHover() {
     if (hovered !== null) showHover(null);
   }
-  viewport.onpointermove = event => {
+  function locateCurve(event) {
     const plot = event.target.closest('.inst-theme-plot-cell');
-    if (!plot || event.pointerType==='touch' || !positions.length) { clearHover(); return; }
+    if (!plot || event.pointerType==='touch' || !positions.length) return null;
     const bounds = layer.getBoundingClientRect();
     const x = event.clientX-bounds.left, y = event.clientY-bounds.top;
     const index = policyThemeAt(hitSeries, positions, enabled, x, y, bounds.height/100, hovered);
+    return index === null ? null : {index,plot};
+  }
+  viewport.onpointermove = event => {
+    const hit = locateCurve(event);
+    const index = hit?.index ?? null;
     if (index !== hovered) showHover(index);
-    if (index === null) return;
-    const period = periods[plot.parentElement.cellIndex-1];
+    if (!hit) return;
+    const period = periods[hit.plot.parentElement.cellIndex-1];
     const count = period.groupCounts.get(names[index]) || 0;
     const share = policyThemeShare(period,count);
     hint.innerHTML = '<strong>'+esc(names[index])+'</strong><div>'+heatPeriodLabel({first:period.start,last:period.end})+'</div>'+
@@ -337,13 +351,27 @@ function bindPolicyThemeCurves(section, periods, names, key) {
   viewport.onpointerleave = clearHover;
   viewport.onpointercancel = clearHover;
   viewport.addEventListener('scroll',clearHover,{passive:true});
+  viewport.ondblclick = event => {
+    const hit = locateCurve(event);
+    if (!hit) return;
+    event.preventDefault();
+    selectSeries(hit.index);
+  };
   legend.onclick = event => {
-    const button = event.target.closest('[data-series]');
+    const button = event.target.closest('button');
     if (!button) return;
     event.stopPropagation();
+    if (event.detail > 1) return;
+    if (button === showAll) { selectSeries(null); return; }
     const active = button.getAttribute('aria-pressed')==='true';
     button.setAttribute('aria-pressed', String(!active));
-    showHover(null);
+    syncLegend();
+  };
+  legend.ondblclick = event => {
+    const button = event.target.closest('[data-series]');
+    if (!button) return;
+    event.preventDefault();
+    selectSeries(Number(button.dataset.series));
   };
   const observer = new ResizeObserver(draw);
   observer.observe(table);
@@ -506,7 +534,8 @@ function drawPolicyTimeline(container,rows,key,step,today,selected,dated,policyF
   const trend = '<section class="inst-trend inst-theme-trend"><h3>'+shareHeading+'</h3>'+
     (groupNames.length && periods.some(p=>p.total)
       ? '<div class="inst-theme-legend" role="group" aria-label="显示或隐藏主题曲线">'+
-        groupNames.map((name,index)=>'<button class="btn" type="button" data-series="'+index+'" aria-pressed="'+
+        '<button class="btn" type="button" data-series-all>全部显示</button>'+
+        groupNames.map((name,index)=>'<button class="btn" type="button" data-series="'+index+'" title="单击切换显示，双击仅显示此主题" aria-pressed="'+
           !hiddenThemes.has(name)+'" style="--theme-line:'+POLICY_THEME_COLORS[index % POLICY_THEME_COLORS.length]+'">'+esc(name)+'</button>').join('')+
         '</div>'+
         POLICY_TIMELINE_SCROLL_CONTROLS+
@@ -515,7 +544,7 @@ function drawPolicyTimeline(container,rows,key,step,today,selected,dated,policyF
         '<tr><th scope="row"><div class="inst-theme-axis"><span>100%</span><span>75%</span><span>50%</span><span>25%</span><span>0%</span></div></th>'+
         periods.map((period,index)=>policyThemeCell(period,groupNames,index===0)).join('')+'</tr></tbody></table></div>'+
         '<div class="heat-hint inst-theme-hint" hidden></div>'+
-        '<p>圆点表示各期实际占比，斜纹表示当期暂无收录。鼠标靠近曲线时高亮该主题。</p>'
+        '<p>圆点表示各期实际占比，斜纹表示当期暂无收录。双击曲线只显示该主题。</p>'
       : '<p>当前范围暂无可绘制的大主题记录。</p>')+'</section>';
   const recentTopics = topics.filter(topic=>recent.counts.has(topic)).map(topic=>[topic, recent.counts.get(topic)]);
   const recentPanel='<section class="inst-trend inst-recent-summary"><div class="inst-recent"><h3>近 30 天收录</h3><strong>'+
