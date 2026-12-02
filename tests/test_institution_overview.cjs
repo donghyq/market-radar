@@ -29,6 +29,14 @@ test('national policies and uncertain territories stay separate from cities and 
   assert.equal(context.institutionTotals([{facets:multi}], 'level').get('市级'), 1);
 });
 
+test('sourced cities without atlas coordinates retain their city facet', () => {
+  const facets = context.institutionFacets({
+    classification:{countries:['CN'],places:['city:江门'],industry:'跨产业'}
+  },'economic_policies');
+  assert.deepEqual(Array.from(facets.level), ['市级']);
+  assert.deepEqual(Array.from(facets.tier), ['样本外城市']);
+});
+
 test('policy columns honor leap years and keep year-only records out of monthly and recent counts', () => {
   const months = context.policyTimelinePeriods(1, '1980-04-11');
   assert.equal(months[0].start, '1978-01-01');
@@ -96,12 +104,12 @@ test('policy time curves preserve observed shares and split at periods with no r
   first.total = 12;
   first.groupCounts.set(name, 5);
   latest.total = 4;
-  const cell = context.policyThemeCell(first, name, true);
+  const cell = context.policyThemeCell(first, [name], true);
   assert.match(cell, /1978-01-01 至 1980-12-31/);
   assert.match(cell, /5 \/ 12 条（41\.7%）/);
-  assert.match(context.policyThemeCell(missing, name), /inst-theme-gap/);
-  assert.match(context.policyThemeCell(missing, name), /<small>—<\/small>/);
-  assert.match(context.policyThemeCell(latest, name), /<small>0%<\/small>/);
+  assert.match(context.policyThemeCell(missing, [name]), /inst-theme-gap/);
+  assert.match(context.policyThemeCell(missing, [name]), /当期暂无收录/);
+  assert.match(context.policyThemeCell(latest, [name]), /0 \/ 4 条（0%）/);
   const runs = context.policyThemeRuns([first,missing,latest],name,[20,60,100]);
   assert.equal(runs.length, 2);
   assert.equal(runs[0][0][1], 100 - 100 * 5 / 12);

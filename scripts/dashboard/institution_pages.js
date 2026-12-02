@@ -8,6 +8,32 @@ const INSTITUTION_PAGES = {
   'tab-jobs': ['job_postings', '招聘岗位', ['status', 'entity', 'industry', 'region']],
 };
 
+function institutionPageRows(id) {
+  const [table] = INSTITUTION_PAGES[id];
+  const rows = DATA.institutions?.[table] || [];
+  return id === 'tab-products' ? rows.filter(row=>row.classification.category==='产品发布') : rows;
+}
+
+function showInstitutionNavCounts() {
+  const number = new Intl.NumberFormat('zh-CN');
+  const sources = {policy:new Set(), enterprise:new Set()};
+  function addCount(button, total) {
+    const badge = document.createElement('span');
+    badge.className = 'nav-record-count';
+    badge.textContent = number.format(total);
+    button.append(' ',badge);
+  }
+  for (const [id,[table]] of Object.entries(INSTITUTION_PAGES)) {
+    const button = dashboardNav.querySelector('[data-panel="'+id+'"]');
+    sources[button.closest('nav').dataset.section].add(table);
+    addCount(button,institutionPageRows(id).length);
+  }
+  for (const [section,tables] of Object.entries(sources)) {
+    const total = [...tables].reduce((count,table)=>count+(DATA.institutions?.[table]?.length || 0),0);
+    addCount(dashboardNav.querySelector('.nav-primary [data-section="'+section+'"]'),total);
+  }
+}
+
 function institutionDate(row) {
   return row.occurred_on || row.reference_date || row.published_at || row.updated_on || '';
 }
@@ -31,7 +57,7 @@ function renderInstitutionPage(id, requestedPartition) {
   if (panel.childElementCount) return;
   const [table, heading, keys] = INSTITUTION_PAGES[id];
   const data = DATA.institutions || {};
-  const all = (data[table] || []).filter(r => id !== 'tab-products' || r.classification.category === '产品发布');
+  const all = institutionPageRows(id);
   const partitions = {domestic:'国内',international:'国外',unresolved:'待核验'};
   const sizes = Object.fromEntries(Object.keys(partitions).map(k=>[k,all.filter(r=>r.classification.partition===k).length]));
   const partition = requestedPartition || Object.keys(partitions).find(k=>sizes[k]) || 'domestic';
@@ -92,7 +118,8 @@ function renderInstitutionPage(id, requestedPartition) {
   const from = dateInput('起始日期'), to = dateInput('截止日期');
   const query = control('搜索', document.createElement('input'));
   query.type = 'search';
-  query.placeholder = table === 'job_postings' ? '岗位、企业或技能' : '标题、主体或文号';
+  query.placeholder = table === 'job_postings' ? '岗位、企业或技能' :
+    table === 'economic_policies' ? '标题、地区、专题或文号' : '标题、主体或文号';
   function detail(caption, value) {
     return value ? '<div><dt>' + caption + '</dt><dd>' + esc(value) + '</dd></div>' : '';
   }
@@ -139,7 +166,8 @@ function renderInstitutionPage(id, requestedPartition) {
       return (!sector || facetMap.get(row).sector.includes(sector)) &&
         keys.every(k => !selects[k].value || choices(row,k).includes(selects[k].value)) &&
         (!from.value || (date && (date.length===4 ? date+'-12-31' : date) >= from.value)) && (!to.value || (date && date <= to.value)) &&
-        (!q || [row.title,row.entity,row.publisher,row.skills,row.document_no,row.summary].join(' ').toLowerCase().includes(q));
+        (!q || [row.title,row.entity,row.publisher,row.skills,row.document_no,row.summary,row.scope,
+          row.classification.orientation.join('、'), ...facetMap.get(row).places.map(place=>AREA_BY_KEY.get(place)?.name || place.replace(/^city:/,''))].join(' ').toLowerCase().includes(q));
     });
     const entries = filtered.map(row=>({row,facets:facetMap.get(row)}));
     const usOpen = overview.querySelector('.inst-us-detail')?.open;
@@ -185,7 +213,7 @@ function renderInstitutionPage(id, requestedPartition) {
       overview.querySelector('[data-axis="sector"][data-value="'+CSS.escape(value)+'"]')?.focus({preventScroll:true});
       return;
     }
-    const label = AREA_BY_KEY.get(value)?.name || CITY_BY_KEY.get(value)?.name || COUNTRY_NAMES[value] || value;
+    const label = AREA_BY_KEY.get(value)?.name || COUNTRY_NAMES[value] || value.replace(/^city:/,'');
     selection = selection?.axis===axis && selection.value===value ? null : {axis,value,label};
     limit=25;
     draw();
@@ -247,3 +275,5 @@ function renderInstitutionPage(id, requestedPartition) {
   }
   draw();
 }
+
+showInstitutionNavCounts();
