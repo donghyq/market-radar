@@ -167,42 +167,97 @@ function policyShareLabel(share) {
   return share > 0 && !rounded ? '<0.1%' : rounded+'%';
 }
 
-function policyGroupComparison(names, base, target) {
-  const rows = names.map(name => {
-    const beforeCount = base?.groupCounts.get(name) || 0;
-    const afterCount = target.groupCounts.get(name) || 0;
-    const before = base ? 100 * beforeCount / base.total : null;
-    const after = 100 * afterCount / target.total;
-    return {name, beforeCount, afterCount, before, after, change:base ? after - before : null};
-  });
-  return rows.sort((a,b) => base ? Math.abs(b.change) - Math.abs(a.change) : b.after - a.after);
+function policyThemeShare(period, count) {
+  return period.total ? 100 * count / period.total : null;
 }
 
-function policyComparisonTable(names, base, target) {
-  const rows = policyGroupComparison(names, base, target);
-  const max = Math.max(...rows.flatMap(({before, after}) => [before ?? 0, after]));
-  const scale = Math.max(20, Math.ceil(max / 20) * 20);
-  function bar(share, count, period, type) {
-    return '<td class="inst-share-'+type+'" title="'+count+' / '+period.total+' 条"><div class="inst-compare-value">'+
-      '<i aria-hidden="true"><b style="width:'+100*share/scale+'%"></b></i><span>'+
-      esc(policyShareLabel(share))+'</span></div></td>';
-  }
-  return '<table class="inst-share-compare-table"><thead><tr><th scope="col">大主题</th>'+
-    (base?'<th scope="col" class="inst-share-base">基期</th>':'')+
-    '<th scope="col" class="inst-share-target">'+(base?'对比期':'占比')+'</th>'+
-    (base?'<th scope="col">变化（百分点）</th>':'')+'</tr></thead><tbody>'+
-    rows.map(({name,beforeCount,afterCount,before,after,change}) => {
-      const delta = Number(change?.toFixed(1)) || 0;
-      const changeClass = delta>0 ? 'inst-share-rise' : delta<0 ? 'inst-share-fall' : '';
-      return '<tr><th scope="row">'+esc(name)+'</th>'+
-        (base?bar(before,beforeCount,base,'base'):'')+bar(after,afterCount,target,'target')+
-        (base?'<td class="'+changeClass+'">'+(delta>0?'+':'')+delta.toFixed(1)+'</td>':'')+'</tr>';
-    }).join('')+'</tbody></table><p>条形刻度 0–'+scale+'%。'+
-    (base?'按占比变化幅度排序。':'')+'</p>';
+function policyThemeCell(period, name, first) {
+  const count = period.groupCounts.get(name) || 0;
+  const share = policyThemeShare(period, count);
+  const label = share === null ? '—' : policyShareLabel(share);
+  const detail = name+' · '+period.start+' 至 '+period.end+' · '+(period.total
+    ? count+' / '+period.total+' 条（'+label+'）'
+    : period.available ? '所选主题暂无收录' : '当期暂无收录');
+  return '<td title="'+esc(detail)+'"'+(share === null ? ' class="inst-theme-gap"' : '')+'>'+
+    '<div class="inst-theme-plot-cell" aria-hidden="true">'+
+    (first ? '<svg class="inst-theme-layer" preserveAspectRatio="none"></svg>' : '')+
+    '</div><small>'+esc(label)+'</small></td>';
 }
+
+function policyThemeRuns(periods, name, positions) {
+  const runs = [];
+  let run = [];
+  periods.forEach((period, index) => {
+    const share = policyThemeShare(period, period.groupCounts.get(name) || 0);
+    if (share !== null) {
+      run.push([positions[index], 100 - share]);
+    } else if (run.length) {
+      runs.push(run);
+      run = [];
+    }
+  });
+  if (run.length) runs.push(run);
+  return runs;
+}
+
+function policyThemeCurvePath(points) {
+  const slopes = points.slice(1).map(([x,y], i) => (y - points[i][1]) / (x - points[i][0]));
+  const tangent = i => {
+    if (i === 0) return slopes[0];
+    if (i === points.length - 1) return slopes.at(-1);
+    const left = slopes[i-1], right = slopes[i];
+    return left * right > 0 ? 2 * left * right / (left + right) : 0;
+  };
+  return 'M'+points[0].join(' ')+points.slice(1).map(([x,y], i) => {
+    const [startX,startY] = points[i];
+    const dx = (x - startX) / 3;
+    return 'C'+[startX + dx, startY + dx * tangent(i), x - dx, y - dx * tangent(i+1), x, y].join(' ');
+  }).join('');
+}
+
+function bindPolicyThemeCurves(table, periods, names, key) {
+  if (!table) return () => {};
+  const headers = Array.from(table.querySelectorAll('thead [data-period-end]'));
+  const layers = Array.from(table.querySelectorAll('.inst-theme-layer'));
+  function draw() {
+    if (!table.clientWidth) return;
+    const columns = headers.map(header => header.getBoundingClientRect());
+    const left = columns[0].left;
+    const width = columns.at(-1).right - left;
+    const positions = columns.map(column => column.left - left + column.width / 2);
+    layers.forEach((layer, index) => {
+      const gradient = 'inst-theme-fill-'+key+'-'+index;
+      const runs = policyThemeRuns(periods, names[index], positions);
+      const curves = runs.filter(run => run.length > 1).map(run => {
+        const path = policyThemeCurvePath(run);
+        return '<path d="'+path+' L'+run.at(-1)[0]+' 100 H'+run[0][0]+' Z" fill="url(#'+gradient+')"/>'+
+          '<path class="inst-theme-halo" d="'+path+'"/><path class="inst-theme-line" d="'+path+'"/>';
+      }).join('');
+      const dots = runs.flatMap(run => run.map(([x,y]) => '<circle cx="'+x+'" cy="'+y+'" r="2.5"/>')).join('');
+      layer.style.width = width+'px';
+      layer.setAttribute('viewBox','0 0 '+width+' 100');
+      layer.innerHTML = '<defs><linearGradient id="'+gradient+'" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="100">'+
+        '<stop offset="0" stop-opacity=".55"/><stop offset="1" stop-opacity=".08"/></linearGradient></defs>'+curves+dots;
+    });
+  }
+  const observer = new ResizeObserver(draw);
+  observer.observe(table);
+  draw();
+  return () => observer.disconnect();
+}
+
+function policyTimelineScrollState(viewport) {
+  return viewport && {step:Number(viewport.dataset.step) || viewport.dataset.step,
+    left:viewport.scrollLeft, end:viewport.dataset.visibleEnd, atEnd:viewport.dataset.atEnd === 'true'};
+}
+
+const POLICY_TIMELINE_SCROLL_CONTROLS = '<div class="inst-time-scroll" hidden><button type="button" class="btn" data-scroll="start">最早</button>'+
+  '<input type="range" min="0" step="1" aria-label="横向浏览时间轴">'+
+  '<button type="button" class="btn" data-scroll="end">最新</button><span class="inst-visible-period"></span></div>';
 
 function attachPolicyTimelineScroll(container, step, previous) {
   const viewport = container.querySelector('.inst-scroll');
+  if (!viewport) return () => {};
   const headers = [...viewport.querySelectorAll('[data-period-end]')];
   const controls = container.querySelector('.inst-time-scroll');
   const slider = controls.querySelector('input');
@@ -232,9 +287,10 @@ function attachPolicyTimelineScroll(container, step, previous) {
     atEnd = last.disabled = viewport.scrollLeft >= maximum - 1;
     const visibleStart = viewport.scrollLeft + viewport.querySelector('thead th').offsetWidth;
     const visibleEnd = viewport.scrollLeft + viewport.clientWidth;
-    const start = headers.find(header => header.offsetLeft + header.offsetWidth > visibleStart + 1);
-    const end = headers.find(header => header.offsetLeft + header.offsetWidth >= visibleEnd - 1) || headers.at(-1);
-    if (start && end) {
+    const midpoint = header => header.offsetLeft + header.offsetWidth / 2;
+    const start = headers.find(header => midpoint(header) >= visibleStart);
+    const end = headers.findLast(header => midpoint(header) <= visibleEnd);
+    if (start && end && start.offsetLeft <= end.offsetLeft) {
       const range = start === end ? end.dataset.periodLabel : start.dataset.periodLabel + ' 至 ' + end.dataset.periodLabel;
       label.textContent = range;
       slider.setAttribute('aria-valuetext', range);
@@ -253,9 +309,8 @@ function attachPolicyTimelineScroll(container, step, previous) {
 }
 
 function drawPolicyTimeline(container,rows,key,step,today,selected,dated,policyFocus,dateRange,expandedGroups) {
-  const oldViewport = container.querySelector('.inst-scroll');
-  const previous = oldViewport && {step:Number(oldViewport.dataset.step) || oldViewport.dataset.step,
-    left:oldViewport.scrollLeft, end:oldViewport.dataset.visibleEnd, atEnd:oldViewport.dataset.atEnd === 'true'};
+  const previousChart = policyTimelineScrollState(container.querySelector('.inst-theme-trend .inst-scroll'));
+  const previousHeatmap = policyTimelineScrollState(container.querySelector('.inst-topic-heatmap .inst-scroll'));
   const rangeEnd = new Date(today+'T12:00:00Z');
   rangeEnd.setUTCDate(rangeEnd.getUTCDate()-29);
   const recentStart = rangeEnd.toISOString().slice(0,10);
@@ -334,18 +389,22 @@ function drawPolicyTimeline(container,rows,key,step,today,selected,dated,policyF
   }
   const label=key==='event_types'?'政治事件类型':'政策导向';
   const scales = key==='event_types' ? EVENT_TIME_SCALES : POLICY_TIME_SCALES;
-  const comparable=periods.filter(p=>p.total);
-  const previousChoices=previous?.step === step ? [...container.querySelectorAll('.inst-compare select')].map(s=>s.value) : [];
-  const caption = p => p.years && p.years !== p.label ? p.label+' '+p.years : p.label;
-  const options=(value)=>comparable.map(p=>'<option value="'+p.start+'" '+(value===p.start?'selected':'')+'>'+esc(caption(p))+'（'+p.total+' 条）</option>').join('');
-  const base=comparable.find(p=>p.start===previousChoices[0]) || comparable.at(-2);
-  const target=comparable.find(p=>p.start===previousChoices[1]) || comparable.at(-1);
-  const hasComparison = groupNames.length && comparable.some(p=>p.groupCounts.size);
-  const comparison = '<section class="inst-period-compare" aria-label="大主题占比对比"><h4>大主题占比对比</h4>'+
-    (hasComparison ? (base ? '<div class="inst-compare"><label>比较基期 <select>'+options(base.start)+'</select></label>'+
-      '<label>对比时期 <select>'+options(target.start)+'</select></label></div>'
-      : '<p>仅一期有收录 · '+esc(caption(target))+'（'+target.total+' 条）</p>')+
-      '<div class="inst-compare-plot"></div>' : '<p>当前范围暂无可对比的大主题记录。</p>')+'</section>';
+  const periodHeaders = periods.map(p => {
+    const hasSubtitle = p.years && p.years !== p.label;
+    const caption = hasSubtitle ? p.label+' '+p.years : p.label;
+    return '<th scope="col" data-period-end="'+p.end+'" data-period-label="'+esc(caption)+'" title="'+p.start+' 至 '+p.end+'">'+esc(p.label)+
+      (hasSubtitle?'<small>'+esc(p.years)+'</small>':'')+'<small>'+p.total+(focus?' / '+p.available:'')+' 条</small></th>';
+  }).join('');
+  const trend = '<section class="inst-theme-trend"><h4>大主题占比随时间变化</h4>'+
+    (groupNames.length && periods.some(p=>p.total)
+      ? '<p>圆点表示各期实际占比。斜纹表示当期暂无收录。</p>'+
+        POLICY_TIMELINE_SCROLL_CONTROLS+
+        '<div class="inst-scroll" tabindex="0" role="region" aria-label="可横向滚动的大主题占比曲线图" data-step="'+step+'">'+
+        '<table class="inst-theme-chart"><thead><tr><th scope="col">大主题 / 时间</th>'+periodHeaders+'</tr></thead><tbody>'+
+        groupNames.map(name=>'<tr><th scope="row"><div class="inst-theme-axis"><span>'+esc(name)+'</span>'+
+          '<small aria-hidden="true"><span>100%</span><span>50%</span><span>0%</span></small></div></th>'+
+          periods.map((period,index)=>policyThemeCell(period,name,index===0)).join('')+'</tr>').join('')+'</tbody></table></div>'
+      : '<p>当前范围暂无可绘制的大主题记录。</p>')+'</section>';
   const recentTopics = topics.filter(topic=>recent.counts.has(topic)).map(topic=>[topic, recent.counts.get(topic)]);
   const recentPanel='<section class="inst-recent-summary"><div class="inst-recent"><h4>近 30 天收录</h4><strong>'+
     (focus?'所选 '+recent.total+' / 全部 '+recent.available:recent.total)+' 条</strong><span>'+recent.start+' 至 '+today+'</span></div>'+
@@ -360,9 +419,6 @@ function drawPolicyTimeline(container,rows,key,step,today,selected,dated,policyF
     POLICY_SHARE_BANDS.map(([,text],i)=>'<span class="inst-share-'+(i+1)+'">'+esc(text)+'</span>').join('')+
     '<span class="inst-unsampled">— 暂无收录</span>'+
     (groups.some(([name])=>name)?'<button type="button" class="btn" data-expand-groups>全部展开</button>':'')+'</div>';
-  const scrollControls = '<div class="inst-time-scroll" hidden><button type="button" class="btn" data-scroll="start">最早</button>'+
-    '<input type="range" min="0" step="1" aria-label="横向浏览时间轴">'+
-    '<button type="button" class="btn" data-scroll="end">最新</button><span class="inst-visible-period"></span></div>';
   container.innerHTML='<section class="inst-trend"><div class="inst-trend-head"><h3>'+label+'变化</h3><div class="inst-trend-controls">'+
     (key==='event_types'?'':[['orientation','政策主题'],['policy_actions','政策措施取向']].map(([axis,title])=>
       '<button type="button" class="btn" data-trend="'+axis+'" aria-pressed="'+(axis===key)+'">'+title+'</button>').join(''))+
@@ -371,13 +427,11 @@ function drawPolicyTimeline(container,rows,key,step,today,selected,dated,policyF
     '</div></div>'+(key==='orientation'?'<div class="inst-topic-focus" role="group" aria-label="经济政策专题">'+
       Object.entries({all:{label:'全部主题'},...INSTITUTION_ATLAS.policyFocus}).map(([id,item])=>
         '<button type="button" class="btn" data-focus="'+id+'" aria-pressed="'+policyFocus.has(id)+'">'+esc(item.label)+'</button>').join('')+'</div>':'')+
-    recentPanel+comparison+legend+scrollControls+
+    recentPanel+trend+'<div class="inst-topic-heatmap">'+legend+POLICY_TIMELINE_SCROLL_CONTROLS+
     '<div class="inst-scroll" tabindex="0" role="region" aria-label="可横向滚动的'+label+'热图" data-step="'+step+
     '"><table class="inst-matrix"><thead><tr><th scope="col">主题 / 收录</th>'+
-    periods.map(p=>'<th scope="col" data-period-end="'+p.end+'" data-period-label="'+caption(p)+'">'+p.label+
-      (p.years && p.years!==p.label?'<small>'+p.years+'</small>':'')+'<small>'+p.total+(focus?' / '+p.available:'')+
-      ' 条</small></th>').join('')+'</tr></thead>'+
-    groups.map(topicGroup).join('')+'</table></div>'+
+    periodHeaders+'</tr></thead>'+
+    groups.map(topicGroup).join('')+'</table></div></div>'+
     '<p>大主题按当期命中任一开启细项的文件去重计算。点击大主题展开，点击细项色块可查看原文。'+
     (focus?'列头显示所选主题与全部收录条数。占比分母按当期命中任一开启主题的文件去重计算。':'')+
     (step===60?'五年周期沿用中国规划时间表。历史收录从 '+POLICY_START_YEAR+' 年开始，当前周期统计至 '+today+'。':'')+
@@ -417,18 +471,10 @@ function drawPolicyTimeline(container,rows,key,step,today,selected,dated,policyF
     syncExpand();
   };
   syncExpand();
-  const plot = container.querySelector('.inst-compare-plot');
-  if (plot) {
-    plot.innerHTML = policyComparisonTable(groupNames, base, target);
-    const picker = container.querySelector('.inst-compare');
-    if (picker) {
-      picker.onchange = () => {
-        const [a,b] = Array.from(picker.querySelectorAll('select'), s=>comparable.find(p=>p.start===s.value));
-        plot.innerHTML = policyComparisonTable(groupNames, a, b);
-      };
-    }
-  }
-  return attachPolicyTimelineScroll(container, step, previous);
+  const stopCurves = bindPolicyThemeCurves(container.querySelector('.inst-theme-chart'), periods, groupNames, key);
+  const stopChart = attachPolicyTimelineScroll(container.querySelector('.inst-theme-trend'), step, previousChart);
+  const stopHeatmap = attachPolicyTimelineScroll(container.querySelector('.inst-topic-heatmap'), step, previousHeatmap);
+  return () => { stopCurves(); stopChart(); stopHeatmap(); };
 }
 
 function axisBars(entries, key, heading, fixed, selected, labelFor = value => value) {

@@ -89,26 +89,24 @@ test('theme summary counts each eligible record once per group', () => {
   assert.equal(period.counts.get('集成电路与半导体'), 2);
 });
 
-test('policy bars compare shares with different sample sizes and order changes by magnitude', () => {
+test('policy time curves preserve observed shares and split at periods with no records', () => {
   const periods = context.policyTimelinePeriods(60, '1988-12-01');
-  const names = ['宏观经济与金融','高新技术与研发','消费、流通与市场'];
-  const [base,,target] = periods;
-  base.total = 12;
-  base.groupCounts.set(names[0], 5);
-  base.groupCounts.set(names[2], 3);
-  target.total = 4;
-  target.groupCounts.set(names[1], 3);
-  target.groupCounts.set(names[2], 1);
-  const [rise, fall, steady] = context.policyGroupComparison(names, base, target);
-  assert.equal(rise.name, names[1]);
-  assert.equal(rise.before, 0);
-  assert.equal(rise.change, 75);
-  assert.equal(fall.name, names[0]);
-  assert.equal(context.policyShareLabel(fall.before), '41.7%');
-  assert.equal(fall.change.toFixed(1), '-41.7');
-  assert.equal(steady.change, 0);
-  assert.equal(context.policyGroupComparison(names, undefined, target)[0].before, null);
-  assert.match(context.policyComparisonTable(names, base, target), /\+75\.0/);
+  const name = '宏观经济与金融';
+  const [first, missing, latest] = periods;
+  first.total = 12;
+  first.groupCounts.set(name, 5);
+  latest.total = 4;
+  const cell = context.policyThemeCell(first, name, true);
+  assert.match(cell, /1978-01-01 至 1980-12-31/);
+  assert.match(cell, /5 \/ 12 条（41\.7%）/);
+  assert.match(context.policyThemeCell(missing, name), /inst-theme-gap/);
+  assert.match(context.policyThemeCell(missing, name), /<small>—<\/small>/);
+  assert.match(context.policyThemeCell(latest, name), /<small>0%<\/small>/);
+  const runs = context.policyThemeRuns([first,missing,latest],name,[20,60,100]);
+  assert.equal(runs.length, 2);
+  assert.equal(runs[0][0][1], 100 - 100 * 5 / 12);
+  assert.equal(runs[1][0][1], 100);
+  assert.equal(context.policyThemeCurvePath([[0,64],[30,10],[60,70]]), 'M0 64C10 46 20 10 30 10C40 10 50 50 60 70');
   assert.equal(context.policyShareLabel(0), '0%');
   assert.equal(context.policyShareLabel(0.01), '<0.1%');
 });
