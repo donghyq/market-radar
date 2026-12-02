@@ -8,6 +8,7 @@ from collectors import public_institutions as sources
 from collectors import enterprise_news as news
 from collectors import institution_history as history
 from collectors import political_events as events
+from collectors.local_subsidies import local_subsidy_rows
 from domain_libraries import TABLES, domain_snapshot
 
 
@@ -82,9 +83,23 @@ def backfill(domain, root=ROOT):
     return int(bool(failures))
 
 
+def import_local_subsidies(root=ROOT):
+    stamp = dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")
+    rows = local_subsidy_rows(root)
+    domain_snapshot(root, "policy", [("economic_policies", rows, None, stamp)])
+    print(f"[policy] 已更新 {len(rows)} 条地方小微企业补贴来源，覆盖 {len({row['geo'] for row in rows})} 个城市。")
+    return 0
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("domain", choices=TABLES)
-    parser.add_argument("--history",action="store_true")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--history",action="store_true")
+    mode.add_argument("--local-subsidies", action="store_true")
     args = parser.parse_args()
+    if args.local_subsidies:
+        if args.domain != "policy":
+            parser.error("--local-subsidies 仅适用于 policy")
+        raise SystemExit(import_local_subsidies())
     raise SystemExit((backfill if args.history else collect)(args.domain))

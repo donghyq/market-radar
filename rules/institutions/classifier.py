@@ -52,6 +52,7 @@ class InstitutionRules:
         self.catalog_economy = re.compile(spec["catalog_economy"])
         self.topics = {key: [(label, re.compile(pattern,re.I)) for label,pattern in spec[key].items()]
                        for key in ("orientation","policy_actions","event_types","case_stages")}
+        self.orientation_summary_topics = set(spec.get("orientation_summary_topics", ()))
         self.policy_focus = spec["policy_focus"]
         self.policy_topic_groups = policy["groups"]
         self.policy_catalog_topics = {label: set(subjects) for label, subjects in policy["catalog_topics"].items()}
@@ -214,6 +215,9 @@ class InstitutionRules:
                 if not hit and key=="orientation":
                     hit = pattern.search(fields["catalog_subject"])
                     source_field = "目录主题"
+                if not hit and key=="orientation" and label in self.orientation_summary_topics:
+                    hit = pattern.search(row.get("summary",""))
+                    source_field = "收录摘要"
                 if hit:
                     labels[key].append(label)
                     matches.append({"rule":key+"."+label, "evidence":source_field+" · "+hit[0]})
