@@ -1,0 +1,90 @@
+"""Collect public Chinese and US sources into their respective domain stores."""
+import argparse
+import datetime as dt
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+
+from collectors import public_institutions as sources
+from collectors import enterprise_news as news
+from collectors import institution_history as history
+from collectors import political_events as events
+from domain_libraries import TABLES, domain_snapshot
+
+
+ROOT = Path(__file__).resolve().parents[1]
+SOURCES = {
+    "policy": (("economic_policies", sources.ndrc, None), ("economic_policies", sources.fed, None),
+               ("economic_policies", sources.beijing_policies, None),
+               ("economic_policies", sources.us_energy, None),
+               ("political_events", sources.beijing, None), ("political_events", sources.us_orders, None),
+               ("political_events", events.personnel, None), ("political_events", events.discipline, None),
+               ("political_events", events.nominations, None), ("political_events", events.integrity_cases, None),
+               ("political_events", events.apec_leaders, None)),
+    "enterprise": (("research_directions", sources.tencent_releases, None),
+                   ("research_directions", news.qwen_announcements, None), ("research_directions", news.product_announcements, None),
+                   ("financial_reports", news.apple_earnings, None), ("financial_reports", news.nio_earnings, None),
+                   ("public_discussions", news.v2ex_discussions, None),
+                   ("public_discussions", lambda: news.public_discussion("阿里巴巴","Qwen"), None),
+                   ("public_discussions", lambda: news.public_discussion("Duolingo","Duolingo"), None),
+                   ("research_directions", sources.brave_news, None), ("job_postings", sources.tencent_jobs, None),
+                   ("job_postings", lambda: sources.greenhouse("brave","Brave"), "Brave 招聘"),
+                   ("job_postings", lambda: sources.greenhouse("duolingo","Duolingo"), "Duolingo 招聘")),
+}
+
+
+def collect(domain, root=ROOT):
+    batches = []
+    failures = []
+    stamp = dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        work = [(table, pool.submit(read), board, board or read.__name__) for table, read, board in SOURCES[domain]]
+        for table, task, board, label in work:
+            try:
+                result = task.result()
+                rows, complete = (result[0], (board, result[1])) if board else (result, None)
+                if not rows and not board:
+                    raise ValueError("没有匹配记录，请核查来源")
+                batches.append((table, rows, complete, stamp))
+            except Exception as exc:
+                failures.append(label)
+                print(f"[{domain}] {label} 未完成：{exc}", flush=True)
+    snapshot = domain_snapshot(root, domain, batches)
+    print(f"[{domain}] " + "，".join(f"{k}={len(v)}" for k, v in snapshot.items()), flush=True)
+    return int(bool(failures))
+
+
+def backfill(domain, root=ROOT):
+    stamp = dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")
+    failures, batches = [], []
+    if domain == "policy":
+        # This government catalogue series currently publishes 1978–2023 in this layout.
+        work = [(str(y), lambda y=y: {"economic_policies":history.government_catalog(y)}) for y in range(history.START,2024)]
+        work.append(("美联储", lambda: {"economic_policies":history.fed_history()}))
+        work.append(("国务院消费政策",lambda: {"economic_policies":history.consumption_policy()}))
+        work.extend((("国内高新技术与消费市场公文", lambda: {"economic_policies": history.domestic_focus_policies()}),
+                     ("国外高新技术与消费市场公文", lambda: {"economic_policies": history.foreign_focus_policies()})))
+        work += [("中央党史和文献研究院大事记",lambda: {"political_events":history.historical_events()}),
+                 ("美联储理事名录",lambda: {"political_events":history.fed_appointments()})]
+    else:
+        work = [("企业档案",history.corporate_history),("招商局",lambda: {"research_directions":history.merchants_history()}),
+                ("中国银行年报",lambda: {"financial_reports":history.bank_filings()})]
+    with ThreadPoolExecutor(max_workers=3) as pool:
+        tasks = [(name,pool.submit(read)) for name,read in work]
+        for name,task in tasks:
+            try:
+                for table, records in task.result().items():
+                    batches.append((table,records,None,stamp))
+            except Exception as exc:
+                print(f"[{domain}] 历史档案 {name}: {exc}",flush=True)
+                failures.append(name)
+    result = domain_snapshot(root,domain,batches)
+    print(f"[{domain}] 历史回补完成 " + "，".join(f"{k}={len(v)}" for k,v in result.items()),flush=True)
+    return int(bool(failures))
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument("domain", choices=TABLES)
+    parser.add_argument("--history",action="store_true")
+    args = parser.parse_args()
+    raise SystemExit((backfill if args.history else collect)(args.domain))
