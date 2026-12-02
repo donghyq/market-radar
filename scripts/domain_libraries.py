@@ -7,8 +7,9 @@ from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 from collab_utils import atomic_text
 from database_paths import database_path
 from employment_refresh import employment_disclosures, employment_refresh
-from enterprise_profiles import enterprise_disclosures
+from enterprise_profiles import enterprise_disclosures, enterprise_industry_index
 from institution_rules import PARTITIONS, default_rules
+from rules.institutions.classifier import normalized
 
 
 TABLES = {"policy": ("economic_policies", "political_events"),
@@ -146,6 +147,12 @@ def domain_snapshot(root, domain, batches=(), *, imported=None, include_history=
     archive = root / "data" / f"{domain}.json"
     disclosures = enterprise_disclosures(root) if domain == "enterprise" else {}
     hiring = employment_disclosures(employment_refresh(root)) if domain == "enterprise" else {}
+    industries = enterprise_industry_index(root) if domain == "enterprise" else {}
+
+    def store(conn, table, row):
+        industry = industries.get(normalized(row.get("entity") or ""))
+        save_row(conn, table, dict(row, industry=industry) if industry else row)
+
     with closing(sqlite3.connect(database_path(root, domain), timeout=30)) as conn, conn:
         conn.row_factory = sqlite3.Row
         conn.execute("BEGIN IMMEDIATE")
@@ -155,7 +162,7 @@ def domain_snapshot(root, domain, batches=(), *, imported=None, include_history=
             prepare_partitions(conn, table)
             for snapshot in (baseline, imported or {}, disclosures, hiring):
                 for row in archive_rows(snapshot, table):
-                    save_row(conn, table, row)
+                    store(conn, table, row)
         for table, rows, complete_board, stamp in batches:
             if table not in tables:
                 raise ValueError(f"{table} 不属于 {domain}")
@@ -176,7 +183,7 @@ def domain_snapshot(root, domain, batches=(), *, imported=None, include_history=
                         conn.execute(f"UPDATE job_postings_{r['storage_partition']} SET status=?,observed_at=? WHERE record_key=?",
                                      (status, stamp, r["record_key"]))
             for row in rows:
-                save_row(conn, table, dict(row, observed_at=stamp))
+                store(conn, table, dict(row, observed_at=stamp))
         result = {}
         for table in tables:
             fields = ",".join(COMMON + EXTRA[table] + ("classification",))

@@ -30,8 +30,9 @@ class RadarMenuTest(unittest.TestCase):
             return 7 if name == "auto_discover_ideas.py" else 0
         with patch("run_radar.run_script", side_effect=script) as runner:
             self.assertEqual(run_radar.main(["run-all"]), 7)
-        self.assertCountEqual(runner.call_args_list[:-1], [call("tech_radar.py"), call("auto_discover_ideas.py"),
+        self.assertCountEqual(runner.call_args_list[:-2], [call("tech_radar.py"), call("auto_discover_ideas.py"),
                               call("collect_institutions.py", ["policy"]), call("collect_institutions.py", ["enterprise"])])
+        self.assertEqual(runner.call_args_list[-2], call("radar_cli.py", ["collect-product-feedback"]))
         self.assertEqual(runner.call_args_list[-1], call("radar_cli.py", ["export"]))
 
     def test_four_daily_domains_can_collect_simultaneously(self):
@@ -50,6 +51,18 @@ class RadarMenuTest(unittest.TestCase):
         self.assertCountEqual(runner.call_args_list[:-1],[call("collect_institutions.py",["policy","--history"]),
                                                          call("collect_institutions.py",["enterprise","--history"])])
         self.assertEqual(runner.call_args_list[-1],call("radar_cli.py",["export"]))
+
+    def test_scheduled_update_keeps_partial_results_but_requires_a_fresh_export(self):
+        def script(name, args):
+            if name=="collect_institutions.py" and args==["policy"]:
+                return 1
+            return 0
+        with patch("run_radar.run_script", side_effect=script) as runner:
+            self.assertEqual(run_radar.main(["collect-institutions","--allow-partial"]),0)
+            self.assertEqual(runner.call_args_list[-2:], [call("radar_cli.py",["collect-product-feedback"]),
+                                                        call("radar_cli.py",["export"])])
+        with patch("run_radar.run_script", return_value=1):
+            self.assertEqual(run_radar.main(["collect-institutions","--allow-partial"]),1)
 
     def test_collect_then_open_local_comments(self):
         with tempfile.TemporaryDirectory() as folder:
@@ -76,6 +89,7 @@ class RadarMenuTest(unittest.TestCase):
                 call("collect_institutions.py", ["policy"]), call("collect_institutions.py", ["enterprise"]),
                 call("auto_discover_ideas.py"),
                 call("radar_cli.py", ["update-market"]),
+                call("radar_cli.py", ["collect-product-feedback"]),
             ])
             self.assertEqual(runner.call_args_list[-2:], [call("radar_cli.py", ["export"]),
                                                          call("radar_cli.py", ["export", "--with-comments"])])

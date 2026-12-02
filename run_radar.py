@@ -44,14 +44,22 @@ def collect_market():
     return run_script("auto_discover_ideas.py") or run_script("radar_cli.py", ["update-market"])
 
 
-def collect_domains(*, daily=False, history=False):
+def collect_domains(*, daily=False, history=False, allow_partial=False):
     with ThreadPoolExecutor(max_workers=4) as pool:
         tasks = [pool.submit(run_script, "collect_institutions.py", [domain] + (["--history"] if history else [])) for domain in ("policy", "enterprise")]
         if daily:
             tasks.extend((pool.submit(run_script, "tech_radar.py"), pool.submit(collect_market)))
         statuses = [task.result() for task in tasks]
+    if not history:
+        statuses.append(run_script("radar_cli.py", ["collect-product-feedback"]))
     export_status = run_script("radar_cli.py", ["export"])
-    return next((code for code in statuses if code), export_status)
+    if export_status:
+        return export_status
+    failed = next((code for code in statuses if code), 0)
+    if failed and allow_partial:
+        print("部分来源未完成，已导出本轮成功入库的资料。", flush=True)
+        return 0
+    return failed
 
 
 def open_local_workbench():
@@ -71,7 +79,7 @@ def menu():
         print("\n============================================================")
         print("  Market Radar · 团队市场信号采集与协同总台")
         print("============================================================")
-        print("  [1] 免登录采集 C 端虚拟产品与服务（App Store、Steam、Notion、京东等）")
+        print("  [1] 日常免登录采集（市场、政策、企业及技术雷达）")
         print("  [2] 首次扫码保存闲鱼 / 蝉妈妈登录态（用于商品和榜单采集）")
         print("  [3] 使用本机登录态采集闲鱼价格、想要数和蝉妈妈榜单")
         print("  [4] 查看或添加团队长期监测词库 (config/watch_keywords.json)")
@@ -80,9 +88,10 @@ def menu():
         print("  [7] 免登录补采库内 V2EX / GitHub Issues 的公开评论并打开本地工作台")
         print("  [8] 闲鱼消费服务单轮采样（在同一窗口登录并采集）")
         print("  [9] 免登录补采已收录消费产品的公开评价")
-        print("  [10] 更新国内与国外政策、政治事件和企业公开信息")
+        print("  [10] 更新政策、企业公开信息和产品市场反响")
         print("  [11] 归档 2025 年就业调研原始文件")
         print("  [12] 回补 1978 年以来的政策与企业档案")
+        print("  [13] 补采已登记产品的公开评价并打开本地工作台")
         print("  [0] 退出")
         print("------------------------------------------------------------")
         choice = input("请输入功能编号 [0-12] 并回车: ").strip()
@@ -137,15 +146,19 @@ def menu():
                 open_local_workbench()
         elif choice == "12":
             collect_domains(history=True)
+        elif choice == "13":
+            run_script("radar_cli.py", ["collect-product-feedback"])
+            open_local_workbench()
         else:
-            print("无效选项，请输入 0~12。")
+            print("无效选项，请输入 0~13。")
 
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description="Market Radar 采集向导。省略命令打开交互菜单。")
     parser.add_argument("action", nargs="?", choices=("run-all", "collect-consumer-reviews", "export-local", "xianyu-once",
-                                                      "collect-institutions", "backfill-institutions", "import-employment"),
+                                                      "collect-institutions", "backfill-institutions", "import-employment", "collect-product-feedback"),
                         help="日常采集、免登录补采消费评价、导出本地看板或闲鱼单轮采样")
+    parser.add_argument("--allow-partial", action="store_true", help="来源失败时仍导出已入库资料，导出失败仍返回错误")
     args = parser.parse_args(argv)
     if args.action is None:
         menu()
@@ -153,9 +166,14 @@ def main(argv=None):
     if args.action == "xianyu-once":
         return run_xianyu_once()
     if args.action in ("run-all", "collect-institutions"):
-        return collect_domains(daily=args.action == "run-all")
+        return collect_domains(daily=args.action == "run-all", allow_partial=args.allow_partial)
     if args.action == "backfill-institutions":
-        return collect_domains(history=True)
+        return collect_domains(history=True, allow_partial=args.allow_partial)
+    if args.action == "collect-product-feedback":
+        status = run_script("radar_cli.py", [args.action])
+        public = run_script("radar_cli.py", ["export"])
+        local = run_script("radar_cli.py", ["export", "--with-comments"])
+        return public or local or status
     if args.action == "import-employment":
         return run_script("import_employment.py") or run_script("radar_cli.py", ["export", "--with-comments"])
     command = ["export", "--with-comments"] if args.action == "export-local" else [args.action]

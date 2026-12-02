@@ -24,11 +24,11 @@ jobs:
 
       - name: Run incremental collection, cleaning, archive and dashboard build
         if: github.event.schedule != '15 2 1 * *'
-        run: python3 run_radar.py run-all
+        run: python3 run_radar.py run-all --allow-partial
 
       - name: Refresh historical policy and enterprise archives
         if: github.event.schedule == '15 2 1 * *'
-        run: python3 run_radar.py backfill-institutions
+        run: python3 run_radar.py backfill-institutions --allow-partial
 
       - name: Commit and push incremental JSONL, archive and updated dashboard
         run: |
