@@ -5,14 +5,17 @@ import tempfile
 import unittest
 from concurrent.futures import ThreadPoolExecutor
 from contextlib import closing
+from datetime import date
 from pathlib import Path
 from unittest.mock import patch
 from zipfile import ZipFile
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 import radar_cli
+from collectors.china_hiring import deepseek_jobs, sample as sample_china_jobs
 from collectors.enterprise_news import earnings_row
-from collectors.public_institutions import greenhouse
+from collectors.public_institutions import ashby_jobs, greenhouse
+from collectors.sec_financials import consolidated_reports
 from database_paths import database_path
 from domain_libraries import domain_snapshot, technology_snapshot
 from import_employment import FILES, import_employment
@@ -24,6 +27,42 @@ class DomainLibrariesTest(unittest.TestCase):
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
         self.root = Path(tmp.name)
+
+    def test_market_cap_is_replayed_without_becoming_revenue(self):
+        rules = self.root / "rules" / "enterprise"
+        rules.mkdir(parents=True)
+        (rules / "industries.json").write_text(json.dumps(
+            {"sectors":{"tech":{"industries":{"models":"大模型"}}}}), encoding="utf-8")
+        data = self.root / "data"
+        data.mkdir()
+        valuation = dict(kind="market_cap", as_of="2026-12-01", ticker="TEST", currency="HKD",
+                         close="1.055", shares=101, share_date="2026-11-20",
+                         source="https://example.org/quotes", evidence="按已发行股本估算",
+                         sources=[dict(label="股本", url="https://example.org/shares")])
+        (data / "enterprise_profiles.json").write_text(json.dumps(
+            {"verified_on":"2026-12-02","companies":{"Example":{"country":"CN","industry":"models",
+                                                               "valuations":[valuation]}}}), encoding="utf-8")
+        result = domain_snapshot(self.root,"enterprise")
+        self.assertEqual(result, domain_snapshot(self.root,"enterprise"))
+        row, = result["financial_reports"]
+        self.assertEqual((row["equity_value"],row["revenue"],row["classification"]["category"]),
+                         ("106.555","","上市市值"))
+        self.assertEqual(json.loads(row["valuation_sources"]),valuation["sources"])
+
+    def test_deepseek_public_job_links_and_incomplete_feed(self):
+        job = dict(id="sample",title="模型工程师",functionName="AI 研发",locations=["北京市"],
+                   descriptionHtml="<p>构建训练数据。</p>")
+        payload = dict(crawledAt="2026-12-01T00:00:00Z",sourceUrl="https://app.mokahr.com/jobs#/",
+                       total=1,jobs=[job])
+        def bundle():
+            return "JSON.parse('" + json.dumps(payload, ensure_ascii=False).replace("<",r"\x3C") + "')"
+        rows, listed = deepseek_jobs(bundle())
+        self.assertEqual(listed,{"sample"})
+        self.assertEqual(rows[0]["source_url"],"https://app.mokahr.com/jobs#/job/sample")
+        self.assertEqual(rows[0]["summary"],"构建训练数据。")
+        payload["total"] = 2
+        with self.assertRaises(ValueError):
+            deepseek_jobs(bundle())
 
     def test_existing_market_wal_and_legacy_callers_share_ids_after_migration(self):
         legacy = self.root / "radar.db"
@@ -70,6 +109,35 @@ class DomainLibrariesTest(unittest.TestCase):
         (self.root / "db/enterprise.db").unlink()
         self.assertEqual(domain_snapshot(self.root,"enterprise")["job_postings"], live)
         self.assertFalse((self.root / "db/market.db").exists())
+
+    def test_annual_employment_capture_replays_roles_and_keeps_source_dates(self):
+        (self.root / "data").mkdir()
+        snapshot = {"year": 2026, "observed_on": "2026-12-02", "companies": {
+            "甲公司": {"sources": [
+                {"url": "https://example.com/jobs", "publisher": "甲公司官网", "kind": "官方职位",
+                 "published_on": "2026-11-30", "roles": [["软件工程师", "北京"], ["测试工程师", "上海"]]},
+                {"url": "https://example.com/campaign", "publisher": "甲公司官网", "kind": "招聘公告"}
+            ]}}}
+        manifest = self.root / "data/employment_2026.json"
+        manifest.write_text(json.dumps(snapshot, ensure_ascii=False), encoding="utf-8")
+        first = domain_snapshot(self.root, "enterprise")["job_postings"]
+        self.assertEqual(len(first), 2)
+        self.assertEqual({r["published_at"] for r in first}, {"2026-11-30"})
+        self.assertEqual({r["observed_at"] for r in first}, {"2026-12-02"})
+        self.assertEqual({r["location"] for r in first}, {"北京", "上海"})
+        self.assertEqual(domain_snapshot(self.root, "enterprise")["job_postings"], first)
+        original = next(row for row in first if row["title"] == "软件工程师")
+        sources = snapshot["companies"]["甲公司"]["sources"]
+        sources[0]["roles"].pop(0)
+        sources.append({"url": "https://example.com/jobs/official", "publisher": "甲公司官网", "kind": "官方职位",
+                        "roles": [{"title": "软件工程师", "locations": ["深圳"], "source_id": original["source_id"]}]})
+        manifest.write_text(json.dumps(snapshot, ensure_ascii=False), encoding="utf-8")
+        updated = domain_snapshot(self.root, "enterprise")["job_postings"]
+        self.assertEqual(len(updated), 2)
+        official = next(row for row in updated if row["source_id"] == original["source_id"])
+        self.assertEqual(official["source_url"], "https://example.com/jobs/official")
+        self.assertEqual(official["location"], "深圳")
+        self.assertEqual(domain_snapshot(self.root, "enterprise")["job_postings"], updated)
 
     def test_policy_document_number_and_existing_technology_archive(self):
         row = dict(title="政策", region="中国", publisher="发布机关", document_no="例〔2025〕12号",
@@ -203,13 +271,64 @@ class DomainLibrariesTest(unittest.TestCase):
         cn = earnings_row("https://example.org/nio", "March 10, 2026, Shanghai. Fourth quarter ended December 31, 2025. "
                           "Total revenues were RMB 25,123.4 million.", "蔚来")
         self.assertEqual((cn["currency"], cn["revenue"]), ("CNY", "25123400000"))
+        newsroom = earnings_row("https://example.org/nio", "2026-12-02 NIO Inc. Reports Unaudited Third Quarter 2026 "
+                                "Financial Results. Total revenues were RMB 33,954.6 million.", "蔚来")
+        self.assertEqual((newsroom["published_at"], newsroom["period_end"], newsroom["revenue"]),
+                         ("2026-12-02", "2026-09-30", "33954600000"))
         with self.assertRaises(ValueError):
             earnings_row("https://example.org/apple", page.replace("Quarterly revenue", "Estimate"), "Apple")
+
+    def test_sec_financials_keep_the_filing_period_and_skip_cumulative_revenue(self):
+        q2 = dict(form="10-Q", fy=2026, fp="Q2", start="2026-04-01", end="2026-06-30",
+                  filed="2026-08-01", accn="0000000042-26-000002", val=200)
+        annual = dict(form="10-K", fy=2025, fp="FY", start="2025-01-01", end="2025-12-31",
+                      filed="2026-02-01", accn="0000000042-26-000001", val=800)
+        reported_items = [q2, dict(q2, start="2026-01-01", val=400), annual,
+                          dict(q2, filed="2027-08-01", fy=2027)]
+        payload = {"cik":42,"facts":{"us-gaap":{
+            "Revenues":{"units":{"USD":reported_items}},
+            "AccountsReceivableNetCurrent":{"units":{"USD":[
+                {"accn":q2["accn"],"end":q2["end"],"val":50}]}}}}}
+        rows = consolidated_reports(payload,"Example",{"cik":42,"revenue_tag":"Revenues"},date(2026,12,2))
+        self.assertEqual([(r["period_kind"],r["revenue"]) for r in rows], [("annual","800"),("quarter","200")])
+        self.assertEqual(rows[1]["accounts_receivable"],50)
+        self.assertTrue(rows[1]["source_url"].endswith("0000000042-26-000002-index.htm"))
 
     def test_incomplete_job_response_rejected_before_reconciliation(self):
         with patch("collectors.public_institutions.fetch", return_value=b'{"jobs":[], "meta":{"total":5}}'):
             with self.assertRaises(ValueError):
                 greenhouse("board","Enterprise","education")
+
+    def test_job_board_uses_the_official_office_location_when_work_mode_is_generic(self):
+        row = {"id":23,"title":"Analyst","absolute_url":"https://example.org/jobs/23",
+               "location":{"name":"Hybrid"},"offices":[{"location":"Austin, TX, United States"}]}
+        payload = {"jobs":[row,dict(row,id=24,offices=[{"location":"Sydney, Australia"}])],"meta":{"total":2}}
+        with patch("collectors.public_institutions.fetch", return_value=json.dumps(payload).encode()):
+            records, ids = greenhouse("board","Enterprise")
+        self.assertEqual(ids,{"23","24"})
+        self.assertEqual([(r["source_id"],r["region"],r["location"]) for r in records],
+                         [(23,"美国","Austin, TX, United States")])
+
+    def test_ashby_uses_supported_locations_and_keeps_unlisted_jobs_out(self):
+        job = {"id":"role-1","title":"Researcher","jobUrl":"https://jobs.ashbyhq.com/example/role-1",
+               "isListed":True,"location":"Paris","address":{"postalAddress":{"addressCountry":"France"}},
+               "secondaryLocations":[{"location":"San Francisco","address":{"postalAddress":{"addressCountry":"United States"}}}],
+               "publishedAt":"2026-12-01T12:00:00Z","descriptionPlain":"Responsibilities\nEvaluate models"}
+        rows, listed = ashby_jobs({"jobs":[job,dict(job,id="role-2",isListed=False)]}, "Example")
+        self.assertEqual(listed,{"role-1"})
+        self.assertEqual([(r["location"],r["region"],r["published_at"],r["summary"]) for r in rows],
+                         [("San Francisco, United States","美国","2026-12-01","Evaluate models")])
+
+    def test_china_job_sampling_preserves_prior_identity_and_requires_a_mainland_location(self):
+        def read(_):
+            return [dict(source_id="1",source_url="https://example.org/jobs/1",title="岗位",places=["北京", "新加坡"]),
+                    dict(source_id="2",source_url="https://example.org/jobs/2",title="岗位",places=["新加坡"])]
+        prior = {"1": {"source_id":"old-1", "source_url":"https://example.org/job/old-1"}}
+        rows = sample_china_jobs("公司", read, ["物流","运营"], prior)
+        self.assertEqual(len(rows),1)
+        self.assertEqual(rows[0]["location"],"北京")
+        self.assertEqual(rows[0]["source_id"],"old-1")
+        self.assertEqual(rows[0]["source_url"],prior["1"]["source_url"])
 
     def test_historical_roles_merge_across_sheets_and_stay_local_with_survey_denominators(self):
         sheet_ns = "http://schemas.openxmlformats.org/spreadsheetml/2006/main"

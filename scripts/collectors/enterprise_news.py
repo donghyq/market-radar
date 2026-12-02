@@ -1,4 +1,5 @@
 """Public issuer announcements, quarterly disclosures, and separately attributed discussions."""
+import calendar
 import datetime as dt
 import json
 import re
@@ -39,13 +40,53 @@ def qwen_announcements():
     return rows
 
 
+def model_release(company, url, ident, published="", title=""):
+    page = fetch(url).decode("utf-8")
+    heading = re.search(r"<h1\b[^>]*>(.*?)</h1>", page, re.S)
+    if not title and not heading:
+        raise ValueError(f"缺少模型公告标题：{url}")
+    if not published:
+        date = re.search(r"<time\b[^>]*>\s*(\d{4}-\d{2}-\d{2})\s*</time>", page)
+        published = date[1] if date else ""
+    summary = re.search(r'<meta\b[^>]*name="description"\s+content="([^"]*)"', page)
+    return dict(entity=company, publisher=company+" 官方披露", region="中国", source_url=url,
+                source_id=f"{company}-{ident}", title=plain(title or heading[1]), published_at=published,
+                summary=plain(summary[1])[:240] if summary else "", status="公开研发方向", source_topic="官网研发公告")
+
+
+def deepseek_announcements():
+    base = "https://api-docs.deepseek.com/"
+    locations = ET.fromstring(fetch(base+"sitemap.xml")).findall(".//{*}loc")
+    releases = {loc.text: match[1] for loc in locations
+                if (match := re.fullmatch(re.escape(base)+r"news/news(\d{6})/?", loc.text or ""))}
+    return [model_release("深度求索", url, "news"+stamp, dt.datetime.strptime(stamp, "%y%m%d").date().isoformat())
+            for url, stamp in sorted(releases.items(), key=lambda item:item[1], reverse=True)[:10]]
+
+
+def minimax_announcements():
+    base = "https://www.minimax.io"
+    posts = json.loads(fetch(base+"/api/recent-research?locale=en&limit=12"))["items"]
+    return [model_release("MiniMax", base+post["link"], post["link"].rsplit("/",1)[1], title=post["title"])
+            for post in posts if re.fullmatch(r"/blog/[\w-]+", post["link"])
+            and re.search(r"multimodal|speech|image|music|frontier coding|\bH3\b|\bM3\b|MiniMax Code|MaxProof", post["title"], re.I)]
+
+
 def earnings_row(url, page, company):
     body = plain(re.sub(r"<(?:script|style)\b[^>]*>.*?</(?:script|style)>", "", page, flags=re.S | re.I))
     period = re.search(r"(first|second|third|fourth) quarter ended ([A-Za-z]+ \d{1,2}, \d{4})", body, re.I)
-    if not period:
+    quarters = ("first", "second", "third", "fourth")
+    nio_newsroom = None
+    if period:
+        end = dt.datetime.strptime(period[2], "%B %d, %Y").date()
+        quarter = quarters.index(period[1].lower()) + 1
+    elif company == "蔚来" and (nio_newsroom := re.search(
+            r"(\d{4}-\d{2}-\d{2}) NIO Inc\. Reports (?:Unaudited )?(First|Second|Third|Fourth) Quarter "
+            r"(20\d{2}) Financial Results", body, re.I)):
+        quarter = quarters.index(nio_newsroom[2].lower()) + 1
+        year, month = int(nio_newsroom[3]), quarter * 3
+        end = dt.date(year, month, calendar.monthrange(year, month)[1])
+    else:
         raise ValueError(f"缺少季度截止日 {url}")
-    end = dt.datetime.strptime(period[2], "%B %d, %Y").date()
-    quarter = ["first","second","third","fourth"].index(period[1].lower()) + 1
     if company == "Apple":
         revenue_pattern = r"(?:quarterly |quarter |posted (?:record )?)revenue of \$\s*([\d,.]+) (billion|million)"
         fiscal = re.search(r"fiscal (\d{4}) (?:first|second|third|fourth) quarter", body, re.I)
@@ -57,6 +98,8 @@ def earnings_row(url, page, company):
         revenue_pattern = r"total revenues were RMB\s*([\d,.]+) (million|billion)"
         issued = re.search(r"([A-Za-z]+ \d{1,2}, \d{4}),\s*Shanghai", body, re.I)
         published = dt.datetime.strptime(issued[1], "%B %d, %Y").date().isoformat() if issued else None
+        if nio_newsroom:
+            published = dt.date.fromisoformat(nio_newsroom[1]).isoformat()
         year = end.year
         region, currency = "中国", "CNY"
     revenue = re.search(revenue_pattern, body, re.I)
@@ -67,7 +110,7 @@ def earnings_row(url, page, company):
     label = f"{year} 财年 Q{quarter}" if company=="Apple" else f"{year} Q{quarter}"
     return dict(source_url=url, source_id=f"{company}-{end}", title=f"{company} · {label} 业绩",
                 entity=company, publisher=company+" 官方业绩公告", status="企业已披露",
-                region=region, period_end=end.isoformat(), period_label=label,
+                region=region, period_end=end.isoformat(), period_label=label, period_kind="quarter",
                 published_at=published, currency=currency, revenue=str(int(amount)), gross_margin=margin[1] if margin else "",
                 revenue_evidence=revenue[0])
 
@@ -89,9 +132,12 @@ def nio_earnings():
     return [earnings_row(base+path, fetch(base+path).decode(), "蔚来") for path in sorted(paths)]
 
 
-def public_discussion(company, query):
-    params = urlencode({"tags":"story", "query":query, "hitsPerPage":35})
-    hits = json.loads(fetch("https://hn.algolia.com/api/v1/search_by_date?" + params))["hits"]
+def public_discussion(company, query, *, recent_days=None, limit=None):
+    params = {"tags":"story", "query":query, "hitsPerPage":35}
+    if recent_days is not None:
+        start = dt.datetime.now(dt.timezone.utc) - dt.timedelta(days=recent_days)
+        params["numericFilters"] = f"created_at_i>={int(start.timestamp())}"
+    hits = json.loads(fetch("https://hn.algolia.com/api/v1/search_by_date?" + urlencode(params)))["hits"]
     rows = []
     for hit in hits:
         title = hit.get("title") or ""
@@ -103,7 +149,7 @@ def public_discussion(company, query):
                          article_url=hit.get("url") or "", entity=company, region=subject[1],
                          published_at=hit["created_at"][:10], publisher="Hacker News",
                          replies=str(hit["num_comments"]), points=str(hit["points"]), status="公开讨论"))
-    return rows
+    return rows[:limit]
 
 
 def v2ex_discussions():

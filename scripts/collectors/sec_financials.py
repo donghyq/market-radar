@@ -1,0 +1,58 @@
+"""Collect consolidated revenues from companies' SEC EDGAR filings."""
+import json
+from datetime import date
+
+from collectors.public_institutions import fetch
+
+
+def consolidated_reports(payload, company, config, as_of):
+    cik = int(config["cik"])
+    if int(payload["cik"]) != cik:
+        raise ValueError(f"SEC CIK 与公司配置不一致：{company}")
+    gaap = payload["facts"]["us-gaap"]
+    tag = config["revenue_tag"]
+    revenue = gaap[tag]["units"]["USD"]
+    receivables = {(r["accn"], r["end"]): r["val"] for r in
+                   gaap.get("AccountsReceivableNetCurrent", {}).get("units", {}).get("USD", [])}
+    relevant = {}
+    for item in revenue:
+        if item.get("form") not in ("10-K", "10-Q") or not item.get("start"):
+            continue
+        end, start, filed = (date.fromisoformat(item[field]) for field in ("end", "start", "filed"))
+        if end.year < 2025 or filed > as_of or not 0 <= (filed - end).days <= 120:
+            continue
+        span = (end - start).days + 1
+        fiscal_period = item.get("fp")
+        if item["form"] == "10-K" and fiscal_period == "FY" and 350 <= span <= 380:
+            kind = "annual"
+        elif item["form"] == "10-Q" and fiscal_period in ("Q1", "Q2", "Q3") and 75 <= span <= 105:
+            kind = "quarter"
+        else:
+            continue
+        # A later filing may repeat a comparative figure under that later filing's fiscal label.
+        key = (kind, item["end"])
+        prior = relevant.get(key)
+        if prior is None or item["filed"] < prior["filed"]:
+            relevant[key] = item
+
+    rows = []
+    for (kind, end), item in sorted(relevant.items()):
+        fy = item["fy"]
+        label = f"{fy} 财年" if kind == "annual" else f"{fy} 财年 {item['fp']}"
+        accession = item["accn"]
+        index_url = f"https://www.sec.gov/Archives/edgar/data/{cik}/{accession.replace('-', '')}/{accession}-index.htm"
+        rows.append(dict(entity=company, region="美国", publisher="SEC EDGAR",
+                         source_url=index_url, source_id=f"sec-{cik}-{kind}-{end}",
+                         title=f"{company} · {label}业绩", status="企业已披露",
+                         published_at=item["filed"], period_label=label, period_kind=kind, period_end=end,
+                         currency="USD", revenue=str(item["val"]),
+                         accounts_receivable=receivables.get((accession, end), ""),
+                         revenue_evidence=f"{item['form']} 合并报表（{tag}，{item['start']} 至 {end}）"))
+    return rows
+
+
+def financial_reports(company, config):
+    cik = int(config["cik"])
+    url = f"https://data.sec.gov/api/xbrl/companyfacts/CIK{cik:010d}.json"
+    payload = json.loads(fetch(url))
+    return consolidated_reports(payload, company, config, date.today())

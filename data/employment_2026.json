@@ -1,0 +1,1766 @@
+{
+  "year": 2026,
+  "observed_on": "2026-12-02",
+  "companies": {
+    "中兴通讯": {
+      "industry": "communications-equipment",
+      "country": "CN",
+      "sources": [
+        {
+          "url": "https://job.zte.com.cn/cn/campus-recruitment/School_Recruitment_Announcement/news/2023.html",
+          "publisher": "中兴通讯招聘",
+          "kind": "招聘公告",
+          "published_on": "2026-08-31",
+          "evidence": "中兴通讯发布 2027 届秋季校招启动公告。"
+        },
+        {
+          "url": "https://job.zte.com.cn/cn/campus-recruitment/Recruitment_positions/freshstudent.html",
+          "publisher": "中兴通讯招聘",
+          "kind": "公开职位快照",
+          "evidence": "中兴官网应届生招聘名单公开列出 2027 届岗位。",
+          "roles": [
+            "软件开发工程师",
+            "AI算法工程师",
+            "射频开发工程师",
+            "IC开发工程师",
+            "网络技术工程师",
+            "供应链管理工程师",
+            "技术质量工程师"
+          ]
+        }
+      ]
+    },
+    "华为": {
+      "industry": "communications-equipment",
+      "country": "CN",
+      "sources": [
+        {
+          "url": "https://cs.hust.edu.cn/info/1404/6034.htm",
+          "publisher": "华中科技大学计算机学院",
+          "kind": "招聘公告",
+          "published_on": "2026-09-07",
+          "evidence": "华为智能汽车解决方案业务部门的 2027 届应届生招聘简章列出岗位名称。",
+          "roles": [
+            "AI 模型工程师",
+            "AI Infra 工程师",
+            "AI 应用工程师",
+            "算法工程师",
+            "软件开发工程师",
+            "数据科学工程师",
+            "技术研究工程师",
+            "网络安全与隐私保护工程师",
+            "云服务开发工程师",
+            "ID 与 UX 设计师"
+          ]
+        }
+      ]
+    },
+    "小米": {
+      "industry": "consumer-electronics",
+      "country": "CN",
+      "sources": [
+        {
+          "url": "https://hr.xiaomi.com/website/campus.html",
+          "publisher": "小米招聘",
+          "kind": "官网招聘项目",
+          "evidence": "官网列出 2027 届全球校招、新零售和实习招聘项目。"
+        },
+        {
+          "url": "https://xiaomi.jobs.f.mioffice.cn/campus/position/7677560971674274111/detail",
+          "publisher": "小米校园招聘",
+          "kind": "公开职位快照",
+          "evidence": "企业 2027 届职位详情。",
+          "roles": [
+            "中国区-研发工程师"
+          ]
+        },
+        {
+          "url": "https://xiaomi.jobs.f.mioffice.cn/campus/position/7670928909127223588/detail",
+          "publisher": "小米校园招聘",
+          "kind": "公开职位快照",
+          "evidence": "企业 2027 届职位详情。",
+          "roles": [
+            "Agent工程师"
+          ]
+        },
+        {
+          "url": "https://xiaomi.jobs.f.mioffice.cn/campus/position/7671128581380163882/detail",
+          "publisher": "小米校园招聘",
+          "kind": "公开职位快照",
+          "evidence": "企业 2027 届职位详情。",
+          "roles": [
+            "结构工程师-手机"
+          ]
+        },
+        {
+          "url": "https://xiaomi.jobs.f.mioffice.cn/campus/m/position/list",
+          "publisher": "小米校园招聘",
+          "kind": "公开职位快照",
+          "evidence": "官网移动端职位清单披露西安校招。",
+          "roles": [
+            [
+              "无线通信物理层软件工程师",
+              "西安"
+            ]
+          ]
+        }
+      ]
+    },
+    "中国联通": {
+      "industry": "telecommunications",
+      "country": "CN",
+      "sources": [
+        {
+          "url": "https://gs.ahnu.edu.cn/info/1015/22789.htm",
+          "publisher": "安徽师范大学研究生院",
+          "kind": "招聘公告",
+          "published_on": "2026-09-17",
+          "evidence": "学校招聘汇总列出中国联通新苗计划 2027 届秋招。"
+        },
+        {
+          "url": "https://zglt.zhaopin.com/mjobs/index.html",
+          "publisher": "中国联通委托招聘",
+          "kind": "官网招聘项目",
+          "evidence": "中国联通 2027 校招委托发布，保留具体岗位入口。"
+        },
+        {
+          "url": "https://m.yingjiesheng.com/ypyear.php?ID=wn8ycrdtcd",
+          "publisher": "应届生求职网",
+          "kind": "第三方公开刊登",
+          "published_on": "2026-03-20",
+          "evidence": "此职位招聘单位为中国联通亳州市分公司。",
+          "roles": [
+            [
+              "亳州市分公司 · 动力工程师岗",
+              "亳州"
+            ]
+          ]
+        }
+      ]
+    },
+    "海格通信": {
+      "industry": "communications-equipment",
+      "country": "CN",
+      "aliases": [
+        "海格通信\n（国企）"
+      ],
+      "sources": [
+        {
+          "url": "https://job.xidian.edu.cn/campus/view/id/757240",
+          "publisher": "西安电子科技大学就业信息网",
+          "kind": "招聘公告",
+          "published_on": "2026-09-04",
+          "evidence": "雇主发布海格通信 2027 届秋招，校方公告标注于 2026-12-03 到期。"
+        },
+        {
+          "url": "https://jinliqiuzhi.com/companies/haigetongxin/campus.html",
+          "publisher": "锦鲤求职",
+          "kind": "第三方公开刊登",
+          "published_on": "2026-09-24",
+          "evidence": "第三方公开职位清单披露职位名和招聘方。",
+          "roles": [
+            [
+              "光学工程设计师(J11113)",
+              "广州"
+            ]
+          ]
+        }
+      ]
+    },
+    "小鹏汽车": {
+      "industry": "vehicles",
+      "country": "CN",
+      "sources": [
+        {
+          "url": "https://career.nankai.edu.cn/correcruit/content/id/116251.html",
+          "publisher": "南开大学就业网",
+          "kind": "招聘公告",
+          "published_on": "2026-07-07",
+          "evidence": "小鹏集团校招列出汽车研发、芯片、机器人与智能制造等 16 个招聘板块。"
+        },
+        {
+          "url": "https://xiaopeng.jobs.feishu.cn/campus/position/7696098127073315113/detail",
+          "publisher": "小鹏集团招聘",
+          "kind": "公开职位快照",
+          "evidence": "雇主 2027 届校招职位详情。",
+          "roles": [
+            "〖27届校招〗AI Infra工程师（性能优化方向）"
+          ]
+        },
+        {
+          "url": "https://xiaopeng.jobs.feishu.cn/campus/position/7675658322473928979/detail",
+          "publisher": "小鹏集团招聘",
+          "kind": "公开职位快照",
+          "evidence": "雇主 2027 届校招职位详情。",
+          "roles": [
+            "〖27届校招〗产品运营（智驾&智舱方向）"
+          ]
+        }
+      ]
+    },
+    "传音控股": {
+      "industry": "consumer-electronics",
+      "country": "CN",
+      "sources": [
+        {
+          "url": "https://job.hust.edu.cn/zpinfo1/2407476.htm",
+          "publisher": "华中科技大学就业信息网",
+          "kind": "招聘公告",
+          "published_on": "2026-08-25",
+          "evidence": "公司在高校就业网发布 2027 届校招，包含软件、硬件、测试及专项 AI 招聘。"
+        },
+        {
+          "url": "https://transsion.zhiye.com/campus/jobs?shareId=ffad861e-9667-44f6-8126-f4dbcc18678e&shareSource=2",
+          "publisher": "传音控股招聘",
+          "kind": "公开职位快照",
+          "evidence": "官网 2027 届校园招聘列出具体职位与编号。",
+          "roles": [
+            "数据分析师（AI语音助手）(J20554)"
+          ]
+        }
+      ]
+    },
+    "百度": {
+      "industry": "platforms",
+      "country": "CN",
+      "sources": [
+        {
+          "url": "https://jy.buu.edu.cn/art/2026/11/18/art_29313_843187.html",
+          "publisher": "北京联合大学就业网",
+          "kind": "招聘公告",
+          "published_on": "2026-11-18",
+          "evidence": "学校转发百度 2027 届校招技术、产品等岗位类别。"
+        },
+        {
+          "url": "https://talent.baidu.com/jobs/detail/INTERN/55f7b7fa-531d-495a-bc81-5a322da876c4",
+          "publisher": "百度招聘",
+          "kind": "官方职位",
+          "published_on": "2026-11-26",
+          "evidence": "百度公开实习岗位详情。",
+          "roles": [
+            [
+              "大模型算法工程师（J107512）",
+              "北京"
+            ]
+          ]
+        },
+        {
+          "url": "https://talent.baidu.com/jobs/detail/SOCIAL/bf48a6c3-176a-41b0-956e-c4784820ebef",
+          "publisher": "百度招聘",
+          "kind": "官方职位",
+          "published_on": "2026-09-20",
+          "evidence": "百度官网社招职位详情。",
+          "roles": [
+            [
+              "AI搜索算法工程师（J105944）",
+              "北京"
+            ]
+          ]
+        }
+      ]
+    },
+    "大唐": {
+      "industry": "communications-equipment",
+      "country": "CN",
+      "sources": [
+        {
+          "url": "https://m.zhipin.com/companys/9cb3459c8e78f91b1HJ52Nq9.html",
+          "publisher": "BOSS 直聘公开企业页",
+          "kind": "第三方公开职位快照",
+          "evidence": "公司公开主页列出该招聘岗位。页面采集与招聘发布日期分别处理。",
+          "roles": [
+            "电气装焊操作工"
+          ]
+        }
+      ],
+      "aliases": [
+        "大唐联诚",
+        "大唐联诚信息系统技术有限公司"
+      ]
+    },
+    "中电十四所": {
+      "industry": "instruments",
+      "country": "CN",
+      "sources": [
+        {
+          "url": "https://job.tju.edu.cn/recruitment/content/type/2/id/6211.html",
+          "publisher": "天津大学就业信息网",
+          "kind": "校园招聘公告",
+          "evidence": "中国电科第十四研究所 2027 届校招宣讲公告，工作地南京。"
+        },
+        {
+          "url": "https://campus.niuqizp.com/job-vYr5ZtazL.html",
+          "publisher": "牛企直聘",
+          "kind": "第三方公开刊登",
+          "evidence": "2026 年春季校招公开刊登明确招聘主体和南京岗位。",
+          "roles": [
+            [
+              "人工智能应用工程师",
+              "南京"
+            ]
+          ]
+        }
+      ],
+      "aliases": [
+        "南京电子技术研究所",
+        "中国电科第十四研究所"
+      ]
+    },
+    "OPPO": {
+      "industry": "consumer-electronics",
+      "country": "CN",
+      "sources": [
+        {
+          "url": "https://career.nankai.edu.cn/correcruit/content/id/113075.html",
+          "publisher": "南开大学就业网",
+          "kind": "招聘公告",
+          "published_on": "2026-07-23",
+          "evidence": "OPPO 2027 届全球招聘简章列出本硕及博士岗位。",
+          "roles": [
+            "音频算法工程师",
+            "多媒体开发工程师（C++）",
+            "计算机视觉算法开发工程师",
+            "测试开发工程师",
+            "影像算法工程师（运动控制方向）",
+            "生物医学工程师",
+            "数据开发工程师",
+            "后端工程师",
+            "全栈开发工程师",
+            "健康算法工程师"
+          ]
+        }
+      ]
+    },
+    "汇川技术": {
+      "industry": "instruments",
+      "country": "CN",
+      "sources": [
+        {
+          "url": "https://jdjyw.jlu.edu.cn/portal/jyzp/recruit/details?id=2a36a96b8b6b4add80ddba9bde789287",
+          "publisher": "吉林大学就业网",
+          "kind": "校园招聘公告",
+          "evidence": "校方列有汇川技术 2027 届招聘宣讲。"
+        },
+        {
+          "url": "https://recruit.inovance.com/intern/jobs",
+          "publisher": "汇川技术招聘",
+          "kind": "官方职位",
+          "published_on": "2026-11-20",
+          "evidence": "企业官网实习生与见习生招聘列表。",
+          "roles": [
+            [
+              "运营管理见习生-数字化",
+              "苏州"
+            ]
+          ]
+        },
+        {
+          "url": "https://recruit.inovance.com/intern/jobs",
+          "publisher": "汇川技术招聘",
+          "kind": "官方职位",
+          "published_on": "2026-11-13",
+          "evidence": "企业官网实习生与见习生招聘列表。",
+          "roles": [
+            [
+              "软件测试工程师",
+              "西安"
+            ]
+          ]
+        },
+        {
+          "url": "https://recruit.inovance.com/intern/jobs",
+          "publisher": "汇川技术招聘",
+          "kind": "官方职位",
+          "published_on": "2026-11-10",
+          "evidence": "企业官网实习生与见习生招聘列表。",
+          "roles": [
+            [
+              "行销工程师（见习）",
+              "苏州"
+            ]
+          ]
+        },
+        {
+          "url": "https://recruit.inovance.com/intern/jobs",
+          "publisher": "汇川技术招聘",
+          "kind": "官方职位",
+          "published_on": "2026-11-04",
+          "evidence": "企业官网实习生与见习生招聘列表。",
+          "roles": [
+            [
+              "工艺技术员见习生",
+              "大连"
+            ]
+          ]
+        },
+        {
+          "url": "https://recruit.inovance.com/intern/jobs",
+          "publisher": "汇川技术招聘",
+          "kind": "官方职位",
+          "published_on": "2026-11-01",
+          "evidence": "企业官网实习生与见习生招聘列表。",
+          "roles": [
+            [
+              "仿真工程师",
+              "苏州"
+            ]
+          ]
+        },
+        {
+          "url": "https://recruit.inovance.com/intern/jobs",
+          "publisher": "汇川技术招聘",
+          "kind": "官方职位",
+          "published_on": "2026-10-29",
+          "evidence": "企业官网实习生与见习生招聘列表。",
+          "roles": [
+            [
+              "产品工程师见习生",
+              "大连"
+            ]
+          ]
+        }
+      ]
+    },
+    "阿里巴巴": {
+      "industry": "retail",
+      "country": "CN",
+      "sources": [
+        {
+          "url": "https://jyw.qhu.edu.cn/docs/2026-03/b42ea699ddc94b5bbe5fd71674d51219.pdf",
+          "publisher": "青海大学就业网",
+          "kind": "校园招聘公告",
+          "evidence": "高校就业网 2026 年 3 月发布的阿里巴巴 2027 届实习生招聘材料。"
+        },
+        {
+          "url": "https://campus-talent.alibaba.com/campus/index",
+          "publisher": "阿里巴巴校园招聘",
+          "kind": "公开职位快照",
+          "evidence": "雇主 2027 届校招页面列出研发工程师。",
+          "roles": [
+            "研发工程师"
+          ]
+        }
+      ]
+    },
+    "一汽红旗研发院": {
+      "industry": "vehicles",
+      "country": "CN",
+      "sources": [
+        {
+          "url": "https://career.hebut.edu.cn/home/correcruit/content/id/80005.html",
+          "publisher": "河北工业大学就业网",
+          "kind": "校园招聘公告",
+          "evidence": "2027 年度招聘公告确认中国一汽研发总院负责红旗技术、平台及产品开发。",
+          "published_on": "2026-09-03"
+        },
+        {
+          "url": "https://faw-zhaopin.hotjob.cn/SU603374380dcad4635b836531/pb/posDetail.html?postId=6a954964829af219b7d2e69d&postType=campus",
+          "publisher": "中国一汽招聘",
+          "kind": "公开职位快照",
+          "evidence": "公司 2027 届双百计划公开列出智能座舱软件测试职位。",
+          "roles": [
+            "智能座舱软件测试工程师〖2027双百计划〗"
+          ]
+        }
+      ],
+      "aliases": [
+        "中国一汽研发总院",
+        "一汽红旗(研发总院)"
+      ]
+    },
+    "蔚来": {
+      "industry": "vehicles",
+      "country": "CN",
+      "sources": [
+        {
+          "url": "https://job.hdu.edu.cn/campus/view?id=9974",
+          "publisher": "杭州电子科技大学就业网",
+          "kind": "招聘公告",
+          "published_on": "2026-09-22",
+          "evidence": "上海蔚来汽车发布 2027 届全国区域公司秋季校招公告。"
+        },
+        {
+          "url": "https://nio.jobs.feishu.cn/campus/position/7673027329028278579/detail",
+          "publisher": "蔚来校招",
+          "kind": "公开职位快照",
+          "evidence": "企业 2027 届正式批校招职位。",
+          "roles": [
+            "校招-智能场景与功能开发工程师（整车智能方向）"
+          ]
+        },
+        {
+          "url": "https://nio.jobs.feishu.cn/campus/position/7673027044377561354/detail",
+          "publisher": "蔚来校招",
+          "kind": "公开职位快照",
+          "evidence": "企业 2027 届正式批校招职位。",
+          "roles": [
+            "校招-产品系统工程师（端到端特性）"
+          ]
+        }
+      ]
+    },
+    "乐鑫科技": {
+      "industry": "semiconductors",
+      "country": "CN",
+      "sources": [
+        {
+          "url": "https://www.espressif.com/zh-hans/join-us/job-search?field_job_classification_tid%5B3%5D=2569",
+          "publisher": "乐鑫科技招聘",
+          "kind": "官方职位",
+          "published_on": "2026-11-25",
+          "evidence": "公司招聘列表公开披露职位名、发布日期和城市。",
+          "roles": [
+            [
+              "UI/UX 设计师（视觉产品方向）",
+              "上海"
+            ]
+          ]
+        },
+        {
+          "url": "https://www.espressif.com/zh-hans/join-us/job-search?field_job_classification_tid%5B3%5D=2569",
+          "publisher": "乐鑫科技招聘",
+          "kind": "官方职位",
+          "published_on": "2026-11-06",
+          "evidence": "公司招聘列表公开披露职位名、发布日期和城市。",
+          "roles": [
+            [
+              "财务 BP",
+              "上海"
+            ]
+          ]
+        },
+        {
+          "url": "https://www.espressif.com/zh-hans/join-us/job-search?field_job_classification_tid%5B3%5D=2569",
+          "publisher": "乐鑫科技招聘",
+          "kind": "官方职位",
+          "published_on": "2026-11-03",
+          "evidence": "公司招聘列表公开披露职位名、发布日期和城市。",
+          "roles": [
+            [
+              "税务主办",
+              "上海"
+            ]
+          ]
+        },
+        {
+          "url": "https://www.espressif.com/zh-hans/join-us/job-search?field_job_classification_tid%5B3%5D=2569",
+          "publisher": "乐鑫科技招聘",
+          "kind": "官方职位",
+          "published_on": "2026-10-29",
+          "evidence": "公司招聘列表公开披露职位名、发布日期和城市。",
+          "roles": [
+            [
+              "射频应用工程师",
+              "上海"
+            ]
+          ]
+        },
+        {
+          "url": "https://www.espressif.com/zh-hans/join-us/job-search?field_job_classification_tid%5B3%5D=2569",
+          "publisher": "乐鑫科技招聘",
+          "kind": "官方职位",
+          "published_on": "2026-09-04",
+          "evidence": "公司招聘列表公开披露职位名、发布日期和城市。",
+          "roles": [
+            [
+              "AI Kernel & Performance Engineer",
+              "上海"
+            ]
+          ]
+        },
+        {
+          "url": "https://www.espressif.com/zh-hans/join-us/job-search?field_job_classification_tid%5B3%5D=2569",
+          "publisher": "乐鑫科技招聘",
+          "kind": "官方职位",
+          "published_on": "2026-09-02",
+          "evidence": "公司招聘列表公开披露职位名、发布日期和城市。",
+          "roles": [
+            [
+              "可靠性工程师",
+              "上海"
+            ]
+          ]
+        },
+        {
+          "url": "https://www.espressif.com/zh-hans/join-us/job-search?field_job_classification_tid%5B3%5D=2569",
+          "publisher": "乐鑫科技招聘",
+          "kind": "官方职位",
+          "published_on": "2026-08-18",
+          "evidence": "公司招聘列表公开披露职位名、发布日期和城市。",
+          "roles": [
+            [
+              "采购专员",
+              "上海"
+            ]
+          ]
+        },
+        {
+          "url": "https://www.espressif.com/zh-hans/join-us/job-search?field_job_classification_tid%5B3%5D=2569",
+          "publisher": "乐鑫科技招聘",
+          "kind": "官方职位",
+          "published_on": "2026-08-18",
+          "evidence": "公司招聘列表公开披露职位名、发布日期和城市。",
+          "roles": [
+            [
+              "供应链专员",
+              "上海"
+            ]
+          ]
+        },
+        {
+          "url": "https://www.espressif.com/zh-hans/join-us/job-search?field_job_classification_tid%5B3%5D=2569",
+          "publisher": "乐鑫科技招聘",
+          "kind": "官方职位",
+          "published_on": "2026-07-20",
+          "evidence": "公司招聘列表公开披露职位名、发布日期和城市。",
+          "roles": [
+            [
+              "嵌入式软件开发工程师 (Linux)",
+              "上海"
+            ]
+          ]
+        },
+        {
+          "url": "https://www.espressif.com/zh-hans/join-us/job-search?field_job_classification_tid%5B3%5D=2569",
+          "publisher": "乐鑫科技招聘",
+          "kind": "官方职位",
+          "published_on": "2026-06-12",
+          "evidence": "公司招聘列表公开披露职位名、发布日期和城市。",
+          "roles": [
+            [
+              "运维开发工程师",
+              "上海"
+            ]
+          ]
+        }
+      ]
+    },
+    "Momenta": {
+      "industry": "vehicles",
+      "country": "CN",
+      "aliases": [
+        "momenta"
+      ],
+      "sources": [
+        {
+          "url": "https://momenta.jobs.feishu.cn/campus/m/position/7665625764620126518/detail",
+          "publisher": "Momenta 校园招聘",
+          "kind": "公开职位快照",
+          "evidence": "企业 2027 校招详情显示系统集成工程师。",
+          "roles": [
+            "2027届-系统集成工程师"
+          ]
+        }
+      ]
+    },
+    "vivo": {
+      "industry": "consumer-electronics",
+      "country": "CN",
+      "sources": [
+        {
+          "url": "https://hr-campus.vivo.com/",
+          "publisher": "vivo 招聘",
+          "kind": "官网招聘项目",
+          "evidence": "官网公布 2027 届校招及设计专场。"
+        },
+        {
+          "url": "https://hr.vivo.com/job-detail?_irjc=M1718986166464483330&_irjid=M2117520241886072833",
+          "publisher": "vivo 招聘官网",
+          "kind": "官方职位",
+          "previous_url": "https://jinliqiuzhi.com/companies/vivo.html",
+          "evidence": "社招职位 X3368P。东莞研发岗，负责机器人嵌入式系统及板级支持开发。",
+          "roles": [
+            {
+              "title": "BSP开发工程师（机器人嵌入式）",
+              "locations": [
+                "东莞"
+              ],
+              "source_id": "employment-2026-8ab233063189110b64f8"
+            }
+          ]
+        }
+      ]
+    },
+    "爱瑞无线": {
+      "industry": "communications-equipment",
+      "country": "CN",
+      "sources": [
+        {
+          "url": "https://job.hust.edu.cn/zpinfo1/2409247.htm",
+          "publisher": "华中科技大学就业信息网",
+          "kind": "招聘公告",
+          "published_on": "2026-08-28",
+          "evidence": "雇主公开发布 2027 届校招岗位清单。",
+          "roles": [
+            "网络开发工程师",
+            "通信算法工程师",
+            "网管开发工程师",
+            "网络测试工程师",
+            "通信协议栈开发工程师",
+            "通信物理层开发工程师",
+            "网络智能算法工程师",
+            "算法优化工程师",
+            "解决方案工程师",
+            "6G网管开发工程师",
+            "6G通信算法工程师",
+            "6G网络测试工程师",
+            "6G网络智能算法工程师",
+            "6G通信物理层开发工程师",
+            "6G网络开发工程师"
+          ]
+        }
+      ]
+    },
+    "腾讯": {
+      "industry": "platforms",
+      "country": "CN",
+      "sources": [
+        {
+          "url": "https://careers.tencent.com/search.html",
+          "publisher": "腾讯招聘",
+          "kind": "官网职位目录",
+          "evidence": "日常采集接入腾讯公开岗位，记录可查看官方详情与时间。"
+        }
+      ]
+    },
+    "中国联通研究院": {
+      "industry": "telecommunications",
+      "country": "CN",
+      "sources": [
+        {
+          "url": "https://www.job.sjtu.edu.cn/career/zpxx/view/zpxx/235710888131301376",
+          "publisher": "上海交通大学就业网",
+          "kind": "校园招聘公告",
+          "evidence": "当年公开招聘页面明确为中国联通研究院 2027 届招聘。"
+        },
+        {
+          "url": "https://jinliqiuzhi.com/jobs/campus/beijing/tongxin/p3.html",
+          "publisher": "锦鲤求职",
+          "kind": "第三方公开职位快照",
+          "evidence": "第三方职位清单标注招聘主体为中国联合网络通信有限公司研究院。",
+          "roles": [
+            [
+              "5G-A/6G无线网技术研究岗",
+              "北京"
+            ]
+          ]
+        }
+      ]
+    },
+    "中电信人工智能科技(北京)有限公司": {
+      "industry": "telecommunications",
+      "country": "CN",
+      "aliases": [
+        "中电信人工智能科技（北京）有限公司"
+      ],
+      "sources": [
+        {
+          "url": "https://www.chinatelecom.com.cn/ct/zp/168310.html",
+          "publisher": "中国电信集团官网",
+          "kind": "校园招聘公告",
+          "evidence": "集团公告明确标注该主体的 2027 届校园招聘。"
+        },
+        {
+          "url": "https://wejob.chinatelecom.com.cn/wt/TELE/mobweb/v8/position/detail?postId=134585",
+          "publisher": "中国电信官方招聘",
+          "kind": "官方职位",
+          "previous_url": "https://e.yingjiesheng.com/chinatelecom.html",
+          "evidence": "2027 年度秋季校招，北京西城区，涉及智能体和推理模型的强化学习训练。",
+          "roles": [
+            {
+              "title": "语义大模型强化学习算法工程师",
+              "locations": [
+                "北京"
+              ],
+              "source_id": "employment-2026-d7a20db16e1b19d31f5d"
+            }
+          ]
+        }
+      ]
+    },
+    "韶音科技": {
+      "industry": "consumer-electronics",
+      "country": "CN",
+      "sources": [
+        {
+          "url": "https://www.guet.edu.cn/gra/2026/1026/c6076a161516/page.htm",
+          "publisher": "桂林电子科技大学研究生院",
+          "kind": "招聘公告",
+          "published_on": "2026-10-26",
+          "evidence": "学校公布韶音科技 2027 届校园招聘和雇主职位入口。"
+        },
+        {
+          "url": "https://career.nankai.edu.cn/correcruit/content/id/117475.html",
+          "publisher": "南开大学就业网",
+          "kind": "校园招聘公告",
+          "evidence": "公司 2027 届校招简章列出岗位与具体要求。",
+          "roles": [
+            "声学工程师",
+            "研究员（算法）",
+            "用户研究（大健康）"
+          ]
+        }
+      ]
+    },
+    "鼎阳科技": {
+      "industry": "instruments",
+      "country": "CN",
+      "sources": [
+        {
+          "url": "https://siglent.zhiye.com/campus/detail?jobAdId=87a2bc9a-64a4-4150-9e14-68cd3e5153e3",
+          "publisher": "鼎阳科技招聘",
+          "kind": "公开职位快照",
+          "evidence": "雇主 2027 届校招网页公开列出应用工程师。",
+          "roles": [
+            "27届热招岗位-应用工程师"
+          ]
+        }
+      ]
+    },
+    "中国电信": {
+      "industry": "telecommunications",
+      "country": "CN",
+      "sources": [
+        {
+          "url": "https://job.chinatelecom.com.cn/",
+          "publisher": "中国电信招聘",
+          "kind": "官网招聘项目",
+          "evidence": "集团官网列出 2027 届招聘和岗位类别。"
+        },
+        {
+          "url": "https://job.chinatelecom.com.cn/wt/TELE/web/index/interns?brandCode=1",
+          "publisher": "中国电信招聘",
+          "kind": "集团下属单位职位",
+          "published_on": "2026-08-31",
+          "evidence": "集团正式公开列表标注下属招聘单位、岗位和发布日期。",
+          "roles": [
+            [
+              "中国电信集团财务有限公司 · 信息技术岗",
+              "北京"
+            ]
+          ]
+        }
+      ]
+    },
+    "京东方": {
+      "industry": "consumer-electronics",
+      "country": "CN",
+      "sources": [
+        {
+          "url": "https://career.ecnu.edu.cn/career/zwxx/view/09a2abd7f78ff87ac55791f3feb23284",
+          "publisher": "华东师范大学就业网",
+          "kind": "校园招聘公告",
+          "evidence": "学校就业网公开列出京东方 2027 届招聘职位。",
+          "published_on": "2026-09-07",
+          "roles": [
+            "模拟/混合信号设计工程师"
+          ]
+        }
+      ]
+    },
+    "文远知行": {
+      "industry": "vehicles",
+      "country": "CN",
+      "sources": [
+        {
+          "url": "https://ejob.dhu.edu.cn/single/2026/11/09/2611091035553821000219111514160682210002.html",
+          "publisher": "东华大学就业网",
+          "kind": "招聘公告",
+          "published_on": "2026-11-09",
+          "evidence": "招聘公告列出算法、研发、测试开发及硬件等校招方向。"
+        },
+        {
+          "url": "https://myjob.dlmu.edu.cn/campus/view/id/868309",
+          "publisher": "大连海事大学就业网",
+          "kind": "校园招聘公告",
+          "evidence": "学校公开发布的雇主 2026 年秋季校招明确列出算法工程师。",
+          "roles": [
+            "算法工程师"
+          ]
+        },
+        {
+          "url": "https://offerseek.ai/jobs/30537",
+          "publisher": "OfferSeek",
+          "kind": "第三方公开职位快照",
+          "evidence": "第三方职位详情快照，页面标注 2026-08-06 更新。",
+          "roles": [
+            "控制算法工程师〖2027届校招〗"
+          ]
+        }
+      ]
+    },
+    "海康威视": {
+      "industry": "instruments",
+      "country": "CN",
+      "sources": [
+        {
+          "url": "https://sse.ustc.edu.cn/2026/0915/c27935a753500/page.htm",
+          "publisher": "中国科学技术大学软件学院",
+          "kind": "招聘公告",
+          "published_on": "2026-09-15",
+          "evidence": "学校公布海康威视 2027 届校招启动信息。"
+        },
+        {
+          "url": "https://career.ahnu.edu.cn/info/1008/34672.htm",
+          "publisher": "安徽师范大学就业服务网",
+          "kind": "校园招聘公告",
+          "evidence": "学校转发雇主 2027 届校招职位表，列出杭州的软件开发职位。",
+          "roles": [
+            [
+              "〖2027校园招聘〗软件开发工程师",
+              "杭州"
+            ]
+          ],
+          "published_on": "2026-09-14"
+        }
+      ]
+    },
+    "瑞晟微电子": {
+      "industry": "semiconductors",
+      "country": "CN",
+      "sources": [
+        {
+          "url": "https://www.realsil.com.cn/home/position",
+          "publisher": "瑞晟微电子招聘",
+          "kind": "公开职位快照",
+          "evidence": "官网校园招聘表列出网络应用软件开发工程师。",
+          "roles": [
+            [
+              "网络应用软件开发工程师",
+              "苏州"
+            ]
+          ]
+        }
+      ]
+    },
+    "联发科": {
+      "industry": "semiconductors",
+      "country": "TW",
+      "sources": [
+        {
+          "url": "https://mediatek.zhiye.com/campus/jobs",
+          "publisher": "联发科技招聘",
+          "kind": "官网职位目录",
+          "evidence": "找到官网公开校招职位页，按具体职位与日期继续核对。"
+        },
+        {
+          "url": "https://mediatek.zhiye.com/campus/detail?jobAdId=dcc15307-aeb5-4b2b-9a03-0f022f9b45d1",
+          "publisher": "联发科技招聘",
+          "kind": "官方职位",
+          "published_on": "2026-06-25",
+          "evidence": "雇主官网具体岗位，含发布日期。",
+          "roles": [
+            "软件开发工程师(嵌入式方向)"
+          ]
+        },
+        {
+          "url": "https://mediatek.zhiye.com/campus/detail?jobAdId=f2b41411-44ed-4955-857a-88c78f58af58",
+          "publisher": "联发科技招聘",
+          "kind": "公开职位快照",
+          "evidence": "雇主官网列出 2027 届校园岗位。",
+          "roles": [
+            "数字IC工程师（SOC设计/DFT设计/验证/AI平台）"
+          ]
+        }
+      ]
+    },
+    "速腾聚创": {
+      "industry": "instruments",
+      "country": "CN",
+      "sources": [
+        {
+          "url": "https://app.mokahr.com/campus-recruitment/robosense/69887",
+          "publisher": "速腾聚创招聘",
+          "kind": "官网职位目录",
+          "evidence": "雇主校园招聘入口，按具体岗位继续核对。"
+        },
+        {
+          "url": "https://app.mokahr.com/campus-recruitment/robosense/69887?sourceToken=ed1425a6aea1c13c530e04faf29e27a5#/job/767aecdb-0176-4ff3-83b6-cce4efcb0a61",
+          "publisher": "速腾聚创官方招聘",
+          "kind": "官方职位",
+          "previous_url": "https://jinliqiuzhi.com/companies/sutengjuchuang/campus.html",
+          "evidence": "深圳校招，官方职位详情标注工作地点和硕士学历。",
+          "roles": [
+            {
+              "title": "27届正式批-传感器开发工程师",
+              "locations": [
+                "深圳"
+              ],
+              "source_id": "employment-2026-93767d9ef813d67c6c3f"
+            }
+          ],
+          "published_on": "2026-10-08"
+        }
+      ]
+    },
+    "中国电信股份有限公司研究院": {
+      "industry": "telecommunications",
+      "country": "CN",
+      "sources": [
+        {
+          "url": "https://campus.51job.com/ct2027/",
+          "publisher": "中国电信海外招聘",
+          "kind": "公开职位快照",
+          "evidence": "集团 2027 届海外招聘职位清单第 51 项，招聘主体为中国电信研究院。",
+          "roles": [
+            [
+              "无线技术研究工程师",
+              "北京"
+            ]
+          ]
+        }
+      ],
+      "aliases": [
+        "中国电信研究院"
+      ]
+    },
+    "中新赛克": {
+      "industry": "internet-software",
+      "country": "CN",
+      "sources": [
+        {
+          "url": "https://job.hust.edu.cn/zpinfo1/2407024.htm",
+          "publisher": "华中科技大学就业信息网",
+          "kind": "招聘公告",
+          "published_on": "2026-07-13",
+          "evidence": "公司 2027 届校招附岗位与工作地表。",
+          "roles": [
+            "嵌入式开发工程师",
+            "全栈开发工程师",
+            "FPGA开发工程师",
+            "硬件开发工程师",
+            "大模型算法工程师",
+            "信号算法工程师",
+            "软件测试工程师"
+          ]
+        }
+      ]
+    },
+    "元戎启行": {
+      "industry": "vehicles",
+      "country": "CN",
+      "sources": [
+        {
+          "url": "https://job.xidian.edu.cn/campus/view/id/755333",
+          "publisher": "西安电子科技大学就业信息网",
+          "kind": "招聘公告",
+          "published_on": "2026-03-11",
+          "evidence": "雇主直接发布的 2026 春季校招，公告截至 2026-04-30。"
+        },
+        {
+          "url": "https://app.mokahr.com/campus-recruitment/deeproute/145894#/job/651cdfee-56d6-424d-b33a-96162c6a985f",
+          "publisher": "元戎启行官方招聘",
+          "kind": "官方职位",
+          "previous_url": "https://offerseek.ai/jobs/1206",
+          "evidence": "官网校招职位清单列出上海、深圳和北京，职位详情给出发布日期。",
+          "roles": [
+            {
+              "title": "〖2027秋招〗软件工程师",
+              "locations": [
+                "上海",
+                "深圳",
+                "北京"
+              ],
+              "source_id": "employment-2026-fcdc6fbfedfe96bcb7de"
+            }
+          ],
+          "published_on": "2026-07-06"
+        }
+      ]
+    },
+    "天翼电信终端有限公司": {
+      "industry": "telecommunications",
+      "country": "CN",
+      "sources": [
+        {
+          "url": "https://jinliqiuzhi.com/jobs/1039349",
+          "publisher": "锦鲤求职",
+          "kind": "第三方招聘线索",
+          "published_on": "2026-11-04",
+          "evidence": "查到北京系统研发工程师，页面标注主体为天翼电信终端有限公司。"
+        },
+        {
+          "url": "https://wejob.chinatelecom.com.cn/wt/TELE/mobweb/v8/position/detail?postId=139738",
+          "publisher": "中国电信招聘",
+          "kind": "官方职位",
+          "published_on": "2026-11-04",
+          "evidence": "企业招聘系统公开岗位入口，发布日期与公开刊登交叉核实。",
+          "roles": [
+            [
+              "系统研发工程师",
+              "北京"
+            ]
+          ]
+        },
+        {
+          "url": "https://wejob.chinatelecom.com.cn/wt/TELE/mobweb/v8/position/detail?postId=139295",
+          "publisher": "中国电信官方招聘",
+          "kind": "官方职位",
+          "previous_url": "https://jinliqiuzhi.com/jobs/1039352",
+          "evidence": "天翼电信终端有限公司北京校招。工作涉及产数终端规划和政企定制方案，转载标注于 2026-11-04。",
+          "roles": [
+            [
+              "产品解决方案经理",
+              "北京"
+            ]
+          ]
+        }
+      ]
+    },
+    "小马智行": {
+      "industry": "vehicles",
+      "country": "CN",
+      "sources": [
+        {
+          "url": "https://job.hdu.edu.cn/campus/view?id=9594",
+          "publisher": "杭州电子科技大学就业网",
+          "kind": "招聘公告",
+          "published_on": "2026-08-28",
+          "evidence": "企业 2027 届校招公告。"
+        },
+        {
+          "url": "https://campus.pony.ai/guideline",
+          "publisher": "小马智行招聘",
+          "kind": "公开职位快照",
+          "evidence": "官网 2027 届校招说明明确软件研发按 Generalist Engineer 招聘。",
+          "roles": [
+            "Generalist Engineer"
+          ]
+        }
+      ]
+    },
+    "杉川集团": {
+      "industry": "consumer-electronics",
+      "country": "CN",
+      "sources": [
+        {
+          "url": "https://eie.scu.edu.cn/info/1057/15305.htm",
+          "publisher": "四川大学电子信息学院",
+          "kind": "招聘公告",
+          "published_on": "2026-09-03",
+          "evidence": "企业 2027 届校招公布软件算法、硬件结构、供应链等招聘方向。"
+        },
+        {
+          "url": "https://app.mokahr.com/campus-recruitment/3irobotics/147137#/job/6864cd8c-b475-4698-9179-81a48c198b6d",
+          "publisher": "杉川集团官方招聘",
+          "kind": "官方职位",
+          "previous_url": "https://jinliqiuzhi.com/jobs/877534.html",
+          "evidence": "深圳市杉川谐波传动科技有限公司发布，涉及减速器制造工艺及现场工艺改善。",
+          "roles": [
+            {
+              "title": "工艺工程师-2027届",
+              "locations": [
+                "深圳"
+              ],
+              "source_id": "employment-2026-30f1f9fc4853eee6de3a"
+            }
+          ],
+          "published_on": "2026-09-28"
+        }
+      ]
+    },
+    "美团": {
+      "industry": "consumer-services",
+      "country": "CN",
+      "sources": [
+        {
+          "url": "https://www.career.zju.edu.cn/jyxt/sczp/zpztgl/ckZpgwXq.zf?zpxxbh=5A57DBACE0D84D04E0653A68DD0E9B18",
+          "publisher": "浙江大学就业服务平台",
+          "kind": "招聘公告",
+          "published_on": "2026-08-17",
+          "evidence": "公司公告注明 2026-08-17 启动 2027 届招聘并列出专项和岗位类别。"
+        },
+        {
+          "url": "https://zhaopin.meituan.com/web/position/detail?jobUnionId=4531538373&highlightType=campus",
+          "publisher": "美团招聘官网",
+          "kind": "官方职位",
+          "previous_url": "https://job.0voice.com/c/1933",
+          "evidence": "LongCat 大模型校招，北京、上海、深圳。官网职位列表显示更新于 2026-06-03。",
+          "roles": [
+            {
+              "title": "基础模型通用 agent 算法研究员",
+              "locations": [
+                "北京",
+                "上海",
+                "深圳"
+              ],
+              "source_id": "employment-2026-daa3c569da1e06463c6b"
+            }
+          ]
+        },
+        {
+          "url": "https://zhaopin.meituan.com/web/position/detail?jobUnionId=4695142198&highlightType=campus",
+          "publisher": "美团招聘官网",
+          "kind": "官方职位",
+          "previous_url": "https://job.0voice.com/c/1933",
+          "evidence": "北京、深圳。官网职位列表显示更新于 2026-08-17，涉及低空物流、机器人和物联网边缘系统。",
+          "roles": [
+            {
+              "title": "无人配送/机器人软件开发工程师",
+              "locations": [
+                "北京",
+                "深圳"
+              ],
+              "source_id": "employment-2026-23db228f830752a045aa"
+            }
+          ]
+        }
+      ]
+    },
+    "Apple": {
+      "industry": "consumer-electronics",
+      "country": "US",
+      "aliases": [
+        "苹果"
+      ],
+      "sources": [
+        {
+          "url": "https://jobs.apple.com/zh-cn/details/200695344/cellular-field-design-engineer",
+          "publisher": "Apple 招贤纳才",
+          "kind": "官方职位",
+          "published_on": "2026-11-19",
+          "evidence": "Apple 中国招聘页单条职位。",
+          "roles": [
+            "Cellular Field Design Engineer"
+          ]
+        }
+      ]
+    },
+    "中国电信股份有限公司北京分公司": {
+      "industry": "telecommunications",
+      "country": "CN",
+      "sources": [
+        {
+          "url": "https://wejob.chinatelecom.com.cn/wt/TELE/mobweb/v8/position/list?operational=6a06d0ea52d3aaca1f97fd2536abc034e7ff90ecdf614f18482ba367ac23d16eda0cc79543caf852786805ce7432da907f6d9678e9ab704d",
+          "publisher": "中国电信招聘",
+          "kind": "官网职位目录",
+          "evidence": "2027 届秋招列表包含北京电信岗位。"
+        },
+        {
+          "url": "https://www.chaojijianli.com/xiaozhao/china-telecom-beijing-2027-autumn-campus-19685-4d3f17/",
+          "publisher": "超级简历",
+          "kind": "第三方公开刊登",
+          "evidence": "2027 届职位表以中国电信北京分公司省本部为招聘单位，所列工作地均为北京。",
+          "roles": [
+            [
+              "通信网络工程师",
+              "北京"
+            ],
+            [
+              "AI算法工程师",
+              "北京"
+            ],
+            [
+              "AI研发工程师",
+              "北京"
+            ],
+            [
+              "产品运营经理",
+              "北京"
+            ]
+          ]
+        }
+      ],
+      "aliases": [
+        "中国电信北京公司",
+        "北京电信"
+      ]
+    },
+    "大疆": {
+      "industry": "consumer-electronics",
+      "country": "CN",
+      "sources": [
+        {
+          "url": "https://careers.dji.com/zh-CN/campus/hot-jobs",
+          "publisher": "大疆招聘",
+          "kind": "公开职位快照",
+          "evidence": "官网展示 2027 届拓疆者热招职位及城市。",
+          "roles": [
+            [
+              "Agent 智能作业算法工程师",
+              "深圳",
+              "上海",
+              "北京"
+            ],
+            [
+              "大模型推理部署算法工程师",
+              "深圳",
+              "上海",
+              "北京"
+            ],
+            [
+              "机器学习算法工程师",
+              "深圳",
+              "上海"
+            ],
+            [
+              "空间智能基础模型算法工程师",
+              "深圳",
+              "上海",
+              "北京"
+            ],
+            [
+              "世界模型算法工程师",
+              "深圳",
+              "上海",
+              "北京"
+            ]
+          ]
+        }
+      ]
+    },
+    "比亚迪": {
+      "industry": "vehicles",
+      "country": "CN",
+      "sources": [
+        {
+          "url": "https://jy.buu.edu.cn/art/2026/11/12/art_29313_840973.html",
+          "publisher": "北京联合大学就业网",
+          "kind": "招聘公告",
+          "published_on": "2026-11-12",
+          "evidence": "高校就业网公布 2027 届全球校招中的整车智能制造岗位。",
+          "roles": [
+            "高级机械工程师",
+            "高级电气工程师",
+            "高级CAE工程师",
+            "高级仿真工程师",
+            "高级工艺开发工程师",
+            "高级软件工程师",
+            "高级品质工程师",
+            "机器人工程师",
+            "尺寸工程师",
+            "模具工程师"
+          ]
+        }
+      ]
+    },
+    "汇明光电": {
+      "industry": "instruments",
+      "country": "CN",
+      "sources": [
+        {
+          "url": "https://m.yingjiesheng.com/cityjoblist.php?Location=shanxi&Page=71&job51=0",
+          "publisher": "应届生求职网",
+          "kind": "第三方公开刊登",
+          "published_on": "2026-08-31",
+          "evidence": "第三方招聘刊登中可核查招聘主体、岗位与日期。",
+          "roles": [
+            [
+              "电路系统硬件工程师",
+              "西安"
+            ]
+          ]
+        }
+      ]
+    },
+    "海信": {
+      "industry": "consumer-electronics",
+      "country": "CN",
+      "sources": [
+        {
+          "url": "https://career.nankai.edu.cn/correcruit/content/id/117043.html",
+          "publisher": "南开大学就业网",
+          "kind": "招聘公告",
+          "published_on": "2026-08-26",
+          "evidence": "雇主在高校就业网公布 2027 届校招。"
+        },
+        {
+          "url": "https://jobs.hisense.com/campus/jobs?queryId=fe64cce1-444a-4d54-a2f8-c6ef3050d31c",
+          "publisher": "海信招聘",
+          "kind": "公开职位快照",
+          "evidence": "企业公开校园职位列表可查具体编号。",
+          "roles": [
+            "软件开发工程师（电路开发方向）(J45129)"
+          ]
+        }
+      ]
+    },
+    "烽火通信": {
+      "industry": "communications-equipment",
+      "country": "CN",
+      "sources": [
+        {
+          "url": "https://jy.ncu.edu.cn/detail/online?id=3535188&menu_id=15113",
+          "publisher": "南昌大学就业网",
+          "kind": "校园招聘公告",
+          "evidence": "学校公布的雇主 2027 届校招材料列出研发布局、售前经理、产品经理等方向。",
+          "published_on": "2026-07-27",
+          "roles": [
+            "售前经理",
+            "产品经理"
+          ]
+        }
+      ]
+    },
+    "理想": {
+      "industry": "vehicles",
+      "country": "CN",
+      "sources": [
+        {
+          "url": "https://jdjyw.jlu.edu.cn/mportal/recruit/details?id=1d3f6bcdda7047beb52939104e92464a",
+          "publisher": "吉林大学就业网",
+          "kind": "招聘公告",
+          "published_on": "2026-08-19",
+          "evidence": "企业 2027 届校招包含算法软件、芯片和整车研发类。"
+        },
+        {
+          "url": "https://li.jobs.feishu.cn/index/position/7664428950203451690/detail",
+          "publisher": "理想汽车官方招聘",
+          "kind": "官方职位",
+          "previous_url": "https://www.ruyuejian.com/company/lixiang/campus",
+          "evidence": "北京全职岗，负责大模型算法评测、性能测试和评测基准建设。",
+          "roles": [
+            {
+              "title": "测试开发工程师",
+              "locations": [
+                "北京"
+              ],
+              "source_id": "employment-2026-3f7159cf77c8ba910d9e"
+            }
+          ]
+        }
+      ]
+    },
+    "中航工业": {
+      "industry": "instruments",
+      "country": "CN",
+      "sources": [
+        {
+          "url": "https://www.career.zju.edu.cn/jyxt/sczp/xjhgl/ckXjhgwXq.zf?xjhbh=d2bb23f0ae3b684346fdbe24295874bd",
+          "publisher": "浙江大学就业服务平台",
+          "kind": "关联单位线索",
+          "published_on": "2026-09-28",
+          "evidence": "目前核实到中航科创校招，尚未匹配旧表广州具体用人单位。"
+        },
+        {
+          "url": "https://newsweb.nuaa.edu.cn/2026/0904/c743a409498/page.htm",
+          "publisher": "南京航空航天大学",
+          "kind": "集团招聘公告",
+          "published_on": "2026-09-03",
+          "evidence": "学校确认中国航空工业集团 9 月 2 日启动 2027 届招聘。"
+        },
+        {
+          "url": "https://job.hust.edu.cn/zpinfo1/2413308.htm",
+          "publisher": "华中科技大学就业信息网",
+          "kind": "集团下属单位招聘公告",
+          "published_on": "2026-09-07",
+          "evidence": "公告原文确认用人单位为集团下属中国航空制造技术研究院，设有具体岗位方向。",
+          "roles": [
+            [
+              "数字化制造技术",
+              "北京"
+            ],
+            [
+              "机械加工技术",
+              "北京"
+            ],
+            [
+              "材料检测技术",
+              "北京"
+            ]
+          ]
+        }
+      ],
+      "aliases": [
+        "中国航空工业集团有限公司"
+      ]
+    },
+    "字节": {
+      "industry": "platforms",
+      "country": "CN",
+      "aliases": [
+        "字节跳动"
+      ],
+      "sources": [
+        {
+          "url": "https://www.scfai.edu.cn/xsc/info/1015/21262.htm",
+          "publisher": "四川美术学院学生处",
+          "kind": "招聘公告",
+          "published_on": "2026-10-08",
+          "evidence": "公司校园招聘公告列出新增 AI 全栈和智能体开发岗位。",
+          "roles": [
+            "AI 全栈工程师",
+            "AI Agent 开发"
+          ]
+        }
+      ]
+    },
+    "小红书": {
+      "industry": "platforms",
+      "country": "CN",
+      "sources": [
+        {
+          "url": "https://job.xiaohongshu.com/social/position?referer_code=KAKUDYJ7JTF8",
+          "publisher": "小红书招聘",
+          "kind": "公开职位快照",
+          "evidence": "企业招聘站公开职位列表，采集日期与职位发布日期分列。",
+          "roles": [
+            [
+              "信息流广告算法工程师（内流）-商业算法",
+              "上海",
+              "北京"
+            ]
+          ]
+        }
+      ]
+    },
+    "徐工集团": {
+      "industry": "instruments",
+      "country": "CN",
+      "sources": [
+        {
+          "url": "https://jdjyw.jlu.edu.cn/mportal/recruit/details?id=3c88f85c0cd244afac96098b6990a7b7",
+          "publisher": "吉林大学就业网",
+          "kind": "招聘公告",
+          "published_on": "2026-09-02",
+          "evidence": "雇主校园招聘公告列出交付经理、备件管理等岗位方向。",
+          "roles": [
+            "客户经理",
+            "交付经理",
+            "方案经理"
+          ]
+        }
+      ]
+    },
+    "快手": {
+      "industry": "platforms",
+      "country": "CN",
+      "sources": [
+        {
+          "url": "https://ir.kuaishou.com/zh-hans/node/11811/pdf",
+          "publisher": "快手投资者关系",
+          "kind": "招聘公告",
+          "evidence": "官方稿件宣布 2027 届秋季校招和 AI 岗位扩招。",
+          "published_on": "2026-08-12"
+        },
+        {
+          "url": "https://xiaozhaobao.com.cn/job/36488002",
+          "publisher": "校招宝",
+          "kind": "第三方公开职位快照",
+          "evidence": "第三方 2027 届公开岗位页面列出生成式推荐算法工程师。",
+          "roles": [
+            "生成式推荐算法工程师"
+          ]
+        }
+      ]
+    },
+    "百度地图": {
+      "industry": "internet-software",
+      "country": "CN",
+      "sources": [
+        {
+          "url": "https://talent.baidu.com/jobs/detail/SOCIAL/33c51c78-2ed2-47e3-8ec7-e88194eec839",
+          "publisher": "百度招聘",
+          "kind": "官方职位",
+          "published_on": "2026-11-11",
+          "evidence": "岗位正文明确职责为地图搜索全链路算法。",
+          "roles": [
+            [
+              "搜索算法工程师（J107272）",
+              "北京"
+            ]
+          ]
+        },
+        {
+          "url": "https://talent.baidu.com/jobs/detail/SOCIAL/095ffc2b-77a6-4872-bc77-6edfc6e0d424",
+          "publisher": "百度招聘",
+          "kind": "官方职位",
+          "published_on": "2026-07-21",
+          "evidence": "职位职责明确列出大模型在地图场景的技术研发。",
+          "roles": [
+            [
+              "大模型应用算法工程师（J84168）",
+              "北京"
+            ]
+          ]
+        },
+        {
+          "url": "https://talent.baidu.com/jobs/detail/SOCIAL/8e7954cb-007c-4df7-8876-c3ad6b94c3dc",
+          "publisher": "百度招聘",
+          "kind": "官方职位",
+          "published_on": "2026-07-21",
+          "evidence": "官网具体职位明确是地图搜索与推荐。",
+          "roles": [
+            [
+              "地图搜索/推荐算法工程师（J84931）",
+              "北京"
+            ]
+          ]
+        }
+      ]
+    },
+    "荣耀": {
+      "industry": "consumer-electronics",
+      "country": "CN",
+      "sources": [
+        {
+          "url": "https://career.nankai.edu.cn/correcruit/content/id/117266.html",
+          "publisher": "南开大学就业网",
+          "kind": "招聘公告",
+          "published_on": "2026-09-01",
+          "evidence": "荣耀终端登记 2027 届具体职位。",
+          "roles": [
+            "机器人感知算法工程师"
+          ]
+        }
+      ]
+    },
+    "TP-LINK": {
+      "industry": "communications-equipment",
+      "country": "CN",
+      "aliases": [
+        "Tplink"
+      ],
+      "sources": [
+        {
+          "url": "https://cs.hust.edu.cn/info/1404/5690.htm",
+          "publisher": "华中科技大学计算机学院",
+          "kind": "招聘公告",
+          "published_on": "2026-06-24",
+          "evidence": "公司 2027 届提前批公告列出深圳与杭州研发岗位团队。"
+        },
+        {
+          "url": "https://qzzyd.com/c/TP-LINK",
+          "publisher": "求职者营地",
+          "kind": "第三方公开职位快照",
+          "evidence": "2026 年可公开核对同品牌招聘页的具体职位。",
+          "roles": [
+            [
+              "嵌入式软件工程师-网关路由方向",
+              "成都"
+            ]
+          ]
+        }
+      ]
+    },
+    "特斯拉": {
+      "industry": "vehicles",
+      "country": "US",
+      "sources": [
+        {
+          "url": "https://app.mokahr.com/campus-recruitment/tesla/41460?hash=%23%2Fjobs%3Fpage%3D1%26anchorName%3DjobsList%26project%255B0%255D%3D100096325",
+          "publisher": "特斯拉中国招聘",
+          "kind": "官方职位",
+          "published_on": "2026-11-25",
+          "evidence": "雇主校招列表披露该岗位及发布日期。",
+          "roles": [
+            [
+              "2027届-技术服务专家-上海",
+              "上海"
+            ]
+          ]
+        }
+      ]
+    },
+    "联想": {
+      "industry": "consumer-electronics",
+      "country": "CN",
+      "sources": [
+        {
+          "url": "https://www.scfai.edu.cn/xsc/info/1015/20072.htm",
+          "publisher": "四川美术学院学生处",
+          "kind": "招聘公告",
+          "published_on": "2026-09-10",
+          "evidence": "联想校招公告列技术、产品与项目、设计等类别。"
+        },
+        {
+          "url": "https://talent.lenovo.com.cn/position?jobTypeName=%E6%95%B0%E6%8D%AE%E7%B1%BB&projectType=1",
+          "publisher": "联想招聘官网",
+          "kind": "官方职位",
+          "previous_url": "https://www.gwy.com/gqzp/414345.html",
+          "evidence": "官网应届岗位清单收录，属于数据类。",
+          "roles": [
+            {
+              "title": "AI知识管理工程师",
+              "locations": [
+                "北京",
+                "天津",
+                "深圳",
+                "武汉",
+                "成都"
+              ],
+              "source_id": "employment-2026-f9ab0f4965881f03b691"
+            }
+          ]
+        },
+        {
+          "url": "https://talent.lenovo.com.cn/position?projectType=1&workPlace=2",
+          "publisher": "联想招聘官网",
+          "kind": "官方职位",
+          "previous_url": "https://www.gwy.com/gqzp/414345.html",
+          "evidence": "官网应届岗位清单收录，属于 AI 开发类。",
+          "roles": [
+            {
+              "title": "AI系统工程师",
+              "locations": [
+                "北京",
+                "天津",
+                "深圳",
+                "上海",
+                "武汉",
+                "成都"
+              ],
+              "source_id": "employment-2026-5a16f0b3f19162da0736"
+            }
+          ]
+        },
+        {
+          "url": "https://talent.lenovo.com.cn/position/detail?id=2346",
+          "publisher": "联想招聘官网",
+          "kind": "官方职位",
+          "previous_url": "https://www.gwy.com/gqzp/414345.html",
+          "evidence": "应届生招聘，涉及自动化测试、测试框架和质量评估。",
+          "roles": [
+            {
+              "title": "测试开发工程师",
+              "locations": [
+                "北京",
+                "天津",
+                "深圳",
+                "武汉"
+              ],
+              "source_id": "employment-2026-7c1c24010b7dee8fa2aa"
+            }
+          ]
+        },
+        {
+          "url": "https://talent.lenovo.com.cn/position/detail?id=2350",
+          "publisher": "联想招聘官网",
+          "kind": "官方职位",
+          "previous_url": "https://www.gwy.com/gqzp/414345.html",
+          "evidence": "应届生招聘，官方详情列出北京、武汉，方向为 AI 系统安全、隐私保护和模型审计。",
+          "roles": [
+            {
+              "title": "AI安全工程师",
+              "locations": [
+                "北京",
+                "武汉"
+              ],
+              "source_id": "employment-2026-736cd268e6e18fd35fb2"
+            }
+          ]
+        }
+      ]
+    },
+    "飞腾公司": {
+      "industry": "semiconductors",
+      "country": "CN",
+      "sources": [
+        {
+          "url": "https://www.phytium.com.cn/recruitment/campus_recruit",
+          "publisher": "飞腾招聘",
+          "kind": "官方职位",
+          "published_on": "2026-07-28",
+          "evidence": "官网校园招聘表列出岗位、城市与发布日期。",
+          "roles": [
+            [
+              "DFT设计（2027届校招）",
+              "长沙",
+              "西安"
+            ]
+          ]
+        }
+      ]
+    }
+  }
+}

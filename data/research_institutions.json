@@ -1,0 +1,2451 @@
+{
+  "verified_on": "2026-12-02",
+  "institutions": [
+    {
+      "name": "上海交通大学",
+      "type": "高校",
+      "subjects": [
+        "数学",
+        "物理学",
+        "化学",
+        "生物学",
+        "机械工程",
+        "材料科学与工程",
+        "电子科学与技术",
+        "信息与通信工程",
+        "控制科学与工程",
+        "计算机科学与技术",
+        "土木工程",
+        "化学工程与技术",
+        "船舶与海洋工程",
+        "基础医学",
+        "临床医学",
+        "口腔医学",
+        "药学",
+        "工商管理"
+      ],
+      "topics": [
+        "算力与软件",
+        "芯片与微电子",
+        "信息与通信",
+        "人工智能与控制",
+        "光电与遥感",
+        "能源与制造",
+        "数理基础",
+        "生命与健康"
+      ],
+      "source": "https://www.moe.gov.cn/srcsite/a22/s7065/202202/w020220214318455516037.pdf#page=4",
+      "source_title": "第二轮“双一流”建设高校及建设学科名单",
+      "published_at": "2022-02-14",
+      "summary": "",
+      "location": {
+        "area": "CN-SH",
+        "city": "上海",
+        "label": "上海市",
+        "source": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/A03/202606/W020260618416094865984.xls"
+      }
+    },
+    {
+      "name": "东南大学",
+      "type": "高校",
+      "subjects": [
+        "机械工程",
+        "材料科学与工程",
+        "电子科学与技术",
+        "信息与通信工程",
+        "控制科学与工程",
+        "计算机科学与技术",
+        "建筑学",
+        "土木工程",
+        "交通运输工程",
+        "生物医学工程",
+        "风景园林学",
+        "艺术学理论"
+      ],
+      "topics": [
+        "算力与软件",
+        "芯片与微电子",
+        "信息与通信",
+        "人工智能与控制",
+        "光电与遥感",
+        "能源与制造",
+        "生命与健康"
+      ],
+      "source": "https://www.moe.gov.cn/srcsite/a22/s7065/202202/w020220214318455516037.pdf#page=5",
+      "source_title": "第二轮“双一流”建设高校及建设学科名单",
+      "published_at": "2022-02-14",
+      "summary": "",
+      "location": {
+        "area": "CN-JS",
+        "city": "南京",
+        "label": "南京市",
+        "source": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/A03/202606/W020260618416094865984.xls"
+      }
+    },
+    {
+      "name": "南京大学",
+      "type": "高校",
+      "subjects": [
+        "哲学",
+        "理论经济学",
+        "中国语言文学",
+        "外国语言文学",
+        "物理学",
+        "化学",
+        "天文学",
+        "大气科学",
+        "地质学",
+        "生物学",
+        "材料科学与工程",
+        "计算机科学与技术",
+        "化学工程与技术",
+        "矿业工程",
+        "环境科学与工程",
+        "图书情报与档案管理"
+      ],
+      "topics": [
+        "算力与软件",
+        "光电与遥感",
+        "能源与制造",
+        "数理基础",
+        "经济与社会",
+        "生命与健康"
+      ],
+      "source": "https://www.moe.gov.cn/srcsite/a22/s7065/202202/w020220214318455516037.pdf#page=4",
+      "source_title": "第二轮“双一流”建设高校及建设学科名单",
+      "published_at": "2022-02-14",
+      "summary": "",
+      "location": {
+        "area": "CN-JS",
+        "city": "南京",
+        "label": "南京市",
+        "source": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/A03/202606/W020260618416094865984.xls"
+      }
+    },
+    {
+      "name": "复旦大学",
+      "type": "高校",
+      "subjects": [
+        "哲学",
+        "应用经济学",
+        "政治学",
+        "马克思主义理论",
+        "中国语言文学",
+        "外国语言文学",
+        "中国史",
+        "数学",
+        "物理学",
+        "化学",
+        "生物学",
+        "生态学",
+        "材料科学与工程",
+        "环境科学与工程",
+        "基础医学",
+        "临床医学",
+        "公共卫生与预防医学",
+        "中西医结合",
+        "药学",
+        "集成电路科学与工程"
+      ],
+      "topics": [
+        "芯片与微电子",
+        "能源与制造",
+        "数理基础",
+        "经济与社会",
+        "生命与健康"
+      ],
+      "source": "https://www.moe.gov.cn/srcsite/a22/s7065/202202/w020220214318455516037.pdf#page=4",
+      "source_title": "第二轮“双一流”建设高校及建设学科名单",
+      "published_at": "2022-02-14",
+      "summary": "",
+      "location": {
+        "area": "CN-SH",
+        "city": "上海",
+        "label": "上海市",
+        "source": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/A03/202606/W020260618416094865984.xls"
+      }
+    },
+    {
+      "name": "浙江大学",
+      "type": "高校",
+      "subjects": [
+        "化学",
+        "生物学",
+        "生态学",
+        "机械工程",
+        "光学工程",
+        "材料科学与工程",
+        "动力工程及工程热物理",
+        "电气工程",
+        "控制科学与工程",
+        "计算机科学与技术",
+        "土木工程",
+        "农业工程",
+        "环境科学与工程",
+        "软件工程",
+        "园艺学",
+        "植物保护",
+        "基础医学",
+        "临床医学",
+        "药学",
+        "管理科学与工程",
+        "农林经济管理"
+      ],
+      "topics": [
+        "算力与软件",
+        "人工智能与控制",
+        "光电与遥感",
+        "能源与制造",
+        "生命与健康",
+        "具身智能与机器人"
+      ],
+      "source": "https://www.moe.gov.cn/srcsite/a22/s7065/202202/w020220214318455516037.pdf#page=5",
+      "source_title": "第二轮“双一流”建设高校及建设学科名单",
+      "published_at": "2022-02-14",
+      "summary": "",
+      "evidence": [
+        {
+          "title": "具身移动、具身操作和机器人模型",
+          "published_at": "",
+          "source": "https://pi.zju.edu.cn/jsznyjqrwhzwxm/list.htm"
+        }
+      ],
+      "location": {
+        "area": "CN-ZJ",
+        "city": "杭州",
+        "label": "杭州市",
+        "source": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/A03/202606/W020260618416094865984.xls"
+      }
+    },
+    {
+      "name": "北京航空航天大学",
+      "type": "高校",
+      "subjects": [
+        "力学",
+        "仪器科学与技术",
+        "材料科学与工程",
+        "控制科学与工程",
+        "计算机科学与技术",
+        "交通运输工程",
+        "航空宇航科学与技术",
+        "软件工程"
+      ],
+      "topics": [
+        "算力与软件",
+        "人工智能与控制",
+        "光电与遥感",
+        "能源与制造"
+      ],
+      "source": "https://www.moe.gov.cn/srcsite/a22/s7065/202202/w020220214318455516037.pdf#page=1",
+      "source_title": "第二轮“双一流”建设高校及建设学科名单",
+      "published_at": "2022-02-14",
+      "summary": "",
+      "location": {
+        "area": "CN-BJ",
+        "city": "北京",
+        "label": "北京市",
+        "source": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/A03/202606/W020260618416094865984.xls"
+      }
+    },
+    {
+      "name": "哈尔滨工业大学",
+      "type": "高校",
+      "subjects": [
+        "力学",
+        "机械工程",
+        "材料科学与工程",
+        "控制科学与工程",
+        "计算机科学与技术",
+        "土木工程",
+        "航空宇航科学与技术",
+        "环境科学与工程"
+      ],
+      "topics": [
+        "算力与软件",
+        "人工智能与控制",
+        "光电与遥感",
+        "能源与制造"
+      ],
+      "source": "https://www.moe.gov.cn/srcsite/a22/s7065/202202/w020220214318455516037.pdf#page=3",
+      "source_title": "第二轮“双一流”建设高校及建设学科名单",
+      "published_at": "2022-02-14",
+      "summary": "",
+      "location": {
+        "area": "CN-HL",
+        "city": "哈尔滨",
+        "label": "哈尔滨市",
+        "source": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/A03/202606/W020260618416094865984.xls"
+      }
+    },
+    {
+      "name": "中国科学技术大学",
+      "type": "高校",
+      "subjects": [
+        "数学",
+        "物理学",
+        "化学",
+        "天文学",
+        "地球物理学",
+        "生物学",
+        "科学技术史",
+        "材料科学与工程",
+        "计算机科学与技术",
+        "核科学与技术",
+        "安全科学与工程"
+      ],
+      "topics": [
+        "算力与软件",
+        "能源与制造",
+        "数理基础",
+        "生命与健康"
+      ],
+      "source": "https://www.moe.gov.cn/srcsite/a22/s7065/202202/w020220214318455516037.pdf#page=6",
+      "source_title": "第二轮“双一流”建设高校及建设学科名单",
+      "published_at": "2022-02-14",
+      "summary": "",
+      "location": {
+        "area": "CN-AH",
+        "city": "合肥",
+        "label": "合肥市",
+        "source": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/A03/202606/W020260618416094865984.xls"
+      }
+    },
+    {
+      "name": "武汉大学",
+      "type": "高校",
+      "subjects": [
+        "理论经济学",
+        "法学",
+        "马克思主义理论",
+        "化学",
+        "地球物理学",
+        "生物学",
+        "土木工程",
+        "水利工程",
+        "测绘科学与技术",
+        "口腔医学",
+        "图书情报与档案管理"
+      ],
+      "topics": [
+        "光电与遥感",
+        "数理基础",
+        "经济与社会",
+        "生命与健康"
+      ],
+      "source": "https://www.moe.gov.cn/srcsite/a22/s7065/202202/w020220214318455516037.pdf#page=6",
+      "source_title": "第二轮“双一流”建设高校及建设学科名单",
+      "published_at": "2022-02-14",
+      "summary": "",
+      "location": {
+        "area": "CN-HB",
+        "city": "武汉",
+        "label": "武汉市",
+        "source": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/A03/202606/W020260618416094865984.xls"
+      }
+    },
+    {
+      "name": "华中科技大学",
+      "type": "高校",
+      "subjects": [
+        "机械工程",
+        "光学工程",
+        "材料科学与工程",
+        "动力工程及工程热物理",
+        "电气工程",
+        "计算机科学与技术",
+        "基础医学",
+        "临床医学",
+        "公共卫生与预防医学"
+      ],
+      "topics": [
+        "算力与软件",
+        "光电与遥感",
+        "能源与制造",
+        "生命与健康"
+      ],
+      "source": "https://www.moe.gov.cn/srcsite/a22/s7065/202202/w020220214318455516037.pdf#page=6",
+      "source_title": "第二轮“双一流”建设高校及建设学科名单",
+      "published_at": "2022-02-14",
+      "summary": "",
+      "location": {
+        "area": "CN-HB",
+        "city": "武汉",
+        "label": "武汉市",
+        "source": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/A03/202606/W020260618416094865984.xls"
+      }
+    },
+    {
+      "name": "中山大学",
+      "type": "高校",
+      "subjects": [
+        "哲学",
+        "数学",
+        "化学",
+        "生物学",
+        "生态学",
+        "材料科学与工程",
+        "电子科学与技术",
+        "基础医学",
+        "临床医学",
+        "药学",
+        "工商管理"
+      ],
+      "topics": [
+        "芯片与微电子",
+        "能源与制造",
+        "数理基础",
+        "生命与健康"
+      ],
+      "source": "https://www.moe.gov.cn/srcsite/a22/s7065/202202/w020220214318455516037.pdf#page=7",
+      "source_title": "第二轮“双一流”建设高校及建设学科名单",
+      "published_at": "2022-02-14",
+      "summary": "",
+      "location": {
+        "area": "CN-GD",
+        "city": "广州",
+        "label": "广州市",
+        "source": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/A03/202606/W020260618416094865984.xls"
+      }
+    },
+    {
+      "name": "北京邮电大学",
+      "type": "高校",
+      "subjects": [
+        "信息与通信工程",
+        "计算机科学与技术"
+      ],
+      "topics": [
+        "算力与软件",
+        "信息与通信",
+        "光电与遥感",
+        "6G与卫星通信"
+      ],
+      "source": "https://www.moe.gov.cn/srcsite/a22/s7065/202202/w020220214318455516037.pdf#page=1",
+      "source_title": "第二轮“双一流”建设高校及建设学科名单",
+      "published_at": "2022-02-14",
+      "summary": "",
+      "evidence": [
+        {
+          "title": "北京邮电大学 2026 年部门预算中的学校简介",
+          "published_at": "",
+          "source": "https://xxgk.bupt.edu.cn/__local/C/6F/2B/70AB935839E7BCE9DB55E5D4ABC_5FC2CCC5_8AB62.pdf#page=3"
+        },
+        {
+          "title": "参与 ITU-T IMT-2030 网络框架研究",
+          "source": "https://www.itu.int/itu-t/workprog/wp_item.aspx?isn=23853",
+          "published_at": "2026-03-04"
+        },
+        {
+          "title": "参与高轨卫星跨模态语义通信在轨试验",
+          "source": "https://www.chinatelecom.com.cn/ct/news/gdxw/167629.html",
+          "published_at": "2026-07-09"
+        }
+      ],
+      "location": {
+        "area": "CN-BJ",
+        "city": "北京",
+        "label": "北京市",
+        "source": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/A03/202606/W020260618416094865984.xls"
+      }
+    },
+    {
+      "name": "电子科技大学",
+      "type": "高校",
+      "subjects": [
+        "电子科学与技术",
+        "信息与通信工程"
+      ],
+      "topics": [
+        "芯片与微电子",
+        "信息与通信",
+        "光电与遥感"
+      ],
+      "source": "https://www.moe.gov.cn/srcsite/a22/s7065/202202/w020220214318455516037.pdf#page=8",
+      "source_title": "第二轮“双一流”建设高校及建设学科名单",
+      "published_at": "2022-02-14",
+      "summary": "",
+      "location": {
+        "area": "CN-SC",
+        "city": "成都",
+        "label": "成都市",
+        "source": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/A03/202606/W020260618416094865984.xls"
+      }
+    },
+    {
+      "name": "西安电子科技大学",
+      "type": "高校",
+      "subjects": [
+        "信息与通信工程",
+        "计算机科学与技术"
+      ],
+      "topics": [
+        "算力与软件",
+        "信息与通信",
+        "光电与遥感",
+        "雷达与信号处理"
+      ],
+      "source": "https://www.moe.gov.cn/srcsite/a22/s7065/202202/w020220214318455516037.pdf#page=8",
+      "source_title": "第二轮“双一流”建设高校及建设学科名单",
+      "published_at": "2022-02-14",
+      "summary": "",
+      "evidence": [
+        {
+          "title": "雷达信号处理相关实验室简介",
+          "published_at": "",
+          "source": "https://amt.xidian.edu.cn/sysgk/sysjj.htm"
+        }
+      ],
+      "location": {
+        "area": "CN-SN",
+        "city": "西安",
+        "label": "西安市",
+        "source": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/A03/202606/W020260618416094865984.xls"
+      }
+    },
+    {
+      "name": "南京航空航天大学",
+      "type": "高校",
+      "subjects": [
+        "力学",
+        "控制科学与工程",
+        "航空宇航科学与技术"
+      ],
+      "topics": [
+        "人工智能与控制",
+        "光电与遥感"
+      ],
+      "source": "https://www.moe.gov.cn/srcsite/a22/s7065/202202/w020220214318455516037.pdf#page=5",
+      "source_title": "第二轮“双一流”建设高校及建设学科名单",
+      "published_at": "2022-02-14",
+      "summary": "",
+      "location": {
+        "area": "CN-JS",
+        "city": "南京",
+        "label": "南京市",
+        "source": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/A03/202606/W020260618416094865984.xls"
+      }
+    },
+    {
+      "name": "西北工业大学",
+      "type": "高校",
+      "subjects": [
+        "机械工程",
+        "材料科学与工程",
+        "航空宇航科学与技术"
+      ],
+      "topics": [
+        "光电与遥感",
+        "能源与制造"
+      ],
+      "source": "https://www.moe.gov.cn/srcsite/a22/s7065/202202/w020220214318455516037.pdf#page=8",
+      "source_title": "第二轮“双一流”建设高校及建设学科名单",
+      "published_at": "2022-02-14",
+      "summary": "",
+      "location": {
+        "area": "CN-SN",
+        "city": "西安",
+        "label": "西安市",
+        "source": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/A03/202606/W020260618416094865984.xls"
+      }
+    },
+    {
+      "name": "南京邮电大学",
+      "type": "高校",
+      "subjects": [
+        "电子科学与技术"
+      ],
+      "topics": [
+        "芯片与微电子"
+      ],
+      "source": "https://www.moe.gov.cn/srcsite/a22/s7065/202202/w020220214318455516037.pdf#page=5",
+      "source_title": "第二轮“双一流”建设高校及建设学科名单",
+      "published_at": "2022-02-14",
+      "summary": "",
+      "location": {
+        "area": "CN-JS",
+        "city": "南京",
+        "label": "南京市",
+        "source": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/A03/202606/W020260618416094865984.xls"
+      }
+    },
+    {
+      "name": "南京信息工程大学",
+      "type": "高校",
+      "subjects": [
+        "大气科学"
+      ],
+      "topics": [
+        "光电与遥感"
+      ],
+      "source": "https://www.moe.gov.cn/srcsite/a22/s7065/202202/w020220214318455516037.pdf#page=5",
+      "source_title": "第二轮“双一流”建设高校及建设学科名单",
+      "published_at": "2022-02-14",
+      "summary": "",
+      "location": {
+        "area": "CN-JS",
+        "city": "南京",
+        "label": "南京市",
+        "source": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/A03/202606/W020260618416094865984.xls"
+      }
+    },
+    {
+      "name": "兰州大学",
+      "type": "高校",
+      "subjects": [
+        "化学",
+        "大气科学",
+        "生态学",
+        "草学"
+      ],
+      "topics": [
+        "光电与遥感"
+      ],
+      "source": "https://www.moe.gov.cn/srcsite/a22/s7065/202202/w020220214318455516037.pdf#page=9",
+      "source_title": "第二轮“双一流”建设高校及建设学科名单",
+      "published_at": "2022-02-14",
+      "summary": "",
+      "location": {
+        "area": "CN-GS",
+        "city": "兰州",
+        "label": "兰州市",
+        "source": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/A03/202606/W020260618416094865984.xls"
+      }
+    },
+    {
+      "name": "新疆大学",
+      "type": "高校",
+      "subjects": [
+        "马克思主义理论",
+        "化学",
+        "计算机科学与技术"
+      ],
+      "topics": [
+        "算力与软件"
+      ],
+      "source": "https://www.moe.gov.cn/srcsite/a22/s7065/202202/w020220214318455516037.pdf#page=9",
+      "source_title": "第二轮“双一流”建设高校及建设学科名单",
+      "published_at": "2022-02-14",
+      "summary": "",
+      "location": {
+        "area": "CN-XJ",
+        "city": "乌鲁木齐",
+        "label": "乌鲁木齐市",
+        "source": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/A03/202606/W020260618416094865984.xls"
+      }
+    },
+    {
+      "name": "北京理工大学",
+      "type": "高校",
+      "subjects": [
+        "物理学",
+        "材料科学与工程",
+        "控制科学与工程",
+        "兵器科学与技术"
+      ],
+      "topics": [
+        "人工智能与控制",
+        "能源与制造",
+        "数理基础"
+      ],
+      "source": "https://www.moe.gov.cn/srcsite/a22/s7065/202202/w020220214318455516037.pdf#page=1",
+      "source_title": "第二轮“双一流”建设高校及建设学科名单",
+      "published_at": "2022-02-14",
+      "summary": "",
+      "location": {
+        "area": "CN-BJ",
+        "city": "北京",
+        "label": "北京市",
+        "source": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/A03/202606/W020260618416094865984.xls"
+      }
+    },
+    {
+      "name": "吉林大学",
+      "type": "高校",
+      "subjects": [
+        "考古学",
+        "数学",
+        "物理学",
+        "化学",
+        "生物学",
+        "材料科学与工程"
+      ],
+      "topics": [
+        "能源与制造",
+        "数理基础",
+        "生命与健康"
+      ],
+      "source": "https://www.moe.gov.cn/srcsite/a22/s7065/202202/w020220214318455516037.pdf#page=3",
+      "source_title": "第二轮“双一流”建设高校及建设学科名单",
+      "published_at": "2022-02-14",
+      "summary": "",
+      "location": {
+        "area": "CN-JL",
+        "city": "长春",
+        "label": "长春市",
+        "source": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/A03/202606/W020260618416094865984.xls"
+      }
+    },
+    {
+      "name": "厦门大学",
+      "type": "高校",
+      "subjects": [
+        "教育学",
+        "化学",
+        "海洋科学",
+        "生物学",
+        "生态学",
+        "统计学"
+      ],
+      "topics": [
+        "数理基础",
+        "生命与健康"
+      ],
+      "source": "https://www.moe.gov.cn/srcsite/a22/s7065/202202/w020220214318455516037.pdf#page=6",
+      "source_title": "第二轮“双一流”建设高校及建设学科名单",
+      "published_at": "2022-02-14",
+      "summary": "",
+      "location": {
+        "area": "CN-FJ",
+        "city": "厦门",
+        "label": "厦门市",
+        "source": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/A03/202606/W020260618416094865984.xls"
+      }
+    },
+    {
+      "name": "山东大学",
+      "type": "高校",
+      "subjects": [
+        "中国语言文学",
+        "数学",
+        "化学",
+        "临床医学"
+      ],
+      "topics": [
+        "数理基础",
+        "生命与健康"
+      ],
+      "source": "https://www.moe.gov.cn/srcsite/a22/s7065/202202/w020220214318455516037.pdf#page=6",
+      "source_title": "第二轮“双一流”建设高校及建设学科名单",
+      "published_at": "2022-02-14",
+      "summary": "",
+      "location": {
+        "area": "CN-SD",
+        "city": "济南",
+        "label": "济南市",
+        "source": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/A03/202606/W020260618416094865984.xls"
+      }
+    },
+    {
+      "name": "郑州大学",
+      "type": "高校",
+      "subjects": [
+        "化学",
+        "材料科学与工程",
+        "临床医学"
+      ],
+      "topics": [
+        "能源与制造",
+        "生命与健康"
+      ],
+      "source": "https://www.moe.gov.cn/srcsite/a22/s7065/202202/w020220214318455516037.pdf#page=6",
+      "source_title": "第二轮“双一流”建设高校及建设学科名单",
+      "published_at": "2022-02-14",
+      "summary": "",
+      "location": {
+        "area": "CN-HA",
+        "city": "郑州",
+        "label": "郑州市",
+        "source": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/A03/202606/W020260618416094865984.xls"
+      }
+    },
+    {
+      "name": "中南大学",
+      "type": "高校",
+      "subjects": [
+        "数学",
+        "材料科学与工程",
+        "冶金工程",
+        "矿业工程",
+        "交通运输工程"
+      ],
+      "topics": [
+        "能源与制造",
+        "数理基础"
+      ],
+      "source": "https://www.moe.gov.cn/srcsite/a22/s7065/202202/w020220214318455516037.pdf#page=7",
+      "source_title": "第二轮“双一流”建设高校及建设学科名单",
+      "published_at": "2022-02-14",
+      "summary": "",
+      "location": {
+        "area": "CN-HN",
+        "city": "长沙",
+        "label": "长沙市",
+        "source": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/A03/202606/W020260618416094865984.xls"
+      }
+    },
+    {
+      "name": "西安交通大学",
+      "type": "高校",
+      "subjects": [
+        "力学",
+        "机械工程",
+        "材料科学与工程",
+        "动力工程及工程热物理",
+        "电气工程",
+        "控制科学与工程",
+        "管理科学与工程",
+        "工商管理"
+      ],
+      "topics": [
+        "人工智能与控制",
+        "能源与制造"
+      ],
+      "source": "https://www.moe.gov.cn/srcsite/a22/s7065/202202/w020220214318455516037.pdf#page=8",
+      "source_title": "第二轮“双一流”建设高校及建设学科名单",
+      "published_at": "2022-02-14",
+      "summary": "",
+      "location": {
+        "area": "CN-SN",
+        "city": "西安",
+        "label": "西安市",
+        "source": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/A03/202606/W020260618416094865984.xls"
+      }
+    },
+    {
+      "name": "北京大学",
+      "type": "高校",
+      "subjects": [],
+      "topics": [
+        "综合学科"
+      ],
+      "source": "https://www.moe.gov.cn/srcsite/a22/s7065/202202/w020220214318455516037.pdf#page=1",
+      "source_title": "第二轮“双一流”建设高校及建设学科名单",
+      "published_at": "2022-02-14",
+      "summary": "建设学科由学校自主确定并公布。",
+      "location": {
+        "area": "CN-BJ",
+        "city": "北京",
+        "label": "北京市",
+        "source": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/A03/202606/W020260618416094865984.xls"
+      }
+    },
+    {
+      "name": "清华大学",
+      "type": "高校",
+      "subjects": [],
+      "topics": [
+        "综合学科"
+      ],
+      "source": "https://www.moe.gov.cn/srcsite/a22/s7065/202202/w020220214318455516037.pdf#page=1",
+      "source_title": "第二轮“双一流”建设高校及建设学科名单",
+      "published_at": "2022-02-14",
+      "summary": "建设学科由学校自主确定并公布。",
+      "location": {
+        "area": "CN-BJ",
+        "city": "北京",
+        "label": "北京市",
+        "source": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/A03/202606/W020260618416094865984.xls"
+      }
+    },
+    {
+      "name": "北京交通大学",
+      "type": "高校",
+      "subjects": [
+        "系统科学"
+      ],
+      "topics": [
+        "人工智能与控制"
+      ],
+      "source": "https://www.moe.gov.cn/srcsite/a22/s7065/202202/w020220214318455516037.pdf#page=1",
+      "source_title": "第二轮“双一流”建设高校及建设学科名单",
+      "published_at": "2022-02-14",
+      "summary": "",
+      "location": {
+        "area": "CN-BJ",
+        "city": "北京",
+        "label": "北京市",
+        "source": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/A03/202606/W020260618416094865984.xls"
+      }
+    },
+    {
+      "name": "北京工业大学",
+      "type": "高校",
+      "subjects": [
+        "土木工程"
+      ],
+      "topics": [
+        "综合学科"
+      ],
+      "source": "https://www.moe.gov.cn/srcsite/a22/s7065/202202/w020220214318455516037.pdf#page=1",
+      "source_title": "第二轮“双一流”建设高校及建设学科名单",
+      "published_at": "2022-02-14",
+      "summary": "",
+      "location": {
+        "area": "CN-BJ",
+        "city": "北京",
+        "label": "北京市",
+        "source": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/A03/202606/W020260618416094865984.xls"
+      }
+    },
+    {
+      "name": "北京科技大学",
+      "type": "高校",
+      "subjects": [
+        "科学技术史",
+        "材料科学与工程",
+        "冶金工程",
+        "矿业工程"
+      ],
+      "topics": [
+        "能源与制造"
+      ],
+      "source": "https://www.moe.gov.cn/srcsite/a22/s7065/202202/w020220214318455516037.pdf#page=1",
+      "source_title": "第二轮“双一流”建设高校及建设学科名单",
+      "published_at": "2022-02-14",
+      "summary": "",
+      "location": {
+        "area": "CN-BJ",
+        "city": "北京",
+        "label": "北京市",
+        "source": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/A03/202606/W020260618416094865984.xls"
+      }
+    },
+    {
+      "name": "大连理工大学",
+      "type": "高校",
+      "subjects": [
+        "力学",
+        "机械工程",
+        "化学工程与技术"
+      ],
+      "topics": [
+        "能源与制造"
+      ],
+      "source": "https://www.moe.gov.cn/srcsite/a22/s7065/202202/w020220214318455516037.pdf#page=3",
+      "source_title": "第二轮“双一流”建设高校及建设学科名单",
+      "published_at": "2022-02-14",
+      "summary": "",
+      "location": {
+        "area": "CN-LN",
+        "city": "大连",
+        "label": "大连市",
+        "source": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/A03/202606/W020260618416094865984.xls"
+      }
+    },
+    {
+      "name": "哈尔滨工程大学",
+      "type": "高校",
+      "subjects": [
+        "船舶与海洋工程"
+      ],
+      "topics": [
+        "综合学科"
+      ],
+      "source": "https://www.moe.gov.cn/srcsite/a22/s7065/202202/w020220214318455516037.pdf#page=3",
+      "source_title": "第二轮“双一流”建设高校及建设学科名单",
+      "published_at": "2022-02-14",
+      "summary": "",
+      "location": {
+        "area": "CN-HL",
+        "city": "哈尔滨",
+        "label": "哈尔滨市",
+        "source": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/A03/202606/W020260618416094865984.xls"
+      }
+    },
+    {
+      "name": "苏州大学",
+      "type": "高校",
+      "subjects": [
+        "材料科学与工程"
+      ],
+      "topics": [
+        "能源与制造"
+      ],
+      "source": "https://www.moe.gov.cn/srcsite/a22/s7065/202202/w020220214318455516037.pdf#page=5",
+      "source_title": "第二轮“双一流”建设高校及建设学科名单",
+      "published_at": "2022-02-14",
+      "summary": "",
+      "location": {
+        "area": "CN-JS",
+        "city": "苏州",
+        "label": "苏州市",
+        "source": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/A03/202606/W020260618416094865984.xls"
+      }
+    },
+    {
+      "name": "河海大学",
+      "type": "高校",
+      "subjects": [
+        "水利工程",
+        "环境科学与工程"
+      ],
+      "topics": [
+        "综合学科"
+      ],
+      "source": "https://www.moe.gov.cn/srcsite/a22/s7065/202202/w020220214318455516037.pdf#page=5",
+      "source_title": "第二轮“双一流”建设高校及建设学科名单",
+      "published_at": "2022-02-14",
+      "summary": "",
+      "location": {
+        "area": "CN-JS",
+        "city": "南京",
+        "label": "南京市",
+        "source": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/A03/202606/W020260618416094865984.xls"
+      }
+    },
+    {
+      "name": "福州大学",
+      "type": "高校",
+      "subjects": [
+        "化学"
+      ],
+      "topics": [
+        "综合学科"
+      ],
+      "source": "https://www.moe.gov.cn/srcsite/a22/s7065/202202/w020220214318455516037.pdf#page=6",
+      "source_title": "第二轮“双一流”建设高校及建设学科名单",
+      "published_at": "2022-02-14",
+      "summary": "",
+      "location": {
+        "area": "CN-FJ",
+        "city": "福州",
+        "label": "福州市",
+        "source": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/A03/202606/W020260618416094865984.xls"
+      }
+    },
+    {
+      "name": "暨南大学",
+      "type": "高校",
+      "subjects": [
+        "药学"
+      ],
+      "topics": [
+        "生命与健康"
+      ],
+      "source": "https://www.moe.gov.cn/srcsite/a22/s7065/202202/w020220214318455516037.pdf#page=7",
+      "source_title": "第二轮“双一流”建设高校及建设学科名单",
+      "published_at": "2022-02-14",
+      "summary": "",
+      "location": {
+        "area": "CN-GD",
+        "city": "广州",
+        "label": "广州市",
+        "source": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/A03/202606/W020260618416094865984.xls"
+      }
+    },
+    {
+      "name": "华南理工大学",
+      "type": "高校",
+      "subjects": [
+        "化学",
+        "材料科学与工程",
+        "轻工技术与工程",
+        "食品科学与工程"
+      ],
+      "topics": [
+        "能源与制造"
+      ],
+      "source": "https://www.moe.gov.cn/srcsite/a22/s7065/202202/w020220214318455516037.pdf#page=7",
+      "source_title": "第二轮“双一流”建设高校及建设学科名单",
+      "published_at": "2022-02-14",
+      "summary": "",
+      "location": {
+        "area": "CN-GD",
+        "city": "广州",
+        "label": "广州市",
+        "source": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/A03/202606/W020260618416094865984.xls"
+      }
+    },
+    {
+      "name": "西南交通大学",
+      "type": "高校",
+      "subjects": [
+        "交通运输工程"
+      ],
+      "topics": [
+        "综合学科"
+      ],
+      "source": "https://www.moe.gov.cn/srcsite/a22/s7065/202202/w020220214318455516037.pdf#page=8",
+      "source_title": "第二轮“双一流”建设高校及建设学科名单",
+      "published_at": "2022-02-14",
+      "summary": "",
+      "location": {
+        "area": "CN-SC",
+        "city": "成都",
+        "label": "成都市",
+        "source": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/A03/202606/W020260618416094865984.xls"
+      }
+    },
+    {
+      "name": "云南大学",
+      "type": "高校",
+      "subjects": [
+        "民族学",
+        "生态学"
+      ],
+      "topics": [
+        "综合学科"
+      ],
+      "source": "https://www.moe.gov.cn/srcsite/a22/s7065/202202/w020220214318455516037.pdf#page=8",
+      "source_title": "第二轮“双一流”建设高校及建设学科名单",
+      "published_at": "2022-02-14",
+      "summary": "",
+      "location": {
+        "area": "CN-YN",
+        "city": "昆明",
+        "label": "昆明市",
+        "source": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/A03/202606/W020260618416094865984.xls"
+      }
+    },
+    {
+      "name": "青海大学",
+      "type": "高校",
+      "subjects": [
+        "生态学"
+      ],
+      "topics": [
+        "综合学科"
+      ],
+      "source": "https://www.moe.gov.cn/srcsite/a22/s7065/202202/w020220214318455516037.pdf#page=9",
+      "source_title": "第二轮“双一流”建设高校及建设学科名单",
+      "published_at": "2022-02-14",
+      "summary": "",
+      "location": {
+        "area": "CN-QH",
+        "city": "西宁",
+        "label": "西宁市",
+        "source": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/A03/202606/W020260618416094865984.xls"
+      }
+    },
+    {
+      "name": "宁夏大学",
+      "type": "高校",
+      "subjects": [
+        "化学工程与技术"
+      ],
+      "topics": [
+        "能源与制造"
+      ],
+      "source": "https://www.moe.gov.cn/srcsite/a22/s7065/202202/w020220214318455516037.pdf#page=9",
+      "source_title": "第二轮“双一流”建设高校及建设学科名单",
+      "published_at": "2022-02-14",
+      "summary": "",
+      "location": {
+        "area": "CN-NX",
+        "city": "银川",
+        "label": "银川市",
+        "source": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/A03/202606/W020260618416094865984.xls"
+      }
+    },
+    {
+      "name": "南方科技大学",
+      "type": "高校",
+      "subjects": [
+        "数学"
+      ],
+      "topics": [
+        "数理基础"
+      ],
+      "source": "https://www.moe.gov.cn/srcsite/a22/s7065/202202/w020220214318455516037.pdf#page=9",
+      "source_title": "第二轮“双一流”建设高校及建设学科名单",
+      "published_at": "2022-02-14",
+      "summary": "",
+      "location": {
+        "area": "CN-GD",
+        "city": "深圳",
+        "label": "深圳市",
+        "source": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/A03/202606/W020260618416094865984.xls"
+      }
+    },
+    {
+      "name": "上海科技大学",
+      "type": "高校",
+      "subjects": [
+        "材料科学与工程"
+      ],
+      "topics": [
+        "能源与制造"
+      ],
+      "source": "https://www.moe.gov.cn/srcsite/a22/s7065/202202/w020220214318455516037.pdf#page=9",
+      "source_title": "第二轮“双一流”建设高校及建设学科名单",
+      "published_at": "2022-02-14",
+      "summary": "",
+      "location": {
+        "area": "CN-SH",
+        "city": "上海",
+        "label": "上海市",
+        "source": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/A03/202606/W020260618416094865984.xls"
+      }
+    },
+    {
+      "name": "中国科学院大学",
+      "type": "高校",
+      "subjects": [
+        "化学",
+        "材料科学与工程"
+      ],
+      "topics": [
+        "能源与制造"
+      ],
+      "source": "https://www.moe.gov.cn/srcsite/a22/s7065/202202/w020220214318455516037.pdf#page=9",
+      "source_title": "第二轮“双一流”建设高校及建设学科名单",
+      "published_at": "2022-02-14",
+      "summary": "",
+      "location": {
+        "area": "CN-BJ",
+        "city": "北京",
+        "label": "北京市",
+        "source": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/A03/202606/W020260618416094865984.xls"
+      }
+    },
+    {
+      "name": "国防科技大学",
+      "type": "高校",
+      "subjects": [
+        "信息与通信工程",
+        "计算机科学与技术",
+        "航空宇航科学与技术",
+        "软件工程",
+        "管理科学与工程"
+      ],
+      "topics": [
+        "算力与软件",
+        "信息与通信",
+        "光电与遥感"
+      ],
+      "source": "https://www.moe.gov.cn/srcsite/a22/s7065/202202/w020220214318455516037.pdf#page=9",
+      "source_title": "第二轮“双一流”建设高校及建设学科名单",
+      "published_at": "2022-02-14",
+      "summary": "",
+      "location": {
+        "area": "CN-HN",
+        "city": "长沙",
+        "label": "长沙市校本部",
+        "source": "https://www.nudt.edu.cn/xwgg/tzgg/424a9d06f80c41098b9f188f5ae878f1.htm"
+      }
+    },
+    {
+      "name": "同济大学",
+      "type": "高校",
+      "subjects": [
+        "生物学",
+        "建筑学",
+        "土木工程",
+        "测绘科学与技术",
+        "环境科学与工程",
+        "城乡规划学",
+        "风景园林学",
+        "设计学"
+      ],
+      "topics": [
+        "光电与遥感",
+        "生命与健康",
+        "自动驾驶与测试验证"
+      ],
+      "source": "https://www.moe.gov.cn/srcsite/a22/s7065/202202/w020220214318455516037.pdf#page=4",
+      "source_title": "第二轮“双一流”建设高校及建设学科名单",
+      "published_at": "2022-02-14",
+      "summary": "",
+      "evidence": [
+        {
+          "title": "自动驾驶测试评价与场景构建",
+          "published_at": "",
+          "source": "https://tops.tongji.edu.cn/kxyj/zdjscspj.htm"
+        }
+      ],
+      "location": {
+        "area": "CN-SH",
+        "city": "上海",
+        "label": "上海市",
+        "source": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/A03/202606/W020260618416094865984.xls"
+      }
+    },
+    {
+      "name": "南开大学",
+      "type": "高校",
+      "subjects": [
+        "应用经济学",
+        "世界史",
+        "数学",
+        "化学",
+        "统计学",
+        "材料科学与工程"
+      ],
+      "topics": [
+        "能源与制造",
+        "数理基础",
+        "经济与社会"
+      ],
+      "source": "https://www.moe.gov.cn/srcsite/a22/s7065/202202/w020220214318455516037.pdf#page=2",
+      "source_title": "第二轮“双一流”建设高校及建设学科名单",
+      "published_at": "2022-02-14",
+      "summary": "",
+      "location": {
+        "area": "CN-TJ",
+        "city": "天津",
+        "label": "天津市",
+        "source": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/A03/202606/W020260618416094865984.xls"
+      }
+    },
+    {
+      "name": "四川大学",
+      "type": "高校",
+      "subjects": [
+        "数学",
+        "化学",
+        "材料科学与工程",
+        "基础医学",
+        "口腔医学",
+        "护理学"
+      ],
+      "topics": [
+        "能源与制造",
+        "数理基础",
+        "生命与健康"
+      ],
+      "source": "https://www.moe.gov.cn/srcsite/a22/s7065/202202/w020220214318455516037.pdf#page=7",
+      "source_title": "第二轮“双一流”建设高校及建设学科名单",
+      "published_at": "2022-02-14",
+      "summary": "",
+      "location": {
+        "area": "CN-SC",
+        "city": "成都",
+        "label": "成都市",
+        "source": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/A03/202606/W020260618416094865984.xls"
+      }
+    },
+    {
+      "name": "中国人民大学",
+      "type": "高校",
+      "subjects": [
+        "哲学",
+        "理论经济学",
+        "应用经济学",
+        "法学",
+        "政治学",
+        "社会学",
+        "马克思主义理论",
+        "新闻传播学",
+        "中国史",
+        "统计学",
+        "工商管理",
+        "农林经济管理",
+        "公共管理",
+        "图书情报与档案管理"
+      ],
+      "topics": [
+        "数理基础",
+        "经济与社会"
+      ],
+      "source": "https://www.moe.gov.cn/srcsite/a22/s7065/202202/w020220214318455516037.pdf#page=1",
+      "source_title": "第二轮“双一流”建设高校及建设学科名单",
+      "published_at": "2022-02-14",
+      "summary": "",
+      "location": {
+        "area": "CN-BJ",
+        "city": "北京",
+        "label": "北京市",
+        "source": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/A03/202606/W020260618416094865984.xls"
+      }
+    },
+    {
+      "name": "北京师范大学",
+      "type": "高校",
+      "subjects": [
+        "哲学",
+        "教育学",
+        "心理学",
+        "中国语言文学",
+        "外国语言文学",
+        "中国史",
+        "数学",
+        "地理学",
+        "系统科学",
+        "生态学",
+        "环境科学与工程",
+        "戏剧与影视学"
+      ],
+      "topics": [
+        "人工智能与控制",
+        "数理基础"
+      ],
+      "source": "https://www.moe.gov.cn/srcsite/a22/s7065/202202/w020220214318455516037.pdf#page=2",
+      "source_title": "第二轮“双一流”建设高校及建设学科名单",
+      "published_at": "2022-02-14",
+      "summary": "",
+      "location": {
+        "area": "CN-BJ",
+        "city": "北京",
+        "label": "北京市",
+        "source": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/A03/202606/W020260618416094865984.xls"
+      }
+    },
+    {
+      "name": "东北师范大学",
+      "type": "高校",
+      "subjects": [
+        "马克思主义理论",
+        "教育学",
+        "世界史",
+        "化学",
+        "统计学",
+        "材料科学与工程"
+      ],
+      "topics": [
+        "能源与制造",
+        "数理基础"
+      ],
+      "source": "https://www.moe.gov.cn/srcsite/a22/s7065/202202/w020220214318455516037.pdf#page=3",
+      "source_title": "第二轮“双一流”建设高校及建设学科名单",
+      "published_at": "2022-02-14",
+      "summary": "",
+      "location": {
+        "area": "CN-JL",
+        "city": "长春",
+        "label": "长春市",
+        "source": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/A03/202606/W020260618416094865984.xls"
+      }
+    },
+    {
+      "name": "北京化工大学",
+      "type": "高校",
+      "subjects": [
+        "化学工程与技术"
+      ],
+      "topics": [
+        "能源与制造"
+      ],
+      "source": "https://www.moe.gov.cn/srcsite/a22/s7065/202202/w020220214318455516037.pdf#page=1",
+      "source_title": "第二轮“双一流”建设高校及建设学科名单",
+      "published_at": "2022-02-14",
+      "summary": "",
+      "location": {
+        "area": "CN-BJ",
+        "city": "北京",
+        "label": "北京市",
+        "source": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/A03/202606/W020260618416094865984.xls"
+      }
+    },
+    {
+      "name": "中国农业大学",
+      "type": "高校",
+      "subjects": [
+        "生物学",
+        "农业工程",
+        "食品科学与工程",
+        "作物学",
+        "农业资源与环境",
+        "植物保护",
+        "畜牧学",
+        "兽医学",
+        "草学"
+      ],
+      "topics": [
+        "生命与健康"
+      ],
+      "source": "https://www.moe.gov.cn/srcsite/a22/s7065/202202/w020220214318455516037.pdf#page=1",
+      "source_title": "第二轮“双一流”建设高校及建设学科名单",
+      "published_at": "2022-02-14",
+      "summary": "",
+      "location": {
+        "area": "CN-BJ",
+        "city": "北京",
+        "label": "北京市",
+        "source": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/A03/202606/W020260618416094865984.xls"
+      }
+    },
+    {
+      "name": "北京林业大学",
+      "type": "高校",
+      "subjects": [
+        "风景园林学",
+        "林学"
+      ],
+      "topics": [
+        "综合学科"
+      ],
+      "source": "https://www.moe.gov.cn/srcsite/a22/s7065/202202/w020220214318455516037.pdf#page=1",
+      "source_title": "第二轮“双一流”建设高校及建设学科名单",
+      "published_at": "2022-02-14",
+      "summary": "",
+      "location": {
+        "area": "CN-BJ",
+        "city": "北京",
+        "label": "北京市",
+        "source": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/A03/202606/W020260618416094865984.xls"
+      }
+    },
+    {
+      "name": "北京协和医学院",
+      "type": "高校",
+      "subjects": [
+        "生物学",
+        "生物医学工程",
+        "临床医学",
+        "公共卫生与预防医学",
+        "药学"
+      ],
+      "topics": [
+        "生命与健康"
+      ],
+      "source": "https://www.moe.gov.cn/srcsite/a22/s7065/202202/w020220214318455516037.pdf#page=2",
+      "source_title": "第二轮“双一流”建设高校及建设学科名单",
+      "published_at": "2022-02-14",
+      "summary": "",
+      "location": {
+        "area": "CN-BJ",
+        "city": "北京",
+        "label": "北京市",
+        "source": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/A03/202606/W020260618416094865984.xls"
+      }
+    },
+    {
+      "name": "北京中医药大学",
+      "type": "高校",
+      "subjects": [
+        "中医学",
+        "中西医结合",
+        "中药学"
+      ],
+      "topics": [
+        "生命与健康"
+      ],
+      "source": "https://www.moe.gov.cn/srcsite/a22/s7065/202202/w020220214318455516037.pdf#page=2",
+      "source_title": "第二轮“双一流”建设高校及建设学科名单",
+      "published_at": "2022-02-14",
+      "summary": "",
+      "location": {
+        "area": "CN-BJ",
+        "city": "北京",
+        "label": "北京市",
+        "source": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/A03/202606/W020260618416094865984.xls"
+      }
+    },
+    {
+      "name": "首都师范大学",
+      "type": "高校",
+      "subjects": [
+        "数学"
+      ],
+      "topics": [
+        "数理基础"
+      ],
+      "source": "https://www.moe.gov.cn/srcsite/a22/s7065/202202/w020220214318455516037.pdf#page=2",
+      "source_title": "第二轮“双一流”建设高校及建设学科名单",
+      "published_at": "2022-02-14",
+      "summary": "",
+      "location": {
+        "area": "CN-BJ",
+        "city": "北京",
+        "label": "北京市",
+        "source": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/A03/202606/W020260618416094865984.xls"
+      }
+    },
+    {
+      "name": "北京外国语大学",
+      "type": "高校",
+      "subjects": [
+        "外国语言文学"
+      ],
+      "topics": [
+        "综合学科"
+      ],
+      "source": "https://www.moe.gov.cn/srcsite/a22/s7065/202202/w020220214318455516037.pdf#page=2",
+      "source_title": "第二轮“双一流”建设高校及建设学科名单",
+      "published_at": "2022-02-14",
+      "summary": "",
+      "location": {
+        "area": "CN-BJ",
+        "city": "北京",
+        "label": "北京市",
+        "source": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/A03/202606/W020260618416094865984.xls"
+      }
+    },
+    {
+      "name": "中国传媒大学",
+      "type": "高校",
+      "subjects": [
+        "新闻传播学",
+        "戏剧与影视学"
+      ],
+      "topics": [
+        "经济与社会"
+      ],
+      "source": "https://www.moe.gov.cn/srcsite/a22/s7065/202202/w020220214318455516037.pdf#page=2",
+      "source_title": "第二轮“双一流”建设高校及建设学科名单",
+      "published_at": "2022-02-14",
+      "summary": "",
+      "location": {
+        "area": "CN-BJ",
+        "city": "北京",
+        "label": "北京市",
+        "source": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/A03/202606/W020260618416094865984.xls"
+      }
+    },
+    {
+      "name": "中央财经大学",
+      "type": "高校",
+      "subjects": [
+        "应用经济学"
+      ],
+      "topics": [
+        "经济与社会"
+      ],
+      "source": "https://www.moe.gov.cn/srcsite/a22/s7065/202202/w020220214318455516037.pdf#page=2",
+      "source_title": "第二轮“双一流”建设高校及建设学科名单",
+      "published_at": "2022-02-14",
+      "summary": "",
+      "location": {
+        "area": "CN-BJ",
+        "city": "北京",
+        "label": "北京市",
+        "source": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/A03/202606/W020260618416094865984.xls"
+      }
+    },
+    {
+      "name": "对外经济贸易大学",
+      "type": "高校",
+      "subjects": [
+        "应用经济学"
+      ],
+      "topics": [
+        "经济与社会"
+      ],
+      "source": "https://www.moe.gov.cn/srcsite/a22/s7065/202202/w020220214318455516037.pdf#page=2",
+      "source_title": "第二轮“双一流”建设高校及建设学科名单",
+      "published_at": "2022-02-14",
+      "summary": "",
+      "location": {
+        "area": "CN-BJ",
+        "city": "北京",
+        "label": "北京市",
+        "source": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/A03/202606/W020260618416094865984.xls"
+      }
+    },
+    {
+      "name": "外交学院",
+      "type": "高校",
+      "subjects": [
+        "政治学"
+      ],
+      "topics": [
+        "综合学科"
+      ],
+      "source": "https://www.moe.gov.cn/srcsite/a22/s7065/202202/w020220214318455516037.pdf#page=2",
+      "source_title": "第二轮“双一流”建设高校及建设学科名单",
+      "published_at": "2022-02-14",
+      "summary": "",
+      "location": {
+        "area": "CN-BJ",
+        "city": "北京",
+        "label": "北京市",
+        "source": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/A03/202606/W020260618416094865984.xls"
+      }
+    },
+    {
+      "name": "中国人民公安大学",
+      "type": "高校",
+      "subjects": [
+        "公安学"
+      ],
+      "topics": [
+        "综合学科"
+      ],
+      "source": "https://www.moe.gov.cn/srcsite/a22/s7065/202202/w020220214318455516037.pdf#page=2",
+      "source_title": "第二轮“双一流”建设高校及建设学科名单",
+      "published_at": "2022-02-14",
+      "summary": "",
+      "location": {
+        "area": "CN-BJ",
+        "city": "北京",
+        "label": "北京市",
+        "source": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/A03/202606/W020260618416094865984.xls"
+      }
+    },
+    {
+      "name": "北京体育大学",
+      "type": "高校",
+      "subjects": [
+        "体育学"
+      ],
+      "topics": [
+        "综合学科"
+      ],
+      "source": "https://www.moe.gov.cn/srcsite/a22/s7065/202202/w020220214318455516037.pdf#page=2",
+      "source_title": "第二轮“双一流”建设高校及建设学科名单",
+      "published_at": "2022-02-14",
+      "summary": "",
+      "location": {
+        "area": "CN-BJ",
+        "city": "北京",
+        "label": "北京市",
+        "source": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/A03/202606/W020260618416094865984.xls"
+      }
+    },
+    {
+      "name": "中央音乐学院",
+      "type": "高校",
+      "subjects": [
+        "音乐与舞蹈学"
+      ],
+      "topics": [
+        "综合学科"
+      ],
+      "source": "https://www.moe.gov.cn/srcsite/a22/s7065/202202/w020220214318455516037.pdf#page=2",
+      "source_title": "第二轮“双一流”建设高校及建设学科名单",
+      "published_at": "2022-02-14",
+      "summary": "",
+      "location": {
+        "area": "CN-BJ",
+        "city": "北京",
+        "label": "北京市",
+        "source": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/A03/202606/W020260618416094865984.xls"
+      }
+    },
+    {
+      "name": "中国音乐学院",
+      "type": "高校",
+      "subjects": [
+        "音乐与舞蹈学"
+      ],
+      "topics": [
+        "综合学科"
+      ],
+      "source": "https://www.moe.gov.cn/srcsite/a22/s7065/202202/w020220214318455516037.pdf#page=2",
+      "source_title": "第二轮“双一流”建设高校及建设学科名单",
+      "published_at": "2022-02-14",
+      "summary": "",
+      "location": {
+        "area": "CN-BJ",
+        "city": "北京",
+        "label": "北京市",
+        "source": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/A03/202606/W020260618416094865984.xls"
+      }
+    },
+    {
+      "name": "中央美术学院",
+      "type": "高校",
+      "subjects": [
+        "美术学",
+        "设计学"
+      ],
+      "topics": [
+        "综合学科"
+      ],
+      "source": "https://www.moe.gov.cn/srcsite/a22/s7065/202202/w020220214318455516037.pdf#page=2",
+      "source_title": "第二轮“双一流”建设高校及建设学科名单",
+      "published_at": "2022-02-14",
+      "summary": "",
+      "location": {
+        "area": "CN-BJ",
+        "city": "北京",
+        "label": "北京市",
+        "source": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/A03/202606/W020260618416094865984.xls"
+      }
+    },
+    {
+      "name": "中央戏剧学院",
+      "type": "高校",
+      "subjects": [
+        "戏剧与影视学"
+      ],
+      "topics": [
+        "综合学科"
+      ],
+      "source": "https://www.moe.gov.cn/srcsite/a22/s7065/202202/w020220214318455516037.pdf#page=2",
+      "source_title": "第二轮“双一流”建设高校及建设学科名单",
+      "published_at": "2022-02-14",
+      "summary": "",
+      "location": {
+        "area": "CN-BJ",
+        "city": "北京",
+        "label": "北京市",
+        "source": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/A03/202606/W020260618416094865984.xls"
+      }
+    },
+    {
+      "name": "中央民族大学",
+      "type": "高校",
+      "subjects": [
+        "民族学"
+      ],
+      "topics": [
+        "综合学科"
+      ],
+      "source": "https://www.moe.gov.cn/srcsite/a22/s7065/202202/w020220214318455516037.pdf#page=2",
+      "source_title": "第二轮“双一流”建设高校及建设学科名单",
+      "published_at": "2022-02-14",
+      "summary": "",
+      "location": {
+        "area": "CN-BJ",
+        "city": "北京",
+        "label": "北京市",
+        "source": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/A03/202606/W020260618416094865984.xls"
+      }
+    },
+    {
+      "name": "中国政法大学",
+      "type": "高校",
+      "subjects": [
+        "法学"
+      ],
+      "topics": [
+        "综合学科"
+      ],
+      "source": "https://www.moe.gov.cn/srcsite/a22/s7065/202202/w020220214318455516037.pdf#page=2",
+      "source_title": "第二轮“双一流”建设高校及建设学科名单",
+      "published_at": "2022-02-14",
+      "summary": "",
+      "location": {
+        "area": "CN-BJ",
+        "city": "北京",
+        "label": "北京市",
+        "source": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/A03/202606/W020260618416094865984.xls"
+      }
+    },
+    {
+      "name": "天津大学",
+      "type": "高校",
+      "subjects": [
+        "化学",
+        "材料科学与工程",
+        "动力工程及工程热物理",
+        "化学工程与技术",
+        "管理科学与工程"
+      ],
+      "topics": [
+        "能源与制造"
+      ],
+      "source": "https://www.moe.gov.cn/srcsite/a22/s7065/202202/w020220214318455516037.pdf#page=2",
+      "source_title": "第二轮“双一流”建设高校及建设学科名单",
+      "published_at": "2022-02-14",
+      "summary": "",
+      "location": {
+        "area": "CN-TJ",
+        "city": "天津",
+        "label": "天津市",
+        "source": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/A03/202606/W020260618416094865984.xls"
+      }
+    },
+    {
+      "name": "天津工业大学",
+      "type": "高校",
+      "subjects": [
+        "纺织科学与工程"
+      ],
+      "topics": [
+        "综合学科"
+      ],
+      "source": "https://www.moe.gov.cn/srcsite/a22/s7065/202202/w020220214318455516037.pdf#page=3",
+      "source_title": "第二轮“双一流”建设高校及建设学科名单",
+      "published_at": "2022-02-14",
+      "summary": "",
+      "location": {
+        "area": "CN-TJ",
+        "city": "天津",
+        "label": "天津市",
+        "source": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/A03/202606/W020260618416094865984.xls"
+      }
+    },
+    {
+      "name": "天津医科大学",
+      "type": "高校",
+      "subjects": [
+        "临床医学"
+      ],
+      "topics": [
+        "生命与健康"
+      ],
+      "source": "https://www.moe.gov.cn/srcsite/a22/s7065/202202/w020220214318455516037.pdf#page=3",
+      "source_title": "第二轮“双一流”建设高校及建设学科名单",
+      "published_at": "2022-02-14",
+      "summary": "",
+      "location": {
+        "area": "CN-TJ",
+        "city": "天津",
+        "label": "天津市",
+        "source": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/A03/202606/W020260618416094865984.xls"
+      }
+    },
+    {
+      "name": "天津中医药大学",
+      "type": "高校",
+      "subjects": [
+        "中药学"
+      ],
+      "topics": [
+        "生命与健康"
+      ],
+      "source": "https://www.moe.gov.cn/srcsite/a22/s7065/202202/w020220214318455516037.pdf#page=3",
+      "source_title": "第二轮“双一流”建设高校及建设学科名单",
+      "published_at": "2022-02-14",
+      "summary": "",
+      "location": {
+        "area": "CN-TJ",
+        "city": "天津",
+        "label": "天津市",
+        "source": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/A03/202606/W020260618416094865984.xls"
+      }
+    },
+    {
+      "name": "华北电力大学",
+      "type": "高校",
+      "subjects": [
+        "电气工程"
+      ],
+      "topics": [
+        "能源与制造"
+      ],
+      "source": "https://www.moe.gov.cn/srcsite/a22/s7065/202202/w020220214318455516037.pdf#page=3",
+      "source_title": "第二轮“双一流”建设高校及建设学科名单",
+      "published_at": "2022-02-14",
+      "summary": "",
+      "location": {
+        "area": "CN-BJ",
+        "city": "北京",
+        "label": "北京市",
+        "source": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/A03/202606/W020260618416094865984.xls"
+      }
+    },
+    {
+      "name": "河北工业大学",
+      "type": "高校",
+      "subjects": [
+        "电气工程"
+      ],
+      "topics": [
+        "能源与制造"
+      ],
+      "source": "https://www.moe.gov.cn/srcsite/a22/s7065/202202/w020220214318455516037.pdf#page=3",
+      "source_title": "第二轮“双一流”建设高校及建设学科名单",
+      "published_at": "2022-02-14",
+      "summary": "",
+      "location": {
+        "area": "CN-HE",
+        "city": "天津",
+        "label": "天津市",
+        "source": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/A03/202606/W020260618416094865984.xls"
+      }
+    },
+    {
+      "name": "山西大学",
+      "type": "高校",
+      "subjects": [
+        "哲学",
+        "物理学"
+      ],
+      "topics": [
+        "数理基础"
+      ],
+      "source": "https://www.moe.gov.cn/srcsite/a22/s7065/202202/w020220214318455516037.pdf#page=3",
+      "source_title": "第二轮“双一流”建设高校及建设学科名单",
+      "published_at": "2022-02-14",
+      "summary": "",
+      "location": {
+        "area": "CN-SX",
+        "city": "太原",
+        "label": "太原市",
+        "source": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/A03/202606/W020260618416094865984.xls"
+      }
+    },
+    {
+      "name": "太原理工大学",
+      "type": "高校",
+      "subjects": [
+        "化学工程与技术"
+      ],
+      "topics": [
+        "能源与制造"
+      ],
+      "source": "https://www.moe.gov.cn/srcsite/a22/s7065/202202/w020220214318455516037.pdf#page=3",
+      "source_title": "第二轮“双一流”建设高校及建设学科名单",
+      "published_at": "2022-02-14",
+      "summary": "",
+      "location": {
+        "area": "CN-SX",
+        "city": "太原",
+        "label": "太原市",
+        "source": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/A03/202606/W020260618416094865984.xls"
+      }
+    },
+    {
+      "name": "中国科学院计算技术研究所",
+      "type": "科研院所",
+      "subjects": [],
+      "topics": [
+        "算力与软件"
+      ],
+      "site": "https://ict.cas.cn",
+      "source": "https://www.cas.cn/zz/jg/ys/yj/index.shtml",
+      "source_title": "中国科学院研究单位名录",
+      "summary": "院所官网提供机构介绍、科研与人才信息。",
+      "evidence": [
+        {
+          "title": "计算所公开岗位与研究方向",
+          "published_at": "2026-11-27",
+          "source": "https://ict.cas.cn/rczp/202611/t20261127_8317218.html"
+        }
+      ],
+      "location": {
+        "city": "北京",
+        "area": "CN-BJ",
+        "source": "https://www.cas.cn/zz/jg/ys/yj/index.shtml",
+        "label": "北京市"
+      }
+    },
+    {
+      "name": "中国科学院软件研究所",
+      "type": "科研院所",
+      "subjects": [],
+      "topics": [
+        "算力与软件"
+      ],
+      "site": "https://is.cas.cn",
+      "source": "https://www.cas.cn/zz/jg/ys/yj/index.shtml",
+      "source_title": "中国科学院研究单位名录",
+      "summary": "院所官网提供机构介绍、科研与人才信息。",
+      "location": {
+        "city": "北京",
+        "area": "CN-BJ",
+        "source": "https://www.cas.cn/zz/jg/ys/yj/index.shtml",
+        "label": "北京市"
+      }
+    },
+    {
+      "name": "中国科学院自动化研究所",
+      "type": "科研院所",
+      "subjects": [],
+      "topics": [
+        "人工智能与控制",
+        "具身智能与机器人"
+      ],
+      "site": "https://ia.cas.cn",
+      "source": "https://www.cas.cn/zz/jg/ys/yj/index.shtml",
+      "source_title": "中国科学院研究单位名录",
+      "summary": "院所官网提供机构介绍、科研与人才信息。",
+      "evidence": [
+        {
+          "title": "多模态具身智能开放研究方向",
+          "published_at": "2026-05-15",
+          "source": "https://www.ia.cas.cn/qtgn/tzgg/202605/t20260515_8202627.html"
+        }
+      ],
+      "location": {
+        "city": "北京",
+        "area": "CN-BJ",
+        "source": "https://www.cas.cn/zz/jg/ys/yj/index.shtml",
+        "label": "北京市"
+      }
+    },
+    {
+      "name": "中国科学院半导体研究所",
+      "type": "科研院所",
+      "subjects": [],
+      "topics": [
+        "芯片与微电子"
+      ],
+      "site": "https://semi.cas.cn",
+      "source": "https://www.cas.cn/zz/jg/ys/yj/index.shtml",
+      "source_title": "中国科学院研究单位名录",
+      "summary": "院所官网提供机构介绍、科研与人才信息。",
+      "evidence": [
+        {
+          "title": "半导体所公开科研进展",
+          "published_at": "",
+          "source": "https://www.semi.cas.cn/xwdt/kyjz/"
+        }
+      ],
+      "location": {
+        "city": "北京",
+        "area": "CN-BJ",
+        "source": "https://www.cas.cn/zz/jg/ys/yj/index.shtml",
+        "label": "北京市"
+      }
+    },
+    {
+      "name": "中国科学院微电子研究所",
+      "type": "科研院所",
+      "subjects": [],
+      "topics": [
+        "芯片与微电子"
+      ],
+      "site": "https://ime.cas.cn",
+      "source": "https://www.cas.cn/zz/jg/ys/yj/index.shtml",
+      "source_title": "中国科学院研究单位名录",
+      "summary": "院所官网提供机构介绍、科研与人才信息。",
+      "location": {
+        "city": "北京",
+        "area": "CN-BJ",
+        "source": "https://www.cas.cn/zz/jg/ys/yj/index.shtml",
+        "label": "北京市"
+      }
+    },
+    {
+      "name": "中国科学院空天信息创新研究院",
+      "type": "科研院所",
+      "subjects": [],
+      "topics": [
+        "雷达与遥感"
+      ],
+      "site": "https://aircas.cas.cn/",
+      "source": "https://www.cas.cn/zz/jg/ys/yj/index.shtml",
+      "source_title": "中国科学院研究单位名录",
+      "summary": "院所官网提供机构介绍、科研与人才信息。",
+      "evidence": [
+        {
+          "title": "空天院公布遥感与民用探测获奖项目",
+          "published_at": "2026-11-20",
+          "source": "https://www.aircas.cas.cn/dtxw/rdxw/202611/t20261120_8312108.html"
+        }
+      ],
+      "location": {
+        "city": "北京",
+        "area": "CN-BJ",
+        "source": "https://www.cas.cn/zz/jg/ys/yj/index.shtml",
+        "label": "北京市"
+      }
+    },
+    {
+      "name": "中国科学院国家空间科学中心",
+      "type": "科研院所",
+      "subjects": [],
+      "topics": [
+        "空天科学"
+      ],
+      "site": "https://nssc.cas.cn",
+      "source": "https://www.cas.cn/zz/jg/ys/yj/index.shtml",
+      "source_title": "中国科学院研究单位名录",
+      "summary": "院所官网提供机构介绍、科研与人才信息。",
+      "location": {
+        "city": "北京",
+        "area": "CN-BJ",
+        "source": "https://www.cas.cn/zz/jg/ys/yj/index.shtml",
+        "label": "北京市"
+      }
+    },
+    {
+      "name": "中国科学院电工研究所",
+      "type": "科研院所",
+      "subjects": [],
+      "topics": [
+        "能源与制造"
+      ],
+      "site": "https://iee.cas.cn",
+      "source": "https://www.cas.cn/zz/jg/ys/yj/index.shtml",
+      "source_title": "中国科学院研究单位名录",
+      "summary": "院所官网提供机构介绍、科研与人才信息。",
+      "location": {
+        "city": "北京",
+        "area": "CN-BJ",
+        "source": "https://www.cas.cn/zz/jg/ys/yj/index.shtml",
+        "label": "北京市"
+      }
+    },
+    {
+      "name": "中国科学院声学研究所",
+      "type": "科研院所",
+      "subjects": [],
+      "topics": [
+        "传感与声学"
+      ],
+      "site": "https://ioa.cas.cn",
+      "source": "https://www.cas.cn/zz/jg/ys/yj/index.shtml",
+      "source_title": "中国科学院研究单位名录",
+      "summary": "院所官网提供机构介绍、科研与人才信息。",
+      "location": {
+        "city": "北京",
+        "area": "CN-BJ",
+        "source": "https://www.cas.cn/zz/jg/ys/yj/index.shtml",
+        "label": "北京市"
+      }
+    },
+    {
+      "name": "中国科学院大气物理研究所",
+      "type": "科研院所",
+      "subjects": [],
+      "topics": [
+        "遥感与大气"
+      ],
+      "site": "https://iap.cas.cn",
+      "source": "https://www.cas.cn/zz/jg/ys/yj/index.shtml",
+      "source_title": "中国科学院研究单位名录",
+      "summary": "院所官网提供机构介绍、科研与人才信息。",
+      "location": {
+        "city": "北京",
+        "area": "CN-BJ",
+        "source": "https://www.cas.cn/zz/jg/ys/yj/index.shtml",
+        "label": "北京市"
+      }
+    },
+    {
+      "name": "中国科学院信息工程研究所",
+      "type": "科研院所",
+      "subjects": [],
+      "topics": [
+        "信息与通信"
+      ],
+      "site": "https://iie.cas.cn/",
+      "source": "https://www.cas.cn/zz/jg/ys/yj/index.shtml",
+      "source_title": "中国科学院研究单位名录",
+      "summary": "院所官网提供机构介绍、科研与人才信息。",
+      "location": {
+        "city": "北京",
+        "area": "CN-BJ",
+        "source": "https://www.cas.cn/zz/jg/ys/yj/index.shtml",
+        "label": "北京市"
+      }
+    },
+    {
+      "name": "中国科学院上海微系统与信息技术研究所",
+      "type": "科研院所",
+      "subjects": [],
+      "topics": [
+        "芯片与微电子"
+      ],
+      "site": "https://sim.cas.cn/",
+      "source": "https://www.cas.cn/zz/jg/ys/yj/index.shtml",
+      "source_title": "中国科学院研究单位名录",
+      "summary": "院所官网提供机构介绍、科研与人才信息。",
+      "location": {
+        "city": "上海",
+        "area": "CN-SH",
+        "source": "https://www.cas.cn/zz/jg/ys/yj/index.shtml",
+        "label": "上海市"
+      }
+    },
+    {
+      "name": "中国科学院上海技术物理研究所",
+      "type": "科研院所",
+      "subjects": [],
+      "topics": [
+        "光电与遥感"
+      ],
+      "site": "https://sitp.cas.cn",
+      "source": "https://www.cas.cn/zz/jg/ys/yj/index.shtml",
+      "source_title": "中国科学院研究单位名录",
+      "summary": "院所官网提供机构介绍、科研与人才信息。",
+      "location": {
+        "city": "上海",
+        "area": "CN-SH",
+        "source": "https://www.cas.cn/zz/jg/ys/yj/index.shtml",
+        "label": "上海市"
+      }
+    },
+    {
+      "name": "中国科学院上海光学精密机械研究所",
+      "type": "科研院所",
+      "subjects": [],
+      "topics": [
+        "光电与仪器"
+      ],
+      "site": "https://siom.cas.cn",
+      "source": "https://www.cas.cn/zz/jg/ys/yj/index.shtml",
+      "source_title": "中国科学院研究单位名录",
+      "summary": "院所官网提供机构介绍、科研与人才信息。",
+      "location": {
+        "city": "上海",
+        "area": "CN-SH",
+        "source": "https://www.cas.cn/zz/jg/ys/yj/index.shtml",
+        "label": "上海市"
+      }
+    },
+    {
+      "name": "中国科学院长春光学精密机械与物理研究所",
+      "type": "科研院所",
+      "subjects": [],
+      "topics": [
+        "光电与仪器"
+      ],
+      "site": "https://ciomp.cas.cn",
+      "source": "https://www.cas.cn/zz/jg/ys/yj/index.shtml",
+      "source_title": "中国科学院研究单位名录",
+      "summary": "院所官网提供机构介绍、科研与人才信息。",
+      "location": {
+        "city": "长春",
+        "area": "CN-JL",
+        "source": "https://www.cas.cn/zz/jg/ys/yj/index.shtml",
+        "label": "长春市"
+      }
+    },
+    {
+      "name": "中国科学院西安光学精密机械研究所",
+      "type": "科研院所",
+      "subjects": [],
+      "topics": [
+        "光电与仪器"
+      ],
+      "site": "https://opt.cas.cn",
+      "source": "https://www.cas.cn/zz/jg/ys/yj/index.shtml",
+      "source_title": "中国科学院研究单位名录",
+      "summary": "院所官网提供机构介绍、科研与人才信息。",
+      "location": {
+        "city": "西安",
+        "area": "CN-SN",
+        "source": "https://www.cas.cn/zz/jg/ys/yj/index.shtml",
+        "label": "西安市"
+      }
+    },
+    {
+      "name": "中国科学院光电技术研究所",
+      "type": "科研院所",
+      "subjects": [],
+      "topics": [
+        "光电与仪器"
+      ],
+      "site": "https://ioe.cas.cn",
+      "source": "https://www.cas.cn/zz/jg/ys/yj/index.shtml",
+      "source_title": "中国科学院研究单位名录",
+      "summary": "院所官网提供机构介绍、科研与人才信息。",
+      "location": {
+        "city": "成都",
+        "area": "CN-SC",
+        "source": "https://www.ioe.cas.cn/xxgk/5/",
+        "label": "成都市"
+      }
+    },
+    {
+      "name": "中国科学院工业人工智能研究所",
+      "type": "科研院所",
+      "subjects": [],
+      "topics": [
+        "人工智能与控制"
+      ],
+      "site": "https://iaii.cas.cn",
+      "source": "https://www.cas.cn/zz/jg/ys/yj/index.shtml",
+      "source_title": "中国科学院研究单位名录",
+      "summary": "院所官网提供机构介绍、科研与人才信息。",
+      "location": {
+        "city": "南京",
+        "area": "CN-JS",
+        "source": "https://iaii.cas.cn/jygz/jygk/",
+        "label": "南京市"
+      }
+    },
+    {
+      "name": "中国科学院沈阳自动化研究所",
+      "type": "科研院所",
+      "subjects": [],
+      "topics": [
+        "人工智能与控制"
+      ],
+      "site": "https://sia.cas.cn",
+      "source": "https://www.cas.cn/zz/jg/ys/yj/index.shtml",
+      "source_title": "中国科学院研究单位名录",
+      "summary": "院所官网提供机构介绍、科研与人才信息。",
+      "location": {
+        "city": "沈阳",
+        "area": "CN-LN",
+        "source": "https://www.cas.cn/zz/jg/ys/yj/index.shtml",
+        "label": "沈阳市"
+      }
+    },
+    {
+      "name": "中国科学院深圳先进技术研究院",
+      "type": "科研院所",
+      "subjects": [],
+      "topics": [
+        "先进制造与交叉研究"
+      ],
+      "site": "https://siat.cas.cn",
+      "source": "https://www.cas.cn/zz/jg/ys/yj/index.shtml",
+      "source_title": "中国科学院研究单位名录",
+      "summary": "院所官网提供机构介绍、科研与人才信息。",
+      "location": {
+        "city": "深圳",
+        "area": "CN-GD",
+        "source": "https://www.cas.cn/zz/jg/ys/yj/index.shtml",
+        "label": "深圳市"
+      }
+    },
+    {
+      "name": "中国科学院苏州纳米技术与纳米仿生研究所",
+      "type": "科研院所",
+      "subjects": [],
+      "topics": [
+        "材料与纳米技术"
+      ],
+      "site": "https://sinano.cas.cn",
+      "source": "https://www.cas.cn/zz/jg/ys/yj/index.shtml",
+      "source_title": "中国科学院研究单位名录",
+      "summary": "院所官网提供机构介绍、科研与人才信息。",
+      "location": {
+        "city": "苏州",
+        "area": "CN-JS",
+        "source": "https://www.cas.cn/zz/jg/ys/yj/index.shtml",
+        "label": "苏州市"
+      }
+    },
+    {
+      "name": "中国科学院过程工程研究所",
+      "type": "科研院所",
+      "subjects": [],
+      "topics": [
+        "能源与制造"
+      ],
+      "site": "https://ipe.cas.cn",
+      "source": "https://www.cas.cn/zz/jg/ys/yj/index.shtml",
+      "source_title": "中国科学院研究单位名录",
+      "summary": "院所官网提供机构介绍、科研与人才信息。",
+      "location": {
+        "city": "北京",
+        "area": "CN-BJ",
+        "source": "https://www.cas.cn/zz/jg/ys/yj/index.shtml",
+        "label": "北京市"
+      }
+    },
+    {
+      "name": "中国科学院工程热物理研究所",
+      "type": "科研院所",
+      "subjects": [],
+      "topics": [
+        "能源与热管理"
+      ],
+      "site": "https://iet.cas.cn",
+      "source": "https://www.cas.cn/zz/jg/ys/yj/index.shtml",
+      "source_title": "中国科学院研究单位名录",
+      "summary": "院所官网提供机构介绍、科研与人才信息。",
+      "location": {
+        "city": "北京",
+        "area": "CN-BJ",
+        "source": "https://www.cas.cn/zz/jg/ys/yj/index.shtml",
+        "label": "北京市"
+      }
+    },
+    {
+      "name": "中国科学院数学与系统科学研究院",
+      "type": "科研院所",
+      "subjects": [],
+      "topics": [
+        "数理基础"
+      ],
+      "site": "https://amss.cas.cn",
+      "source": "https://www.cas.cn/zz/jg/ys/yj/index.shtml",
+      "source_title": "中国科学院研究单位名录",
+      "summary": "院所官网提供机构介绍、科研与人才信息。",
+      "location": {
+        "city": "北京",
+        "area": "CN-BJ",
+        "source": "https://www.cas.cn/zz/jg/ys/yj/index.shtml",
+        "label": "北京市"
+      }
+    },
+    {
+      "name": "中国科学院物理研究所",
+      "type": "科研院所",
+      "subjects": [],
+      "topics": [
+        "数理基础"
+      ],
+      "site": "https://iop.cas.cn",
+      "source": "https://www.cas.cn/zz/jg/ys/yj/index.shtml",
+      "source_title": "中国科学院研究单位名录",
+      "summary": "院所官网提供机构介绍、科研与人才信息。",
+      "location": {
+        "city": "北京",
+        "area": "CN-BJ",
+        "source": "https://www.cas.cn/zz/jg/ys/yj/index.shtml",
+        "label": "北京市"
+      }
+    }
+  ]
+}

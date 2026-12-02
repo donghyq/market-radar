@@ -1,0 +1,57 @@
+{
+  "version": "0.3.3",
+  "sectors": {
+    "agriculture": {"name": "农业与食品原料", "industries": {"farming": "种植与农产品", "livestock": "畜牧与禽蛋"}},
+    "energy": {"name": "能源与公用事业", "industries": {"energy-services": "能源开发与技术服务", "power": "电力、储能与公用服务"}},
+    "manufacturing": {"name": "制造业", "industries": {
+      "vehicles": "汽车与零部件", "autonomous-driving": "自动驾驶与智能驾驶方案", "vehicle-computing": "车载算力与域控制",
+      "automotive-sensing": "车载感知与智能交通", "embodied-robotics": "具身智能与机器人本体", "robotics-components": "机器人关节与关键部件",
+      "consumer-electronics": "消费电子", "home-appliances": "家电与智能家居", "food-processing": "食品制造与调味品",
+      "communications-equipment": "通信与网络设备", "optical-networking": "光模块与光纤通信", "radar": "雷达与探测设备",
+      "radio-frequency": "射频与微波器件", "signal-processing": "信号处理与信号链", "semiconductors": "集成电路设计与芯片",
+      "semiconductor-fabrication": "晶圆制造与代工", "semiconductor-packaging": "半导体封装与测试", "semiconductor-equipment": "半导体设备",
+      "semiconductor-materials": "半导体材料", "instruments": "工业仪器与设备", "materials": "化工与高分子材料",
+      "batteries": "电池与储能设备", "solar-equipment": "光伏设备", "aerospace": "航天与卫星设备"
+    }},
+    "construction": {"name": "建筑与地产", "industries": {"construction": "工程与建筑", "real-estate": "房地产与物业"}},
+    "transport": {"name": "交通与物流", "industries": {"shipping": "港口、航运与综合物流", "transport": "航空、铁路与公路运输"}},
+    "consumer": {"name": "消费与零售", "industries": {"retail": "批零与电子商务", "consumer-services": "餐饮与生活服务", "toys": "文创与潮玩", "travel": "旅游与出行服务", "daily-products": "美妆与日用消费品"}},
+    "technology": {"name": "信息与软件服务", "industries": {"platforms": "互联网平台与数字内容", "education-software": "教育软件", "internet-software": "互联网与企业软件", "cloud-hardware": "算力服务器与基础设施", "data-centers": "数据中心、供电与液冷", "cloud-services": "云服务与算力运营", "ai-models": "大模型与 AI 平台", "ai-applications": "AI 应用与行业模型", "telecommunications": "电信运营商", "geospatial": "遥感与地理信息"}},
+    "finance": {"name": "金融业", "industries": {"banking": "银行与信贷", "securities": "券商与证券服务", "insurance": "保险与多元金融", "asset-management": "资产管理", "quantitative-finance": "量化投资与做市", "market-infrastructure": "交易、清算与金融科技"}},
+    "health": {"name": "医疗与健康", "industries": {"health-services": "医疗、养老与健康服务", "pharmaceuticals": "医药与医疗器械"}},
+    "services": {"name": "其他服务业", "industries": {"business-services": "商务与专业服务", "education": "教育与培训", "entertainment": "文化与娱乐"}}
+  },
+  "industry_aliases": {
+    "新能源汽车": "vehicles", "汽车制造": "vehicles", "教育软件": "education-software",
+    "通信设备": "communications-equipment", "半导体": "semiconductors", "集成电路与半导体": "semiconductors",
+    "数字信号处理": "signal-processing", "模拟信号链": "signal-processing", "图像信号处理": "signal-processing",
+    "自动驾驶": "autonomous-driving", "辅助驾驶方案": "autonomous-driving", "车载域控制器": "vehicle-computing",
+    "具身智能": "embodied-robotics", "人形机器人": "embodied-robotics", "机器人核心部件": "robotics-components",
+    "量化投资": "quantitative-finance", "量化交易": "quantitative-finance", "证券业": "securities", "金融科技": "market-infrastructure",
+    "电信与信息传输": "telecommunications", "浏览器与互联网软件": "internet-software", "互联网软件与基础设施": "internet-software",
+    "消费电子": "consumer-electronics", "工业仪器与设备": "instruments", "银行业": "banking"
+  },
+  "sector_output": {
+    "domestic": {
+      "year": 2023, "currency": "CNY", "unit": 100000000, "region": "中国",
+      "label": "国家统计局 2023 年投入产出基本流量表",
+      "source": "https://www.stats.gov.cn/sj/ndsj/2025/html/C03-22.jpg",
+      "note": "按年鉴产品部门合并。医疗等服务随原表计入其他服务业。",
+      "amounts": {"agriculture": 159781.0, "energy": 201297.2, "manufacturing": 1325875.8, "construction": 432070.2,
+                  "transport": 158842.1, "consumer": 249193.5, "technology": 167609.5, "finance": 127127.6, "services": 559665.2}
+    },
+    "international": {
+      "year": 2024, "currency": "USD", "unit": 1000000000, "region": "美国私营行业",
+      "label": "美国经济分析局表 17",
+      "source": "https://www.bea.gov/sites/default/files/2026-01/gdp3q25-updated.pdf#page=24",
+      "note": "按表 17 当年价格的私营行业组重新归集。能源组含采矿、公用事业，消费组含批零、住宿和餐饮。",
+      "amounts": {"agriculture": 633.8, "energy": 1349.7, "manufacturing": 7134.6, "construction": 8392.5, "transport": 1821.2,
+                  "consumer": 7519.9, "technology": 2687.2, "finance": 4157.3, "health": 3588.2, "services": 8024.6}
+    }
+  },
+  "job_areas": {
+    "北京": "CN-BJ", "上海": "CN-SH", "天津": "CN-TJ", "重庆": "CN-CQ", "深圳": "CN-GD",
+    "广州": "CN-GD", "杭州": "CN-ZJ", "合肥": "CN-AH", "武汉": "CN-HB", "南京": "CN-JS",
+    "库比蒂诺": "US-CA", "匹兹堡": "US-PA", "纽约": "US-NY", "西雅图": "US-WA"
+  }
+}

@@ -6,6 +6,8 @@ from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 
 from collab_utils import atomic_text
 from database_paths import database_path
+from employment_refresh import employment_disclosures, employment_refresh
+from enterprise_profiles import enterprise_disclosures
 from institution_rules import PARTITIONS, default_rules
 
 
@@ -18,7 +20,9 @@ EXTRA = {
     "political_events": ("occurred_on", "document_no", "geo", "geo_basis", "industry"),
     "research_directions": ("industry",),
     "job_postings": ("industry", "location", "skills", "updated_on", "cohort", "source_refs"),
-    "financial_reports": ("industry", "period_end", "period_label", "currency", "revenue", "gross_margin", "revenue_evidence"),
+    "financial_reports": ("industry", "period_end", "period_label", "currency", "revenue", "gross_margin", "revenue_evidence",
+                          "period_kind", "accounts_receivable", "equity_value", "valuation_kind", "valuation_qualifier",
+                          "valuation_sources"),
     "public_discussions": ("industry", "replies", "points", "article_url"),
 }
 
@@ -140,6 +144,8 @@ def domain_snapshot(root, domain, batches=(), *, imported=None, include_history=
     """A complete job-board snapshot also supplies its publisher and all listed source IDs."""
     tables = TABLES[domain]
     archive = root / "data" / f"{domain}.json"
+    disclosures = enterprise_disclosures(root) if domain == "enterprise" else {}
+    hiring = employment_disclosures(employment_refresh(root)) if domain == "enterprise" else {}
     with closing(sqlite3.connect(database_path(root, domain), timeout=30)) as conn, conn:
         conn.row_factory = sqlite3.Row
         conn.execute("BEGIN IMMEDIATE")
@@ -147,7 +153,7 @@ def domain_snapshot(root, domain, batches=(), *, imported=None, include_history=
         conn.execute("CREATE TABLE IF NOT EXISTS institution_rulesets(library TEXT PRIMARY KEY, digest TEXT NOT NULL)")
         for table in tables:
             prepare_partitions(conn, table)
-            for snapshot in (baseline, imported or {}):
+            for snapshot in (baseline, imported or {}, disclosures, hiring):
                 for row in archive_rows(snapshot, table):
                     save_row(conn, table, row)
         for table, rows, complete_board, stamp in batches:
@@ -177,7 +183,7 @@ def domain_snapshot(root, domain, batches=(), *, imported=None, include_history=
             where = " WHERE cohort=''" if table == "job_postings" else ""
             result[table] = [unpack_row(row) for row in conn.execute(f"SELECT {fields} FROM {table}{where} ORDER BY source_url,record_key")]
         partitioned = {part:{t:[r for r in result[t] if r["classification"]["partition"] == part] for t in tables} for part in PARTITIONS}
-        if (archive.exists() or batches or imported is not None) and partitioned != baseline:
+        if (archive.exists() or batches or imported is not None or disclosures or hiring) and partitioned != baseline:
             with atomic_text(archive) as stream:
                 json.dump(partitioned, stream, ensure_ascii=False, indent=2)
                 stream.write("\n")

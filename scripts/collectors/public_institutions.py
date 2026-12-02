@@ -214,10 +214,15 @@ def greenhouse(board, company, industry=None):
     if payload.get("meta", {}).get("total") != len(jobs) or len({j["id"] for j in jobs}) != len(jobs):
         raise ValueError("不完整的招聘清单")
     rows = []
+    rules = default_rules()
     for j in jobs:
         location = j["location"]["name"]
-        rules = default_rules()
         codes, _ = rules.geography("job_postings", {"location": location})
+        if not codes:
+            offices = dict.fromkeys(office["location"] for office in j.get("offices", []) if office.get("location"))
+            if offices:
+                location = "; ".join(offices)
+                codes, _ = rules.geography("job_postings", {"location": location})
         if not codes or not set(codes).issubset(rules.job_countries):
             continue
         region = "、".join(rules.country_names[c] for c in codes)
@@ -233,3 +238,69 @@ def greenhouse(board, company, industry=None):
                          summary=excerpt(r"responsibilities|you will|what you.ll do"),
                          skills=excerpt(r"requirements|qualifications|you have|good fit if")))
     return rows, {str(j["id"]) for j in jobs}
+
+
+def ashby(board, company):
+    payload = json.loads(fetch(f"https://api.ashbyhq.com/posting-api/job-board/{board}"))
+    return ashby_jobs(payload, company)
+
+
+def ashby_jobs(payload, company):
+    jobs = payload["jobs"]
+    if not isinstance(jobs, list) or len({job["id"] for job in jobs}) != len(jobs):
+        raise ValueError("招聘清单有重复职位或格式异常")
+    rules = default_rules()
+    rows, listed = [], set()
+    for job in jobs:
+        if not job.get("isListed"):
+            continue
+        listed.add(job["id"])
+        places, countries = {}, {}
+        for site in [job, *job.get("secondaryLocations", [])]:
+            address = (site.get("address") or {}).get("postalAddress", {})
+            location = ", ".join(dict.fromkeys(part for part in (site.get("location"), address.get("addressCountry")) if part))
+            codes, _ = rules.geography("job_postings", {"location": location})
+            if codes and set(codes).issubset(rules.job_countries):
+                places[location] = None
+                countries.update(dict.fromkeys(codes))
+        if not places:
+            continue
+        description = (job.get("descriptionPlain") or "").splitlines()
+        duties = next((i for i, line in enumerate(description) if len(line)<90 and re.search(
+            r"responsibilities|what you.ll do|in this role",line,re.I)), None)
+        summary = plain(" ".join(description[duties+1:]))[:700] if duties is not None else ""
+        rows.append(dict(source_id=job["id"], source_url=job["jobUrl"], entity=company, publisher=company+" 招聘",
+                         title=job["title"].strip(), location="; ".join(places),
+                         region="、".join(rules.country_names[code] for code in countries),
+                         published_at=(job.get("publishedAt") or "")[:10], status="在招", summary=summary))
+    return rows, listed
+
+
+def lever(board, company):
+    jobs = json.loads(fetch(f"https://api.lever.co/v0/postings/{board}?mode=json"))
+    rules = default_rules()
+    rows, listed = [], set()
+    for job in jobs:
+        ident = job["id"]
+        if ident in listed:
+            raise ValueError("招聘清单有重复职位")
+        listed.add(ident)
+        fields = job["categories"]
+        places = fields.get("allLocations") or [fields.get("location")]
+        locations, countries = {}, {}
+        for place in filter(None, places):
+            codes, _ = rules.geography("job_postings", {"location": place})
+            if codes and set(codes).issubset(rules.job_countries):
+                locations[place] = None
+                countries.update(dict.fromkeys(codes))
+        if not locations:
+            continue
+        sections = job.get("lists") or []
+        duties = next((plain(s.get("content")) for s in sections if re.search(r"will|responsibilities", s.get("text") or "", re.I)),
+                      plain(job.get("descriptionBodyPlain")))
+        skills = next((plain(s.get("content")) for s in sections if re.search(r"requirements|qualifications", s.get("text") or "", re.I)), "")
+        rows.append(dict(source_url=job["hostedUrl"], source_id=ident, title=job["text"], entity=company,
+                         publisher=company+" 招聘", location="; ".join(locations),
+                         region="、".join(rules.country_names[code] for code in countries), category="招聘岗位",
+                         status="在招", summary=duties[:700], skills=skills[:700]))
+    return rows, listed

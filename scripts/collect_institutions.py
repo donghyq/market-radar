@@ -2,14 +2,18 @@
 import argparse
 import datetime as dt
 from concurrent.futures import ThreadPoolExecutor
+from functools import partial
 from pathlib import Path
 
 from collectors import public_institutions as sources
+from collectors import china_hiring
 from collectors import enterprise_news as news
 from collectors import institution_history as history
 from collectors import political_events as events
+from collectors import sec_financials as sec
 from collectors.local_subsidies import local_subsidy_rows
 from domain_libraries import TABLES, domain_snapshot
+from enterprise_profiles import enterprise_profiles
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -23,13 +27,12 @@ SOURCES = {
                ("political_events", events.apec_leaders, None)),
     "enterprise": (("research_directions", sources.tencent_releases, None),
                    ("research_directions", news.qwen_announcements, None), ("research_directions", news.product_announcements, None),
+                   ("research_directions", news.deepseek_announcements, None), ("research_directions", news.minimax_announcements, None),
                    ("financial_reports", news.apple_earnings, None), ("financial_reports", news.nio_earnings, None),
                    ("public_discussions", news.v2ex_discussions, None),
                    ("public_discussions", lambda: news.public_discussion("阿里巴巴","Qwen"), None),
                    ("public_discussions", lambda: news.public_discussion("Duolingo","Duolingo"), None),
-                   ("research_directions", sources.brave_news, None), ("job_postings", sources.tencent_jobs, None),
-                   ("job_postings", lambda: sources.greenhouse("brave","Brave"), "Brave 招聘"),
-                   ("job_postings", lambda: sources.greenhouse("duolingo","Duolingo"), "Duolingo 招聘")),
+                   ("research_directions", sources.brave_news, None), ("job_postings", sources.tencent_jobs, None)),
 }
 
 
@@ -37,13 +40,35 @@ def collect(domain, root=ROOT):
     batches = []
     failures = []
     stamp = dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")
+    sources_to_read = [(table, read, board, board or read.__name__) for table, read, board in SOURCES[domain]]
+    if domain == "enterprise":
+        profiles = enterprise_profiles(root)
+        sources_to_read.extend(
+            ("job_postings", read, None, label) for label, read in china_hiring.sources(root))
+        sources_to_read.extend(
+            ("job_postings", partial(sources.greenhouse, profile["greenhouse"], company), company + " 招聘", company + " 招聘")
+            for company, profile in profiles.items() if profile.get("greenhouse"))
+        sources_to_read.extend(
+            ("job_postings", partial(sources.ashby, profile["ashby"], company), company + " 招聘", company + " 招聘")
+            for company, profile in profiles.items() if profile.get("ashby"))
+        sources_to_read.extend(
+            ("job_postings", partial(sources.lever, profile["lever"], company), company + " 招聘", company + " 招聘")
+            for company, profile in profiles.items() if profile.get("lever"))
+        sources_to_read.append(("job_postings", china_hiring.deepseek, "深度求索 招聘", "深度求索 招聘"))
+        sources_to_read.extend(
+            ("financial_reports", partial(sec.financial_reports, company, profile["sec"]), None, company + " SEC 财报")
+            for company, profile in profiles.items() if profile.get("sec"))
+        sources_to_read.extend(
+            ("public_discussions", partial(news.public_discussion, company, profile["discussion_query"],
+                                          recent_days=90, limit=5), None, company + " 公开讨论")
+            for company, profile in profiles.items() if profile.get("discussion_query"))
     with ThreadPoolExecutor(max_workers=4) as pool:
-        work = [(table, pool.submit(read), board, board or read.__name__) for table, read, board in SOURCES[domain]]
+        work = [(table, pool.submit(read), board, label) for table, read, board, label in sources_to_read]
         for table, task, board, label in work:
             try:
                 result = task.result()
                 rows, complete = (result[0], (board, result[1])) if board else (result, None)
-                if not rows and not board:
+                if not rows and not board and table != "public_discussions":
                     raise ValueError("没有匹配记录，请核查来源")
                 batches.append((table, rows, complete, stamp))
             except Exception as exc:
