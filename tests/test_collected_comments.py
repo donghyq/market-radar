@@ -7,12 +7,14 @@ import unittest
 from datetime import date, datetime, timedelta, timezone
 from functools import partial
 from unittest.mock import patch
+from urllib.error import HTTPError
 
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / "scripts"))
 
 import radar_cli
 import scale_collector
+from collectors.product_feedback import collect_feedback
 from discovery_scanner import scan_broad_appstore
 from export_dashboard import export_all
 from evidence.user_comments import archive_comments, load_comments, restore_comments, sample_daily_reviews, sample_public_reviews
@@ -153,6 +155,59 @@ class CollectedCommentsTest(unittest.TestCase):
         reviews = load_comments(self.conn)
         self.assertEqual(len(reviews), 12)
         self.assertTrue(all(int(row["comment_id"]) >= 2 for row in reviews))
+
+    def test_app_catalog_keeps_listings_after_review_rate_limit(self):
+        apps = [dict(trackId=ident, trackName=f"样本 {ident}", userRatingCount=count)
+                for ident, count in ((201, 0), (202, 500), (203, 10000))]
+        requested = []
+
+        def fetch_reviews(app_id):
+            requested.append(app_id)
+            raise HTTPError("https://itunes.apple.com/", 429, "Too Many Requests", None, None)
+
+        with patch("radar_cli.urllib.request.urlopen", return_value=io.BytesIO(json.dumps({"results": apps}).encode())):
+            self.assertEqual(radar_cli.collect_appstore(self.conn, [("测试", "测试")],
+                                                       fetch_reviews=fetch_reviews, exclude_reviews={"201"}), 3)
+        self.assertEqual(requested, ["202"])
+        self.assertEqual(load_comments(self.conn), [])
+
+    def test_daily_registered_reviews_keep_the_cohort_and_separate_missing_from_quiet(self):
+        today = date(2026, 11, 28)
+        products = [dict(id=f"app-{i}", app_id=i, name=f"样本 {i}", company="甲公司") for i in range(201, 206)]
+        rules = dict(products=products, review_window_pages=2, reviews_per_product=30)
+
+        def catalog(product):
+            if product["app_id"] == 205:
+                raise OSError("catalog unavailable")
+            return dict(trackId=product["app_id"], trackName=product["name"])
+
+        def review(i, day):
+            return dict(comment_id=str(i), commented_at=day, channel="App Store", content=f"不同的评价 {i}",
+                        parent_url="https://apps.apple.com/cn/app/id201")
+
+        def feed(app_id, *, page_limit, strict, review_sample):
+            self.assertEqual(page_limit, 1)
+            self.assertTrue(strict)
+            if app_id == 204:
+                raise OSError("feed unavailable")
+            rows = {201: [review(i, "2026-11-27") for i in range(24)] + [review(25, "2026-11-28")],
+                    202: [], 203: [review(26, "2026-11-03")]}
+            return review_sample(rows[app_id])
+
+        with (
+            patch("collectors.product_feedback.product_manifest", return_value=rules),
+            patch("collectors.product_feedback.enterprise_profiles", return_value={"甲公司": {"country": "CN"}}),
+            patch("collectors.product_feedback.page_reviews") as featured,
+        ):
+            _, totals = collect_feedback(self.conn, self.root, daily=today, read=catalog, reviews=feed)
+            featured.assert_not_called()
+        self.assertEqual(totals["signals"], 4)
+        self.assertEqual(totals["comments"], 7)
+        self.assertEqual([row["commented_at"] for row in load_comments(self.conn)].count("2026-11-28"), 1)
+        targets = json.loads((self.root / "data/coverage/2026-11-28/product-feedback.json").read_text("utf-8"))["targets"]
+        self.assertEqual([row["review_status"] for row in targets],
+                         ["sampled", "empty_feed", "no_recent_reviews", "failed", "not_checked"])
+        self.assertEqual(targets[0]["visible_by_source_day"], {"2026-11-27": 24, "2026-11-28": 1})
 
     def test_bilibili_separates_video_and_reply_with_independent_time(self):
         gone = self.published - timedelta(days=2)

@@ -42,6 +42,7 @@ DB_PATH = BASE_WORKSPACE / "db" / "market.db"
 INBOX_DIR = BASE_WORKSPACE / "inbox"
 EXPORT_DIR = BASE_WORKSPACE / "exports"
 HTML_PATH = BASE_WORKSPACE / "index.html"
+APPSTORE_DAILY_REVIEW_PAGES = 1
 
 SSL_CTX = ssl._create_unverified_context()
 USER_AGENT = (
@@ -346,7 +347,7 @@ def appstore_candidates(apps):
 
 
 def collect_appstore(conn: sqlite3.Connection, custom_queries: Optional[List[Tuple[str, str]]] = None,
-                     *, fetch_reviews=fetch_appstore_reviews) -> int:
+                     *, fetch_reviews=fetch_appstore_reviews, exclude_reviews=()) -> int:
     """Collect Chinese App Store listings and reviews from their public feeds."""
     queries = custom_queries or [
         ("教培与督学工具", "错题 试卷"),
@@ -356,6 +357,7 @@ def collect_appstore(conn: sqlite3.Connection, custom_queries: Optional[List[Tup
     ]
     added = 0
     seen = set()
+    reviews_blocked = False
     for category, term in queries:
         try:
             search_url = "https://itunes.apple.com/search?" + urllib.parse.urlencode(
@@ -369,11 +371,13 @@ def collect_appstore(conn: sqlite3.Connection, custom_queries: Optional[List[Tup
                 if track_id in seen:
                     continue
                 seen.add(track_id)
-                try:
-                    reviews = fetch_reviews(track_id)
-                except HTTPError:
-                    added += save_appstore_feedback(conn, app, category, term, [])
-                    raise
+                reviews = []
+                if track_id not in exclude_reviews and not reviews_blocked:
+                    try:
+                        reviews = fetch_reviews(track_id)
+                    except (OSError, ValueError) as exc:
+                        print(f"[WARN] App Store 评价未获取 ({track_id}): {exc}")
+                        reviews_blocked = isinstance(exc, HTTPError) and exc.code in (401, 403, 429)
                 added += save_appstore_feedback(conn, app, category, term, reviews)
         except HTTPError as exc:
             print(f"[WARN] App Store 采集异常 ({term}, HTTP {exc.code})")
@@ -693,9 +697,12 @@ def main() -> None:
     parser.add_argument("--mvp-days", type=int, default=7, help="预计最小可用产品研发天数")
     parser.add_argument("--unpaid", action="store_true", help="若仅有口头意向尚无付费验证则加上此参数")
     parser.add_argument("--with-comments", action="store_true", help="本地导出信号、评论和标签到 .market-radar")
+    parser.add_argument("--daily-sample", action="store_true", help="按日常采集窗口采样评价")
     args = parser.parse_args()
     if args.with_comments and args.action != "export":
         parser.error("--with-comments 仅适用于 export")
+    if args.daily_sample and args.action not in ("update-market", "collect-product-feedback"):
+        parser.error("--daily-sample 仅适用于 update-market 和 collect-product-feedback")
     if args.action == "run-all":
         return subprocess.run([sys.executable, "-X", "utf8", str(BASE_WORKSPACE / "run_radar.py"), "run-all"],
                               cwd=BASE_WORKSPACE).returncode
@@ -759,7 +766,7 @@ def main() -> None:
         from domain_libraries import domain_snapshot
         from signal_time import observed_now
 
-        releases, totals = collect_feedback(conn, BASE_WORKSPACE)
+        releases, totals = collect_feedback(conn, BASE_WORKSPACE, daily=market_today() if args.daily_sample else None)
         if totals["signals"]:
             clean_and_tag_signals(conn)
         dump_db_to_jsonl(conn, BASE_WORKSPACE)
@@ -773,7 +780,7 @@ def main() -> None:
         from discovery_scanner import collect_discovery
 
         c_csv = ingest_inbox_csv(conn)
-        added = collect_discovery(conn)
+        added = collect_discovery(conn, exclude_registered_reviews=args.daily_sample)
         if args.action == "collect":
             archive_comments(conn, BASE_WORKSPACE)
         print(f"[COLLECT] 本地导表={c_csv}，各渠道新增信号: {added}")

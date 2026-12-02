@@ -5,6 +5,7 @@ from concurrent.futures import ThreadPoolExecutor
 from functools import partial
 from pathlib import Path
 
+from collection_audit import write_collection_coverage
 from collectors import public_institutions as sources
 from collectors import china_hiring
 from collectors import enterprise_news as news
@@ -34,7 +35,7 @@ SOURCES = {
 
 
 def collect(domain, root=ROOT):
-    batches = []
+    batches, coverage = [], []
     failures = []
     stamp = dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")
     sources_to_read = [(table, read, board, board or read.__name__) for table, read, board in SOURCES[domain]]
@@ -63,12 +64,21 @@ def collect(domain, root=ROOT):
                 result = task.result()
                 rows, complete = (result[0], (board, result[1])) if board else (result, None)
                 if not rows and not board and table != "public_discussions":
-                    raise ValueError("没有匹配记录，请核查来源")
+                    failures.append(label)
+                    coverage.append(dict(source=label, table=table, status="empty", rows=0))
+                    print(f"[{domain}] {label} 本轮未返回匹配记录", flush=True)
+                    continue
                 batches.append((table, rows, complete, stamp))
+                observed = dict(source=label, table=table, status="read", rows=len(rows))
+                if complete:
+                    observed["listed_jobs"] = len(complete[1])
+                coverage.append(observed)
             except Exception as exc:
                 failures.append(label)
+                coverage.append(dict(source=label, table=table, status="failed"))
                 print(f"[{domain}] {label} 未完成：{exc}", flush=True)
     snapshot = domain_snapshot(root, domain, batches)
+    write_collection_coverage(root, domain, {"sources": coverage})
     print(f"[{domain}] " + "，".join(f"{k}={len(v)}" for k, v in snapshot.items()), flush=True)
     return int(bool(failures))
 

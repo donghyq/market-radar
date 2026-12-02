@@ -49,9 +49,11 @@ class DiscoveryRecencyTest(unittest.TestCase):
     def test_v2ex_sorts_before_taking_six_and_keeps_unknown_source_order(self):
         dates = [self.now - 800, None, "invalid", self.now - 600, self.now - 400, None, self.now - 20]
         items = [
-            {"title": f"社区反馈样本{i}", "url": f"https://example.test/{i}", "created": date, "replies": 5}
+            {"title": f"社区反馈样本{i}", "content": "工具需求", "url": f"https://example.test/{i}",
+             "created": date, "replies": i % 2 * 50}
             for i, date in enumerate(dates)
         ]
+        items.append({"title": "今天社区聊天", "url": "https://example.test/chat", "created": self.now - 1, "replies": 500})
         response = json.dumps(items).encode()
         with patch("discovery_scanner.urllib.request.urlopen", side_effect=lambda *args, **kw: io.BytesIO(response)):
             discovery_scanner.scan_v2ex_pain_points(self.conn)

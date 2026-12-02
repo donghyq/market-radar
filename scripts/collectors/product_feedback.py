@@ -1,11 +1,13 @@
 """Resolve public product feedback by verified storefront identity."""
 import json
 import re
+from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 from urllib.parse import urlencode
 
+from collection_audit import write_collection_coverage
 from collectors.public_institutions import fetch
-from evidence.user_comments import sample_public_reviews
+from evidence.user_comments import DAILY_REVIEWS_PER_SOURCE_DAY, sample_daily_reviews, sample_public_reviews
 from enterprise_profiles import enterprise_profiles
 from institution_rules import default_rules
 from signal_time import source_day
@@ -99,8 +101,8 @@ def page_reviews(app_id):
     return listed_app_reviews(page, app_id)
 
 
-def collect_feedback(conn, root, *, read=read_app, reviews=None):
-    from radar_cli import fetch_appstore_reviews, save_appstore_feedback
+def collect_feedback(conn, root, *, daily=None, read=read_app, reviews=None):
+    from radar_cli import APPSTORE_DAILY_REVIEW_PAGES, fetch_appstore_reviews, save_appstore_feedback
 
     reviews = reviews or fetch_appstore_reviews
     rules = product_manifest(root)
@@ -108,27 +110,35 @@ def collect_feedback(conn, root, *, read=read_app, reviews=None):
     products = [p for p in rules["products"] if p.get("app_id")]
     country_names = default_rules().country_names
     totals = {"products": 0, "signals": 0, "comments": 0, "failures": []}
-    releases = []
+    releases, coverage = [], []
+    pages = APPSTORE_DAILY_REVIEW_PAGES if daily else rules.get("review_window_pages", 1)
 
     def read_product(product):
         app = read(product)
         try:
-            sample = reviews(product["app_id"], page_limit=rules["review_window_pages"], strict=True,
-                             review_sample=lambda rows: sample_public_reviews(rows, rules["reviews_per_product"]))
-            if not sample:
-                sample = sample_public_reviews(page_reviews(product["app_id"]), rules["reviews_per_product"])
-            return app, sample, None
-        except (OSError, ValueError) as exc:
-            return app, [], exc
+            visible = reviews(product["app_id"], page_limit=pages, strict=True, review_sample=list)
+            if daily:
+                sample = sample_daily_reviews(visible, as_of=daily)
+                status = "sampled" if sample else "no_recent_reviews" if visible else "empty_feed"
+            else:
+                if not visible:
+                    visible = page_reviews(product["app_id"])
+                sample = sample_public_reviews(visible, rules["reviews_per_product"])
+                status = "sampled" if sample else "empty_feed"
+            by_day = Counter(source_day(row.get("commented_at", "")) or "unknown" for row in visible) if daily else None
+            return app, sample, status, len(visible), by_day, None
+        except (OSError, ValueError, KeyError, TypeError) as exc:
+            return app, [], "failed", None, None, exc
 
     with ThreadPoolExecutor(max_workers=4) as pool:
         work = [(p, pool.submit(read_product, p)) for p in products]
         for product, task in work:
             try:
-                app, sample, review_error = task.result()
-            except (OSError, ValueError) as exc:
+                app, sample, status, visible, by_day, review_error = task.result()
+            except (OSError, ValueError, KeyError, TypeError) as exc:
                 totals["failures"].append(product["id"])
                 print(f"[产品反响] {product['name']} 应用目录未获取：{exc}", flush=True)
+                coverage.append(dict(product=product["id"], catalog_status="failed", review_status="not_checked"))
                 continue
             if review_error:
                 totals["failures"].append(product["id"])
@@ -143,4 +153,12 @@ def collect_feedback(conn, root, *, read=read_app, reviews=None):
                 totals["signals"] += added
                 totals["comments"] += comments_added
                 totals["products"] += 1
+            coverage.append(dict(product=product["id"], catalog_status="read", review_status=status,
+                                 visible_reviews=visible, visible_by_source_day=by_day,
+                                 sampled_reviews=len(sample), added_comments=comments_added))
+    if daily:
+        write_collection_coverage(root, "product-feedback", {
+            "source": "App Store", "review_pages": pages,
+            "reviews_per_source_day": DAILY_REVIEWS_PER_SOURCE_DAY, "targets": coverage,
+        }, day=daily)
     return releases, totals

@@ -41,7 +41,9 @@ def run_xianyu_once():
 
 
 def collect_market():
-    return run_script("auto_discover_ideas.py") or run_script("radar_cli.py", ["update-market"])
+    discovery_status = run_script("auto_discover_ideas.py")
+    market_status = run_script("radar_cli.py", ["update-market", "--daily-sample"])
+    return discovery_status or market_status
 
 
 def collect_domains(*, daily=False, history=False, allow_partial=False):
@@ -51,7 +53,8 @@ def collect_domains(*, daily=False, history=False, allow_partial=False):
             tasks.extend((pool.submit(run_script, "tech_radar.py"), pool.submit(collect_market)))
         statuses = [task.result() for task in tasks]
     if not history:
-        statuses.append(run_script("radar_cli.py", ["collect-product-feedback"]))
+        product_args = ["collect-product-feedback"] + (["--daily-sample"] if daily else [])
+        statuses.append(run_script("radar_cli.py", product_args))
     export_status = run_script("radar_cli.py", ["export"])
     if export_status:
         return export_status

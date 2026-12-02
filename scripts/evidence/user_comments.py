@@ -16,7 +16,7 @@ from .record_identity import comment_duplicate_rows, comment_number, discard_com
 
 COMMENT_ARCHIVE = Path(".market-radar/comments.jsonl")
 PUBLIC_REVIEW_LIMIT = 200
-DAILY_REVIEW_LIMIT = 12
+DAILY_REVIEWS_PER_SOURCE_DAY = 6
 CONTEXT_FIELDS = ("thread_id", "reply_to_id", "author_id", "app_version", "source_updated_at")
 
 
@@ -34,10 +34,13 @@ def sample_public_reviews(reviews, limit=PUBLIC_REVIEW_LIMIT):
 
 
 def sample_daily_reviews(reviews, *, as_of):
-    """Use two source days so a quiet day and a backfill do not change the review window."""
-    first, last = (as_of - timedelta(days=1)).isoformat(), as_of.isoformat()
-    recent = (row for row in reviews if first <= source_day(row.get("commented_at", "")) <= last)
-    return sample_public_reviews(recent, DAILY_REVIEW_LIMIT)
+    """Give each source day its own budget so a busy day cannot displace a quiet one."""
+    days = {(as_of - timedelta(days=1)).isoformat(): [], as_of.isoformat(): []}
+    for row in {review["comment_id"]: review for review in reviews}.values():
+        bucket = days.get(source_day(row.get("commented_at", "")))
+        if bucket is not None:
+            bucket.append(row)
+    return [row for bucket in days.values() for row in sample_public_reviews(bucket, DAILY_REVIEWS_PER_SOURCE_DAY)]
 
 
 def init_comments(conn):

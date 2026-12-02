@@ -31,8 +31,9 @@ class RadarMenuTest(unittest.TestCase):
         with patch("run_radar.run_script", side_effect=script) as runner:
             self.assertEqual(run_radar.main(["run-all"]), 7)
         self.assertCountEqual(runner.call_args_list[:-2], [call("tech_radar.py"), call("auto_discover_ideas.py"),
+                              call("radar_cli.py", ["update-market", "--daily-sample"]),
                               call("collect_institutions.py", ["policy"]), call("collect_institutions.py", ["enterprise"])])
-        self.assertEqual(runner.call_args_list[-2], call("radar_cli.py", ["collect-product-feedback"]))
+        self.assertEqual(runner.call_args_list[-2], call("radar_cli.py", ["collect-product-feedback", "--daily-sample"]))
         self.assertEqual(runner.call_args_list[-1], call("radar_cli.py", ["export"]))
 
     def test_four_daily_domains_can_collect_simultaneously(self):
@@ -88,8 +89,8 @@ class RadarMenuTest(unittest.TestCase):
                 call("tech_radar.py"),
                 call("collect_institutions.py", ["policy"]), call("collect_institutions.py", ["enterprise"]),
                 call("auto_discover_ideas.py"),
-                call("radar_cli.py", ["update-market"]),
-                call("radar_cli.py", ["collect-product-feedback"]),
+                call("radar_cli.py", ["update-market", "--daily-sample"]),
+                call("radar_cli.py", ["collect-product-feedback", "--daily-sample"]),
             ])
             self.assertEqual(runner.call_args_list[-2:], [call("radar_cli.py", ["export"]),
                                                          call("radar_cli.py", ["export", "--with-comments"])])

@@ -12,13 +12,15 @@ from functools import partial
 from urllib.error import HTTPError
 
 import radar_cli
+from collection_audit import write_collection_coverage
 from collectors.appinn_collector import collect_appinn
 from collectors.consumer_sources import PRODUCT, collect_jd, collect_notion, collect_steam, consumer_queries, fetch_steam_reviews
+from collectors.product_feedback import product_manifest
 from collectors.public_app_stores import collect_google_play, collect_taptap
 from collectors.v2ex_comments import CHANNEL as V2EX_CHANNEL, collect_replies
 from collab_utils import dump_db_to_jsonl, sync_db_from_jsonl
 from evidence.record_identity import appstore_id, signal_origin
-from evidence.user_comments import archive_comments, restore_comments, sample_daily_reviews, save_comment
+from evidence.user_comments import DAILY_REVIEWS_PER_SOURCE_DAY, archive_comments, restore_comments, sample_daily_reviews, save_comment
 from evidence_rules import default_rules
 from signal_time import epoch_time, market_today, newest_results
 
@@ -27,12 +29,14 @@ SSL_CTX = ssl._create_unverified_context()
 UA = radar_cli.USER_AGENT
 
 
-def scan_broad_appstore(conn: sqlite3.Connection, *, review_sample=None) -> int:
+def scan_broad_appstore(conn: sqlite3.Connection, *, review_sample=None, exclude_reviews=()) -> int:
     broad_queries = [(f"{PRODUCT} / {category}", term) for category, term in consumer_queries()["appstore"]]
     if review_sample is None:
         return radar_cli.collect_appstore(conn, custom_queries=broad_queries)
-    fetch_reviews = partial(radar_cli.fetch_appstore_reviews, page_limit=1, review_sample=review_sample)
-    return radar_cli.collect_appstore(conn, custom_queries=broad_queries, fetch_reviews=fetch_reviews)
+    fetch_reviews = partial(radar_cli.fetch_appstore_reviews, page_limit=radar_cli.APPSTORE_DAILY_REVIEW_PAGES,
+                            review_sample=review_sample, strict=True)
+    return radar_cli.collect_appstore(conn, custom_queries=broad_queries, fetch_reviews=fetch_reviews,
+                                     exclude_reviews=exclude_reviews)
 
 
 def scan_broad_wechat_and_web(conn: sqlite3.Connection) -> int:
@@ -52,64 +56,89 @@ def scan_v2ex_pain_points(conn: sqlite3.Connection, *, per_node=6, review_sample
             req = urllib.request.Request(url, headers={"User-Agent": UA})
             with urllib.request.urlopen(req, timeout=8, context=SSL_CTX) as resp:
                 items = json.loads(resp.read().decode("utf-8", errors="ignore"))
-            candidates = ((item, epoch_time(item.get("created"))) for item in items)
-            for it, published in newest_results(candidates, per_node):
+            candidates = []
+            for it in items:
                 title = radar_cli.strip_html(it.get("title", ""))
                 content = radar_cli.strip_html(it.get("content", ""))
+                keyword_match = len(title) >= discovery["min_title_length"] and any(
+                    word in title + content for word in discovery["keywords"])
+                if keyword_match or rules.evaluate({"channel": "V2EX", "title": title, "content": content})["counts_as_demand"]:
+                    candidates.append(((it, title, content), epoch_time(it.get("created"))))
+            for (it, title, content), published in newest_results(candidates, per_node):
                 replies = int(it.get("replies") or 0)
                 t_url = it.get("url", "")
                 member = (it.get("member") or {}).get("username", "V2EX用户")
-                legacy_match = len(title) >= discovery["min_title_length"] and (replies >= discovery["min_replies"]
-                    or any(word in title + content for word in discovery["keywords"]))
-                if legacy_match or rules.evaluate({"channel": "V2EX", "title": title, "content": content})["counts_as_demand"]:
-                    ok = radar_cli.insert_signal(
-                        conn=conn,
-                        channel=V2EX_CHANNEL,
-                        source_tier="实时API抓取",
-                        category="独立开发与新工具发现",
-                        query_term=f"v2ex:{node}",
-                        title=title,
-                        content=content[:500] if content else title,
-                        author_or_app=f"V2EX @{member}",
-                        metric_primary=f"{replies} 条回复",
-                        metric_secondary=f"节点: {node}",
-                        rating_or_price="",
-                        source_url=t_url,
-                        source_published_at=published,
-                        published_time_source="v2ex_topic_created",
-                    )
-                    if ok:
-                        added += 1
-                    topic_id = it.get("id")
-                    if replies and topic_id and topic_id not in seen_replies:
-                        seen_replies.add(topic_id)
-                        collect_replies(conn, topic_id, t_url, user_agent=UA, review_sample=review_sample)
+                added += radar_cli.insert_signal(
+                    conn=conn,
+                    channel=V2EX_CHANNEL,
+                    source_tier="实时API抓取",
+                    category="独立开发与新工具发现",
+                    query_term=f"v2ex:{node}",
+                    title=title,
+                    content=content[:500] if content else title,
+                    author_or_app=f"V2EX @{member}",
+                    metric_primary=f"{replies} 条回复",
+                    metric_secondary=f"节点: {node}",
+                    rating_or_price="",
+                    source_url=t_url,
+                    source_published_at=published,
+                    published_time_source="v2ex_topic_created",
+                )
+                topic_id = it.get("id")
+                if replies and topic_id and topic_id not in seen_replies:
+                    seen_replies.add(topic_id)
+                    collect_replies(conn, topic_id, t_url, user_agent=UA, review_sample=review_sample)
         except Exception as exc:
             print(f"[WARN] V2EX 采集跳过 ({node}): {exc}")
     conn.commit()
     return added
 
 
-def collect_discovery(conn):
+def collect_discovery(conn, *, exclude_registered_reviews=False):
     config = consumer_queries()
-    review_sample = partial(sample_daily_reviews, as_of=market_today())
+    today = market_today()
+    coverage = {}
+
+    def sampler(source):
+        counts = coverage[source] = dict(review_feeds_read=0, review_feeds_with_rows=0,
+                                         review_rows_seen=0, review_rows_sampled=0)
+
+        def sample(rows):
+            visible = list(rows)
+            selected = sample_daily_reviews(visible, as_of=today)
+            counts["review_feeds_read"] += 1
+            counts["review_feeds_with_rows"] += bool(visible)
+            counts["review_rows_seen"] += len(visible)
+            counts["review_rows_sampled"] += len(selected)
+            return selected
+
+        return sample
+
+    registered = {str(p["app_id"]) for p in product_manifest(BASE_DIR)["products"] if p.get("app_id")} if exclude_registered_reviews else set()
     added = {
-        "App Store": scan_broad_appstore(conn, review_sample=review_sample),
+        "App Store": scan_broad_appstore(conn, review_sample=sampler("App Store"), exclude_reviews=registered),
         "微信公众号检索": scan_broad_wechat_and_web(conn),
     }
     for label, results in (
-        ("Google Play", collect_google_play(conn, config.get("google_play", []), review_sample=review_sample)),
-        ("TapTap", collect_taptap(conn, config.get("taptap", []), review_sample=review_sample)),
-        ("Steam", collect_steam(conn, config["steam"], review_pages=1, review_sample=review_sample)),
-        ("Notion 模板", collect_notion(conn, config["notion"], review_sample=review_sample)),
+        ("Google Play", collect_google_play(conn, config.get("google_play", []), review_sample=sampler("Google Play"))),
+        ("TapTap", collect_taptap(conn, config.get("taptap", []), review_sample=sampler("TapTap"))),
+        ("Steam", collect_steam(conn, config["steam"], review_pages=1, review_sample=sampler("Steam"))),
+        ("Notion 模板", collect_notion(conn, config["notion"], review_sample=sampler("Notion 模板"))),
         ("京东服务", collect_jd(conn, config["jd"])),
     ):
         captured = list(results)
         added[label] = sum(signals for signals, _ in captured)
         print(f"[DISCOVERY] {label}: 新增信号={added[label]}，新增评价={sum(reviews for _, reviews in captured)}")
-    added["小众软件论坛"], replies = collect_appinn(conn, review_sample=review_sample)
+    added["小众软件论坛"], replies = collect_appinn(conn, review_sample=sampler("小众软件论坛"))
     print(f"[DISCOVERY] 小众软件论坛: 新增主帖={added['小众软件论坛']}，新增回帖={replies}")
-    added["V2EX"] = scan_v2ex_pain_points(conn, per_node=1, review_sample=review_sample)
+    added["V2EX"] = scan_v2ex_pain_points(conn, per_node=1, review_sample=sampler("V2EX"))
+    for source, key in (("Google Play", "google_play"), ("TapTap", "taptap"), ("Notion 模板", "notion")):
+        coverage[source]["configured_targets"] = len(config.get(key, ()))
+    write_collection_coverage(BASE_DIR, "market", {
+        "reviews_per_source_day": DAILY_REVIEWS_PER_SOURCE_DAY,
+        "registered_app_reviews_collected_separately": len(registered),
+        "sources": {source: {**coverage.get(source, {}), "new_signals": count} for source, count in added.items()},
+    }, day=today)
     return added
 
 
