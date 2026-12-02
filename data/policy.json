@@ -1034,13 +1034,25 @@
               "evidence": "发文主体 · 工业和信息化部"
             },
             {
+              "rule": "industry.policy-telecom",
+              "evidence": "通信网建设"
+            },
+            {
+              "rule": "category.sector",
+              "evidence": "信息产业与通信"
+            },
+            {
+              "rule": "sector.industry",
+              "evidence": "信息产业与通信"
+            },
+            {
               "rule": "orientation.通信与网络基础设施",
               "evidence": "标题 · 通信网建设"
             }
           ],
-          "industry": "产业待核验",
-          "category": "待核验",
-          "sector": "归属待核验",
+          "industry": "信息产业与通信",
+          "category": "产业经济政策",
+          "sector": "服务业",
           "orientation": [
             "通信与网络基础设施"
           ],
@@ -1102,6 +1114,466 @@
         }
       },
       {
+        "source_url": "https://wap.miit.gov.cn/zwgk/zcwj/wjfb/tg/art/2026/art_75e686fcee584f238dd30f30a1b6a289.html",
+        "source_id": "",
+        "title": "工业和信息化部等四部门关于公布工业产品碳足迹核算规则团体标准推荐清单（第四批）的通告",
+        "publisher": "工业和信息化部",
+        "entity": "",
+        "region": "中国",
+        "category": "",
+        "published_at": "2026-11-11",
+        "observed_at": "2026-12-02T07:15:08+00:00",
+        "summary": "工信部联节函﹝2026﹞384号为贯彻落实《国务院办公厅关于印发〈加快构建碳排放双控制度体系工作方案〉的通知》（国办发〔2024〕39号），加快提升工业产品碳足迹管理水平，建立健全碳足迹管理体系，促进工业绿色低碳转型，经相关标准化机构推荐、专家评审、网上公示等程序，工业和信息化部、生态环境部、国家发展改革委、市场监管总局确定了30项工业产品碳足迹核算规则团体标准推荐清单（第四批），现予以公布。",
+        "status": "已发布",
+        "reference_date": "",
+        "source_topic": "工信部政策文件",
+        "document_no": "国办发〔2024〕39号",
+        "industry": "",
+        "scope": "",
+        "effective_on": "",
+        "geo": "",
+        "geo_basis": "",
+        "decision_excerpt": "",
+        "classification": {
+          "rule_version": "0.3.2.8",
+          "partition": "domestic",
+          "countries": [
+            "CN"
+          ],
+          "places": [],
+          "jurisdiction": "中央发文",
+          "matches": [
+            {
+              "rule": "region.name",
+              "evidence": "中国"
+            },
+            {
+              "rule": "geo.central_issuer",
+              "evidence": "发布来源 · 工业和信息化部"
+            },
+            {
+              "rule": "industry.policy-carbon-footprint",
+              "evidence": "工业产品碳足迹"
+            },
+            {
+              "rule": "category.sector",
+              "evidence": "制造业"
+            },
+            {
+              "rule": "sector.industry",
+              "evidence": "制造业"
+            },
+            {
+              "rule": "orientation.数字经济与软件",
+              "evidence": "标题 · 信息化"
+            }
+          ],
+          "industry": "制造业",
+          "category": "产业经济政策",
+          "sector": "工业",
+          "orientation": [
+            "数字经济与软件"
+          ],
+          "policy_actions": [],
+          "event_types": [],
+          "case_stages": []
+        }
+      },
+      {
+        "source_url": "https://wap.miit.gov.cn/zwgk/zcwj/wjfb/tz/art/2026/art_0e15e841adaf44da8a6f8f9e43539d8b.html",
+        "source_id": "",
+        "title": "工业和信息化部办公厅关于开展“智赋万企”人工智能赋能中小企业全国行活动的通知",
+        "publisher": "工业和信息化部",
+        "entity": "",
+        "region": "中国",
+        "category": "",
+        "published_at": "2026-12-02",
+        "observed_at": "2026-12-02T07:15:08+00:00",
+        "summary": "工信厅企业函〔2026〕531号各省、自治区、直辖市及计划单列市、新疆生产建设兵团中小企业主管部门：为深入贯彻党中央、国务院关于支持中小企业数智化转型系列决策部署，落实“十五五”规划纲要“健全中小企业数智赋能服务体系”任务要求，把握人工智能加速赋能千行百业的重大战略机遇，推动中小企业人工智能创新应用，现组织开展“智赋万企”人工智能赋能中小企业全国行活动（以下简称全国行活动）。",
+        "status": "已发布",
+        "reference_date": "",
+        "source_topic": "工信部政策文件",
+        "document_no": "工信厅企业函〔2026〕531号",
+        "industry": "",
+        "scope": "",
+        "effective_on": "",
+        "geo": "",
+        "geo_basis": "",
+        "decision_excerpt": "",
+        "classification": {
+          "rule_version": "0.3.2.8",
+          "partition": "domestic",
+          "countries": [
+            "CN"
+          ],
+          "places": [],
+          "jurisdiction": "中央发文",
+          "matches": [
+            {
+              "rule": "region.name",
+              "evidence": "中国"
+            },
+            {
+              "rule": "geo.central_issuer",
+              "evidence": "发布来源 · 工业和信息化部"
+            },
+            {
+              "rule": "industry.policy-ai",
+              "evidence": "人工智能"
+            },
+            {
+              "rule": "category.sector",
+              "evidence": "人工智能"
+            },
+            {
+              "rule": "orientation.人工智能与算力",
+              "evidence": "标题 · 人工智能"
+            },
+            {
+              "rule": "orientation.数字经济与软件",
+              "evidence": "标题 · 信息化"
+            }
+          ],
+          "industry": "人工智能",
+          "category": "产业经济政策",
+          "sector": "归属待核验",
+          "orientation": [
+            "人工智能与算力",
+            "数字经济与软件"
+          ],
+          "policy_actions": [],
+          "event_types": [],
+          "case_stages": []
+        }
+      },
+      {
+        "source_url": "https://wap.miit.gov.cn/zwgk/zcwj/wjfb/tz/art/2026/art_7f415b669f314e2793a0c426f35f6de3.html",
+        "source_id": "",
+        "title": "两部门关于公布农业领域机器人典型应用场景的通知",
+        "publisher": "工业和信息化部",
+        "entity": "",
+        "region": "中国",
+        "category": "",
+        "published_at": "2026-11-19",
+        "observed_at": "2026-12-02T07:15:08+00:00",
+        "summary": "工信厅联通装函〔2026〕541号各省、自治区、直辖市工业和信息化主管部门、农业农村（农牧）厅（局、委），新疆生产建设兵团工业和信息化局、农业农村局，北大荒农垦集团有限公司、广东省农垦总局：根据《工业和信息化部办公厅 农业农村部办公厅关于开展农业领域机器人典型应用场景遴选工作的通知》（工信厅联通装函〔2026〕269号），经企业申报、有关单位推荐、专家评审、征求意见、社会公示，确定55个农业...",
+        "status": "已发布",
+        "reference_date": "",
+        "source_topic": "工信部政策文件",
+        "document_no": "工信厅联通装函〔2026〕541号",
+        "industry": "",
+        "scope": "",
+        "effective_on": "",
+        "geo": "",
+        "geo_basis": "",
+        "decision_excerpt": "",
+        "classification": {
+          "rule_version": "0.3.2.8",
+          "partition": "domestic",
+          "countries": [
+            "CN"
+          ],
+          "places": [],
+          "jurisdiction": "中央发文",
+          "matches": [
+            {
+              "rule": "region.name",
+              "evidence": "中国"
+            },
+            {
+              "rule": "geo.central_issuer",
+              "evidence": "发布来源 · 工业和信息化部"
+            },
+            {
+              "rule": "industry.policy-farm-robot",
+              "evidence": "农业领域机器人"
+            },
+            {
+              "rule": "category.sector",
+              "evidence": "农业与水利"
+            },
+            {
+              "rule": "orientation.农业与区域发展",
+              "evidence": "标题 · 农业"
+            }
+          ],
+          "industry": "农业与水利",
+          "category": "产业经济政策",
+          "sector": "归属待核验",
+          "orientation": [
+            "农业与区域发展"
+          ],
+          "policy_actions": [],
+          "event_types": [],
+          "case_stages": []
+        }
+      },
+      {
+        "source_url": "https://wap.miit.gov.cn/zwgk/zcwj/wjfb/tz/art/2026/art_808db1814bb74a0e87965d66e74f5b4b.html",
+        "source_id": "",
+        "title": "三部门关于印发《新一代通信网建设实施方案》的通知",
+        "publisher": "工业和信息化部",
+        "entity": "",
+        "region": "中国",
+        "category": "",
+        "published_at": "2026-11-26",
+        "observed_at": "2026-12-02T07:15:08+00:00",
+        "summary": "工信部联通信〔2026〕267号各省、自治区、直辖市人民政府，国务院各部委、各直属机构及有关中央企业： 《新一代通信网建设实施方案》已经国务院同意，现印发给你们，请认真贯彻执行。",
+        "status": "已发布",
+        "reference_date": "",
+        "source_topic": "工信部政策文件",
+        "document_no": "工信部联通信〔2026〕267号",
+        "industry": "",
+        "scope": "",
+        "effective_on": "",
+        "geo": "",
+        "geo_basis": "",
+        "decision_excerpt": "",
+        "classification": {
+          "rule_version": "0.3.2.8",
+          "partition": "domestic",
+          "countries": [
+            "CN"
+          ],
+          "places": [],
+          "jurisdiction": "中央发文",
+          "matches": [
+            {
+              "rule": "region.name",
+              "evidence": "中国"
+            },
+            {
+              "rule": "geo.central_issuer",
+              "evidence": "发布来源 · 工业和信息化部"
+            },
+            {
+              "rule": "industry.policy-telecom",
+              "evidence": "通信网建设"
+            },
+            {
+              "rule": "category.sector",
+              "evidence": "信息产业与通信"
+            },
+            {
+              "rule": "sector.industry",
+              "evidence": "信息产业与通信"
+            },
+            {
+              "rule": "orientation.通信与网络基础设施",
+              "evidence": "标题 · 通信网建设"
+            }
+          ],
+          "industry": "信息产业与通信",
+          "category": "产业经济政策",
+          "sector": "服务业",
+          "orientation": [
+            "通信与网络基础设施"
+          ],
+          "policy_actions": [],
+          "event_types": [],
+          "case_stages": []
+        }
+      },
+      {
+        "source_url": "https://wap.miit.gov.cn/zwgk/zcwj/wjfb/tz/art/2026/art_bd11a0d16a61477883db13ac4d6cc889.html",
+        "source_id": "",
+        "title": "两部门关于印发《以标准提升引领轻工业优化升级实施方案》的通知",
+        "publisher": "工业和信息化部",
+        "entity": "",
+        "region": "中国",
+        "category": "",
+        "published_at": "2026-11-16",
+        "observed_at": "2026-12-02T07:15:08+00:00",
+        "summary": "工信部联消费〔2026〕252号各省、自治区、直辖市及计划单列市、新疆生产建设兵团工业和信息化、市场监管主管部门：现将《以标准提升引领轻工业优化升级实施方案》印发给你们，请结合实际，认真抓好落实。工业和信息化部市场监管总局2026年10月15日",
+        "status": "已发布",
+        "reference_date": "",
+        "source_topic": "工信部政策文件",
+        "document_no": "工信部联消费〔2026〕252号",
+        "industry": "",
+        "scope": "",
+        "effective_on": "",
+        "geo": "",
+        "geo_basis": "",
+        "decision_excerpt": "",
+        "classification": {
+          "rule_version": "0.3.2.8",
+          "partition": "domestic",
+          "countries": [
+            "CN"
+          ],
+          "places": [],
+          "jurisdiction": "中央发文",
+          "matches": [
+            {
+              "rule": "region.name",
+              "evidence": "中国"
+            },
+            {
+              "rule": "geo.central_issuer",
+              "evidence": "发布来源 · 工业和信息化部"
+            },
+            {
+              "rule": "industry.verified_title",
+              "evidence": "标题 · 轻工业"
+            },
+            {
+              "rule": "category.sector",
+              "evidence": "制造业"
+            },
+            {
+              "rule": "sector.industry",
+              "evidence": "制造业"
+            }
+          ],
+          "industry": "制造业",
+          "category": "产业经济政策",
+          "sector": "工业",
+          "orientation": [],
+          "policy_actions": [],
+          "event_types": [],
+          "case_stages": []
+        }
+      },
+      {
+        "source_url": "https://wap.miit.gov.cn/zwgk/zcwj/wjfb/tz/art/2026/art_ebacc39241b84c4b90afe5f63cf220b4.html",
+        "source_id": "",
+        "title": "工业和信息化部办公厅关于发布中小企业数智化水平评测指标（2026年版）的通知",
+        "publisher": "工业和信息化部",
+        "entity": "",
+        "region": "中国",
+        "category": "",
+        "published_at": "2026-12-02",
+        "observed_at": "2026-12-02T07:15:08+00:00",
+        "summary": "工信厅企业〔2026〕43号各省、自治区、直辖市及计划单列市、新疆生产建设兵团中小企业主管部门：为进一步提升中小企业数智化水平评测的科学性、适用性和引导性，鼓励中小企业深化人工智能等数字技术应用，促进专精特新发展，我部在《中小企业数字化水平评测指标(2024年版)》(以下简称《评测指标(2024年版)》)基础上，结合各地实践经验和中小企业数智化转型发展需要，修订形成《中小企业数智化水平评测指...",
+        "status": "已发布",
+        "reference_date": "",
+        "source_topic": "工信部政策文件",
+        "document_no": "工信厅企业〔2026〕43号",
+        "industry": "",
+        "scope": "",
+        "effective_on": "",
+        "geo": "",
+        "geo_basis": "",
+        "decision_excerpt": "",
+        "classification": {
+          "rule_version": "0.3.2.8",
+          "partition": "domestic",
+          "countries": [
+            "CN"
+          ],
+          "places": [],
+          "jurisdiction": "中央发文",
+          "matches": [
+            {
+              "rule": "region.name",
+              "evidence": "中国"
+            },
+            {
+              "rule": "geo.central_issuer",
+              "evidence": "发布来源 · 工业和信息化部"
+            },
+            {
+              "rule": "industry.policy-sme-digitization",
+              "evidence": "中小企业数智化"
+            },
+            {
+              "rule": "category.sector",
+              "evidence": "数字经济"
+            },
+            {
+              "rule": "orientation.数字经济与软件",
+              "evidence": "标题 · 信息化"
+            }
+          ],
+          "industry": "数字经济",
+          "category": "产业经济政策",
+          "sector": "归属待核验",
+          "orientation": [
+            "数字经济与软件"
+          ],
+          "policy_actions": [],
+          "event_types": [],
+          "case_stages": []
+        }
+      },
+      {
+        "source_url": "https://wap.miit.gov.cn/zwgk/zcwj/wjfb/tz/art/2026/art_fc51e1df6d2e40039e88e2f343f4a94e.html",
+        "source_id": "",
+        "title": "工业和信息化部等四部门关于印发《生物制造产业发展“十五五”规划》的通知",
+        "publisher": "工业和信息化部",
+        "entity": "",
+        "region": "中国",
+        "category": "",
+        "published_at": "2026-11-30",
+        "observed_at": "2026-12-02T07:15:08+00:00",
+        "summary": "工信部联规〔2026〕227号各省、自治区、直辖市及计划单列市、新疆生产建设兵团工业和信息化、发展改革、教育主管部门，各省、自治区、直辖市通信管理局，国家制造业转型升级基金、国家中小企业发展基金，中国科学院有关研究院所，各相关单位：现将《生物制造产业发展“十五五”规划》印发给你们，请结合实际，认真贯彻实施。工业和信息化部国家发展改革委教育部中国科学院2026年9月15日",
+        "status": "已发布",
+        "reference_date": "",
+        "source_topic": "工信部政策文件",
+        "document_no": "工信部联规〔2026〕227号",
+        "industry": "",
+        "scope": "",
+        "effective_on": "",
+        "geo": "",
+        "geo_basis": "",
+        "decision_excerpt": "",
+        "classification": {
+          "rule_version": "0.3.2.8",
+          "partition": "domestic",
+          "countries": [
+            "CN"
+          ],
+          "places": [],
+          "jurisdiction": "中央发文",
+          "matches": [
+            {
+              "rule": "region.name",
+              "evidence": "中国"
+            },
+            {
+              "rule": "geo.central_issuer",
+              "evidence": "发布来源 · 工业和信息化部"
+            },
+            {
+              "rule": "industry.policy-biomfg",
+              "evidence": "生物制造产业"
+            },
+            {
+              "rule": "category.sector",
+              "evidence": "制造业"
+            },
+            {
+              "rule": "sector.industry",
+              "evidence": "制造业"
+            },
+            {
+              "rule": "orientation.产业与创新",
+              "evidence": "标题 · 制造"
+            },
+            {
+              "rule": "orientation.数字经济与软件",
+              "evidence": "标题 · 信息化"
+            },
+            {
+              "rule": "policy_actions.规划与行动方案",
+              "evidence": "标题 · 印发《生物制造产业发展“十五五”规划》"
+            }
+          ],
+          "industry": "制造业",
+          "category": "产业经济政策",
+          "sector": "工业",
+          "orientation": [
+            "产业与创新",
+            "数字经济与软件"
+          ],
+          "policy_actions": [
+            "规划与行动方案"
+          ],
+          "event_types": [],
+          "case_stages": []
+        }
+      },
+      {
         "source_url": "https://www.beijing.gov.cn/zhengce/zfwj/zfwj2016/szfwj/202610/t20261008_4893026.html",
         "source_id": "",
         "title": "北京市人民政府关于印发《北京市“十五五”时期现代化基础设施发展规划》的通知",
@@ -1110,7 +1582,7 @@
         "region": "中国",
         "category": "",
         "published_at": "2026-10-08",
-        "observed_at": "2026-12-02T01:07:58+00:00",
+        "observed_at": "2026-12-02T07:15:08+00:00",
         "summary": "",
         "status": "效力待核验",
         "reference_date": "",
@@ -1174,7 +1646,7 @@
         "region": "中国",
         "category": "",
         "published_at": "2026-10-09",
-        "observed_at": "2026-12-02T01:07:58+00:00",
+        "observed_at": "2026-12-02T07:15:08+00:00",
         "summary": "",
         "status": "效力待核验",
         "reference_date": "",
@@ -1249,7 +1721,7 @@
         "region": "中国",
         "category": "",
         "published_at": "2026-10-10",
-        "observed_at": "2026-12-02T01:07:58+00:00",
+        "observed_at": "2026-12-02T07:15:08+00:00",
         "summary": "",
         "status": "效力待核验",
         "reference_date": "",
@@ -1313,7 +1785,7 @@
         "region": "中国",
         "category": "",
         "published_at": "2026-10-12",
-        "observed_at": "2026-12-02T01:07:58+00:00",
+        "observed_at": "2026-12-02T07:15:08+00:00",
         "summary": "",
         "status": "效力待核验",
         "reference_date": "",
@@ -1388,7 +1860,7 @@
         "region": "中国",
         "category": "",
         "published_at": "2026-10-28",
-        "observed_at": "2026-12-02T01:07:58+00:00",
+        "observed_at": "2026-12-02T07:15:08+00:00",
         "summary": "",
         "status": "效力待核验",
         "reference_date": "",
@@ -1458,7 +1930,7 @@
         "region": "中国",
         "category": "",
         "published_at": "2026-11-23",
-        "observed_at": "2026-12-02T01:07:58+00:00",
+        "observed_at": "2026-12-02T07:15:08+00:00",
         "summary": "",
         "status": "效力待核验",
         "reference_date": "",
@@ -275191,6 +275663,18 @@
               "evidence": "发文主体 · 工业和信息化部"
             },
             {
+              "rule": "industry.policy-telecom",
+              "evidence": "卫星通信"
+            },
+            {
+              "rule": "category.sector",
+              "evidence": "信息产业与通信"
+            },
+            {
+              "rule": "sector.industry",
+              "evidence": "信息产业与通信"
+            },
+            {
               "rule": "orientation.产业与创新",
               "evidence": "标题 · 产业"
             },
@@ -275207,9 +275691,9 @@
               "evidence": "标题 · 促进卫星通信产业发展"
             }
           ],
-          "industry": "产业待核验",
-          "category": "待核验",
-          "sector": "归属待核验",
+          "industry": "信息产业与通信",
+          "category": "产业经济政策",
+          "sector": "服务业",
           "orientation": [
             "产业与创新",
             "数字经济与软件",
@@ -275302,7 +275786,7 @@
         "region": "中国",
         "category": "",
         "published_at": "2026-08-27",
-        "observed_at": "2026-12-02T01:07:58+00:00",
+        "observed_at": "2026-12-02T07:15:08+00:00",
         "summary": "",
         "status": "效力待核验",
         "reference_date": "",
@@ -275368,7 +275852,7 @@
         "region": "中国",
         "category": "",
         "published_at": "2026-09-10",
-        "observed_at": "2026-12-02T01:07:58+00:00",
+        "observed_at": "2026-12-02T07:15:08+00:00",
         "summary": "",
         "status": "效力待核验",
         "reference_date": "",
@@ -275434,7 +275918,7 @@
         "region": "中国",
         "category": "",
         "published_at": "2026-09-21",
-        "observed_at": "2026-12-02T01:07:58+00:00",
+        "observed_at": "2026-12-02T07:15:08+00:00",
         "summary": "",
         "status": "效力待核验",
         "reference_date": "",
@@ -275505,7 +275989,7 @@
         "region": "中国",
         "category": "",
         "published_at": "2026-10-16",
-        "observed_at": "2026-12-02T01:07:58+00:00",
+        "observed_at": "2026-12-02T07:15:08+00:00",
         "summary": "",
         "status": "效力待核验",
         "reference_date": "",
@@ -275581,7 +276065,7 @@
         "region": "中国",
         "category": "",
         "published_at": "2026-10-28",
-        "observed_at": "2026-12-02T01:07:58+00:00",
+        "observed_at": "2026-12-02T07:15:08+00:00",
         "summary": "",
         "status": "效力待核验",
         "reference_date": "",
@@ -275647,7 +276131,7 @@
         "region": "中国",
         "category": "",
         "published_at": "2026-10-30",
-        "observed_at": "2026-12-02T01:07:58+00:00",
+        "observed_at": "2026-12-02T07:15:08+00:00",
         "summary": "",
         "status": "效力待核验",
         "reference_date": "",
@@ -275729,7 +276213,7 @@
         "region": "中国",
         "category": "",
         "published_at": "2026-11-04",
-        "observed_at": "2026-12-02T01:07:58+00:00",
+        "observed_at": "2026-12-02T07:15:08+00:00",
         "summary": "",
         "status": "效力待核验",
         "reference_date": "",
@@ -275791,7 +276275,7 @@
         "region": "中国",
         "category": "",
         "published_at": "2026-11-04",
-        "observed_at": "2026-12-02T01:07:58+00:00",
+        "observed_at": "2026-12-02T07:15:08+00:00",
         "summary": "",
         "status": "效力待核验",
         "reference_date": "",
@@ -275857,7 +276341,7 @@
         "region": "中国",
         "category": "",
         "published_at": "2026-11-04",
-        "observed_at": "2026-12-02T01:07:58+00:00",
+        "observed_at": "2026-12-02T07:15:08+00:00",
         "summary": "",
         "status": "效力待核验",
         "reference_date": "",
@@ -275923,7 +276407,7 @@
         "region": "中国",
         "category": "",
         "published_at": "2026-11-09",
-        "observed_at": "2026-12-02T01:07:58+00:00",
+        "observed_at": "2026-12-02T07:15:08+00:00",
         "summary": "",
         "status": "效力待核验",
         "reference_date": "",
@@ -275981,7 +276465,7 @@
         "region": "中国",
         "category": "",
         "published_at": "2026-11-13",
-        "observed_at": "2026-12-02T01:07:58+00:00",
+        "observed_at": "2026-12-02T07:15:08+00:00",
         "summary": "",
         "status": "效力待核验",
         "reference_date": "",
@@ -276052,7 +276536,7 @@
         "region": "中国",
         "category": "",
         "published_at": "2026-11-23",
-        "observed_at": "2026-12-02T01:07:58+00:00",
+        "observed_at": "2026-12-02T07:15:08+00:00",
         "summary": "",
         "status": "效力待核验",
         "reference_date": "",
@@ -276112,7 +276596,7 @@
         "region": "中国",
         "category": "",
         "published_at": "2026-11-26",
-        "observed_at": "2026-12-02T01:07:58+00:00",
+        "observed_at": "2026-12-02T07:15:08+00:00",
         "summary": "",
         "status": "效力待核验",
         "reference_date": "",
@@ -276178,7 +276662,7 @@
         "region": "中国",
         "category": "",
         "published_at": "2026-12-01",
-        "observed_at": "2026-12-02T01:07:58+00:00",
+        "observed_at": "2026-12-02T07:15:08+00:00",
         "summary": "",
         "status": "效力待核验",
         "reference_date": "",
@@ -280965,7 +281449,7 @@
         "region": "中国",
         "category": "",
         "published_at": "2026-10-16",
-        "observed_at": "2026-12-02T01:07:58+00:00",
+        "observed_at": "2026-12-02T07:15:08+00:00",
         "summary": "",
         "status": "公开通报 · 日期为发布日",
         "reference_date": "",
@@ -281020,7 +281504,7 @@
         "region": "中国",
         "category": "",
         "published_at": "2026-10-23",
-        "observed_at": "2026-12-02T01:07:58+00:00",
+        "observed_at": "2026-12-02T07:15:08+00:00",
         "summary": "",
         "status": "公开通报 · 日期为发布日",
         "reference_date": "",
@@ -281085,7 +281569,7 @@
         "region": "中国",
         "category": "",
         "published_at": "2026-10-24",
-        "observed_at": "2026-12-02T01:07:58+00:00",
+        "observed_at": "2026-12-02T07:15:08+00:00",
         "summary": "",
         "status": "公开通报 · 日期为发布日",
         "reference_date": "",
@@ -281136,7 +281620,7 @@
         "region": "中国",
         "category": "",
         "published_at": "2026-10-24",
-        "observed_at": "2026-12-02T01:07:58+00:00",
+        "observed_at": "2026-12-02T07:15:08+00:00",
         "summary": "",
         "status": "公开通报 · 日期为发布日",
         "reference_date": "",
@@ -281187,7 +281671,7 @@
         "region": "中国",
         "category": "",
         "published_at": "2026-10-24",
-        "observed_at": "2026-12-02T01:07:58+00:00",
+        "observed_at": "2026-12-02T07:15:08+00:00",
         "summary": "",
         "status": "公开通报 · 日期为发布日",
         "reference_date": "",
@@ -281252,7 +281736,7 @@
         "region": "中国",
         "category": "",
         "published_at": "2026-10-23",
-        "observed_at": "2026-12-02T01:07:58+00:00",
+        "observed_at": "2026-12-02T07:15:08+00:00",
         "summary": "",
         "status": "公开通报 · 日期为发布日",
         "reference_date": "",
@@ -281317,7 +281801,7 @@
         "region": "中国",
         "category": "",
         "published_at": "2026-10-30",
-        "observed_at": "2026-12-02T01:07:58+00:00",
+        "observed_at": "2026-12-02T07:15:08+00:00",
         "summary": "",
         "status": "公开通报 · 日期为发布日",
         "reference_date": "",
@@ -281372,7 +281856,7 @@
         "region": "中国",
         "category": "",
         "published_at": "2026-10-30",
-        "observed_at": "2026-12-02T01:07:58+00:00",
+        "observed_at": "2026-12-02T07:15:08+00:00",
         "summary": "",
         "status": "公开通报 · 日期为发布日",
         "reference_date": "",
@@ -281423,7 +281907,7 @@
         "region": "中国",
         "category": "",
         "published_at": "2026-10-31",
-        "observed_at": "2026-12-02T01:07:58+00:00",
+        "observed_at": "2026-12-02T07:15:08+00:00",
         "summary": "",
         "status": "公开通报 · 日期为发布日",
         "reference_date": "",
@@ -281474,7 +281958,7 @@
         "region": "中国",
         "category": "",
         "published_at": "2026-11-02",
-        "observed_at": "2026-12-02T01:07:58+00:00",
+        "observed_at": "2026-12-02T07:15:08+00:00",
         "summary": "",
         "status": "公开通报 · 日期为发布日",
         "reference_date": "",
@@ -281525,7 +282009,7 @@
         "region": "中国",
         "category": "",
         "published_at": "2026-11-04",
-        "observed_at": "2026-12-02T01:07:58+00:00",
+        "observed_at": "2026-12-02T07:15:08+00:00",
         "summary": "",
         "status": "公开通报 · 日期为发布日",
         "reference_date": "",
@@ -281580,7 +282064,7 @@
         "region": "中国",
         "category": "",
         "published_at": "2026-11-04",
-        "observed_at": "2026-12-02T01:07:58+00:00",
+        "observed_at": "2026-12-02T07:15:08+00:00",
         "summary": "",
         "status": "公开通报 · 日期为发布日",
         "reference_date": "",
@@ -281631,7 +282115,7 @@
         "region": "中国",
         "category": "",
         "published_at": "2026-11-06",
-        "observed_at": "2026-12-02T01:07:58+00:00",
+        "observed_at": "2026-12-02T07:15:08+00:00",
         "summary": "",
         "status": "公开通报 · 日期为发布日",
         "reference_date": "",
@@ -281686,7 +282170,7 @@
         "region": "中国",
         "category": "",
         "published_at": "2026-11-06",
-        "observed_at": "2026-12-02T01:07:58+00:00",
+        "observed_at": "2026-12-02T07:15:08+00:00",
         "summary": "",
         "status": "公开通报 · 日期为发布日",
         "reference_date": "",
@@ -281741,7 +282225,7 @@
         "region": "中国",
         "category": "",
         "published_at": "2026-11-07",
-        "observed_at": "2026-12-02T01:07:58+00:00",
+        "observed_at": "2026-12-02T07:15:08+00:00",
         "summary": "",
         "status": "公开通报 · 日期为发布日",
         "reference_date": "",
@@ -281806,7 +282290,7 @@
         "region": "中国",
         "category": "",
         "published_at": "2026-11-12",
-        "observed_at": "2026-12-02T01:07:58+00:00",
+        "observed_at": "2026-12-02T07:15:08+00:00",
         "summary": "",
         "status": "公开通报 · 日期为发布日",
         "reference_date": "",
@@ -281861,7 +282345,7 @@
         "region": "中国",
         "category": "",
         "published_at": "2026-11-27",
-        "observed_at": "2026-12-02T01:07:58+00:00",
+        "observed_at": "2026-12-02T07:15:08+00:00",
         "summary": "",
         "status": "公开通报 · 日期为发布日",
         "reference_date": "",
@@ -281916,7 +282400,7 @@
         "region": "中国",
         "category": "",
         "published_at": "2026-11-27",
-        "observed_at": "2026-12-02T01:07:58+00:00",
+        "observed_at": "2026-12-02T07:15:08+00:00",
         "summary": "",
         "status": "公开通报 · 日期为发布日",
         "reference_date": "",
@@ -281981,7 +282465,7 @@
         "region": "中国",
         "category": "",
         "published_at": "2026-11-29",
-        "observed_at": "2026-12-02T01:07:58+00:00",
+        "observed_at": "2026-12-02T07:15:08+00:00",
         "summary": "",
         "status": "公开通报 · 日期为发布日",
         "reference_date": "",
@@ -282046,7 +282530,7 @@
         "region": "中国",
         "category": "",
         "published_at": "2026-11-29",
-        "observed_at": "2026-12-02T01:07:58+00:00",
+        "observed_at": "2026-12-02T07:15:08+00:00",
         "summary": "",
         "status": "公开通报 · 日期为发布日",
         "reference_date": "",
@@ -282111,7 +282595,7 @@
         "region": "中国",
         "category": "",
         "published_at": "2026-11-29",
-        "observed_at": "2026-12-02T01:07:58+00:00",
+        "observed_at": "2026-12-02T07:15:08+00:00",
         "summary": "",
         "status": "公开通报 · 日期为发布日",
         "reference_date": "",
@@ -282176,7 +282660,7 @@
         "region": "中国",
         "category": "",
         "published_at": "2026-11-29",
-        "observed_at": "2026-12-02T01:07:58+00:00",
+        "observed_at": "2026-12-02T07:15:08+00:00",
         "summary": "",
         "status": "公开通报 · 日期为发布日",
         "reference_date": "",
@@ -282235,13 +282719,13 @@
       {
         "source_url": "https://www.12371.cn/2026/11/30/ARTI1796013918341571.shtml",
         "source_id": "",
-        "title": "陈刚当选中共广西壮族自治区党委书记",
+        "title": "陈刚当选中共广西壮族自治区委员会书记",
         "publisher": "共产党员网人事任免",
         "entity": "",
         "region": "中国",
         "category": "",
         "published_at": "2026-11-30",
-        "observed_at": "2026-12-02T01:07:58+00:00",
+        "observed_at": "2026-12-02T07:15:08+00:00",
         "summary": "",
         "status": "公开通报 · 日期为发布日",
         "reference_date": "",
@@ -282306,7 +282790,72 @@
         "region": "中国",
         "category": "",
         "published_at": "2026-11-30",
-        "observed_at": "2026-12-02T01:07:58+00:00",
+        "observed_at": "2026-12-02T07:15:08+00:00",
+        "summary": "",
+        "status": "公开通报 · 日期为发布日",
+        "reference_date": "",
+        "source_topic": "",
+        "occurred_on": "",
+        "document_no": "",
+        "geo": "",
+        "geo_basis": "",
+        "industry": "",
+        "classification": {
+          "rule_version": "0.3.2.8",
+          "partition": "domestic",
+          "countries": [
+            "CN"
+          ],
+          "places": [],
+          "jurisdiction": "",
+          "matches": [
+            {
+              "rule": "region.name",
+              "evidence": "中国"
+            },
+            {
+              "rule": "industry.political-governance",
+              "evidence": "当选"
+            },
+            {
+              "rule": "category.domestic",
+              "evidence": "domestic"
+            },
+            {
+              "rule": "event_types.人事任免与提名",
+              "evidence": "标题 · 当选"
+            },
+            {
+              "rule": "event_types.选举与议政",
+              "evidence": "标题 · 当选"
+            },
+            {
+              "rule": "event_types.选举投票与结果",
+              "evidence": "标题 · 当选"
+            }
+          ],
+          "industry": "公共管理",
+          "category": "国内政治事件",
+          "orientation": [],
+          "policy_actions": [],
+          "event_types": [
+            "人事任免与提名",
+            "选举与议政",
+            "选举投票与结果"
+          ],
+          "case_stages": []
+        }
+      },
+      {
+        "source_url": "https://www.12371.cn/2026/12/01/ARTI1796123108284803.shtml",
+        "source_id": "",
+        "title": "胡昌升当选中共西藏自治区委员会书记",
+        "publisher": "共产党员网人事任免",
+        "entity": "",
+        "region": "中国",
+        "category": "",
+        "published_at": "2026-12-02",
+        "observed_at": "2026-12-02T07:15:08+00:00",
         "summary": "",
         "status": "公开通报 · 日期为发布日",
         "reference_date": "",
@@ -282371,7 +282920,7 @@
         "region": "CN",
         "category": "",
         "published_at": "2026-11-21",
-        "observed_at": "2026-12-02T01:07:58+00:00",
+        "observed_at": "2026-12-02T07:15:08+00:00",
         "summary": "会址 Shenzhen, People's Republic of China · 会议日期 November 18 to 19, 2026",
         "status": "会议已举行 · 发生日期为会议最后一天",
         "reference_date": "",
@@ -282438,7 +282987,7 @@
         "region": "中国",
         "category": "",
         "published_at": "2026-10-24",
-        "observed_at": "2026-12-02T01:07:58+00:00",
+        "observed_at": "2026-12-02T07:15:08+00:00",
         "summary": "10月23日，市政协与市委统战部联合召开议政会，就“推动先进制造业和现代服务业融合发展，增强高质量发展新动能”主题协商议政。市委副书记、市长殷勇出席并讲话。",
         "status": "事件日期已核对",
         "reference_date": "",
@@ -282495,7 +283044,7 @@
         "region": "中国",
         "category": "",
         "published_at": "2026-11-07",
-        "observed_at": "2026-12-02T01:07:58+00:00",
+        "observed_at": "2026-12-02T07:15:08+00:00",
         "summary": "11月6日是本市区和乡镇人民代表大会代表换届选举的投票选举日。市委书记尹力，市委副书记、市长殷勇，市人大常委会主任李秀领与市老领导和全市广大选民共同依法行使民主权利，投下神圣庄严一票。",
         "status": "事件日期已核对",
         "reference_date": "",
@@ -282552,7 +283101,7 @@
         "region": "中国",
         "category": "",
         "published_at": "2026-11-27",
-        "observed_at": "2026-12-02T01:07:58+00:00",
+        "observed_at": "2026-12-02T07:15:08+00:00",
         "summary": "",
         "status": "公开通报 · 日期为发布日",
         "reference_date": "",
@@ -282614,7 +283163,7 @@
         "region": "中国",
         "category": "",
         "published_at": "2026-11-30",
-        "observed_at": "2026-12-02T01:07:58+00:00",
+        "observed_at": "2026-12-02T07:15:08+00:00",
         "summary": "",
         "status": "公开通报 · 日期为发布日",
         "reference_date": "",
@@ -282681,7 +283230,7 @@
         "region": "中国",
         "category": "",
         "published_at": "2026-11-30",
-        "observed_at": "2026-12-02T01:07:58+00:00",
+        "observed_at": "2026-12-02T07:15:08+00:00",
         "summary": "",
         "status": "公开通报 · 日期为发布日",
         "reference_date": "",
@@ -282752,7 +283301,7 @@
         "region": "中国",
         "category": "",
         "published_at": "2026-11-30",
-        "observed_at": "2026-12-02T01:07:58+00:00",
+        "observed_at": "2026-12-02T07:15:08+00:00",
         "summary": "",
         "status": "公开通报 · 日期为发布日",
         "reference_date": "",
@@ -282818,7 +283367,7 @@
         "region": "中国",
         "category": "",
         "published_at": "2026-11-30",
-        "observed_at": "2026-12-02T01:07:58+00:00",
+        "observed_at": "2026-12-02T07:15:08+00:00",
         "summary": "",
         "status": "公开通报 · 日期为发布日",
         "reference_date": "",
@@ -282884,7 +283433,7 @@
         "region": "中国",
         "category": "",
         "published_at": "2026-11-30",
-        "observed_at": "2026-12-02T01:07:58+00:00",
+        "observed_at": "2026-12-02T07:15:08+00:00",
         "summary": "",
         "status": "公开通报 · 日期为发布日",
         "reference_date": "",
@@ -282950,7 +283499,7 @@
         "region": "中国",
         "category": "",
         "published_at": "2026-12-01",
-        "observed_at": "2026-12-02T01:07:58+00:00",
+        "observed_at": "2026-12-02T07:15:08+00:00",
         "summary": "",
         "status": "公开通报 · 日期为发布日",
         "reference_date": "",
@@ -283021,7 +283570,7 @@
         "region": "中国",
         "category": "",
         "published_at": "2026-12-01",
-        "observed_at": "2026-12-02T01:07:58+00:00",
+        "observed_at": "2026-12-02T07:15:08+00:00",
         "summary": "",
         "status": "公开通报 · 日期为发布日",
         "reference_date": "",
@@ -283083,7 +283632,7 @@
         "region": "中国",
         "category": "",
         "published_at": "2026-12-01",
-        "observed_at": "2026-12-02T01:07:58+00:00",
+        "observed_at": "2026-12-02T07:15:08+00:00",
         "summary": "",
         "status": "公开通报 · 日期为发布日",
         "reference_date": "",
@@ -283149,7 +283698,7 @@
         "region": "中国",
         "category": "",
         "published_at": "2026-12-01",
-        "observed_at": "2026-12-02T01:07:58+00:00",
+        "observed_at": "2026-12-02T07:15:08+00:00",
         "summary": "",
         "status": "公开通报 · 日期为发布日",
         "reference_date": "",
@@ -283220,7 +283769,7 @@
         "region": "中国",
         "category": "",
         "published_at": "2026-12-01",
-        "observed_at": "2026-12-02T01:07:58+00:00",
+        "observed_at": "2026-12-02T07:15:08+00:00",
         "summary": "",
         "status": "公开通报 · 日期为发布日",
         "reference_date": "",
@@ -283282,7 +283831,7 @@
         "region": "中国",
         "category": "",
         "published_at": "2026-12-01",
-        "observed_at": "2026-12-02T01:07:58+00:00",
+        "observed_at": "2026-12-02T07:15:08+00:00",
         "summary": "",
         "status": "公开通报 · 日期为发布日",
         "reference_date": "",
@@ -283348,7 +283897,7 @@
         "region": "中国",
         "category": "",
         "published_at": "2026-12-01",
-        "observed_at": "2026-12-02T01:07:58+00:00",
+        "observed_at": "2026-12-02T07:15:08+00:00",
         "summary": "",
         "status": "公开通报 · 日期为发布日",
         "reference_date": "",
@@ -283414,7 +283963,7 @@
         "region": "中国",
         "category": "",
         "published_at": "2026-12-01",
-        "observed_at": "2026-12-02T01:07:58+00:00",
+        "observed_at": "2026-12-02T07:15:08+00:00",
         "summary": "",
         "status": "公开通报 · 日期为发布日",
         "reference_date": "",
@@ -283506,13 +284055,25 @@
               "evidence": "美国"
             },
             {
+              "rule": "industry.fcc",
+              "evidence": "美国联邦通信委员会（FCC）"
+            },
+            {
+              "rule": "category.sector",
+              "evidence": "信息产业与通信"
+            },
+            {
+              "rule": "sector.industry",
+              "evidence": "信息产业与通信"
+            },
+            {
               "rule": "orientation.航空航天与卫星",
               "evidence": "标题 · Supplemental Coverage from Space"
             }
           ],
-          "industry": "产业待核验",
-          "category": "待核验",
-          "sector": "归属待核验",
+          "industry": "信息产业与通信",
+          "category": "产业经济政策",
+          "sector": "服务业",
           "orientation": [
             "航空航天与卫星"
           ],
@@ -283922,7 +284483,7 @@
         "region": "美国",
         "category": "",
         "published_at": "2026-01-20",
-        "observed_at": "2026-12-02T01:07:58+00:00",
+        "observed_at": "2026-12-02T07:15:08+00:00",
         "summary": "",
         "status": "最终规则已公布",
         "reference_date": "",
@@ -283980,7 +284541,7 @@
         "region": "美国",
         "category": "",
         "published_at": "2026-02-02",
-        "observed_at": "2026-12-02T01:07:58+00:00",
+        "observed_at": "2026-12-02T07:15:08+00:00",
         "summary": "",
         "status": "最终规则已公布",
         "reference_date": "",
@@ -284183,7 +284744,7 @@
         "region": "美国",
         "category": "",
         "published_at": "2026-03-24",
-        "observed_at": "2026-12-02T01:07:58+00:00",
+        "observed_at": "2026-12-02T07:15:08+00:00",
         "summary": "",
         "status": "最终规则已公布",
         "reference_date": "",
@@ -284247,7 +284808,7 @@
         "region": "美国",
         "category": "",
         "published_at": "2026-04-21",
-        "observed_at": "2026-12-02T01:07:58+00:00",
+        "observed_at": "2026-12-02T07:15:08+00:00",
         "summary": "",
         "status": "最终规则已公布",
         "reference_date": "",
@@ -284311,7 +284872,7 @@
         "region": "美国",
         "category": "",
         "published_at": "2026-05-28",
-        "observed_at": "2026-12-02T01:07:58+00:00",
+        "observed_at": "2026-12-02T07:15:08+00:00",
         "summary": "",
         "status": "最终规则已公布",
         "reference_date": "",
@@ -284369,7 +284930,7 @@
         "region": "美国",
         "category": "",
         "published_at": "2026-07-23",
-        "observed_at": "2026-12-02T01:07:58+00:00",
+        "observed_at": "2026-12-02T07:15:08+00:00",
         "summary": "",
         "status": "最终规则已公布",
         "reference_date": "",
@@ -284412,6 +284973,592 @@
           "industry": "能源电力",
           "category": "产业经济政策",
           "sector": "工业",
+          "orientation": [],
+          "policy_actions": [],
+          "event_types": [],
+          "case_stages": []
+        }
+      },
+      {
+        "source_url": "https://www.federalregister.gov/documents/2026/10/29/2026-22037/upper-c-band-398-42-ghz-expanding-flexible-use-of-the-37-to-42-ghz-band",
+        "source_id": "",
+        "title": "Upper C-Band (3.98-4.2 GHz); Expanding Flexible Use of the 3.7 to 4.2 GHz Band",
+        "publisher": "美国联邦公报",
+        "entity": "美国联邦通信委员会",
+        "region": "美国",
+        "category": "",
+        "published_at": "2026-10-29",
+        "observed_at": "2026-12-02T07:15:08+00:00",
+        "summary": "The Federal Communications Commission (FCC or Commission) announces that the Office of Management and Budget (OMB) has approved the information collection requirements under OMB Control Number 3060- 1272, as adopted in the Commission's Report and Order, Order of Proposed Modification, and Order on R",
+        "status": "最终规则已公布",
+        "reference_date": "",
+        "source_topic": "",
+        "document_no": "2026-22037",
+        "industry": "信息产业与通信",
+        "scope": "",
+        "effective_on": "2026-10-29",
+        "geo": "US",
+        "geo_basis": "美国联邦通信委员会的监管管辖层级",
+        "decision_excerpt": "",
+        "classification": {
+          "rule_version": "0.3.2.8",
+          "partition": "international",
+          "countries": [
+            "US"
+          ],
+          "places": [
+            "US"
+          ],
+          "jurisdiction": "",
+          "matches": [
+            {
+              "rule": "region.name",
+              "evidence": "美国"
+            },
+            {
+              "rule": "industry.fcc",
+              "evidence": "美国联邦通信委员会"
+            },
+            {
+              "rule": "category.sector",
+              "evidence": "信息产业与通信"
+            },
+            {
+              "rule": "sector.industry",
+              "evidence": "信息产业与通信"
+            }
+          ],
+          "industry": "信息产业与通信",
+          "category": "产业经济政策",
+          "sector": "服务业",
+          "orientation": [],
+          "policy_actions": [],
+          "event_types": [],
+          "case_stages": []
+        }
+      },
+      {
+        "source_url": "https://www.federalregister.gov/documents/2026/11/02/2026-22334/reducing-barriers-to-network-improvements-and-service-changes-accelerating-network-modernization",
+        "source_id": "",
+        "title": "Reducing Barriers to Network Improvements and Service Changes, Accelerating Network Modernization; Correction",
+        "publisher": "美国联邦公报",
+        "entity": "美国联邦通信委员会",
+        "region": "美国",
+        "category": "",
+        "published_at": "2026-11-02",
+        "observed_at": "2026-12-02T07:15:08+00:00",
+        "summary": "In this document, the Wireline Competition Bureau (Bureau) withdraws all amendatory instructions inadvertently included in the notification published on October 1, 2026, announcing the effective dates of amendments to the Federal Communications Commission's network change disclosure and discontinuan",
+        "status": "最终规则已公布",
+        "reference_date": "",
+        "source_topic": "",
+        "document_no": "2026-22334",
+        "industry": "信息产业与通信",
+        "scope": "",
+        "effective_on": "2026-11-02",
+        "geo": "US",
+        "geo_basis": "美国联邦通信委员会的监管管辖层级",
+        "decision_excerpt": "",
+        "classification": {
+          "rule_version": "0.3.2.8",
+          "partition": "international",
+          "countries": [
+            "US"
+          ],
+          "places": [
+            "US"
+          ],
+          "jurisdiction": "",
+          "matches": [
+            {
+              "rule": "region.name",
+              "evidence": "美国"
+            },
+            {
+              "rule": "industry.fcc",
+              "evidence": "美国联邦通信委员会"
+            },
+            {
+              "rule": "category.sector",
+              "evidence": "信息产业与通信"
+            },
+            {
+              "rule": "sector.industry",
+              "evidence": "信息产业与通信"
+            }
+          ],
+          "industry": "信息产业与通信",
+          "category": "产业经济政策",
+          "sector": "服务业",
+          "orientation": [],
+          "policy_actions": [],
+          "event_types": [],
+          "case_stages": []
+        }
+      },
+      {
+        "source_url": "https://www.federalregister.gov/documents/2026/11/03/2026-22408/review-of-the-commissions-broadcast-and-cable-equal-employment-opportunity-rules-and-policies-delete",
+        "source_id": "",
+        "title": "Review of the Commission's Broadcast and Cable Equal Employment Opportunity Rules and Policies; Delete, Delete, Delete",
+        "publisher": "美国联邦公报",
+        "entity": "美国联邦通信委员会",
+        "region": "美国",
+        "category": "",
+        "published_at": "2026-11-03",
+        "observed_at": "2026-12-02T07:15:08+00:00",
+        "summary": "In this document, the Media Bureau of the Federal Communications Commission (Commission) adopts an Order that removes a section of the Commission's Rules and references to that section to conform the Commission's Rules to the decision of the Fifth Circuit Court of Appeals in National Religious Broad",
+        "status": "最终规则已公布",
+        "reference_date": "",
+        "source_topic": "",
+        "document_no": "2026-22408",
+        "industry": "信息产业与通信",
+        "scope": "",
+        "effective_on": "2026-11-03",
+        "geo": "US",
+        "geo_basis": "美国联邦通信委员会的监管管辖层级",
+        "decision_excerpt": "",
+        "classification": {
+          "rule_version": "0.3.2.8",
+          "partition": "international",
+          "countries": [
+            "US"
+          ],
+          "places": [
+            "US"
+          ],
+          "jurisdiction": "",
+          "matches": [
+            {
+              "rule": "region.name",
+              "evidence": "美国"
+            },
+            {
+              "rule": "industry.fcc",
+              "evidence": "美国联邦通信委员会"
+            },
+            {
+              "rule": "category.sector",
+              "evidence": "信息产业与通信"
+            },
+            {
+              "rule": "sector.industry",
+              "evidence": "信息产业与通信"
+            }
+          ],
+          "industry": "信息产业与通信",
+          "category": "产业经济政策",
+          "sector": "服务业",
+          "orientation": [],
+          "policy_actions": [],
+          "event_types": [],
+          "case_stages": []
+        }
+      },
+      {
+        "source_url": "https://www.federalregister.gov/documents/2026/11/05/2026-22601/video-relay-service-improvements-incarcerated-peoples-communication-services-implementation-of-the",
+        "source_id": "",
+        "title": "Video Relay Service Improvements; Incarcerated People's Communication Services; Implementation of the Martha Wright-Reed Act; Rates for Interstate Inmate Calling Services; Access to Video Conferencing",
+        "publisher": "美国联邦公报",
+        "entity": "美国联邦通信委员会",
+        "region": "美国",
+        "category": "",
+        "published_at": "2026-11-05",
+        "observed_at": "2026-12-02T07:15:08+00:00",
+        "summary": "In this document, the Federal Communications Commission (Commission) announces that the Office of Management and Budget has approved new information collection requirements under OMB Control Number 3060-1089, as adopted in the Commission's Report and Orders, FCC 23-116, FCC 24-75 and FCC 24-95.",
+        "status": "最终规则已公布",
+        "reference_date": "",
+        "source_topic": "",
+        "document_no": "2026-22601",
+        "industry": "信息产业与通信",
+        "scope": "",
+        "effective_on": "2026-11-05",
+        "geo": "US",
+        "geo_basis": "美国联邦通信委员会的监管管辖层级",
+        "decision_excerpt": "",
+        "classification": {
+          "rule_version": "0.3.2.8",
+          "partition": "international",
+          "countries": [
+            "US"
+          ],
+          "places": [
+            "US"
+          ],
+          "jurisdiction": "",
+          "matches": [
+            {
+              "rule": "region.name",
+              "evidence": "美国"
+            },
+            {
+              "rule": "industry.fcc",
+              "evidence": "美国联邦通信委员会"
+            },
+            {
+              "rule": "category.sector",
+              "evidence": "信息产业与通信"
+            },
+            {
+              "rule": "sector.industry",
+              "evidence": "信息产业与通信"
+            }
+          ],
+          "industry": "信息产业与通信",
+          "category": "产业经济政策",
+          "sector": "服务业",
+          "orientation": [],
+          "policy_actions": [],
+          "event_types": [],
+          "case_stages": []
+        }
+      },
+      {
+        "source_url": "https://www.federalregister.gov/documents/2026/11/12/2026-23040/national-television-multiple-ownership-rule",
+        "source_id": "",
+        "title": "National Television Multiple Ownership Rule",
+        "publisher": "美国联邦公报",
+        "entity": "美国联邦通信委员会",
+        "region": "美国",
+        "category": "",
+        "published_at": "2026-11-12",
+        "observed_at": "2026-12-02T07:15:08+00:00",
+        "summary": "In this document, the Federal Communications Commission (Commission) repeals the national television multiple ownership rule (national cap), which prohibits a commercial television licensee from having a cognizable interest in television stations that have an aggregate national audience reach above",
+        "status": "最终规则已公布",
+        "reference_date": "",
+        "source_topic": "",
+        "document_no": "2026-23040",
+        "industry": "信息产业与通信",
+        "scope": "",
+        "effective_on": "2027-01-11",
+        "geo": "US",
+        "geo_basis": "美国联邦通信委员会的监管管辖层级",
+        "decision_excerpt": "",
+        "classification": {
+          "rule_version": "0.3.2.8",
+          "partition": "international",
+          "countries": [
+            "US"
+          ],
+          "places": [
+            "US"
+          ],
+          "jurisdiction": "",
+          "matches": [
+            {
+              "rule": "region.name",
+              "evidence": "美国"
+            },
+            {
+              "rule": "industry.fcc",
+              "evidence": "美国联邦通信委员会"
+            },
+            {
+              "rule": "category.sector",
+              "evidence": "信息产业与通信"
+            },
+            {
+              "rule": "sector.industry",
+              "evidence": "信息产业与通信"
+            }
+          ],
+          "industry": "信息产业与通信",
+          "category": "产业经济政策",
+          "sector": "服务业",
+          "orientation": [],
+          "policy_actions": [],
+          "event_types": [],
+          "case_stages": []
+        }
+      },
+      {
+        "source_url": "https://www.federalregister.gov/documents/2026/11/12/2026-23041/television-broadcasting-services-st-george-utah",
+        "source_id": "",
+        "title": "Television Broadcasting Services, St. George, Utah",
+        "publisher": "美国联邦公报",
+        "entity": "美国联邦通信委员会",
+        "region": "美国",
+        "category": "",
+        "published_at": "2026-11-12",
+        "observed_at": "2026-12-02T07:15:08+00:00",
+        "summary": "This document amends the Table of TV Allotments (Table) of the Federal Communications Commission's (Commission) rules by substituting VHF channel 9 for UHF channel 21 at St. George, Utah in response to a petition for rulemaking filed by KUTV Licensee, LLC (Licensee), licensee of full power televisio",
+        "status": "最终规则已公布",
+        "reference_date": "",
+        "source_topic": "",
+        "document_no": "2026-23041",
+        "industry": "信息产业与通信",
+        "scope": "",
+        "effective_on": "2026-11-12",
+        "geo": "US",
+        "geo_basis": "美国联邦通信委员会的监管管辖层级",
+        "decision_excerpt": "",
+        "classification": {
+          "rule_version": "0.3.2.8",
+          "partition": "international",
+          "countries": [
+            "US"
+          ],
+          "places": [
+            "US"
+          ],
+          "jurisdiction": "",
+          "matches": [
+            {
+              "rule": "region.name",
+              "evidence": "美国"
+            },
+            {
+              "rule": "industry.fcc",
+              "evidence": "美国联邦通信委员会"
+            },
+            {
+              "rule": "category.sector",
+              "evidence": "信息产业与通信"
+            },
+            {
+              "rule": "sector.industry",
+              "evidence": "信息产业与通信"
+            }
+          ],
+          "industry": "信息产业与通信",
+          "category": "产业经济政策",
+          "sector": "服务业",
+          "orientation": [],
+          "policy_actions": [],
+          "event_types": [],
+          "case_stages": []
+        }
+      },
+      {
+        "source_url": "https://www.federalregister.gov/documents/2026/11/16/2026-23255/review-of-submarine-cable-landing-license-rules-and-procedures-to-assess-evolving-national-security",
+        "source_id": "",
+        "title": "Review of Submarine Cable Landing License Rules and Procedures To Assess Evolving National Security, Law Enforcement, Foreign Policy, and Trade Policy Risks",
+        "publisher": "美国联邦公报",
+        "entity": "美国联邦通信委员会",
+        "region": "美国",
+        "category": "",
+        "published_at": "2026-11-16",
+        "observed_at": "2026-12-02T07:15:08+00:00",
+        "summary": "On July 8, 2026, the Federal Communications Commission announced the effective date of the Commission's rules. That document inadvertently failed to update the effective date in amendatory instructions 13, 17, and 19. This document corrects the final regulations.",
+        "status": "最终规则已公布",
+        "reference_date": "",
+        "source_topic": "",
+        "document_no": "2026-23255",
+        "industry": "信息产业与通信",
+        "scope": "",
+        "effective_on": "2026-11-16",
+        "geo": "US",
+        "geo_basis": "美国联邦通信委员会的监管管辖层级",
+        "decision_excerpt": "",
+        "classification": {
+          "rule_version": "0.3.2.8",
+          "partition": "international",
+          "countries": [
+            "US"
+          ],
+          "places": [
+            "US"
+          ],
+          "jurisdiction": "",
+          "matches": [
+            {
+              "rule": "region.name",
+              "evidence": "美国"
+            },
+            {
+              "rule": "industry.fcc",
+              "evidence": "美国联邦通信委员会"
+            },
+            {
+              "rule": "category.sector",
+              "evidence": "信息产业与通信"
+            },
+            {
+              "rule": "sector.industry",
+              "evidence": "信息产业与通信"
+            },
+            {
+              "rule": "orientation.开放与贸易",
+              "evidence": "标题 · Trade Policy"
+            }
+          ],
+          "industry": "信息产业与通信",
+          "category": "产业经济政策",
+          "sector": "服务业",
+          "orientation": [
+            "开放与贸易"
+          ],
+          "policy_actions": [],
+          "event_types": [],
+          "case_stages": []
+        }
+      },
+      {
+        "source_url": "https://www.federalregister.gov/documents/2026/11/17/2026-23385/modernizing-the-commissions-national-environmental-policy-act-rules",
+        "source_id": "",
+        "title": "Modernizing the Commission's National Environmental Policy Act Rules",
+        "publisher": "美国联邦公报",
+        "entity": "美国联邦通信委员会",
+        "region": "美国",
+        "category": "",
+        "published_at": "2026-11-17",
+        "observed_at": "2026-12-02T07:15:08+00:00",
+        "summary": "In this document (Order), the Federal Communications Commission (\"Commission\" or \"FCC\") takes action to cut through outdated and unnecessary burdens that have slowed deployment of critical communications networks. These reforms restore balance to the Commission's National Environmental Policy Act (N",
+        "status": "最终规则已公布",
+        "reference_date": "",
+        "source_topic": "",
+        "document_no": "2026-23385",
+        "industry": "信息产业与通信",
+        "scope": "",
+        "effective_on": "2026-12-17",
+        "geo": "US",
+        "geo_basis": "美国联邦通信委员会的监管管辖层级",
+        "decision_excerpt": "",
+        "classification": {
+          "rule_version": "0.3.2.8",
+          "partition": "international",
+          "countries": [
+            "US"
+          ],
+          "places": [
+            "US"
+          ],
+          "jurisdiction": "",
+          "matches": [
+            {
+              "rule": "region.name",
+              "evidence": "美国"
+            },
+            {
+              "rule": "industry.fcc",
+              "evidence": "美国联邦通信委员会"
+            },
+            {
+              "rule": "category.sector",
+              "evidence": "信息产业与通信"
+            },
+            {
+              "rule": "sector.industry",
+              "evidence": "信息产业与通信"
+            }
+          ],
+          "industry": "信息产业与通信",
+          "category": "产业经济政策",
+          "sector": "服务业",
+          "orientation": [],
+          "policy_actions": [],
+          "event_types": [],
+          "case_stages": []
+        }
+      },
+      {
+        "source_url": "https://www.federalregister.gov/documents/2026/11/17/2026-23400/protecting-consumers-from-sim-swap-and-port-out-fraud",
+        "source_id": "",
+        "title": "Protecting Consumers From SIM-Swap and Port-Out Fraud",
+        "publisher": "美国联邦公报",
+        "entity": "美国联邦通信委员会",
+        "region": "美国",
+        "category": "",
+        "published_at": "2026-11-17",
+        "observed_at": "2026-12-02T07:15:08+00:00",
+        "summary": "In this document, the Wireline Competition Bureau (Bureau) announces that the Office of Management and Budget (OMB) has approved, for a period of three years, the information collection associated with the Commission's rules adopted in the SIM Swap and Port-Out Fraud Order, FCC 23-95. This document",
+        "status": "最终规则已公布",
+        "reference_date": "",
+        "source_topic": "",
+        "document_no": "2026-23400",
+        "industry": "信息产业与通信",
+        "scope": "",
+        "effective_on": "2023-12-08",
+        "geo": "US",
+        "geo_basis": "美国联邦通信委员会的监管管辖层级",
+        "decision_excerpt": "",
+        "classification": {
+          "rule_version": "0.3.2.8",
+          "partition": "international",
+          "countries": [
+            "US"
+          ],
+          "places": [
+            "US"
+          ],
+          "jurisdiction": "",
+          "matches": [
+            {
+              "rule": "region.name",
+              "evidence": "美国"
+            },
+            {
+              "rule": "industry.fcc",
+              "evidence": "美国联邦通信委员会"
+            },
+            {
+              "rule": "category.sector",
+              "evidence": "信息产业与通信"
+            },
+            {
+              "rule": "sector.industry",
+              "evidence": "信息产业与通信"
+            }
+          ],
+          "industry": "信息产业与通信",
+          "category": "产业经济政策",
+          "sector": "服务业",
+          "orientation": [],
+          "policy_actions": [],
+          "event_types": [],
+          "case_stages": []
+        }
+      },
+      {
+        "source_url": "https://www.federalregister.gov/documents/2026/11/18/2026-23522/protecting-consumers-from-sim-swap-and-port-out-fraud",
+        "source_id": "",
+        "title": "Protecting Consumers From SIM-Swap and Port-Out Fraud",
+        "publisher": "美国联邦公报",
+        "entity": "美国联邦通信委员会",
+        "region": "美国",
+        "category": "",
+        "published_at": "2026-11-18",
+        "observed_at": "2026-12-02T07:15:08+00:00",
+        "summary": "In this document, the Wireline Competition Bureau (Bureau) announces that the Office of Management and Budget (OMB) has approved, for a period of three years, the information collection associated with Telephone Number Portability. This document is consistent with the SIM Swap and Port-Out Fraud Ord",
+        "status": "最终规则已公布",
+        "reference_date": "",
+        "source_topic": "",
+        "document_no": "2026-23522",
+        "industry": "信息产业与通信",
+        "scope": "",
+        "effective_on": "2026-11-18",
+        "geo": "US",
+        "geo_basis": "美国联邦通信委员会的监管管辖层级",
+        "decision_excerpt": "",
+        "classification": {
+          "rule_version": "0.3.2.8",
+          "partition": "international",
+          "countries": [
+            "US"
+          ],
+          "places": [
+            "US"
+          ],
+          "jurisdiction": "",
+          "matches": [
+            {
+              "rule": "region.name",
+              "evidence": "美国"
+            },
+            {
+              "rule": "industry.fcc",
+              "evidence": "美国联邦通信委员会"
+            },
+            {
+              "rule": "category.sector",
+              "evidence": "信息产业与通信"
+            },
+            {
+              "rule": "sector.industry",
+              "evidence": "信息产业与通信"
+            }
+          ],
+          "industry": "信息产业与通信",
+          "category": "产业经济政策",
+          "sector": "服务业",
           "orientation": [],
           "policy_actions": [],
           "event_types": [],
@@ -284491,7 +285638,7 @@
         "region": "美国",
         "category": "",
         "published_at": "2026-11-24",
-        "observed_at": "2026-12-02T01:07:58+00:00",
+        "observed_at": "2026-12-02T07:15:08+00:00",
         "summary": "",
         "status": "最终规则已公布",
         "reference_date": "",
@@ -314339,7 +315486,7 @@
         "region": "美国",
         "category": "",
         "published_at": "2026-06-17",
-        "observed_at": "2026-12-02T01:07:58+00:00",
+        "observed_at": "2026-12-02T07:15:08+00:00",
         "summary": "",
         "status": "已发布声明",
         "reference_date": "",
@@ -314414,7 +315561,7 @@
         "region": "美国",
         "category": "",
         "published_at": "2026-07-29",
-        "observed_at": "2026-12-02T01:07:58+00:00",
+        "observed_at": "2026-12-02T07:15:08+00:00",
         "summary": "",
         "status": "已发布声明",
         "reference_date": "",
@@ -314489,7 +315636,7 @@
         "region": "美国",
         "category": "",
         "published_at": "2026-09-16",
-        "observed_at": "2026-12-02T01:07:58+00:00",
+        "observed_at": "2026-12-02T07:15:08+00:00",
         "summary": "",
         "status": "已发布声明",
         "reference_date": "",
@@ -314564,7 +315711,7 @@
         "region": "美国",
         "category": "",
         "published_at": "2026-10-28",
-        "observed_at": "2026-12-02T01:07:58+00:00",
+        "observed_at": "2026-12-02T07:15:08+00:00",
         "summary": "",
         "status": "已发布声明",
         "reference_date": "",
@@ -314710,7 +315857,7 @@
         "region": "美国",
         "category": "",
         "published_at": "2026-10-27",
-        "observed_at": "2026-12-02T01:07:58+00:00",
+        "observed_at": "2026-12-02T07:15:08+00:00",
         "summary": "",
         "status": "公开通报 · 日期为发布日",
         "reference_date": "",
@@ -314776,7 +315923,7 @@
         "region": "美国",
         "category": "",
         "published_at": "2026-10-28",
-        "observed_at": "2026-12-02T01:07:58+00:00",
+        "observed_at": "2026-12-02T07:15:08+00:00",
         "summary": "",
         "status": "公开通报 · 日期为发布日",
         "reference_date": "",
@@ -314837,7 +315984,7 @@
         "region": "美国",
         "category": "",
         "published_at": "2026-11-03",
-        "observed_at": "2026-12-02T01:07:58+00:00",
+        "observed_at": "2026-12-02T07:15:08+00:00",
         "summary": "",
         "status": "公开通报 · 日期为发布日",
         "reference_date": "",
@@ -314898,7 +316045,7 @@
         "region": "美国",
         "category": "",
         "published_at": "2026-11-05",
-        "observed_at": "2026-12-02T01:07:58+00:00",
+        "observed_at": "2026-12-02T07:15:08+00:00",
         "summary": "",
         "status": "公开通报 · 日期为发布日",
         "reference_date": "",
@@ -314964,7 +316111,7 @@
         "region": "美国",
         "category": "",
         "published_at": "2026-10-27",
-        "observed_at": "2026-12-02T01:07:58+00:00",
+        "observed_at": "2026-12-02T07:15:08+00:00",
         "summary": "",
         "status": "公开通报 · 日期为发布日",
         "reference_date": "",
@@ -315030,7 +316177,7 @@
         "region": "PE",
         "category": "",
         "published_at": "2024-11-16",
-        "observed_at": "2026-12-02T01:07:58+00:00",
+        "observed_at": "2026-12-02T07:15:08+00:00",
         "summary": "会址 Lima, Peru · 会议日期 November 16, 2024",
         "status": "会议已举行 · 发生日期为会议最后一天",
         "reference_date": "",
@@ -315090,7 +316237,7 @@
         "region": "KR",
         "category": "",
         "published_at": "2025-11-01",
-        "observed_at": "2026-12-02T01:07:58+00:00",
+        "observed_at": "2026-12-02T07:15:08+00:00",
         "summary": "会址 Gyeongju, Republic of Korea · 会议日期 October 31 to November 1, 2025",
         "status": "会议已举行 · 发生日期为会议最后一天",
         "reference_date": "",
@@ -315150,7 +316297,7 @@
         "region": "美国",
         "category": "",
         "published_at": "2026-09-21",
-        "observed_at": "2026-12-02T01:07:58+00:00",
+        "observed_at": "2026-12-02T07:15:08+00:00",
         "summary": "",
         "status": "签署日期已核对",
         "reference_date": "",
@@ -315207,7 +316354,7 @@
         "region": "美国",
         "category": "",
         "published_at": "2026-09-22",
-        "observed_at": "2026-12-02T01:07:58+00:00",
+        "observed_at": "2026-12-02T07:15:08+00:00",
         "summary": "",
         "status": "签署日期已核对",
         "reference_date": "",
@@ -315264,7 +316411,7 @@
         "region": "美国",
         "category": "",
         "published_at": "2026-09-22",
-        "observed_at": "2026-12-02T01:07:58+00:00",
+        "observed_at": "2026-12-02T07:15:08+00:00",
         "summary": "",
         "status": "签署日期已核对",
         "reference_date": "",
@@ -315321,7 +316468,7 @@
         "region": "美国",
         "category": "",
         "published_at": "2026-09-23",
-        "observed_at": "2026-12-02T01:07:58+00:00",
+        "observed_at": "2026-12-02T07:15:08+00:00",
         "summary": "",
         "status": "签署日期已核对",
         "reference_date": "",
@@ -315374,7 +316521,7 @@
         "region": "美国",
         "category": "",
         "published_at": "2026-10-02",
-        "observed_at": "2026-12-02T01:07:58+00:00",
+        "observed_at": "2026-12-02T07:15:08+00:00",
         "summary": "",
         "status": "签署日期已核对",
         "reference_date": "",
@@ -315431,7 +316578,7 @@
         "region": "美国",
         "category": "",
         "published_at": "2026-10-02",
-        "observed_at": "2026-12-02T01:07:58+00:00",
+        "observed_at": "2026-12-02T07:15:08+00:00",
         "summary": "",
         "status": "签署日期已核对",
         "reference_date": "",
@@ -315488,7 +316635,7 @@
         "region": "美国",
         "category": "",
         "published_at": "2026-10-02",
-        "observed_at": "2026-12-02T01:07:58+00:00",
+        "observed_at": "2026-12-02T07:15:08+00:00",
         "summary": "",
         "status": "签署日期已核对",
         "reference_date": "",
@@ -315545,7 +316692,7 @@
         "region": "美国",
         "category": "",
         "published_at": "2026-10-09",
-        "observed_at": "2026-12-02T01:07:58+00:00",
+        "observed_at": "2026-12-02T07:15:08+00:00",
         "summary": "",
         "status": "签署日期已核对",
         "reference_date": "",
@@ -315602,7 +316749,7 @@
         "region": "美国",
         "category": "",
         "published_at": "2026-10-21",
-        "observed_at": "2026-12-02T01:07:58+00:00",
+        "observed_at": "2026-12-02T07:15:08+00:00",
         "summary": "",
         "status": "签署日期已核对",
         "reference_date": "",
@@ -315655,7 +316802,7 @@
         "region": "美国",
         "category": "",
         "published_at": "2026-10-22",
-        "observed_at": "2026-12-02T01:07:58+00:00",
+        "observed_at": "2026-12-02T07:15:08+00:00",
         "summary": "",
         "status": "签署日期已核对",
         "reference_date": "",
@@ -315712,7 +316859,7 @@
         "region": "美国",
         "category": "",
         "published_at": "2026-10-28",
-        "observed_at": "2026-12-02T01:07:58+00:00",
+        "observed_at": "2026-12-02T07:15:08+00:00",
         "summary": "",
         "status": "签署日期已核对",
         "reference_date": "",
@@ -315769,7 +316916,7 @@
         "region": "美国",
         "category": "",
         "published_at": "2026-11-25",
-        "observed_at": "2026-12-02T01:07:58+00:00",
+        "observed_at": "2026-12-02T07:15:08+00:00",
         "summary": "",
         "status": "签署日期已核对",
         "reference_date": "",
@@ -318548,7 +319695,7 @@
         "region": "美国",
         "category": "",
         "published_at": "2026-08-07",
-        "observed_at": "2026-12-02T01:07:58+00:00",
+        "observed_at": "2026-12-02T07:15:08+00:00",
         "summary": "",
         "status": "公开通报 · 日期为发布日",
         "reference_date": "",
@@ -318608,7 +319755,7 @@
         "region": "美国",
         "category": "",
         "published_at": "2026-09-14",
-        "observed_at": "2026-12-02T01:07:58+00:00",
+        "observed_at": "2026-12-02T07:15:08+00:00",
         "summary": "",
         "status": "公开通报 · 日期为发布日",
         "reference_date": "",
@@ -318668,7 +319815,7 @@
         "region": "美国",
         "category": "",
         "published_at": "2026-09-28",
-        "observed_at": "2026-12-02T01:07:58+00:00",
+        "observed_at": "2026-12-02T07:15:08+00:00",
         "summary": "",
         "status": "公开通报 · 日期为发布日",
         "reference_date": "",
@@ -318728,7 +319875,7 @@
         "region": "美国",
         "category": "",
         "published_at": "2026-09-17",
-        "observed_at": "2026-12-02T01:07:58+00:00",
+        "observed_at": "2026-12-02T07:15:08+00:00",
         "summary": "",
         "status": "公开通报 · 日期为发布日",
         "reference_date": "",
@@ -318773,7 +319920,7 @@
         "region": "美国",
         "category": "",
         "published_at": "2026-11-10",
-        "observed_at": "2026-12-02T01:07:58+00:00",
+        "observed_at": "2026-12-02T07:15:08+00:00",
         "summary": "",
         "status": "公开通报 · 日期为发布日",
         "reference_date": "",
@@ -318833,7 +319980,7 @@
         "region": "美国",
         "category": "",
         "published_at": "2026-11-09",
-        "observed_at": "2026-12-02T01:07:58+00:00",
+        "observed_at": "2026-12-02T07:15:08+00:00",
         "summary": "",
         "status": "公开通报 · 日期为发布日",
         "reference_date": "",
@@ -318893,7 +320040,7 @@
         "region": "美国",
         "category": "",
         "published_at": "2026-11-12",
-        "observed_at": "2026-12-02T01:07:58+00:00",
+        "observed_at": "2026-12-02T07:15:08+00:00",
         "summary": "",
         "status": "公开通报 · 日期为发布日",
         "reference_date": "",
@@ -318953,7 +320100,7 @@
         "region": "美国",
         "category": "",
         "published_at": "2026-11-16",
-        "observed_at": "2026-12-02T01:07:58+00:00",
+        "observed_at": "2026-12-02T07:15:08+00:00",
         "summary": "",
         "status": "公开通报 · 日期为发布日",
         "reference_date": "",
@@ -319013,7 +320160,7 @@
         "region": "美国",
         "category": "",
         "published_at": "2026-11-30",
-        "observed_at": "2026-12-02T01:07:58+00:00",
+        "observed_at": "2026-12-02T07:15:08+00:00",
         "summary": "",
         "status": "公开通报 · 日期为发布日",
         "reference_date": "",
@@ -319073,7 +320220,7 @@
         "region": "美国",
         "category": "",
         "published_at": "2026-11-30",
-        "observed_at": "2026-12-02T01:07:58+00:00",
+        "observed_at": "2026-12-02T07:15:08+00:00",
         "summary": "",
         "status": "公开通报 · 日期为发布日",
         "reference_date": "",
