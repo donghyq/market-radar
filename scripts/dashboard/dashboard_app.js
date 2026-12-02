@@ -190,8 +190,111 @@ function recordIdLabel(s) {
 
 const recordIdOrder = new Intl.Collator(undefined, {numeric: true});
 const SIG_MAP = Object.create(null);
-(DATA.signals || []).forEach(s => { SIG_MAP[recordKey(s)] = s; });
-const {commentsByPost, postByComment} = indexSignalComments(DATA.signals || []);
+let commentsByPost = new Map();
+let postByComment = new Map();
+window.__MARKET_LOADED__ = !(DATA.hosted_assets && DATA.hosted_assets.market);
+window.__INST_LOADED__ = !(DATA.hosted_assets && DATA.hosted_assets.institutions);
+window.__COMMENTS_LOADED__ = !(DATA.hosted_assets && DATA.hosted_assets.comments);
+let marketPayloadPromise = null;
+let instPayloadPromise = null;
+let commentsPayloadPromise = null;
+
+function rebuildSignalIndexes() {
+  for (const k of Object.keys(SIG_MAP)) delete SIG_MAP[k];
+  (DATA.signals || []).forEach(s => { SIG_MAP[recordKey(s)] = s; });
+  const indexed = indexSignalComments(DATA.signals || []);
+  commentsByPost = indexed.commentsByPost;
+  postByComment = indexed.postByComment;
+}
+rebuildSignalIndexes();
+
+function ensureCommentsLoaded() {
+  if (window.__COMMENTS_LOADED__ || !DATA.hosted_assets?.comments) return Promise.resolve();
+  if (commentsPayloadPromise) return commentsPayloadPromise;
+  commentsPayloadPromise = new Promise(resolve => {
+    const script = document.createElement("script");
+    script.src = DATA.hosted_assets.comments;
+    script.async = true;
+    script.onload = () => {
+      window.__COMMENTS_LOADED__ = true;
+      rebuildSignalIndexes();
+      if (typeof renderSignals === "function") renderSignals();
+      const heatEl = document.getElementById("tab-heat");
+      if (heatEl && !heatEl.hidden) { heatEl.innerHTML = ""; renderMarketHeat(); }
+      const aggEl = document.getElementById("tab-product-aggregation");
+      if (aggEl && !aggEl.hidden) { aggEl.innerHTML = ""; renderProductAggregation(); }
+      resolve();
+    };
+    script.onerror = () => { commentsPayloadPromise = null; resolve(); };
+    document.body.appendChild(script);
+  });
+  return commentsPayloadPromise;
+}
+
+function ensureMarketLoaded() {
+  if (window.__MARKET_LOADED__ || !DATA.hosted_assets?.market) return Promise.resolve();
+  if (marketPayloadPromise) return marketPayloadPromise;
+  marketPayloadPromise = fetch(DATA.hosted_assets.market)
+    .then(resp => {
+      if (!resp.ok) throw new Error("HTTP " + resp.status);
+      return resp.json();
+    })
+    .then(payload => {
+      const existingComments = (DATA.signals || []).filter(r => r.record_type === "comment");
+      if (Array.isArray(payload.signals)) DATA.signals = payload.signals.concat(existingComments);
+      if (payload.market_heat) DATA.market_heat = payload.market_heat;
+      window.__MARKET_LOADED__ = true;
+      rebuildSignalIndexes();
+      for (const tid of ["tab-heat", "tab-product-aggregation"]) {
+        const el = document.getElementById(tid);
+        if (el && el.querySelector(".loading-payload-tip")) el.innerHTML = "";
+      }
+      renderSignals();
+      renderProjects();
+      if (!document.getElementById("tab-heat").hidden) renderMarketHeat();
+      if (!document.getElementById("tab-product-aggregation").hidden) renderProductAggregation();
+      if (DATA.hosted_assets?.comments && !window.__COMMENTS_LOADED__) {
+        setTimeout(() => { ensureCommentsLoaded(); }, 250);
+      }
+    })
+    .catch(err => {
+      marketPayloadPromise = null;
+      console.error("Failed to load hosted market payload:", err);
+    });
+  return marketPayloadPromise;
+}
+
+function ensureInstitutionsLoaded() {
+  if (window.__INST_LOADED__ || !DATA.hosted_assets?.institutions) return Promise.resolve();
+  if (instPayloadPromise) return instPayloadPromise;
+  instPayloadPromise = fetch(DATA.hosted_assets.institutions)
+    .then(resp => {
+      if (!resp.ok) throw new Error("HTTP " + resp.status);
+      return resp.json();
+    })
+    .then(payload => {
+      if (payload.institutions) DATA.institutions = payload.institutions;
+      if (payload.enterprise_directory) DATA.enterprise_directory = payload.enterprise_directory;
+      if (typeof enterpriseDirectoryCache !== "undefined") enterpriseDirectoryCache = null;
+      window.__INST_LOADED__ = true;
+      for (const tid of ["tab-directions", "tab-finance", "tab-products", "tab-economic", "tab-events"]) {
+        const el = document.getElementById(tid);
+        if (el && el.querySelector(".loading-payload-tip")) el.innerHTML = "";
+      }
+      if (!document.getElementById("tab-directions").hidden) renderEnterpriseDirectory();
+      if (!document.getElementById("tab-finance").hidden) renderEnterpriseFinance();
+      if (!document.getElementById("tab-products").hidden) renderEnterpriseProducts();
+      for (const pid of Object.keys(INSTITUTION_PAGES || {})) {
+        const el = document.getElementById(pid);
+        if (el && !el.hidden) renderInstitutionPage(pid);
+      }
+    })
+    .catch(err => {
+      instPayloadPromise = null;
+      console.error("Failed to load hosted institutions payload:", err);
+    });
+  return instPayloadPromise;
+}
 
 
 function cleanText(s) {
@@ -1070,6 +1173,35 @@ function switchTab(id) {
     button.classList.toggle('active', active);
     if (active) button.setAttribute('aria-current', button === current ? 'page' : 'true');
     else button.removeAttribute('aria-current');
+  }
+  const needMarket = (id === 'tab-heat' || id === 'tab-product-aggregation' || id === 'tab-signals');
+  if (needMarket && !window.__MARKET_LOADED__) {
+    const target = document.getElementById(id);
+    if (target && !target.querySelector(".loading-payload-tip")) {
+      target.innerHTML = '<div class="inspector loading-payload-tip" style="text-align:center;padding:36px;color:var(--text-secondary);">正在按需加载市场信号与热度数据...</div>';
+    }
+    ensureMarketLoaded().then(() => {
+      if (target && target.querySelector(".loading-payload-tip")) target.innerHTML = "";
+      if (id === 'tab-heat') renderMarketHeat();
+      if (id === 'tab-product-aggregation') renderProductAggregation();
+      if (id === 'tab-signals') renderSignals();
+    });
+    return;
+  }
+  const needInst = (id === 'tab-directions' || id === 'tab-finance' || id === 'tab-products' || Object.hasOwn(INSTITUTION_PAGES, id));
+  if (needInst && !window.__INST_LOADED__) {
+    const target = document.getElementById(id);
+    if (target && !target.querySelector(".loading-payload-tip")) {
+      target.innerHTML = '<div class="inspector loading-payload-tip" style="text-align:center;padding:36px;color:var(--text-secondary);">正在按需加载企业与政策数据...</div>';
+    }
+    ensureInstitutionsLoaded().then(() => {
+      if (target && target.querySelector(".loading-payload-tip")) target.innerHTML = "";
+      if (id === 'tab-directions') renderEnterpriseDirectory();
+      if (id === 'tab-finance') renderEnterpriseFinance();
+      if (id === 'tab-products') renderEnterpriseProducts();
+      if (Object.hasOwn(INSTITUTION_PAGES, id)) renderInstitutionPage(id);
+    });
+    return;
   }
   if (id === 'tab-heat') renderMarketHeat();
   if (id === 'tab-product-aggregation') renderProductAggregation();

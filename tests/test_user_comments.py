@@ -164,9 +164,12 @@ class UserCommentTest(unittest.TestCase):
                                  "author_profile_url": "javascript:alert(1)"})
         public = export_all(self.conn, self.root)
         public_before = public.read_bytes()
+        docs_before = (self.root / "docs/index.html").read_bytes()
+        market_before = (self.root / "docs/data/hosted-market.json").read_bytes()
         local = export_all(self.conn, self.root, with_comments=True)
         self.assertEqual(public.read_bytes(), public_before)
-        self.assertEqual((self.root / "docs/index.html").read_bytes(), public_before)
+        self.assertEqual((self.root / "docs/index.html").read_bytes(), docs_before)
+        self.assertEqual((self.root / "docs/data/hosted-market.json").read_bytes(), market_before)
         public_data = public.read_text(encoding="utf-8").split("const DATA = ", 1)[1].split(";\n</script>", 1)[0]
         self.assertNotIn("comment_coverage", json.loads(public_data))
         self.assertNotIn(self.sample["author_profile_url"], public_data)

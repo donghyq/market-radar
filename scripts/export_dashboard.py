@@ -30,6 +30,92 @@ ASSESSMENT_FIELDS = ("rule_version", "evidence_status", "counts_as_demand", "mat
 PUBLISHED_COMMENT_ASSET = "market-comments.js"
 
 
+
+HOSTED_MARKET_ASSET = "data/hosted-market.json"
+HOSTED_INSTITUTIONS_ASSET = "data/hosted-institutions.json"
+PUBLIC_REDUNDANT_FIELDS = ("persona_note", "first_seen", "last_seen", "query_term", "origin_key")
+
+
+def compact_signal_row(row):
+    item = {}
+    for k, v in row.items():
+        if k in PUBLIC_REDUNDANT_FIELDS:
+            continue
+        if v is None or v == "" or v == [] or v == {}:
+            continue
+        if k == "is_noise" and not v:
+            continue
+        item[k] = v
+    return item
+
+
+def build_hosted_split(bundle):
+    """将线上公开包拆分为轻量首屏壳 + 按需异步载荷（市场信号与热力 / 企业与政策），不阻塞首屏。"""
+    all_signals = [compact_signal_row(row) for row in (bundle.get("signals") or [])]
+    linked_ids = set()
+    for proj in bundle.get("projects") or []:
+        linked_ids.update(proj.get("evidence_ids") or [])
+    initial_signals = [row for row in all_signals if row.get("id") in linked_ids]
+
+    non_comment = [row for row in all_signals if row.get("record_type") != "comment"]
+    valid_cnt = sum(1 for row in non_comment if not row.get("is_noise"))
+    channels = sorted({row.get("channel") for row in non_comment if row.get("channel")})
+
+    inst = bundle.get("institutions") or {}
+    ed = bundle.get("enterprise_directory") or {}
+    survey_year = (ed.get("employment") or {}).get("year")
+    jobs = inst.get("job_postings") or []
+    rd = inst.get("research_directions") or []
+    dev_cnt = (
+        sum(1 for r in jobs if not survey_year or str(r.get("occurred_on") or r.get("reference_date") or r.get("published_at") or r.get("updated_on") or "").startswith(str(survey_year)))
+        + sum(1 for r in rd if (r.get("classification") or {}).get("category") != "产品发布")
+    )
+    nav_counts = {
+        "market_signals": len(non_comment),
+        "market_comments": int(bundle.get("published_comments") or 0),
+        "directions": dev_cnt,
+        "products": len(ed.get("products") or []),
+        "finance": len(inst.get("financial_reports") or []),
+        "economic": len(inst.get("economic_policies") or []),
+        "events": len(inst.get("political_events") or []),
+        "policy_total": len(inst.get("economic_policies") or []) + len(inst.get("political_events") or []),
+    }
+
+    market_payload = {
+        "signals": all_signals,
+        "market_heat": bundle.get("market_heat"),
+    }
+    inst_payload = {
+        "institutions": inst,
+        "enterprise_directory": ed,
+    }
+    market_json = json.dumps(market_payload, ensure_ascii=False, separators=(",", ":"))
+    inst_json = json.dumps(inst_payload, ensure_ascii=False, separators=(",", ":"))
+    m_ver = hashlib.sha256(market_json.encode("utf-8")).hexdigest()[:12]
+    i_ver = hashlib.sha256(inst_json.encode("utf-8")).hexdigest()[:12]
+
+    shell_bundle = {
+        **bundle,
+        "signals": initial_signals,
+        "market_heat": None,
+        "institutions": {},
+        "enterprise_directory": {"profiles": {}, "products": [], "employment": ed.get("employment") or {}},
+        "hosted_assets": {
+            "market": f"{HOSTED_MARKET_ASSET}?v={m_ver}",
+            "institutions": f"{HOSTED_INSTITUTIONS_ASSET}?v={i_ver}",
+            "comments": f"{PUBLISHED_COMMENT_ASSET}?v={bundle['published_comment_version']}" if bundle.get("published_comment_version") else "",
+        },
+        "signal_summary": {
+            "total": len(non_comment),
+            "valid": valid_cnt,
+            "filtered": len(non_comment) - valid_cnt,
+            "channels": channels,
+        },
+        "nav_counts": nav_counts,
+    }
+    return shell_bundle, market_json, inst_json
+
+
 def render_page(bundle):
     page = TPL_PATH.read_text(encoding="utf-8")
     for name in ("dashboard_app.js", "research_workstation.js", "market_heat.js", "product_aggregation.js",
@@ -53,7 +139,8 @@ def render_page(bundle):
     page = page.replace("__RADAR_INSTITUTION_ATLAS__", json.dumps(atlas, ensure_ascii=False).replace("<", r"\u003c"))
     data = json.dumps(bundle, ensure_ascii=False).replace("<", r"\u003c")
     version = bundle.get("published_comment_version")
-    comment_script = f'<script src="{PUBLISHED_COMMENT_ASSET}?v={version}"></script>' if version else ""
+    defer_hosted = bool(bundle.get("hosted_assets"))
+    comment_script = f'<script src="{PUBLISHED_COMMENT_ASSET}?v={version}"></script>' if (version and not defer_hosted) else ""
     page = page.replace("<!-- PUBLISHED_COMMENT_SCRIPT -->", comment_script)
     return page.replace("__RADAR_DATA_JSON__", data)
 
@@ -276,8 +363,13 @@ def export_all(conn=None, base_dir=BASE_DIR, *, with_comments=False):
     out = base_dir / "index.html"
     docs = base_dir / "docs/index.html"
     out.write_text(render_page(bundle), encoding="utf-8")
+    shell_bundle, market_json, inst_json = build_hosted_split(bundle)
     docs.parent.mkdir(parents=True, exist_ok=True)
-    shutil.copy2(out, docs)
+    docs.write_text(render_page(shell_bundle), encoding="utf-8")
+    for rel_asset, text in ((HOSTED_MARKET_ASSET, market_json), (HOSTED_INSTITUTIONS_ASSET, inst_json)):
+        asset_path = base_dir / "docs" / rel_asset
+        asset_path.parent.mkdir(parents=True, exist_ok=True)
+        asset_path.write_text(text, encoding="utf-8")
     return out
 
 

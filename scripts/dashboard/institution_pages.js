@@ -22,26 +22,32 @@ function showDashboardNavCounts() {
     }
     button.append(' ',badge);
   }
+  const nc = DATA.nav_counts || null;
   const records = DATA.signals || [];
-  const commentCount = records.reduce((count,row)=>count+Number(row.record_type==='comment'),0);
-  const marketBreakdown = '信号 '+number.format(records.length-commentCount)+
+  const loadedComments = records.reduce((count,row)=>count+Number(row.record_type==='comment'),0);
+  const sigCount = (nc && !window.__MARKET_LOADED__) ? nc.market_signals : (records.length - loadedComments);
+  const commentCount = (nc && !window.__COMMENTS_LOADED__) ? nc.market_comments : loadedComments;
+  const marketTotal = sigCount + commentCount;
+  const marketBreakdown = '信号 '+number.format(sigCount)+
     (DATA.comment_coverage || commentCount ? ' · 评论 '+number.format(commentCount) : '');
-  addCount(dashboardNav.querySelector('.nav-primary [data-section="market"]'),records.length,marketBreakdown);
-  addCount(document.getElementById('navRecords'),records.length,marketBreakdown);
+  addCount(dashboardNav.querySelector('.nav-primary [data-section="market"]'),marketTotal,marketBreakdown);
+  addCount(document.getElementById('navRecords'),marketTotal,marketBreakdown);
+  const useInstSummary = Boolean(nc && !window.__INST_LOADED__);
   const jobs=(DATA.institutions?.job_postings || []);
   const surveyYear=DATA.enterprise_directory?.employment?.year;
-  const developmentCount=jobs.filter(row=>!surveyYear||employmentDate(row,surveyYear)).length+
-    (DATA.institutions?.research_directions || []).filter(row=>row.classification.category!=='产品发布').length;
+  const developmentCount=useInstSummary ? nc.directions : (jobs.filter(row=>!surveyYear||employmentDate(row,surveyYear)).length+
+    (DATA.institutions?.research_directions || []).filter(row=>row.classification.category!=='产品发布').length);
   addCount(dashboardNav.querySelector('[data-panel="tab-directions"]'),developmentCount);
-  addCount(dashboardNav.querySelector('[data-panel="tab-products"]'),DATA.enterprise_directory?.products?.length || 0);
-  addCount(dashboardNav.querySelector('[data-panel="tab-finance"]'),DATA.institutions?.financial_reports?.length || 0);
+  addCount(dashboardNav.querySelector('[data-panel="tab-products"]'),useInstSummary ? nc.products : (DATA.enterprise_directory?.products?.length || 0));
+  addCount(dashboardNav.querySelector('[data-panel="tab-finance"]'),useInstSummary ? nc.finance : (DATA.institutions?.financial_reports?.length || 0));
   for (const [id,[table]] of Object.entries(INSTITUTION_PAGES)) {
     const button = dashboardNav.querySelector('[data-panel="'+id+'"]');
     sources[button.closest('nav').dataset.section].add(table);
-    addCount(button,institutionPageRows(id).length);
+    const tabCnt = useInstSummary ? (id === 'tab-economic' ? nc.economic : id === 'tab-events' ? nc.events : 0) : institutionPageRows(id).length;
+    addCount(button,tabCnt);
   }
   for (const [section,tables] of Object.entries(sources)) {
-    const total = [...tables].reduce((count,table)=>count+(DATA.institutions?.[table]?.length || 0),0);
+    const total = useInstSummary && section === 'policy' ? nc.policy_total : [...tables].reduce((count,table)=>count+(DATA.institutions?.[table]?.length || 0),0);
     addCount(dashboardNav.querySelector('.nav-primary [data-section="'+section+'"]'),total);
   }
 }

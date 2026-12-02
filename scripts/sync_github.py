@@ -21,7 +21,7 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import radar_cli
 from collab_utils import dump_db_to_jsonl, restore_signal, sync_db_from_jsonl
 from evidence.user_comments import PUBLISHED_COMMENT_ARCHIVE
-from export_dashboard import PUBLISHED_COMMENT_ASSET, export_all, render_page
+from export_dashboard import HOSTED_INSTITUTIONS_ASSET, HOSTED_MARKET_ASSET, PUBLISHED_COMMENT_ASSET, build_hosted_split, export_all, render_page
 from enterprise_profiles import enterprise_directory
 from domain_libraries import TABLES, archive_rows, domain_snapshot, technology_snapshot
 from persona_and_freshness import ensure_columns, enrich_all_signals
@@ -30,7 +30,7 @@ BASE = pathlib.Path(__file__).resolve().parent.parent
 REPO_SLUG = os.environ.get("MR_GITHUB_REPO", "donghyq/market-radar")
 REPO = f"repos/{REPO_SLUG}"
 
-PAGE_FILES = ("index.html", "docs/index.html")
+PAGE_FILES = ("index.html", "docs/index.html", f"docs/{HOSTED_MARKET_ASSET}", f"docs/{HOSTED_INSTITUTIONS_ASSET}")
 COMMENT_ASSETS = (PUBLISHED_COMMENT_ASSET, f"docs/{PUBLISHED_COMMENT_ASSET}")
 RENDERER_FILES = (
     "scripts/export_dashboard.py",
@@ -87,11 +87,17 @@ def ensure_gh_account():
 
 def api(path, method="GET", payload=None):
     args = ["gh", "api", "-X", method, f"{REPO}/{path}"]
+    env = os.environ.copy()
+    if "GH_TOKEN" not in env:
+        owner = REPO_SLUG.split("/")[0]
+        tok = subprocess.run(["gh", "auth", "token", "-u", owner], capture_output=True, text=True)
+        if tok.returncode == 0 and tok.stdout.strip():
+            env["GH_TOKEN"] = tok.stdout.strip()
     if payload is not None:
         args += ["--input", "-"]
     return json.loads(subprocess.run(
         args, input=json.dumps(payload) if payload is not None else None,
-        text=True, stdout=subprocess.PIPE, check=True,
+        text=True, stdout=subprocess.PIPE, check=True, env=env,
     ).stdout)
 
 
@@ -205,7 +211,11 @@ def prepare_files(root, remote, include_code=False, *, check_only=False):
     if (has_local_comments or missing_comments or private_jobs or "employment_surveys" in current_domains or stale
             or comment_archive_exists != bool(bundle.get("published_comments"))
             or bundle.get("enterprise_directory", {"profiles": {}}) != enterprise_directory(root)
-            or html != render_page(bundle) or html != (root / PAGE_FILES[1]).read_text(encoding="utf-8")):
+            or html != render_page(bundle)
+            or not all((root / p).is_file() for p in PAGE_FILES[1:])
+            or (lambda sb, mj, ij: (root / PAGE_FILES[1]).read_text(encoding="utf-8") != render_page(sb)
+                or (root / PAGE_FILES[2]).read_text(encoding="utf-8") != mj
+                or (root / PAGE_FILES[3]).read_text(encoding="utf-8") != ij)(*build_hosted_split(bundle))):
         export_all(None, root)
 
     files = list(DATA_FILES) + list(PAGE_FILES)
@@ -215,10 +225,10 @@ def prepare_files(root, remote, include_code=False, *, check_only=False):
         files.extend(RENDERER_FILES)
         files.extend([
             "README.md", "run_radar.py", "Mac一键采集向导.command", "Windows一键采集向导.bat",
-            ".github/workflows/daily_radar.yml", "config/institution_http_limits.json",
-            *[p.relative_to(root).as_posix() for folder in ("scripts", "rules")
+            ".github/workflows/daily_radar.yml", ".github/workflows/ci.yml", "config/institution_http_limits.json",
+            *[p.relative_to(root).as_posix() for folder in ("scripts", "rules", "tests")
               for p in sorted((root / folder).rglob("*"))
-              if p.is_file() and p.suffix in (".py", ".json", ".md")],
+              if p.is_file() and p.suffix in (".py", ".cjs", ".json", ".md")],
             *[p.relative_to(root).as_posix() for p in sorted((root / "docs").glob("*.md"))],
             *[p.relative_to(root).as_posix() for p in sorted((root / "team-toolkit").glob("*")) if p.is_file()],
         ])

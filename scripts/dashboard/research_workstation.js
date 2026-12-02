@@ -107,7 +107,12 @@ function scoreText(p) {
 function renderProjects() {
   const list = getAllProjects();
   const signals = (DATA.signals || []).filter(record => record.record_type !== 'comment');
-  const valid = signals.filter(s => !s.is_noise).length;
+  const useSummary = Boolean(DATA.hosted_assets && DATA.signal_summary && !window.__MARKET_LOADED__);
+  const totalSignals = useSummary ? DATA.signal_summary.total : signals.length;
+  const valid = useSummary ? DATA.signal_summary.valid : signals.filter(s => !s.is_noise).length;
+  const channelCount = useSummary
+    ? new Set((DATA.signal_summary.channels || []).map(channelLabel).filter(Boolean)).size
+    : new Set(signals.map(s => channelLabel(s.channel)).filter(Boolean)).size;
   if (!list.some(p => p.code === selectedCode)) selectedCode = list[0]?.code || '';
   const archived = (DATA.archives || []).length;
   document.getElementById('tab-projects').innerHTML = `
@@ -125,8 +130,8 @@ function renderProjects() {
     </div>
     <div class="research-stats" aria-label="本期数据概况">
       <div><span>候选方向</span><strong id="kpiProjects">${list.length}</strong><small>包含本机提报</small></div>
-      <div><span>有效信号</span><strong>${valid}</strong><small>采集 ${signals.length} · 过滤 ${signals.length - valid}</small></div>
-      <div><span>实际来源渠道</span><strong>${new Set(signals.map(s => channelLabel(s.channel)).filter(Boolean)).size}</strong><small>按来源平台统计</small></div>
+      <div><span>有效信号</span><strong>${valid}</strong><small>采集 ${totalSignals} · 过滤 ${totalSignals - valid}</small></div>
+      <div><span>实际来源渠道</span><strong>${channelCount}</strong><small>按来源平台统计</small></div>
       <div><span>已归档批次</span><strong>${archived}</strong><small>按采集批次归档</small></div>
     </div>
     ${list.length ? workMode === 'matrix' ? renderMatrix(list) : `
