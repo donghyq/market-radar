@@ -325,7 +325,7 @@
 .enterprise-direction-label { fill:var(--text); font-size:13px; }
 .enterprise-direction-layout svg [data-direction-theme] { cursor:pointer; }
 .enterprise-direction-label:is(:hover,:focus-visible,[aria-pressed=true]) { fill:var(--accent); }
-.enterprise-direction-scale { fill:var(--text-muted); font-size:10px; }
+.enterprise-direction-scale { fill:var(--direction-color,var(--text-muted)); font-size:10px; }
 .enterprise-direction-layout table { width:100%; border-collapse:collapse; font-size:12px; }
 .enterprise-direction-layout :is(th,td) { padding:4px 7px; border-bottom:1px solid var(--border); text-align:right; font-variant-numeric:tabular-nums; }
 .enterprise-direction-layout th:first-child { text-align:left; }

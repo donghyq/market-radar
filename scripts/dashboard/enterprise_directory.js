@@ -369,14 +369,16 @@ function enterpriseDirectionStats(themes, research, jobs, byCompany) {
   return {series,matches};
 }
 
-function drawEnterpriseDirections(container, themes, series, byCompany, selected, scopeLabel, year) {
-  const unit=byCompany?'家':'条';
-  const legend=series.map(line=>'<span class="enterprise-direction-'+line.color+'"><i></i>'+line.label+' · 已归类 '+line.matched+' '+unit+' · 收录 '+line.total+' '+unit+'</span>').join('');
-  const peak=Math.max(1,...series.flatMap(line=>line.counts));
-  const magnitude=10**Math.floor(Math.log10(peak/4));
-  const step=Math.max(1,[1,2,5,10].find(base=>base*magnitude>=peak/4)*magnitude);
-  const gridCount=Math.ceil(peak/step), limit=gridCount*step;
-  const ticks=Array.from({length:gridCount},(_,i)=>(i+1)*step);
+function enterpriseDirectionScale(line) {
+  const target=Math.max(1,...line.counts)/4;
+  const power=10**Math.floor(Math.log10(target));
+  return 4*Math.max(1,[1,2,5,10].find(base=>base*power>=target)*power);
+}
+
+function drawEnterpriseDirections(container, themes, series, selected, scopeLabel, year) {
+  const axes=series.map((line,i)=>({...line,unit:i?'个岗位':'条披露',limit:enterpriseDirectionScale(line)}));
+  const legend=axes.map(line=>'<span class="enterprise-direction-'+line.color+'"><i></i>'+line.label+' · 已归类 '+line.matched+' '+line.unit+' · 收录 '+line.total+' '+line.unit+'</span>').join('');
+  const ticks=[.25,.5,.75,1];
   const centerX=255, centerY=180, radius=151;
   const chartPoint=(axis,ratio)=>{
     const angle=2*Math.PI*axis/themes.length-Math.PI/2;
@@ -386,8 +388,8 @@ function drawEnterpriseDirections(container, themes, series, byCompany, selected
   const themeAvailable=i=>selected===i || series.some(line=>line.counts[i]);
   const themeControl=(i,caption)=>themeAvailable(i)?' data-direction-theme="'+i+'" role="button" tabindex="0" aria-label="'+
     esc(caption)+'" aria-pressed="'+(selected===i)+'"':'';
-  const svg=series.some(line=>line.matched)?'<svg viewBox="-6 -6 522 374" role="group" aria-label="按'+(byCompany?'公司数':'记录数')+'汇总研发披露与招聘岗位的雷达图">'+
-    ticks.map(tick=>'<polygon class="enterprise-direction-grid" points="'+polygon(themes.map(()=>tick/limit))+'"/>').join('')+
+  const svg=axes.some(line=>line.matched)?'<svg viewBox="-6 -6 522 374" role="group" aria-label="按双刻度汇总研发披露条数和招聘岗位数的雷达图">'+
+    ticks.map(tick=>'<polygon class="enterprise-direction-grid" points="'+polygon(themes.map(()=>tick))+'"/>').join('')+
     themes.map(({label},i)=>{
       const [x,y]=chartPoint(i,1), [tx,ty]=chartPoint(i,1.09);
       const align=tx<centerX-10?'end':tx>centerX+10?'start':'middle';
@@ -397,25 +399,26 @@ function drawEnterpriseDirections(container, themes, series, byCompany, selected
       return '<line class="enterprise-direction-grid" x1="'+centerX+'" y1="'+centerY+'" x2="'+x+'" y2="'+y+'"/>'+
         '<text class="enterprise-direction-label"'+themeControl(i,label)+' x="'+tx+'" y="'+(ty+4)+'" text-anchor="'+align+'">'+caption+'</text>';
     }).join('')+
-    ticks.map(tick=>'<text class="enterprise-direction-scale" x="'+(centerX+7)+'" y="'+(chartPoint(0,tick/limit)[1]-3)+'">'+tick+' '+unit+'</text>').join('')+
-    series.filter(line=>line.matched).map(line=>{
-      const ratios=line.counts.map(count=>count/limit);
+    axes.map((line,i)=>'<g class="enterprise-direction-'+line.color+'">'+
+      ticks.map(tick=>'<text class="enterprise-direction-scale" x="'+(centerX+(i?8:-8))+'" y="'+(chartPoint(0,tick)[1]-3)+'" text-anchor="'+(i?'start':'end')+'">'+(tick*line.limit).toLocaleString('zh-CN')+'</text>').join('')+'</g>').join('')+
+    axes.filter(line=>line.matched).map(line=>{
+      const ratios=line.counts.map(count=>count/line.limit);
       return '<g class="enterprise-direction-'+line.color+'"><polygon class="enterprise-direction-series" points="'+polygon(ratios)+'"/>'+
         ratios.map((ratio,i)=>{
           if (!ratio) return '';
           const [x,y]=chartPoint(i,ratio);
-          const caption=themes[i].label+' · '+line.label+' '+line.counts[i]+' '+unit;
+          const caption=themes[i].label+' · '+line.counts[i]+' '+line.unit;
           return '<circle data-direction-theme="'+i+'" cx="'+x+'" cy="'+y+'" r="4"><title>'+esc(caption)+'</title></circle>';
         }).join('')+'</g>';
     }).join('')+'</svg>':'<p class="enterprise-direction-empty">当前范围暂无可归类的主题。</p>';
-  const number=(line,i)=>line.total?line.counts[i].toLocaleString('zh-CN')+' '+unit:'—';
+  const number=(line,i)=>line.total?line.counts[i].toLocaleString('zh-CN')+' '+line.unit:'—';
   const breakdown='<table><thead><tr><th scope="col">主题</th><th scope="col">研发披露</th><th scope="col">招聘岗位</th></tr></thead><tbody>'+
     themes.map(({label},i)=>'<tr><th scope="row"><button type="button" class="btn" data-direction-theme="'+i+'" aria-pressed="'+
       (selected===i)+'"'+(themeAvailable(i)?'':' disabled')+'>'+esc(label)+'</button></th>'+
-      series.map(line=>'<td>'+number(line,i)+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
+      axes.map(line=>'<td>'+number(line,i)+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
   container.innerHTML='<div class="enterprise-card-head"><h4>发展方向分布</h4><span>'+esc(scopeLabel)+'</span></div>'+
     '<div class="enterprise-direction-legend">'+legend+'</div><div class="enterprise-direction-layout">'+svg+breakdown+'</div>'+
-    '<p class="enterprise-note">'+(byCompany?'同一公司在每个主题计一次。':'同一记录在每个主题计一次。')+
+    '<p class="enterprise-note">左侧刻度为研发披露条数，右侧刻度为招聘岗位数。每条记录在同一主题计一次。'+
     '一份资料可命中多个主题。研发按公开技术描述匹配，招聘按'+(year?year+' 年':'当前')+'岗位名称与职责匹配。点击主题可筛选当前范围。</p>';
 }
 
@@ -598,7 +601,7 @@ function renderEnterpriseDirectory() {
 
   function refreshLinked(repaintMap=true) {
     const label=enterpriseScopeName(directory,scope);
-    const settings={themes:directionThemes, status:selectedStatus, theme:selectedTheme, byCompany:!!scope.company, jobAreas};
+    const settings={themes:directionThemes, status:selectedStatus, theme:selectedTheme, byCompany:false, jobAreas};
     const view=linkedEnterpriseView(selectedFirms,locations,research,currentJobs,{...settings,place:geographySelection});
     if (repaintMap) {
       const mapView=geographySelection?linkedEnterpriseView(selectedFirms,locations,research,currentJobs,settings):view;
@@ -625,7 +628,7 @@ function renderEnterpriseDirectory() {
     jobFilter.replaceChildren(new Option('全部',''),...statuses.map(status=>new Option(status,status)));
     jobFilter.value=selectedStatus;
     if (directionChart) drawEnterpriseDirections(directionChart,directionThemes,view.stats.series,
-      !scope.company,selectedTheme,label,year);
+      selectedTheme,label,year);
     enterpriseRecordList(view.research,get('[data-development="0"]'));
     enterpriseRecordList(view.jobs,get('[data-development="1"]'),year);
     drawEmploymentCoverage(get('.enterprise-employment'),directory,scope,filtering?view:null);
