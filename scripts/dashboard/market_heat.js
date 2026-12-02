@@ -297,6 +297,14 @@ function drawHeatChart(canvas, periods, selected, cursor, styles = HEAT_METRICS,
   return {left, right, top, bottom, x, y};
 }
 
+function chartSegmentDistance(x, y, startX, startY, endX, endY) {
+  const dx = endX - startX, dy = endY - startY;
+  const square = dx * dx + dy * dy;
+  const along = square ? ((x - startX) * dx + (y - startY) * dy) / square : 0;
+  const fraction = Math.max(0, Math.min(1, along));
+  return Math.hypot(x - startX - fraction * dx, y - startY - fraction * dy);
+}
+
 function heatCurveAt(periods, axes, styles, x, y, preferred) {
   const radius = 8;
   const step = periods.length > 1 ? axes.x(1) - axes.x(0) : 0;
@@ -311,10 +319,7 @@ function heatCurveAt(periods, axes, styles, x, y, preferred) {
       const end = periods[index + 1]?.series[key].count;
       let distance = Math.hypot(x - startX, y - startY);
       if (end != null) {
-        const dx = axes.x(index + 1) - startX, dy = axes.y(end) - startY;
-        const along = ((x - startX) * dx + (y - startY) * dy) / (dx * dx + dy * dy);
-        const fraction = Math.max(0, Math.min(1, along));
-        distance = Math.hypot(x - startX - fraction * dx, y - startY - fraction * dy);
+        distance = chartSegmentDistance(x, y, startX, startY, axes.x(index + 1), axes.y(end));
       }
       if (distance < bestDistance || (distance === bestDistance && key === preferred)) {
         nearest = key;

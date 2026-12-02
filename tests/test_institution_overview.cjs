@@ -15,6 +15,7 @@ const context = vm.createContext({
   __RADAR_INSTITUTION_ATLAS__: atlas,
   esc: String
 });
+vm.runInContext(read('scripts/dashboard/market_heat.js'), context);
 vm.runInContext(read('scripts/dashboard/institution_overview.js'), context);
 
 test('national policies and uncertain territories stay separate from cities and tiers', () => {
@@ -65,16 +66,6 @@ test('policy plan periods use official boundaries and clip available dates at bo
   assert.equal(Math.floor(context.policyTimelineOffset('1981-01-01',60) / 60), 1);
 });
 
-test('political events use Monday weeks and can revisit a past date window by day', () => {
-  const recent = context.eventTimelinePeriods('week', '2026-12-01');
-  assert.equal(recent.length, 26);
-  assert.equal(recent.at(-1).start, '2026-11-30');
-  assert.equal(recent.at(-1).end, '2026-12-01');
-  assert.equal(recent.at(-2).end, '2026-11-29');
-  const days = context.eventTimelinePeriods('day', '2026-12-01', {from:'2025-10-31',to:'2025-11-02'});
-  assert.deepEqual(Array.from(days, p => p.start), ['2025-10-31','2025-11-01','2025-11-02']);
-});
-
 test('theme summary counts each eligible record once per group', () => {
   const groups = new Map([
     ['人工智能与算力','高新技术与研发'],
@@ -114,9 +105,24 @@ test('policy time curves preserve observed shares and split at periods with no r
   assert.equal(runs.length, 2);
   assert.equal(runs[0][0][1], 100 - 100 * 5 / 12);
   assert.equal(runs[1][0][1], 100);
-  assert.equal(context.policyThemeCurvePath([[0,64],[30,10],[60,70]]), 'M0 64C10 46 20 10 30 10C40 10 50 50 60 70');
+  const points = [[0,64],[30,10],[60,70]];
+  assert.equal(context.policyThemeCurvePath(points,context.policyThemeCurveSegments(points)), 'M0 64C10 46 20 10 30 10C40 10 50 50 60 70');
   assert.equal(context.policyShareLabel(0), '0%');
   assert.equal(context.policyShareLabel(0.01), '<0.1%');
+});
+
+test('theme hover picks the nearest enabled curve between markers and respects gaps', () => {
+  const positions = [0,96,192,288];
+  const series = [[[0,20],[96,90],[192,90]],[[0,48],[96,48]],[[288,15]]].map(points => {
+    const segments = context.policyThemeCurveSegments(points);
+    return new Map(points.map(([x,y],index)=>[x,{y,curve:segments[index]}]));
+  });
+  const at = (x,y,enabled = () => true) => context.policyThemeAt(series,positions,enabled,x,y,2,null);
+  assert.equal(at(48,127.5), 0);
+  assert.equal(at(48,97), 1);
+  assert.equal(at(48,97,index=>index===0), null);
+  assert.equal(at(240,105), null);
+  assert.equal(at(287,35), 2);
 });
 
 test('jobs locate the job rather than its employer, US cities have no Chinese market tier', () => {

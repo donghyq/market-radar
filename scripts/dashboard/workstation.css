@@ -85,10 +85,10 @@
 .inst-country { min-width: 0; background: #101c29; border: 1px solid var(--border); border-radius: 5px; padding: 8px; }
 .inst-country header { justify-content: space-between; }
 .inst-country svg { display: block; width: 100%; max-height: 380px; }
-.inst-china-figure { position:relative; max-width:620px; margin:6px auto; }
-.inst-country .inst-china-map { width:88%; max-height:none; }
+.inst-china-figure { position:relative; margin:4px 0 6px; }
+.inst-country .inst-china-map { width:94%; max-width:650px; max-height:none; margin-inline:auto; }
 .inst-china-map .inst-area { cursor:pointer; }
-.inst-sea-inset { position:absolute; right:2px; bottom:0; width:clamp(44px,16%,108px); margin:0; border:1px solid #638295;
+.inst-sea-inset { position:absolute; right:0; bottom:0; width:clamp(40px,13%,96px); margin:0; border:1px solid #638295;
   background:#122332; border-radius:3px; }
 .inst-sea-inset figcaption { border-top:1px solid #638295; color:var(--text-secondary); text-align:center; font-size:10px; padding:2px 0; }
 .inst-sea-land { fill:#2f737a; stroke:#8ea9bb; stroke-width:.7px; vector-effect:non-scaling-stroke; }
@@ -109,7 +109,7 @@
 .inst-map-key span + span::before { background: var(--gold); border-radius: 50%; }
 .inst-map-notes button, .inst-bar { font: inherit; color: var(--text-secondary); background: transparent; cursor: pointer; }
 .inst-map-notes button { border: 1px solid var(--border); padding: 2px 6px; border-radius: 4px; }
-.inst-map-notes button:hover, .inst-bar:hover:enabled, .inst-bar[aria-pressed=true] { color: var(--accent); background: #1a303b; }
+.inst-map-notes button:is(:hover,[aria-pressed=true]), .inst-bar:hover:enabled, .inst-bar[aria-pressed=true] { color: var(--accent); background: #1a303b; }
 .inst-charts { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); grid-auto-rows:minmax(0,1fr); gap:8px; }
 .inst-axis:first-child:nth-last-child(odd) { grid-column:1 / -1; }
 .inst-axis { display:flex; flex-direction:column; min-height:0; max-height:236px; overflow:hidden; }
@@ -141,8 +141,11 @@
 .inst-finance-note { margin: 6px 0 12px; }
 .inst-partitions,.inst-trend-head,.inst-recent { display:flex; align-items:center; flex-wrap:wrap; gap:8px; }
 .inst-partitions { margin:0 0 14px; }
-.inst-latest-events { margin-bottom:14px; padding:12px 14px; background:var(--panel); border:1px solid var(--border); border-radius:6px; }
-.inst-latest-events h3 { margin:0; font-size:15px; }
+.inst-latest-events,.inst-local-subsidies { margin-bottom:14px; padding:12px 14px; background:var(--panel); border:1px solid var(--border); border-radius:6px; }
+.inst-latest-events h3,.inst-local-subsidies h3 { margin:0; font-size:15px; }
+.inst-local-subsidies header { display:flex; align-items:baseline; gap:10px; margin-bottom:6px; }
+.inst-subsidy-count,.inst-local-subsidies p { color:var(--text-secondary); font-size:12px; }
+.inst-local-subsidies li > span > small { display:block; margin-top:2px; color:var(--text-secondary); }
 .inst-compact-records { margin:6px 0 0; padding:0; list-style:none; }
 .inst-compact-records li { display:grid; grid-template-columns:9.5em minmax(0,1fr) auto; align-items:baseline; gap:8px; padding:6px 0; font-size:13px; }
 .inst-compact-records li + li { border-top:1px solid var(--border); }
@@ -161,7 +164,8 @@
 .inst-time-scales { margin-inline-start:6px; }
 .inst-trend h3 { margin:0; }
 .inst-trend p,.inst-us-detail { color:var(--text-secondary); font-size:12px; margin:8px 0; }
-.inst-theme-trend { --plot-height:clamp(205px,27vw,340px); margin:16px 0; }
+.inst-theme-trend { --plot-height:clamp(205px,27vw,340px); position:relative; margin:16px 0; }
+.inst-theme-trend .inst-theme-hint { z-index:4; }
 .inst-theme-trend h4 { margin:0 0 6px; }
 .inst-theme-legend { display:flex; flex-wrap:wrap; gap:5px; margin:8px 0; }
 .inst-theme-legend button { display:inline-flex; align-items:center; gap:6px; }
@@ -241,8 +245,8 @@
 .inst-recent { margin:12px 0 6px; }
 .inst-recent h4 { margin:0; }
 .inst-recent span { color:var(--text-secondary); font-size:12px; }
-.inst-recent-records { max-height:200px; overflow:auto; scrollbar-gutter:stable; padding:0 8px; border:1px solid var(--border); border-radius:4px; }
-.inst-recent-records .inst-compact-records { margin:0; }
+.inst-recent-records,.inst-local-subsidy-list { max-height:200px; overflow:auto; scrollbar-gutter:stable; padding:0 8px; border:1px solid var(--border); border-radius:4px; }
+:is(.inst-recent-records,.inst-local-subsidy-list) .inst-compact-records { margin:0; }
 .inst-recent-topics { display:flex; flex-wrap:wrap; gap:5px; margin-top:6px; }
 .inst-recent-topics:empty { display:none; }
 @media (max-width: 1000px) {
@@ -252,6 +256,7 @@
 @media (max-width: 640px) {
   .inst-overview-wide-map .inst-geo { padding:6px; }
   .inst-overview-wide-map .inst-country { padding:4px; }
+  .inst-sea-inset figcaption { font-size:9px; white-space:nowrap; }
   .inst-charts { grid-template-columns: minmax(0,1fr); }
   .inst-time-scales { margin-inline-start:0; }
   .inst-theme-chart thead th:not(:first-child) { min-width:62px; padding-inline:4px; }
@@ -261,6 +266,11 @@
   .institution-results summary { flex-wrap: wrap; }
   .institution-results summary > span { flex: 1; min-width: 70%; }
   .institution-results time { display: block; }
+}
+@media (max-width: 360px) {
+  .inst-country .inst-china-map { width:calc(100% - 24px); margin-inline:0 auto; }
+  .inst-sea-inset { width:38px; }
+  .inst-sea-inset figcaption { font-size:8px; }
 }
 .heat-heading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
 .heat-heading h2, .heat-heading h3 { margin: 0; color: var(--text); }

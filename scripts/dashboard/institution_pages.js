@@ -79,7 +79,12 @@ function renderInstitutionPage(id, requestedPartition) {
       '<button type="button" class="btn" data-part="'+k+'" aria-pressed="'+(partition===k)+'">'+v+' '+sizes[k]+'</button>').join('')+
     '</nav>'+(table==='political_events'?
       '<section class="inst-latest-events"><h3>最新 10 条事件</h3><ol class="inst-compact-records"></ol><p hidden>当前范围暂无有日期的事件。</p></section>':'')+
-    '<div class="institution-filters"></div><div class="inst-policy-trends"></div>'+
+    (table==='economic_policies' && partition==='domestic'?
+      '<section class="inst-local-subsidies"><header><h3>小微企业补贴</h3><span class="inst-subsidy-count"></span></header>'+
+      '<div class="inst-local-subsidy-list" tabindex="0" role="region" aria-label="小微企业补贴记录">'+
+      '<ol class="inst-compact-records"></ol></div><p hidden>当前筛选下没有小微企业补贴记录。</p></section>':'')+
+    '<div class="institution-filters"></div>'+
+    (table==='economic_policies'?'<div class="inst-policy-trends"></div>':'')+
     (['economic_policies','political_events'].includes(table)?'<details class="inst-geo-secondary" open><summary>地图与地域、产业分布</summary><div class="institution-overview"></div></details>':'<div class="institution-overview"></div>')+
     '<div class="inst-list-head"><h3>记录明细</h3><p class="institution-count" aria-live="polite"></p><button type="button" class="btn inst-reset" hidden></button></div>' +
     '<div class="institution-results"></div><button type="button" class="btn">显示更多</button></section>';
@@ -87,10 +92,12 @@ function renderInstitutionPage(id, requestedPartition) {
   const count = panel.querySelector('.institution-count');
   const results = panel.querySelector('.institution-results');
   const latest = panel.querySelector('.inst-latest-events');
+  const subsidies = panel.querySelector('.inst-local-subsidies');
   const more = panel.querySelector('.institution-results + .btn');
   const overview = panel.querySelector('.institution-overview'), reset = panel.querySelector('.inst-reset');
   let selection = null;
   let sector = '';
+  let entries = [];
   let stopTimelineResize;
   const facetMap = new Map(rows.map(row=>[row,institutionFacets(row,table)]));
   const selects = {};
@@ -179,19 +186,45 @@ function renderInstitutionPage(id, requestedPartition) {
         (!q || [row.title,row.entity,row.publisher,row.skills,row.document_no,row.summary,row.scope,
           row.classification.orientation.join('、'), ...facetMap.get(row).places.map(place=>AREA_BY_KEY.get(place)?.name || place.replace(/^city:/,''))].join(' ').toLowerCase().includes(q));
     });
-    const entries = filtered.map(row=>({row,facets:facetMap.get(row)}));
-    const usOpen = overview.querySelector('.inst-us-detail')?.open;
+    entries = filtered.map(row=>({row,facets:facetMap.get(row)}));
+    if (subsidies) {
+      const records = filtered.filter(row=>row.classification.orientation.includes('小微企业补贴'));
+      const list = subsidies.querySelector('.inst-local-subsidy-list');
+      subsidies.querySelector('.inst-subsidy-count').textContent = records.length+' 条';
+      list.hidden = !records.length;
+      subsidies.querySelector('p').hidden = !!records.length;
+      const offset = list.scrollTop;
+      list.querySelector('ol').replaceChildren(...records.map(row=>{
+        const item = compactInstitutionRecord(row);
+        const context = document.createElement('small');
+        context.textContent = [row.scope,row.status].filter(Boolean).join(' · ');
+        if (context.textContent) item.querySelector(':scope > span').append(context);
+        return item;
+      }));
+      list.scrollTop = offset;
+    }
+    const scrolledCards = new Map(Array.from(overview.querySelectorAll('.inst-axis'), card=>
+      [card.querySelector('h4').textContent,card.querySelector('.inst-axis-items').scrollTop]));
+    const openDetails = ['.inst-us-detail','.inst-method'].filter(selector=>overview.querySelector(selector)?.open);
     drawInstitutionOverview(overview,entries,table,partition,selection,sector);
-    if (usOpen && overview.querySelector('.inst-us-detail')) overview.querySelector('.inst-us-detail').open = true;
+    for (const selector of openDetails) {
+      const details = overview.querySelector(selector);
+      if (details) details.open = true;
+    }
+    for (const card of overview.querySelectorAll('.inst-axis')) {
+      card.querySelector('.inst-axis-items').scrollTop = scrolledCards.get(card.querySelector('h4').textContent) || 0;
+    }
     if (trendKey) {
       stopTimelineResize?.();
       stopTimelineResize = drawPolicyTimeline(trendPanel,filtered,trendKey,granularity,asOf,selection,institutionDate,policyFocus,
-        {from:from.value, to:to.value}, expandedGroups[trendKey]);
+        expandedGroups[trendKey]);
     }
-    panel.querySelector('.inst-head-count').textContent = '当前范围 '+filtered.length+' 条';
-    const matches = !selection ? filtered : entries.filter(({row,facets}) => selection.axis==='period' ?
+    drawResults();
+  }
+  function drawResults() {
+    const matches = (!selection ? entries : entries.filter(({row,facets}) => selection.axis==='period' ?
       policyPeriodMatch(row,selection,trendKey,institutionDate) : selection.axis==='countryOnly' ?
-      !facets.places.length && facets.countries.includes(selection.value) : facets[selection.axis]?.includes(selection.value)).map(e=>e.row);
+      !facets.places.length && facets.countries.includes(selection.value) : facets[selection.axis]?.includes(selection.value))).map(e=>e.row);
     if (latest) {
       const items = matches.filter(row=>institutionDate(row)).slice(0,10).map(compactInstitutionRecord);
       latest.querySelector('ol').replaceChildren(...items);
@@ -201,7 +234,8 @@ function renderInstitutionPage(id, requestedPartition) {
     reset.hidden = !scope;
     if (scope) reset.textContent = '清除 · '+scope+' ×';
     count.textContent = matches.length + ' / ' + rows.length + ' 条';
-    if (selection) panel.querySelector('.inst-head-count').textContent = selection.label+' · '+matches.length+' 条 / 当前范围 '+filtered.length+' 条';
+    panel.querySelector('.inst-head-count').textContent = (selection ? selection.label+' · '+matches.length+' 条 / ' : '')+
+      '当前范围 '+entries.length+' 条';
     results.replaceChildren(...matches.slice(0,limit).map(record));
     if (!matches.length) results.textContent = '当前筛选下没有记录';
     more.hidden = limit >= matches.length;
@@ -211,32 +245,45 @@ function renderInstitutionPage(id, requestedPartition) {
     limit=25;
     draw();
   });
+  function paintChartSelection() {
+    for (const mark of overview.querySelectorAll('[data-axis]:not([data-axis="sector"])')) {
+      const active = selection?.axis===mark.dataset.axis && selection.value===mark.dataset.value;
+      mark.setAttribute('aria-pressed', String(active));
+      mark.classList.toggle('selected', active);
+    }
+    if (trendPanel) {
+      for (const mark of trendPanel.querySelectorAll('[data-topic][aria-pressed="true"]')) mark.setAttribute('aria-pressed','false');
+    }
+    drawResults();
+  }
   function selectFromChart(target) {
     const mark=target.closest('[data-axis]');
     if (!mark || mark.disabled) return;
     const {axis,value}=mark.dataset;
+    const offset = overview.getBoundingClientRect().top;
     if (axis==='sector') {
       sector = sector===value ? '' : value;
       selection=null;
       limit=25;
       draw();
+      window.scrollBy(0,overview.getBoundingClientRect().top-offset);
       overview.querySelector('[data-axis="sector"][data-value="'+CSS.escape(value)+'"]')?.focus({preventScroll:true});
       return;
     }
     const label = AREA_BY_KEY.get(value)?.name || COUNTRY_NAMES[value] || value.replace(/^city:/,'');
     selection = selection?.axis===axis && selection.value===value ? null : {axis,value,label};
     limit=25;
-    draw();
-    if (selection) reset.focus({preventScroll:true});
+    paintChartSelection();
+    window.scrollBy(0,overview.getBoundingClientRect().top-offset);
   }
   overview.addEventListener('click',e=>selectFromChart(e.target));
-  let trendKey = table==='economic_policies'?'orientation':table==='political_events'?'event_types':null;
+  let trendKey = table==='economic_policies'?'orientation':null;
   const trendPanel = panel.querySelector('.inst-policy-trends');
   const asOf = DATA.updated_at.slice(0,10);
-  let granularity = table==='political_events' ? 'week' : 60;
+  let granularity = 60;
   const policyFocus = new Set(['all']);
-  const expandedGroups = {orientation:new Set(), policy_actions:new Set(), event_types:new Set()};
-  trendPanel.onclick = event => {
+  const expandedGroups = {orientation:new Set(), policy_actions:new Set()};
+  trendPanel?.addEventListener('click',event => {
     const mark = event.target.closest('button');
     if (!mark || mark.dataset.scroll || mark.hasAttribute('data-group-toggle') || mark.hasAttribute('data-expand-groups')) return;
     if (mark.dataset.trend) { trendKey=mark.dataset.trend; selection=null; }
@@ -265,14 +312,19 @@ function renderInstitutionPage(id, requestedPartition) {
     limit=25;
     draw();
     trendPanel.querySelector(focusSelector)?.focus({preventScroll:true});
-  };
+  });
   overview.addEventListener('keydown',e=>{
     if ((e.key==='Enter' || e.key===' ') && e.target.closest('svg [data-axis]')) {
       e.preventDefault(); selectFromChart(e.target);
     }
   });
-  reset.onclick = () => {sector=''; selection=null; limit=25; draw();};
-  more.onclick = () => { limit += 25; draw(); };
+  reset.onclick = () => {
+    selection=null;
+    limit=25;
+    if (sector) { sector=''; draw(); }
+    else paintChartSelection();
+  };
+  more.onclick = () => { limit += 25; drawResults(); };
   if (table === 'job_postings' && partition==='unresolved' && data.employment_surveys?.length) {
     const survey = document.createElement('details');
     survey.className = 'inspector institution-survey';
