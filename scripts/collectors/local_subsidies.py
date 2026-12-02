@@ -21,7 +21,8 @@ def local_subsidy_rows(root):
                 date(int(entry["reference_date"]), 1, 1)
             row = dict(entry, region="中国", geo="city:"+city, geo_basis="原文适用范围 · "+entry["scope"],
                        source_topic="地方惠企政策")
-            if not city or "小微企业补贴" not in rules.classify("economic_policies", row)["orientation"]:
+            matches = rules.classify("economic_policies", row)["matches"]
+            if not city or not any(item["rule"] == "orientation.小微企业补贴" for item in matches):
                 raise ValueError(f"缺少城市或可核对的补贴依据 {entry['title']}")
             rows.append(row)
     return rows

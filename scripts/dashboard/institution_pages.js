@@ -188,11 +188,12 @@ function renderInstitutionPage(id, requestedPartition) {
         (!q || [row.title,row.entity,row.publisher,row.skills,row.document_no,row.summary,row.scope,
           row.classification.orientation.join('、'), ...row.classification.orientation.map(topic=>orientationGroups?.get(topic)),
           ...orientationFocus.filter(item=>row.classification.orientation.some(topic=>item.topics.includes(topic))).map(item=>item.label),
+          ...row.classification.matches.filter(item=>item.rule.startsWith('orientation.')).map(item=>item.rule.split('.').at(-1)),
           ...facetMap.get(row).places.map(place=>AREA_BY_KEY.get(place)?.name || place.replace(/^city:/,''))].join(' ').toLowerCase().includes(q));
     });
     entries = filtered.map(row=>({row,facets:facetMap.get(row)}));
     if (subsidies) {
-      const records = filtered.filter(row=>row.classification.orientation.includes('小微企业补贴'));
+      const records = filtered.filter(row=>row.classification.matches.some(item=>item.rule==='orientation.小微企业补贴'));
       const list = subsidies.querySelector('.inst-local-subsidy-list');
       subsidies.querySelector('.inst-subsidy-count').textContent = records.length+' 条';
       list.hidden = !records.length;

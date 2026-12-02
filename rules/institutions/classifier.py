@@ -53,6 +53,7 @@ class InstitutionRules:
         self.topics = {key: [(label, re.compile(pattern,re.I)) for label,pattern in spec[key].items()]
                        for key in ("orientation","policy_actions","event_types","case_stages")}
         self.orientation_summary_topics = set(spec.get("orientation_summary_topics", ()))
+        self.orientation_aliases = spec.get("orientation_aliases", {})
         self.policy_focus = spec["policy_focus"]
         self.policy_topic_groups = policy["groups"]
         self.policy_catalog_topics = {label: set(subjects) for label, subjects in policy["catalog_topics"].items()}
@@ -65,15 +66,19 @@ class InstitutionRules:
         self.policy_sector_catalog = {subject: name for name, group in self.policy_sectors.items() for subject in group["catalog"]}
         self.policy_sector_industry = {industry: name for name, group in self.policy_sectors.items() for industry in group["industries"]}
         self.cross_sector_industries = set(policy["cross_sector_industries"])
-        orientation_labels = {label for label, _ in self.topics["orientation"]}
+        orientation_rules = {label for label, _ in self.topics["orientation"]}
+        if set(self.orientation_aliases) - orientation_rules:
+            raise ValueError("政策主题别名包含未知匹配规则")
+        orientation_labels = {self.orientation_aliases.get(label, label) for label in orientation_rules}
         for focus in self.policy_focus.values():
             if set(focus["topics"]) - orientation_labels:
                 raise ValueError(f"{focus['label']}专题包含未知政策主题")
         for key, groups in self.policy_topic_groups.items():
             labels = [label for members in groups.values() for label in members]
-            if len(labels) != len(set(labels)) or set(labels) - {label for label, _ in self.topics[key]}:
+            allowed = orientation_labels if key == "orientation" else {label for label, _ in self.topics[key]}
+            if len(labels) != len(set(labels)) or set(labels) - allowed:
                 raise ValueError(f"{key} 包含未知或重复分组标签")
-        if set(self.policy_catalog_topics) - orientation_labels:
+        if set(self.policy_catalog_topics) - orientation_rules:
             raise ValueError("目录主题映射包含未知政策主题")
         self.rules = {}
         for field in ("industry", "category"):
@@ -226,6 +231,7 @@ class InstitutionRules:
                 elif key == "orientation" and fields["catalog_subject"] in self.policy_catalog_topics.get(label, ()):
                     labels[key].append(label)
                     matches.append({"rule": "orientation.catalog."+label, "evidence": "目录主题 · "+fields["catalog_subject"]})
+        labels["orientation"] = list(dict.fromkeys(self.orientation_aliases.get(label, label) for label in labels["orientation"]))
         return dict(rule_version=self.version, partition=partition, countries=countries, places=places,
                     jurisdiction=jurisdiction, matches=matches, **labels)
 

@@ -115,15 +115,19 @@ class DomainLibrariesTest(unittest.TestCase):
 
     def test_small_business_theme_collects_subsidies_and_explicit_support(self):
         rules = default_rules()
-        classify = lambda **fields: rules.classify("economic_policies", fields)["orientation"]
+        classify = lambda **fields: rules.classify("economic_policies", fields)
         topics = rules.policy_focus["micro_business_support"]["topics"]
-        self.assertEqual(topics, ["小微企业补贴", "小微企业综合扶持"])
+        self.assertEqual(topics, ["小微企业扶持"])
         self.assertTrue(set(topics) <= set(rules.policy_topic_groups["orientation"]["消费、流通与市场"]))
-        self.assertIn("小微企业补贴", classify(title="关于发放小微企业就业补贴的通知"))
-        self.assertIn("小微企业综合扶持", classify(title="加强信用信息共享应用促进中小微企业融资实施方案"))
-        self.assertIn("小微企业综合扶持", classify(
-            title="税收优惠申报指南", summary="符合条件的小型微利企业可按规定享受所得税优惠"))
-        self.assertFalse(set(topics) & set(classify(title="关于统计本市小微企业登记数量的通知")))
+        self.assertIn("小微企业扶持", classify(title="关于发放小微企业就业补贴的通知")["orientation"])
+        self.assertIn("小微企业扶持", classify(title="加强信用信息共享应用促进中小微企业融资实施方案")["orientation"])
+        self.assertIn("小微企业扶持", classify(
+            title="税收优惠申报指南", summary="符合条件的小型微利企业可按规定享受所得税优惠")["orientation"])
+        combined = classify(title="关于支持小微企业健康发展并发放就业补贴的通知")
+        self.assertEqual(combined["orientation"].count("小微企业扶持"), 1)
+        self.assertTrue({"orientation.小微企业补贴","orientation.小微企业综合扶持"}
+                        <= {item["rule"] for item in combined["matches"]})
+        self.assertNotIn("小微企业扶持", classify(title="关于统计本市小微企业登记数量的通知")["orientation"])
 
     def test_fed_policy_stance_requires_a_disclosed_decision(self):
         rules = default_rules()
