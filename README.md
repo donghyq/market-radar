@@ -156,6 +156,8 @@ python3 scripts/radar_cli.py export --with-comments
 - `python run_radar.py import-employment` 从仓库根目录的三份 25 届秋招表和 AI 就业调查报告重建本地历史岗位及抽样统计。打开 `.market-radar/index.html` 的「企业信息 → 招聘岗位」，可按状态筛选历史记录并查看原始文件与行号。抽样表中的每组 20 条是抽样分母。历史岗位和调查资料仅随本地完整看板导出。
 - Windows BAT 和 macOS 向导支持相同参数，交互菜单的 `10`、`11` 分别对应公开信息采集和就业调研导入。详见 [0.3.2 开发计划](docs/DEV_PLAN_0.3.2.md)。
 
+企业信息覆盖与页面查阅的后续事项见 [0.3.3 开发计划](docs/DEV_PLAN_0.3.3.md)。
+
 ### 4.3 蝉妈妈 / 闲鱼 / 小红书全自动 XHR 抓包（免手动导 CSV）
 ```bash
 # 仅首次运行：弹出 Chrome 扫码登录一次，登录态永久保存在本地 .browser_profile/
