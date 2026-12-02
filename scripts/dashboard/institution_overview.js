@@ -1,0 +1,616 @@
+const INSTITUTION_ATLAS = __RADAR_INSTITUTION_ATLAS__;
+const CITY_TIERS = ['一线城市','二线城市','三线城市'];
+const CITY_BY_KEY = new Map(INSTITUTION_ATLAS.cities.map(c => ['city:'+c.name,c]));
+const AREA_BY_KEY = new Map(INSTITUTION_ATLAS.regions.map(r => [r.code,r]));
+const MUNICIPALITIES = {'CN-BJ':'北京','CN-SH':'上海','CN-TJ':'天津','CN-CQ':'重庆'};
+const COUNTRY_NAMES = INSTITUTION_ATLAS.countries;
+const POLICY_START_YEAR = 1978;
+const PLAN_START_YEAR = 1976;
+const PLAN_NAMES = ['五五','六五','七五','八五','九五','十五','十一五','十二五','十三五','十四五','十五五'];
+const POLICY_TIME_SCALES = [[60, '五年规划'], [12, '逐年'], [3, '按季度'], [1, '按月']];
+const EVENT_TIME_SCALES = [[60, '五年规划'], [12, '逐年'], [1, '按月'], ['week', '按周'], ['day', '按日']];
+const DAY_MS = 86400000;
+const EVENT_STEP_DAYS = {week:7, day:1};
+const POLICY_SHARE_BANDS = [[2, '<2%'], [5, '2–<5%'], [10, '5–<10%'], [20, '10–<20%'], [40, '20–<40%'], [Infinity, '≥40%']];
+
+function institutionFacets(row, table) {
+  const employer = !['economic_policies','political_events'].includes(table);
+  const isJob = table === 'job_postings';
+  const places = [...(row.classification.places || (row.geo ? row.geo.split('|') : []))];
+  const office = employer && !isJob ? INSTITUTION_ATLAS.offices[row.entity] : null;
+  if (office && CITY_BY_KEY.has('city:'+office.city)) places.push('city:'+office.city);
+  if (isJob) {
+    const location = row.location || '';
+    for (const city of INSTITUTION_ATLAS.cities) {
+      if (!row.classification.countries.includes(city.country)) continue;
+      const zh = city.name === '吉林' ? '吉林市' : city.name;
+      const en = city.name === '纽约' ? 'New York' : city.en;
+      if (location.includes(zh) || new RegExp('\\b'+en.replace(/[.*+?^$\x7b\x7d()|[\]\\]/g,'\\$&')+'\\b','i').test(location)) {
+        places.push('city:'+city.name);
+      }
+    }
+    if (!places.length) {
+      for (const area of INSTITUTION_ATLAS.regions) {
+        if (row.classification.countries.includes(area.code.slice(0,2)) &&
+          (location.includes(area.name) || (area.code.startsWith('US-') && location.includes(area.en)))) places.push(area.code);
+      }
+    }
+  }
+  const countries = row.classification.countries;
+  const industry = row.classification.industry;
+  const sector = row.classification.sector;
+  const levels = [], tiers = [];
+  for (const place of new Set(places)) {
+    const city = CITY_BY_KEY.get(place);
+    if (city) levels.push('市级');
+    else if (AREA_BY_KEY.has(place)) levels.push('省 / 州级');
+    else if (COUNTRY_NAMES[place]) levels.push('国家级');
+    const tier = city?.tier || CITY_BY_KEY.get('city:'+MUNICIPALITIES[place])?.tier;
+    if (tier) tiers.push(CITY_TIERS[tier-1]);
+    else if (city?.country === 'CN') tiers.push('样本外城市');
+  }
+  if (!levels.length) {
+    levels.push(row.classification.jurisdiction || (countries.length ? '仅国家归属' : '地域待核验'));
+  }
+  return {countries,places:[...new Set(places)],level:[...new Set(levels)],tier:[...new Set(tiers)],
+    sector:sector?[sector]:[],industry:[industry],entity:[row.entity || '主体待核验']};
+}
+
+function institutionTotals(entries, key) {
+  const totals = new Map();
+  for (const entry of entries) for (const value of new Set(entry.facets[key])) totals.set(value,(totals.get(value)||0)+1);
+  return totals;
+}
+
+function policyTopics(row,key) {
+  const topics = row.classification[key];
+  return topics.length ? topics : [POLICY_UNVERIFIED[key]];
+}
+
+const POLICY_UNVERIFIED = {orientation:'主题待核验',policy_actions:'措施待核验',event_types:'类型待核验'};
+
+function policyPeriodMatch(row,selection,key,dated) {
+  const date = dated(row);
+  const inRange = date.length === 4
+    ? selection.includeYearOnly && date >= selection.start.slice(0,4) && date <= selection.end.slice(0,4)
+    : date >= selection.start && date <= selection.end;
+  return date && inRange && policyTopics(row,key).includes(selection.value);
+}
+
+function policyTimelineOffset(date, step) {
+  const origin = step === 60 ? PLAN_START_YEAR : POLICY_START_YEAR;
+  return (Number(date.slice(0,4)) - origin) * 12 + (Number(date.slice(5,7)) || 1) - 1;
+}
+
+function policyTimelinePeriods(step, today) {
+  const origin = step === 60 ? PLAN_START_YEAR : POLICY_START_YEAR;
+  const lastMonth = policyTimelineOffset(today, step);
+  const periods = [];
+  for (let offset = 0; offset <= lastMonth; offset += step) {
+    const year = origin + Math.floor(offset / 12);
+    const month = offset % 12;
+    const next = new Date(Date.UTC(year, month + step, 0));
+    const end = next.toISOString().slice(0,10);
+    let label = String(year);
+    let years = '';
+    if (step === 60) {
+      years = year+'–'+next.getUTCFullYear();
+      const name = PLAN_NAMES[offset / 60];
+      label = name ? '“'+name+'”' : years;
+    } else if (step === 3) {
+      label += ' Q' + (month / 3 + 1);
+    } else if (step === 1) {
+      label += '-' + String(month + 1).padStart(2,'0');
+    }
+    const start = new Date(Date.UTC(year, month, 1)).toISOString().slice(0,10);
+    periods.push({start:year < POLICY_START_YEAR ? POLICY_START_YEAR+'-01-01' : start,
+      end:end < today ? end : today, label, years, total:0, available:0, counts:new Map(), groupCounts:new Map()});
+  }
+  return periods;
+}
+
+function eventTimelinePeriods(step, today, {from = '', to = ''} = {}) {
+  const days = EVENT_STEP_DAYS[step];
+  const width = days * DAY_MS;
+  const floor = value => {
+    const date = new Date(value);
+    return step === 'week' ? value - ((date.getUTCDay() + 6) % 7) * DAY_MS : value;
+  };
+  const end = Date.parse(to && to < today ? to : today);
+  const last = floor(end);
+  const limit = from ? (step === 'week' ? 104 : 366) : (step === 'week' ? 26 : 45);
+  const lower = Math.max(Date.parse(from || POLICY_START_YEAR+'-01-01'), Date.parse(POLICY_START_YEAR+'-01-01'));
+  if (lower > end) return [];
+  const first = Math.max(last - (limit-1) * width, floor(lower));
+  const format = value => new Date(value).toISOString().slice(0,10);
+  const periods = [];
+  for (let bucket = first; bucket <= last; bucket += width) {
+    const start = format(Math.max(lower, bucket));
+    const stop = format(Math.min(end, bucket + width - DAY_MS));
+    periods.push({start, end:stop, label:start, years:step==='week'?'至 '+stop:'', bucket,
+      total:0, available:0, counts:new Map(), groupCounts:new Map()});
+  }
+  return periods;
+}
+
+function policyTopicGroups(config, topics, unknown) {
+  const unused = new Set(topics);
+  const groups = [];
+  for (const [name, labels] of Object.entries(config)) {
+    const matching = labels.filter(label => unused.delete(label));
+    if (matching.length) groups.push([name, matching]);
+  }
+  const unverified = unused.delete(unknown);
+  if (unused.size) groups.push(['其他主题', [...unused]]);
+  if (unverified) groups.push(['', [unknown]]);
+  return groups;
+}
+
+function countPolicyRecord(period, topics, focus, groupForTopic, unknown) {
+  period.available++;
+  const enabled = new Set(focus ? topics.filter(topic => focus.has(topic)) : topics);
+  if (!enabled.size) return false;
+  period.total++;
+  const groups = new Set();
+  for (const topic of enabled) {
+    period.counts.set(topic, (period.counts.get(topic) || 0) + 1);
+    if (topic !== unknown) groups.add(groupForTopic.get(topic) || '其他主题');
+  }
+  for (const group of groups) {
+    period.groupCounts.set(group, (period.groupCounts.get(group) || 0) + 1);
+  }
+  return true;
+}
+
+function policyShareLabel(share) {
+  const rounded = Number(share.toFixed(1));
+  return share > 0 && !rounded ? '<0.1%' : rounded+'%';
+}
+
+function policyGroupComparison(names, base, target) {
+  const rows = names.map(name => {
+    const beforeCount = base?.groupCounts.get(name) || 0;
+    const afterCount = target.groupCounts.get(name) || 0;
+    const before = base ? 100 * beforeCount / base.total : null;
+    const after = 100 * afterCount / target.total;
+    return {name, beforeCount, afterCount, before, after, change:base ? after - before : null};
+  });
+  return rows.sort((a,b) => base ? Math.abs(b.change) - Math.abs(a.change) : b.after - a.after);
+}
+
+function policyComparisonTable(names, base, target) {
+  const rows = policyGroupComparison(names, base, target);
+  const max = Math.max(...rows.flatMap(({before, after}) => [before ?? 0, after]));
+  const scale = Math.max(20, Math.ceil(max / 20) * 20);
+  function bar(share, count, period, type) {
+    return '<td class="inst-share-'+type+'" title="'+count+' / '+period.total+' 条"><div class="inst-compare-value">'+
+      '<i aria-hidden="true"><b style="width:'+100*share/scale+'%"></b></i><span>'+
+      esc(policyShareLabel(share))+'</span></div></td>';
+  }
+  return '<table class="inst-share-compare-table"><thead><tr><th scope="col">大主题</th>'+
+    (base?'<th scope="col" class="inst-share-base">基期</th>':'')+
+    '<th scope="col" class="inst-share-target">'+(base?'对比期':'占比')+'</th>'+
+    (base?'<th scope="col">变化（百分点）</th>':'')+'</tr></thead><tbody>'+
+    rows.map(({name,beforeCount,afterCount,before,after,change}) => {
+      const delta = Number(change?.toFixed(1)) || 0;
+      const changeClass = delta>0 ? 'inst-share-rise' : delta<0 ? 'inst-share-fall' : '';
+      return '<tr><th scope="row">'+esc(name)+'</th>'+
+        (base?bar(before,beforeCount,base,'base'):'')+bar(after,afterCount,target,'target')+
+        (base?'<td class="'+changeClass+'">'+(delta>0?'+':'')+delta.toFixed(1)+'</td>':'')+'</tr>';
+    }).join('')+'</tbody></table><p>条形刻度 0–'+scale+'%。'+
+    (base?'按占比变化幅度排序。':'')+'</p>';
+}
+
+function attachPolicyTimelineScroll(container, step, previous) {
+  const viewport = container.querySelector('.inst-scroll');
+  const headers = [...viewport.querySelectorAll('[data-period-end]')];
+  const controls = container.querySelector('.inst-time-scroll');
+  const slider = controls.querySelector('input');
+  const label = controls.querySelector('.inst-visible-period');
+  const first = controls.querySelector('[data-scroll="start"]');
+  const last = controls.querySelector('[data-scroll="end"]');
+  const maxScroll = () => viewport.scrollWidth - viewport.clientWidth;
+  let previousMax = maxScroll();
+  let atEnd = !previous || previous.atEnd;
+  if (atEnd) {
+    viewport.scrollLeft = previousMax;
+  } else if (previous.step === step) {
+    viewport.scrollLeft = previous.left;
+  } else {
+    const anchor = headers.find(header => header.dataset.periodEnd >= previous.end);
+    if (anchor) viewport.scrollLeft = anchor.offsetLeft + anchor.offsetWidth - viewport.clientWidth;
+  }
+  function sync() {
+    if (!viewport.clientWidth) return;
+    const maximum = maxScroll();
+    if (maximum !== previousMax && atEnd) viewport.scrollLeft = maximum;
+    previousMax = maximum;
+    controls.hidden = maximum <= 1;
+    slider.max = maximum;
+    slider.value = viewport.scrollLeft;
+    first.disabled = viewport.scrollLeft <= 1;
+    atEnd = last.disabled = viewport.scrollLeft >= maximum - 1;
+    const visibleStart = viewport.scrollLeft + viewport.querySelector('thead th').offsetWidth;
+    const visibleEnd = viewport.scrollLeft + viewport.clientWidth;
+    const start = headers.find(header => header.offsetLeft + header.offsetWidth > visibleStart + 1);
+    const end = headers.find(header => header.offsetLeft + header.offsetWidth >= visibleEnd - 1) || headers.at(-1);
+    if (start && end) {
+      const range = start === end ? end.dataset.periodLabel : start.dataset.periodLabel + ' 至 ' + end.dataset.periodLabel;
+      label.textContent = range;
+      slider.setAttribute('aria-valuetext', range);
+      viewport.dataset.visibleEnd = end.dataset.periodEnd;
+    }
+    viewport.dataset.atEnd = String(atEnd);
+  }
+  viewport.addEventListener('scroll', sync, {passive:true});
+  slider.oninput = () => { viewport.scrollLeft = slider.valueAsNumber; sync(); };
+  first.onclick = () => { viewport.scrollLeft = 0; sync(); };
+  last.onclick = () => { viewport.scrollLeft = maxScroll(); sync(); };
+  const observer = new ResizeObserver(sync);
+  observer.observe(viewport);
+  sync();
+  return () => observer.disconnect();
+}
+
+function drawPolicyTimeline(container,rows,key,step,today,selected,dated,policyFocus,dateRange,expandedGroups) {
+  const oldViewport = container.querySelector('.inst-scroll');
+  const previous = oldViewport && {step:Number(oldViewport.dataset.step) || oldViewport.dataset.step,
+    left:oldViewport.scrollLeft, end:oldViewport.dataset.visibleEnd, atEnd:oldViewport.dataset.atEnd === 'true'};
+  const rangeEnd = new Date(today+'T12:00:00Z');
+  rangeEnd.setUTCDate(rangeEnd.getUTCDate()-29);
+  const recentStart = rangeEnd.toISOString().slice(0,10);
+  const recent = {start:recentStart,end:today,total:0,available:0,counts:new Map(),groupCounts:new Map()};
+  const recentRows = [];
+  const eventDays = EVENT_STEP_DAYS[step];
+  const periods = eventDays ? eventTimelinePeriods(step, today, dateRange) : policyTimelinePeriods(step, today);
+  const includeYearOnly = step >= 12;
+  const focus = key === 'orientation' && !policyFocus.has('all')
+    ? new Set([...policyFocus].flatMap(id => INSTITUTION_ATLAS.policyFocus[id].topics)) : null;
+  const config = INSTITUTION_ATLAS.policyTopicGroups[key];
+  const groupForTopic = new Map(Object.entries(config).flatMap(([name, labels]) => labels.map(label => [label,name])));
+  const unknown = POLICY_UNVERIFIED[key];
+  const all = new Set();
+  for (const row of rows) {
+    const date = dated(row);
+    if (!date || date < String(POLICY_START_YEAR) || date > today) continue;
+    const topics = policyTopics(row,key);
+    if (date.length === 10 && date >= recentStart && countPolicyRecord(recent,topics,focus,groupForTopic,unknown)) {
+      recentRows.push(row);
+    }
+    if (date.length < (eventDays ? 10 : includeYearOnly ? 4 : 7)) continue;
+    const index = eventDays
+      ? Math.floor((Date.parse(date) - periods[0]?.bucket) / (eventDays * DAY_MS))
+      : Math.floor(policyTimelineOffset(date, step) / step);
+    const period = periods[index];
+    if (!period) continue;
+    countPolicyRecord(period,topics,focus,groupForTopic,unknown);
+    for (const t of topics) all.add(t);
+  }
+  if (key === 'orientation') {
+    for (const item of Object.values(INSTITUTION_ATLAS.policyFocus)) for (const topic of item.topics) all.add(topic);
+  }
+  const groups = policyTopicGroups(config, all, unknown);
+  const enabled = topic => !focus || focus.has(topic);
+  const topics = groups.flatMap(([, labels]) => labels).filter(enabled);
+  const groupNames = groups.filter(([name, labels])=>name && labels.some(enabled)).map(([name])=>name);
+  function cell(period, topic, groupButton = '') {
+    const n = (groupButton ? period.groupCounts : period.counts).get(topic) || 0;
+    if (!n) {
+      const value = period.total ? '0%' : '—';
+      const description = topic+' · '+(period.total?'有收录，未命中':period.available?'该期所选主题没有收录':'该期没有收录');
+      return '<td class="'+(period.total?'inst-zero':'inst-unsampled')+'">'+(groupButton
+        ? '<button type="button"'+groupButton+' title="'+esc(description)+'" aria-label="'+esc(description)+'">'+value+'</button>'
+        : '<span title="'+esc(description)+'">'+(period.total?'0':'—')+'</span>')+'</td>';
+    }
+    const share = Number((100*n/period.total).toFixed(1));
+    const formatted = policyShareLabel(100*n/period.total);
+    const band = POLICY_SHARE_BANDS.findIndex(([upper]) => share < upper) + 1;
+    const description=topic+' · '+n+' / '+period.total+' 条（'+formatted+'）';
+    const action = groupButton || (' data-topic="'+esc(topic)+'" data-start="'+period.start+'" data-end="'+period.end+
+      '" aria-pressed="'+(selected?.start===period.start && selected.end===period.end && selected.value===topic)+
+      '"'+(includeYearOnly?' data-year-only':''));
+    return '<td><button type="button"'+action+' title="'+esc(description)+'" aria-label="'+esc(description)+
+      '" class="inst-share-'+band+'">'+esc(formatted)+'<small>'+n+' 条</small></button></td>';
+  }
+  function topicRow(topic) {
+    if (!enabled(topic)) {
+      return '<tr class="inst-topic-off"><th scope="row">'+esc(topic)+' <small>关闭</small></th>'+
+        (periods.length?'<td colspan="'+periods.length+'"></td>':'')+'</tr>';
+    }
+    return '<tr><th scope="row">'+esc(topic)+'</th>'+periods.map(p=>cell(p,topic)).join('')+'</tr>';
+  }
+  function topicGroup([name, labels], index) {
+    if (!name) return '<tbody>'+labels.map(topicRow).join('')+'</tbody>';
+    const id = key+'-topic-group-'+index;
+    const open = expandedGroups.has(name);
+    const active = labels.some(enabled);
+    const toggle = ' data-group-toggle="'+index+'" aria-controls="'+id+'" aria-expanded="'+open+'"';
+    return '<tbody><tr class="inst-group-heading'+(active?'':' inst-topic-off')+'"><th scope="row">'+
+      '<button type="button" class="inst-group-name"'+toggle+'><span>'+esc(name)+'</span>'+
+      (active?'':' <small>关闭</small>')+'</button></th>'+
+      (active?periods.map(p=>cell(p,name,toggle)).join(''):periods.length?'<td colspan="'+periods.length+'"></td>':'')+
+      '</tr></tbody><tbody class="inst-group-topics" id="'+id+'"'+(open?'':' hidden')+'>'+
+      (open?labels.map(topicRow).join(''):'')+'</tbody>';
+  }
+  const label=key==='event_types'?'政治事件类型':'政策导向';
+  const scales = key==='event_types' ? EVENT_TIME_SCALES : POLICY_TIME_SCALES;
+  const comparable=periods.filter(p=>p.total);
+  const previousChoices=previous?.step === step ? [...container.querySelectorAll('.inst-compare select')].map(s=>s.value) : [];
+  const caption = p => p.years && p.years !== p.label ? p.label+' '+p.years : p.label;
+  const options=(value)=>comparable.map(p=>'<option value="'+p.start+'" '+(value===p.start?'selected':'')+'>'+esc(caption(p))+'（'+p.total+' 条）</option>').join('');
+  const base=comparable.find(p=>p.start===previousChoices[0]) || comparable.at(-2);
+  const target=comparable.find(p=>p.start===previousChoices[1]) || comparable.at(-1);
+  const hasComparison = groupNames.length && comparable.some(p=>p.groupCounts.size);
+  const comparison = '<section class="inst-period-compare" aria-label="大主题占比对比"><h4>大主题占比对比</h4>'+
+    (hasComparison ? (base ? '<div class="inst-compare"><label>比较基期 <select>'+options(base.start)+'</select></label>'+
+      '<label>对比时期 <select>'+options(target.start)+'</select></label></div>'
+      : '<p>仅一期有收录 · '+esc(caption(target))+'（'+target.total+' 条）</p>')+
+      '<div class="inst-compare-plot"></div>' : '<p>当前范围暂无可对比的大主题记录。</p>')+'</section>';
+  const recentTopics = topics.filter(topic=>recent.counts.has(topic)).map(topic=>[topic, recent.counts.get(topic)]);
+  const recentPanel='<section class="inst-recent-summary"><div class="inst-recent"><h4>近 30 天收录</h4><strong>'+
+    (focus?'所选 '+recent.total+' / 全部 '+recent.available:recent.total)+' 条</strong><span>'+recent.start+' 至 '+today+'</span></div>'+
+    (recentRows.length?'<div class="inst-recent-records" role="region" aria-label="近 30 天收录记录" tabindex="0">'+
+      '<ol class="inst-compact-records"></ol></div>':'<p>当前范围近 30 天暂无收录。</p>')+
+    '<div class="inst-recent-topics">'+
+    (focus && !recentTopics.length ? '<span>'+(focus.size?'所选主题暂无命中':'主题已关闭')+'</span>' : '')+
+    recentTopics.map(([t,n])=>'<button type="button" class="btn" data-topic="'+esc(t)+'" data-start="'+recent.start+
+      '" data-end="'+recent.end+'" aria-pressed="'+(selected?.start===recent.start && selected.end===recent.end && selected.value===t)+
+      '">'+esc(t)+' '+n+'</button>').join('')+'</div></section>';
+  const legend = '<div class="inst-share-legend"><strong>当期占比</strong><span class="inst-zero">0%</span>'+
+    POLICY_SHARE_BANDS.map(([,text],i)=>'<span class="inst-share-'+(i+1)+'">'+esc(text)+'</span>').join('')+
+    '<span class="inst-unsampled">— 暂无收录</span>'+
+    (groups.some(([name])=>name)?'<button type="button" class="btn" data-expand-groups>全部展开</button>':'')+'</div>';
+  const scrollControls = '<div class="inst-time-scroll" hidden><button type="button" class="btn" data-scroll="start">最早</button>'+
+    '<input type="range" min="0" step="1" aria-label="横向浏览时间轴">'+
+    '<button type="button" class="btn" data-scroll="end">最新</button><span class="inst-visible-period"></span></div>';
+  container.innerHTML='<section class="inst-trend"><div class="inst-trend-head"><h3>'+label+'变化</h3><div class="inst-trend-controls">'+
+    (key==='event_types'?'':[['orientation','政策主题'],['policy_actions','政策措施取向']].map(([axis,title])=>
+      '<button type="button" class="btn" data-trend="'+axis+'" aria-pressed="'+(axis===key)+'">'+title+'</button>').join(''))+
+    '<span class="inst-time-scales" role="group" aria-label="时间刻度">'+scales.map(([n,text])=>
+      '<button type="button" class="btn" data-step="'+n+'" aria-pressed="'+(step===n)+'">'+text+'</button>').join('')+'</span>'+
+    '</div></div>'+(key==='orientation'?'<div class="inst-topic-focus" role="group" aria-label="经济政策专题">'+
+      Object.entries({all:{label:'全部主题'},...INSTITUTION_ATLAS.policyFocus}).map(([id,item])=>
+        '<button type="button" class="btn" data-focus="'+id+'" aria-pressed="'+policyFocus.has(id)+'">'+esc(item.label)+'</button>').join('')+'</div>':'')+
+    recentPanel+comparison+legend+scrollControls+
+    '<div class="inst-scroll" tabindex="0" role="region" aria-label="可横向滚动的'+label+'热图" data-step="'+step+
+    '"><table class="inst-matrix"><thead><tr><th scope="col">主题 / 收录</th>'+
+    periods.map(p=>'<th scope="col" data-period-end="'+p.end+'" data-period-label="'+caption(p)+'">'+p.label+
+      (p.years && p.years!==p.label?'<small>'+p.years+'</small>':'')+'<small>'+p.total+(focus?' / '+p.available:'')+
+      ' 条</small></th>').join('')+'</tr></thead>'+
+    groups.map(topicGroup).join('')+'</table></div>'+
+    '<p>大主题按当期命中任一开启细项的文件去重计算。点击大主题展开，点击细项色块可查看原文。'+
+    (focus?'列头显示所选主题与全部收录条数。占比分母按当期命中任一开启主题的文件去重计算。':'')+
+    (step===60?'五年周期沿用中国规划时间表。历史收录从 '+POLICY_START_YEAR+' 年开始，当前周期统计至 '+today+'。':'')+
+    (eventDays && periods.length ? '当前时间轴 '+periods[0].start+' 至 '+periods.at(-1).end+
+      '，修改截止日期可回看历史。'+(step==='week'?'每周从周一开始。':'') : '')+
+    (!includeYearOnly?'仅记录年份的文件计入年度或五年视图。':'')+'各时期的档案来源和数量可能不同。</p></section>';
+  if (recentRows.length) {
+    container.querySelector('.inst-recent-records ol').replaceChildren(...recentRows.map(compactInstitutionRecord));
+  }
+  const matrix = container.querySelector('.inst-matrix');
+  const groupControls = [...matrix.querySelectorAll('.inst-group-name')];
+  const expand = container.querySelector('[data-expand-groups]');
+  const allOpen = () => groupControls.every(button=>button.getAttribute('aria-expanded')==='true');
+  const syncExpand = () => { if (expand) expand.textContent = allOpen() ? '全部收起' : '全部展开'; };
+  function showGroup(button, open) {
+    const [name, labels] = groups[Number(button.dataset.groupToggle)];
+    const heading = button.closest('tr');
+    const details = heading.parentElement.nextElementSibling;
+    if (open) {
+      expandedGroups.add(name);
+      if (!details.rows.length) details.innerHTML = labels.map(topicRow).join('');
+    } else {
+      expandedGroups.delete(name);
+    }
+    details.hidden = !open;
+    for (const toggle of heading.querySelectorAll('[data-group-toggle]')) toggle.setAttribute('aria-expanded',open);
+  }
+  matrix.addEventListener('click', event => {
+    const button = event.target.closest('[data-group-toggle]');
+    if (!button) return;
+    showGroup(button, button.getAttribute('aria-expanded')!=='true');
+    syncExpand();
+  });
+  if (expand) expand.onclick = () => {
+    const open = !allOpen();
+    for (const button of groupControls) showGroup(button,open);
+    syncExpand();
+  };
+  syncExpand();
+  const plot = container.querySelector('.inst-compare-plot');
+  if (plot) {
+    plot.innerHTML = policyComparisonTable(groupNames, base, target);
+    const picker = container.querySelector('.inst-compare');
+    if (picker) {
+      picker.onchange = () => {
+        const [a,b] = Array.from(picker.querySelectorAll('select'), s=>comparable.find(p=>p.start===s.value));
+        plot.innerHTML = policyComparisonTable(groupNames, a, b);
+      };
+    }
+  }
+  return attachPolicyTimelineScroll(container, step, previous);
+}
+
+function axisBars(entries, key, heading, fixed, selected, labelFor = value => value) {
+  const values = institutionTotals(entries, key);
+  const names = fixed || [...values.keys()].sort((a,b) => values.get(b)-values.get(a) || a.localeCompare(b,'zh-CN'));
+  const max = Math.max(1,...values.values());
+  const bars = names.map(name => {
+    const n = values.get(name)||0;
+    return '<button type="button" class="inst-bar" data-axis="'+key+'" data-value="'+esc(name)+'" aria-pressed="'+
+      (selected?.axis===key && selected.value===name)+'" '+(n?'':'disabled')+'><span>'+esc(labelFor(name))+'</span>'+
+      '<i><b style="width:'+(100*n/max)+'%"></b></i><strong>'+n+'</strong></button>';
+  }).join('');
+  return '<section class="inst-axis"><h4>'+heading+'</h4><div class="inst-axis-items">'+
+    (bars || '<p class="inst-axis-empty">暂无记录</p>')+'</div></section>';
+}
+
+function chinaMap(entries, table, selection) {
+  const map = INSTITUTION_ATLAS.chinaMap;
+  const counts = institutionTotals(entries,'places');
+  const countryCounts = institutionTotals(entries,'countries');
+  const national = counts.get('CN') || 0;
+  const unlocated = entries.filter(entry=>entry.facets.countries.includes('CN')&&!entry.facets.places.length).length;
+  const policy = ['economic_policies','political_events'].includes(table);
+  const badge = (axis, label, count) => count ? '<button type="button" data-axis="'+axis+'" data-value="CN" aria-pressed="'+
+    (selection?.axis===axis && selection.value==='CN')+'">'+label+' <b>'+count+'</b></button>' : '';
+  const areas = map.regions.map(({code,name,path}) => {
+    const province = code.startsWith('CN-');
+    const axis = province ? 'places' : 'countries';
+    const n = (province ? counts : countryCounts).get(code) || 0;
+    const active = selection?.axis===axis && selection.value===code;
+    const label = esc(name)+' · '+n+' 条';
+    return '<path class="inst-area '+(n?'observed ':'')+(n>=5?'frequent ':'')+(active?'selected':'')+'" d="'+path+
+      '" data-axis="'+axis+'" data-value="'+code+'" tabindex="0" role="button" aria-label="'+label+
+      '" aria-pressed="'+active+'"><title>'+label+'</title></path>';
+  }).join('');
+  const cities = Object.entries(map.cities).flatMap(([name,[x,y]])=>counts.has('city:'+name)?[{name,x,y}]:[]);
+  const shoreCodes = new Set(['CN-GX','CN-GD','CN-HI','CN-FJ','TW','HK','MO']);
+  const shore = map.regions.filter(({code})=>shoreCodes.has(code)).map(({path})=>
+    '<path class="inst-sea-land" d="'+path+'"/>').join('');
+  return '<section class="inst-country"><header><h4>中国</h4><span>'+entries.length+' 条国内记录</span></header>'+
+    '<figure class="inst-china-figure" aria-label="中国地域分布">'+
+    '<svg class="inst-provinces inst-china-map" viewBox="0 0 '+map.width+' '+map.height+
+    '" role="group" aria-label="省市分布">'+areas+mapCityPins(cities,counts,selection,map.width-120)+'</svg>'+
+    '<figure class="inst-sea-inset"><svg viewBox="'+map.sea.viewBox.join(' ')+'" role="img" aria-label="南海诸岛附图">'+
+    shore+'<path class="inst-sea-land" d="'+map.sea.islands+'"/>'+
+    '<path class="inst-south-sea" d="'+map.sea.dashes+'" aria-label="南海断续线"/></svg>'+
+    '<figcaption>南海诸岛</figcaption></figure></figure>'+
+    '<div class="inst-map-notes">'+badge('places','国家级',national)+
+    badge('countryOnly',policy?'未定位至具体范围':'仅国家归属',unlocated)+'</div></section>';
+}
+
+function mapCityPins(cities, counts, selection, labelBoundary) {
+  const labels = [];
+  return cities.sort((a,b)=>counts.get('city:'+b.name)-counts.get('city:'+a.name)).map(city=>{
+    const key = 'city:'+city.name, n = counts.get(key), radius = Math.min(10,3+Math.sqrt(n));
+    const active = selection?.axis==='places' && selection.value===key;
+    const label = esc(city.name)+' · '+n+' 条';
+    const canLabel = labels.length<4 && labels.every(p=>Math.abs(city.x-p.x)>75 || Math.abs(city.y-p.y)>20);
+    if (canLabel) labels.push(city);
+    const left = city.x>labelBoundary, x = city.x+(left?-1:1)*(radius+4);
+    return '<g class="inst-pin '+(active?'selected':'')+'" data-axis="places" data-value="'+esc(key)+
+      '" role="button" tabindex="0" aria-label="'+label+'" aria-pressed="'+active+'"><title>'+label+
+      '</title><circle class="pin-target" cx="'+city.x+'" cy="'+city.y+'" r="'+Math.max(10,radius)+
+      '"/><circle cx="'+city.x+'" cy="'+city.y+'" r="'+radius+'"/>'+
+      (canLabel?'<text x="'+x+'" y="'+(city.y+3)+'" text-anchor="'+(left?'end':'start')+'">'+esc(city.name)+' · '+n+'</text>':'')+'</g>';
+  }).join('');
+}
+
+function countryMap(entries, code, table, chosen) {
+  const group = entries.filter(e => e.facets.countries.includes(code));
+  const counts = institutionTotals(group,'places');
+  const active = key => chosen?.axis === 'places' && chosen.value === key;
+  const attributes = (key,label) => ' data-axis="places" data-value="'+esc(key)+'" role="button" tabindex="0" aria-label="'+
+    esc(label)+'" aria-pressed="'+active(key)+'"';
+  const areas = INSTITUTION_ATLAS.regions.filter(a => a.code.startsWith(code+'-')).map(a => {
+    const n = counts.get(a.code)||0;
+    return '<path class="inst-area '+(n?'observed ':'')+(n>=5?'frequent ':'')+(active(a.code)?'selected':'')+'" d="'+a.path+'"'+
+      (n?attributes(a.code,a.name+' '+n+' 条'):'')+'><title>'+esc(a.name)+' · '+n+' 条直接定位到省州的记录</title></path>';
+  }).join('');
+  const cities = INSTITUTION_ATLAS.cities.filter(c => c.country===code && counts.has('city:'+c.name))
+    .sort((a,b) => counts.get('city:'+b.name)-counts.get('city:'+a.name));
+  const labels = [];
+  const pins = cities.map(c => {
+    const key = 'city:'+c.name, n=counts.get(key), radius=Math.min(10,3+Math.sqrt(n));
+    const label = c.name+' · '+n;
+    const canLabel = labels.length<4 && labels.every(p => Math.abs(c.x-p.x)>75 || Math.abs(c.y-p.y)>20);
+    if (canLabel) labels.push(c);
+    const left = c.x>380, x=c.x+(left?-1:1)*(radius+4);
+    return '<g class="inst-pin '+(active(key)?'selected':'')+'"'+attributes(key,label+' 条')+'><title>'+esc(label)+
+      ' 条</title><circle class="pin-target" cx="'+c.x+'" cy="'+c.y+'" r="'+Math.max(10,radius)+'"/><circle cx="'+c.x+
+      '" cy="'+c.y+'" r="'+radius+'"/>'+(canLabel?'<text x="'+x+'" y="'+(c.y+3)+'" text-anchor="'+(left?'end':'start')+
+      '">'+esc(label)+'</text>':'')+'</g>';
+  }).join('');
+  const nat = counts.get(code)||0, unknown = group.filter(e=>!e.facets.places.length && e.facets.countries.includes(code)).length;
+  const policy = ['economic_policies','political_events'].includes(table);
+  const badge = (text,n,key,axis) => n ? '<button type="button" data-axis="'+axis+'" data-value="'+esc(key)+'">'+
+    text+' <b>'+n+'</b></button>' : '';
+  return '<section class="inst-country"><header><h4>'+COUNTRY_NAMES[code]+'</h4><span>'+group.length+' 条</span></header>'+
+    '<svg class="inst-provinces" viewBox="0 0 485 295" role="group" aria-label="'+COUNTRY_NAMES[code]+'地域分布">'+areas+pins+'</svg>'+
+    '<div class="inst-map-notes">'+badge('国家级',nat,code,'places')+
+    (unknown ? '<button type="button" data-axis="countryOnly" data-value="'+code+'">'+
+      (policy?'未定位至具体范围':'仅国家归属')+' <b>'+unknown+'</b></button>' : '')+
+    (!group.length?'<span>当前筛选下无记录</span>':'')+'</div></section>';
+}
+
+function institutionRevenue(row) {
+  return (Number(row.revenue)/1e8).toLocaleString('zh-CN',{maximumFractionDigits:3})+
+    (row.currency==='USD'?' 亿美元':row.currency==='CNY'?' 亿元人民币':' 亿 '+row.currency);
+}
+
+function financeTrends(entries) {
+  const firms = new Map();
+  for (const {row} of entries) {
+    if (!row.revenue || !row.currency || !row.period_end) continue;
+    const key = row.entity+' · '+row.currency;
+    if (!firms.has(key)) firms.set(key,[]);
+    firms.get(key).push(row);
+  }
+  return '<div class="inst-finance">'+[...firms].map(([key,rows]) => {
+    rows.sort((a,b)=>a.period_end.localeCompare(b.period_end));
+    const max=Math.max(1,...rows.map(r=>Number(r.revenue)));
+    return '<section><h4>'+esc(key)+'</h4>'+rows.map(r=>'<div class="inst-period"><span>'+esc(r.period_label)+
+      '</span><i><b style="width:'+(Number(r.revenue)*100/max)+'%"></b></i><strong>'+esc(institutionRevenue(r))+
+      '</strong></div>').join('')+'</section>';
+  }).join('')+'</div><p class="inst-finance-note">'+(firms.size?'集团季度营收按企业和原币分别绘制。各组内以最高季度为满格。':'当前筛选范围暂无可核实的季度营收。')+'</p>';
+}
+
+function worldMap(entries, selection) {
+  const totals = institutionTotals(entries,'countries');
+  const isForeign = code => !INSTITUTION_ATLAS.domestic.includes(code);
+  const paths = INSTITUTION_ATLAS.world.map(({code,name,path}) => {
+    const n = isForeign(code) ? totals.get(code) || 0 : 0;
+    const label = esc(COUNTRY_NAMES[code] || name);
+    const selected = selection?.axis==='countries' && selection.value===code;
+    const attrs = n ? ' role="button" tabindex="0" data-axis="countries" data-value="'+esc(code)+'" aria-label="'+label+' '+n+' 条" aria-pressed="'+selected+'"' : '';
+    return '<path class="inst-area '+(n?'observed ':'')+(n>=5?'frequent ':'')+(selected?'selected':'')+'" d="'+path+'"'+attrs+'><title>'+label+' · '+n+' 条</title></path>';
+  }).join('');
+  const badges = [...totals].filter(([code])=>isForeign(code)).sort((a,b)=>b[1]-a[1]).map(([code,n]) =>
+    '<button data-axis="countries" data-value="'+esc(code)+'">'+esc(COUNTRY_NAMES[code])+' '+n+'</button>').join('');
+  return '<section class="inst-country"><header><h4>世界地图</h4><span>'+entries.length+' 条国外记录</span></header>'+
+    '<svg viewBox="0 0 720 345" role="group" aria-label="国外记录世界分布">'+paths+'</svg><div class="inst-map-notes">'+badges+'</div></section>';
+}
+
+function drawInstitutionOverview(container, entries, table, partition, selection, sectorFilter) {
+  const policy = ['economic_policies','political_events'].includes(table);
+  const domestic = partition === 'domestic';
+  const title = table==='economic_policies'?'政策适用范围':table==='political_events'?'事件地域':
+    table==='job_postings'?'岗位工作地':'企业主要办公地';
+  const available = institutionTotals(entries, 'level');
+  const levels = ['国家级','省 / 州级','市级',
+    ...['中央发文','中央层级','仅国家归属','地域待核验'].filter(level=>available.has(level))];
+  const usDetail = partition==='international' && entries.some(e=>e.facets.countries.includes('US'));
+  const geo = '<section class="inst-geo"><h3>'+title+'</h3><div class="inst-maps">'+
+    (domestic ? chinaMap(entries,table,selection) : partition==='international' ? worldMap(entries,selection) : '地域依据不足')+'</div>'+
+    (usDetail ? '<details class="inst-us-detail"><summary>查看美国州与城市</summary>'+countryMap(entries,'US',table,selection)+'</details>':'')+
+    (partition!=='unresolved' ? '<div class="inst-map-key"><span>亮色为 5 条及以上</span>'+
+      (domestic||usDetail?'<span>城市圆点按条数</span>':'')+'</div>' : '')+'</section>';
+  const places = institutionTotals(entries,'places');
+  const located = [...places].sort((a,b)=>b[1]-a[1]).map(([code])=>code);
+  const provinces = located.filter(code=>code.startsWith('CN-') && AREA_BY_KEY.has(code));
+  const cities = located.filter(code=>CITY_BY_KEY.get(code)?.country==='CN');
+  const chinaControls = domestic ? axisBars(entries,'places','省级行政区 · 条',provinces,selection,code=>AREA_BY_KEY.get(code).name)+
+    axisBars(entries,'places','城市 · 条',cities,selection,code=>CITY_BY_KEY.get(code).name) : '';
+  const sectorBars = table==='economic_policies' ? axisBars(entries,'sector','农业、工业与服务业 · 条',
+    [...INSTITUTION_ATLAS.policySectors,...['跨产业','归属待核验'].filter(name=>entries.some(e=>e.facets.sector.includes(name)))],
+    {axis:'sector',value:sectorFilter}) : '';
+  const axes = '<div class="inst-charts">'+sectorBars+
+    axisBars(entries,'industry',table==='political_events'?'涉及领域 · 条':'细分产业 · 条',null,selection)+
+    axisBars(entries,'level',policy?'地域层级 · 条':'定位精度 · 条',levels,selection)+
+    (domestic ? axisBars(entries,'tier','中国城市分层 · 条',
+      [...CITY_TIERS,...(entries.some(e=>e.facets.tier.includes('样本外城市'))?['样本外城市']:[])],selection)+chinaControls:'')+'</div>';
+  container.innerHTML = (table==='financial_reports'?financeTrends(entries):'')+'<div class="inst-overview-grid'+
+    (domestic?' inst-overview-wide-map':'')+'">'+geo+axes+
+    '</div><details class="inst-method"><summary>地图与统计口径</summary><p>统计当前筛选下的收录条数。全国文件只计一次。'+
+    '国内记录可通过地图或省级行政区与城市条形图筛选。中央发文与中央层级统计已核实的发布或事件层级，适用地或事发地仍需原文依据。企业按集团公开办公地归集，岗位按披露的工作地定位。营收覆盖集团业务，社区讨论的作者所在地另待核验。'+
+    '多地点记录在各相关地点分别计数。含境外地点的跨境记录归入国外表。中国直辖市政府文件计省级。分类由版本化规则生成，依据见记录明细。</p><p>'+
+    (table==='economic_policies'?'农业、工业与服务业按三次产业归类。工业含建筑业。跨产业和依据不足的政策单列。 ' : '')+
+    '城市分层采用国家统计局 70 城住宅价格统计样本（4 / 31 / 35 城），其余已定位城市单列。'+
+    '美国按州或市统计。条数反映样本覆盖，政策执行效果仍需回看证据。 '+
+    '<a href="'+INSTITUTION_ATLAS.tierSource+'" target="_blank" rel="noopener">城市分层口径 ↗</a> · '+
+    (domestic ? '<a href="'+esc(INSTITUTION_ATLAS.chinaMap.reference)+'" target="_blank" rel="noopener">中国地图校对参考 ↗</a> · '+
+      '<a href="'+esc(INSTITUTION_ATLAS.chinaMap.source)+'" target="_blank" rel="noopener">行政区矢量数据 ↗</a> · ':
+      '<a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth 底图</a> · ')+
+    '<a href="https://www.geonames.org/" target="_blank" rel="noopener">GeoNames 城市坐标（CC BY）</a></p></details>';
+}

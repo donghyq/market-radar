@@ -141,15 +141,28 @@
   <div class="subbar" id="dashboardNav">
     <nav class="nav nav-primary" aria-label="主导航">
       <button type="button" class="nav-btn active" data-section="market" data-default-panel="tab-projects" aria-current="true" aria-controls="nav-market">市场信息</button>
-      <button type="button" class="nav-btn" id="navTech" data-section="tech" data-default-panel="tab-tech" data-panel="tab-tech" aria-controls="tab-tech">技术雷达 <span id="lblTechCnt">0</span></button>
+      <button type="button" class="nav-btn" data-section="enterprise" data-default-panel="tab-directions" aria-controls="nav-enterprise">企业信息</button>
+      <button type="button" class="nav-btn" data-section="policy" data-default-panel="tab-economic" aria-controls="nav-policy">政策信息</button>
       <button type="button" class="nav-btn" data-section="team" data-default-panel="tab-toolkit" aria-controls="nav-team">团队信息</button>
+      <button type="button" class="nav-btn" id="navTech" data-section="tech" data-default-panel="tab-tech" data-panel="tab-tech" aria-controls="tab-tech">技术雷达 <span id="lblTechCnt">0</span></button>
     </nav>
     <nav class="nav nav-secondary" id="nav-market" data-section="market" aria-label="市场信息">
+      <button type="button" class="nav-btn active" data-panel="tab-projects" aria-current="page" aria-controls="tab-projects">机会工作台</button>
       <button type="button" class="nav-btn" id="navHeat" data-panel="tab-heat" aria-controls="tab-heat">市场热度</button>
       <button type="button" class="nav-btn" id="navProductAggregation" data-panel="tab-product-aggregation" aria-controls="tab-product-aggregation">产品聚合图</button>
       <button type="button" class="nav-btn" data-panel="tab-persona" aria-controls="tab-persona">人群与时效</button>
       <button type="button" class="nav-btn" id="navRecords" data-panel="tab-signals" aria-controls="tab-signals">信号与评论</button>
-      <button type="button" class="nav-btn active" data-panel="tab-projects" aria-current="page" aria-controls="tab-projects">机会工作台</button>
+    </nav>
+    <nav class="nav nav-secondary" id="nav-policy" data-section="policy" aria-label="政策信息" hidden>
+      <button type="button" class="nav-btn" data-panel="tab-economic" aria-controls="tab-economic">经济政策</button>
+      <button type="button" class="nav-btn" data-panel="tab-events" aria-controls="tab-events">政治事件</button>
+    </nav>
+    <nav class="nav nav-secondary" id="nav-enterprise" data-section="enterprise" aria-label="企业信息" hidden>
+      <button type="button" class="nav-btn" data-panel="tab-directions" aria-controls="tab-directions">公开研发方向</button>
+      <button type="button" class="nav-btn" data-panel="tab-products" aria-controls="tab-products">产品发布</button>
+      <button type="button" class="nav-btn" data-panel="tab-finance" aria-controls="tab-finance">财务与营收</button>
+      <button type="button" class="nav-btn" data-panel="tab-discussions" aria-controls="tab-discussions">舆论动态</button>
+      <button type="button" class="nav-btn" data-panel="tab-jobs" aria-controls="tab-jobs">招聘岗位</button>
     </nav>
     <nav class="nav nav-secondary" id="nav-team" data-section="team" aria-label="团队信息" hidden>
       <button type="button" class="nav-btn" data-panel="tab-toolkit" aria-controls="tab-toolkit">团队工具</button>
@@ -164,6 +177,13 @@
   <div id="tab-product-aggregation" hidden></div>
   <div id="tab-persona" hidden></div>
   <div id="tab-signals" hidden></div>
+  <div id="tab-economic" hidden></div>
+  <div id="tab-events" hidden></div>
+  <div id="tab-directions" hidden></div>
+  <div id="tab-products" hidden></div>
+  <div id="tab-finance" hidden></div>
+  <div id="tab-discussions" hidden></div>
+  <div id="tab-jobs" hidden></div>
   <div id="tab-tech" hidden></div>
   <div id="tab-toolkit" hidden></div>
   <div id="tab-submit" hidden></div>
@@ -204,5 +224,7 @@ const DATA = __RADAR_DATA_JSON__;
 <script src="research_workstation.js"></script>
 <script src="market_heat.js"></script>
 <script src="product_aggregation.js"></script>
+<script src="institution_overview.js"></script>
+<script src="institution_pages.js"></script>
 </body>
 </html>

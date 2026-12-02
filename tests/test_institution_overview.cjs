@@ -1,0 +1,150 @@
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const {test} = require('node:test');
+const vm = require('node:vm');
+
+const read = file => fs.readFileSync(path.join(__dirname, '..', file), 'utf8');
+const atlas = JSON.parse(read('scripts/dashboard/institution_atlas.json'));
+atlas.offices = JSON.parse(read('data/enterprise_locations.json'));
+atlas.countries = {CN:'中国',US:'美国',DE:'德国'};
+atlas.world = JSON.parse(read('scripts/dashboard/world_atlas.json'));
+atlas.chinaMap = JSON.parse(read('scripts/dashboard/china_vector_map.json'));
+atlas.domestic = ['CN','HK','MO','TW'];
+const context = vm.createContext({
+  __RADAR_INSTITUTION_ATLAS__: atlas,
+  esc: String
+});
+vm.runInContext(read('scripts/dashboard/institution_overview.js'), context);
+
+test('national policies and uncertain territories stay separate from cities and tiers', () => {
+  const facets = geo => context.institutionFacets({geo, region:'中国',classification:{countries:['CN'],industry:'产业待核验'}}, 'economic_policies');
+  assert.deepEqual(Array.from(facets('CN').places), ['CN']);
+  assert.equal(facets('CN').tier.length, 0);
+  assert.deepEqual(Array.from(facets('').level), ['仅国家归属']);
+  assert.deepEqual(Array.from(facets('CN-BJ').level), ['省 / 州级']);
+  const multi = facets('city:杭州|city:杭州|city:无锡');
+  assert.equal(multi.places.length, 2);
+  assert.deepEqual(Array.from(multi.tier), ['二线城市','三线城市']);
+  assert.equal(context.institutionTotals([{facets:multi}], 'level').get('市级'), 1);
+});
+
+test('policy columns honor leap years and keep year-only records out of monthly and recent counts', () => {
+  const months = context.policyTimelinePeriods(1, '1980-04-11');
+  assert.equal(months[0].start, '1978-01-01');
+  assert.equal(months.find(p => p.label === '1980-02').end, '1980-02-29');
+  assert.equal(months.at(-1).end, '1980-04-11');
+  const quarters = context.policyTimelinePeriods(3, '1980-04-11');
+  assert.equal(quarters.at(-2).end, '1980-03-31');
+  assert.equal(quarters.at(-1).label, '1980 Q2');
+  const period = {value:'零售', start:'1980-01-01', end:'1980-03-31'};
+  const row = {date:'1980', classification:{orientation:['零售']}};
+  assert.equal(context.policyPeriodMatch(row, period, 'orientation', r => r.date), undefined);
+  assert.equal(context.policyPeriodMatch(row, {...period,includeYearOnly:true}, 'orientation', r => r.date), true);
+  assert.equal(context.policyPeriodMatch({...row,date:'1980-02-29'}, period, 'orientation', r => r.date), true);
+});
+
+test('policy plan periods use official boundaries and clip available dates at both ends', () => {
+  const periods = context.policyTimelinePeriods(60, '2026-12-01');
+  assert.equal(periods[0].years, '1976–1980');
+  assert.equal(periods[0].start, '1978-01-01');
+  assert.equal(periods[0].end, '1980-12-31');
+  assert.equal(periods[1].label, '“六五”');
+  assert.equal(periods.at(-2).end, '2025-12-31');
+  assert.equal(periods.at(-1).years, '2026–2030');
+  assert.equal(periods.at(-1).end, '2026-12-01');
+  assert.equal(Math.floor(context.policyTimelineOffset('1980-12-31',60) / 60), 0);
+  assert.equal(Math.floor(context.policyTimelineOffset('1981-01-01',60) / 60), 1);
+});
+
+test('political events use Monday weeks and can revisit a past date window by day', () => {
+  const recent = context.eventTimelinePeriods('week', '2026-12-01');
+  assert.equal(recent.length, 26);
+  assert.equal(recent.at(-1).start, '2026-11-30');
+  assert.equal(recent.at(-1).end, '2026-12-01');
+  assert.equal(recent.at(-2).end, '2026-11-29');
+  const days = context.eventTimelinePeriods('day', '2026-12-01', {from:'2025-10-31',to:'2025-11-02'});
+  assert.deepEqual(Array.from(days, p => p.start), ['2025-10-31','2025-11-01','2025-11-02']);
+});
+
+test('theme summary counts each eligible record once per group', () => {
+  const groups = new Map([
+    ['人工智能与算力','高新技术与研发'],
+    ['集成电路与半导体','高新技术与研发'],
+    ['零售与电子商务','消费、流通与市场'],
+    ['货币政策与利率','宏观经济与金融'],
+  ]);
+  const focus = new Set(['人工智能与算力','集成电路与半导体','零售与电子商务']);
+  const period = context.policyTimelinePeriods(12, '2026-12-01').at(-1);
+  for (const topics of [
+    ['人工智能与算力','集成电路与半导体','零售与电子商务'],
+    ['集成电路与半导体','货币政策与利率'],
+    ['货币政策与利率'],
+  ]) context.countPolicyRecord(period, topics, focus, groups, '主题待核验');
+  assert.equal(period.available, 3);
+  assert.equal(period.total, 2);
+  assert.equal(period.groupCounts.get('高新技术与研发'), 2);
+  assert.equal(period.groupCounts.get('消费、流通与市场'), 1);
+  assert.equal(period.groupCounts.has('宏观经济与金融'), false);
+  assert.equal(period.counts.get('集成电路与半导体'), 2);
+});
+
+test('policy bars compare shares with different sample sizes and order changes by magnitude', () => {
+  const periods = context.policyTimelinePeriods(60, '1988-12-01');
+  const names = ['宏观经济与金融','高新技术与研发','消费、流通与市场'];
+  const [base,,target] = periods;
+  base.total = 12;
+  base.groupCounts.set(names[0], 5);
+  base.groupCounts.set(names[2], 3);
+  target.total = 4;
+  target.groupCounts.set(names[1], 3);
+  target.groupCounts.set(names[2], 1);
+  const [rise, fall, steady] = context.policyGroupComparison(names, base, target);
+  assert.equal(rise.name, names[1]);
+  assert.equal(rise.before, 0);
+  assert.equal(rise.change, 75);
+  assert.equal(fall.name, names[0]);
+  assert.equal(context.policyShareLabel(fall.before), '41.7%');
+  assert.equal(fall.change.toFixed(1), '-41.7');
+  assert.equal(steady.change, 0);
+  assert.equal(context.policyGroupComparison(names, undefined, target)[0].before, null);
+  assert.match(context.policyComparisonTable(names, base, target), /\+75\.0/);
+  assert.equal(context.policyShareLabel(0), '0%');
+  assert.equal(context.policyShareLabel(0.01), '<0.1%');
+});
+
+test('jobs locate the job rather than its employer, US cities have no Chinese market tier', () => {
+  const job = {entity:'Apple',region:'美国',location:'New York, NY',classification:{countries:['US'],industry:'消费电子与软件'}};
+  const jobFacets = context.institutionFacets(job, 'job_postings');
+  assert.deepEqual(Array.from(jobFacets.places), ['city:纽约']);
+  assert.equal(jobFacets.tier.length, 0);
+  assert.deepEqual(Array.from(context.institutionFacets(job, 'financial_reports').places), ['city:库比蒂诺']);
+  assert.deepEqual(Array.from(context.institutionFacets({...job,location:'Remote'},'job_postings').places), []);
+});
+
+test('world view can select non-US countries and quarterly revenue series retain original units', () => {
+  const map=context.worldMap([{facets:{countries:['DE']}}],null);
+  assert.match(map,/data-value="DE"/);
+  assert.doesNotMatch(map,/data-value="CN"/);
+  assert.ok(atlas.world.length>180);
+  const row = {entity:'A',currency:'CNY',revenue:'1250000000',period_end:'2025-12-31',period_label:'Q4'};
+  const chart = context.financeTrends([{row}, {row:{...row,currency:'USD'}}]);
+  assert.match(chart, /A · CNY/);
+  assert.match(chart, /A · USD/);
+  assert.match(chart, /12.5 亿元人民币/);
+  assert.match(chart, /12.5 亿美元/);
+});
+
+test('the interactive China map includes all provincial regions and South China Sea vectors', () => {
+  assert.equal(atlas.chinaMap.regions.length, 34);
+  assert.equal(atlas.chinaMap.sea.dashes.split('M').length - 1, 10);
+  assert.ok(atlas.chinaMap.sea.islands.split('M').length > 100);
+  assert.ok(atlas.chinaMap.height < 650);
+  const map = context.chinaMap([{facets:{countries:['CN'],places:['CN-HI','city:海口']}}], 'economic_policies',
+    {axis:'places',value:'CN-HI'});
+  assert.match(map, /data-value="CN-HI"[^>]+aria-pressed="true"/);
+  assert.match(map, /data-axis="countries" data-value="TW"/);
+  assert.match(map, /data-value="city:海口"/);
+  assert.match(map, /class="inst-sea-inset".*南海诸岛附图/);
+  assert.doesNotMatch(map, /<img|data:image/);
+});

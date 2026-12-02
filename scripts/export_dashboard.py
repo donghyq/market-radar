@@ -7,6 +7,7 @@ import pathlib
 import shutil
 
 from collab_utils import atomic_text, sync_db_from_jsonl
+from domain_libraries import domain_snapshot, technology_snapshot
 from evidence.evidence_cache import signal_record
 from evidence.record_identity import comment_number
 from evidence.user_comments import COMMENT_ARCHIVE, assess_comments, load_comments, restore_comments
@@ -25,11 +26,24 @@ ASSESSMENT_FIELDS = ("rule_version", "evidence_status", "counts_as_demand", "mat
 
 def render_page(bundle):
     page = TPL_PATH.read_text(encoding="utf-8")
-    for name in ("dashboard_app.js", "research_workstation.js", "market_heat.js", "product_aggregation.js"):
+    for name in ("dashboard_app.js", "research_workstation.js", "market_heat.js", "product_aggregation.js",
+                 "institution_overview.js", "institution_pages.js"):
         code = TPL_PATH.with_name(name).read_text(encoding="utf-8")
         page = page.replace(f'<script src="{name}"></script>', f"<script>\n{code}\n</script>")
     css = TPL_PATH.with_name("workstation.css").read_text(encoding="utf-8")
     page = page.replace('<link rel="stylesheet" href="workstation.css">', f"<style>\n{css}\n</style>")
+    atlas = json.loads(TPL_PATH.with_name("institution_atlas.json").read_text(encoding="utf-8"))
+    atlas["chinaMap"] = json.loads(TPL_PATH.with_name("china_vector_map.json").read_text(encoding="utf-8"))
+    atlas["offices"] = json.loads((BASE_DIR / "data/enterprise_locations.json").read_text(encoding="utf-8"))
+    from institution_rules import default_rules as institution_rules
+    policy_rules = institution_rules()
+    atlas["countries"] = policy_rules.country_names
+    atlas["domestic"] = sorted(policy_rules.domestic)
+    atlas["policyFocus"] = policy_rules.policy_focus
+    atlas["policySectors"] = list(policy_rules.policy_sectors)
+    atlas["policyTopicGroups"] = policy_rules.policy_topic_groups
+    atlas["world"] = json.loads(TPL_PATH.with_name("world_atlas.json").read_text(encoding="utf-8"))
+    page = page.replace("__RADAR_INSTITUTION_ATLAS__", json.dumps(atlas, ensure_ascii=False).replace("<", r"\u003c"))
     data = json.dumps(bundle, ensure_ascii=False).replace("<", r"\u003c")
     return page.replace("__RADAR_DATA_JSON__", data)
 
@@ -137,7 +151,7 @@ def export_all(conn=None, base_dir=BASE_DIR, *, with_comments=False):
     if conn is None:
         import radar_cli
 
-        conn = radar_cli.get_conn(base_dir / "radar.db")
+        conn = radar_cli.get_conn(base_dir / "db" / "market.db")
         try:
             radar_cli.init_db(conn)
             sync_db_from_jsonl(conn, base_dir, radar_cli.insert_signal)
@@ -184,11 +198,11 @@ def export_all(conn=None, base_dir=BASE_DIR, *, with_comments=False):
                 pass
 
     persona_stats = enrich_signal_rows(signals, market_today())
-    tr_path = base_dir / "data" / "tech_radar.json"
-    tech_radar = json.loads(tr_path.read_text(encoding="utf-8")) if tr_path.exists() else {"items": []}
     bundle = {
         "persona_stats": persona_stats,
-        "tech_radar": tech_radar.get("items", []),
+        "tech_radar": technology_snapshot(base_dir),
+        "institutions": {**domain_snapshot(base_dir, "policy"),
+                         **domain_snapshot(base_dir, "enterprise", include_history=with_comments)},
         "updated_at": datetime.datetime.now().strftime("%Y-%m-%d %H:%M"),
         "projects": projects,
         "existing_ideas": cfg.get("existing_ideas", []),

@@ -1,0 +1,7 @@
+{
+  "Apple": {"city": "库比蒂诺", "source": "https://www.apple.com/contact/"},
+  "Duolingo": {"city": "匹兹堡", "source": "https://investors.duolingo.com/resources"},
+  "腾讯": {"city": "深圳", "source": "https://www.tencent.com/contact/"},
+  "阿里巴巴": {"city": "杭州", "source": "https://www.alibabagroup.com/en-US/faqs-corporate-information"},
+  "蔚来": {"city": "上海", "source": "https://ir.nio.com/resources/investor-faqs/"}
+}
