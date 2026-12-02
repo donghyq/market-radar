@@ -66,6 +66,16 @@ test('policy plan periods use official boundaries and clip available dates at bo
   assert.equal(Math.floor(context.policyTimelineOffset('1981-01-01',60) / 60), 1);
 });
 
+test('political events use Monday weeks and can revisit a past date window by day', () => {
+  const recent = context.eventTimelinePeriods('week', '2026-12-01');
+  assert.equal(recent.length, 26);
+  assert.equal(recent.at(-1).start, '2026-11-30');
+  assert.equal(recent.at(-1).end, '2026-12-01');
+  assert.equal(recent.at(-2).end, '2026-11-29');
+  const days = context.eventTimelinePeriods('day', '2026-12-01', {from:'2025-10-31',to:'2025-11-02'});
+  assert.deepEqual(Array.from(days,p=>p.start), ['2025-10-31','2025-11-01','2025-11-02']);
+});
+
 test('theme summary counts each eligible record once per group', () => {
   const groups = new Map([
     ['人工智能与算力','高新技术与研发'],

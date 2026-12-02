@@ -84,7 +84,7 @@ function renderInstitutionPage(id, requestedPartition) {
       '<div class="inst-local-subsidy-list" tabindex="0" role="region" aria-label="小微企业补贴记录">'+
       '<ol class="inst-compact-records"></ol></div><p hidden>当前筛选下没有小微企业补贴记录。</p></section>':'')+
     '<div class="institution-filters"></div>'+
-    (table==='economic_policies'?'<div class="inst-policy-trends"></div>':'')+
+    (['economic_policies','political_events'].includes(table)?'<div class="inst-policy-trends"></div>':'')+
     (['economic_policies','political_events'].includes(table)?'<details class="inst-geo-secondary" open><summary>地图与地域、产业分布</summary><div class="institution-overview"></div></details>':'<div class="institution-overview"></div>')+
     '<div class="inst-list-head"><h3>记录明细</h3><p class="institution-count" aria-live="polite"></p><button type="button" class="btn inst-reset" hidden></button></div>' +
     '<div class="institution-results"></div><button type="button" class="btn">显示更多</button></section>';
@@ -222,7 +222,7 @@ function renderInstitutionPage(id, requestedPartition) {
     if (trendKey) {
       stopTimelineResize?.();
       stopTimelineResize = drawPolicyTimeline(trendPanel,filtered,trendKey,granularity,asOf,selection,institutionDate,policyFocus,
-        expandedGroups[trendKey]);
+        {from:from.value,to:to.value},expandedGroups[trendKey]);
     }
     drawResults();
   }
@@ -282,12 +282,12 @@ function renderInstitutionPage(id, requestedPartition) {
     window.scrollBy(0,overview.getBoundingClientRect().top-offset);
   }
   overview.addEventListener('click',e=>selectFromChart(e.target));
-  let trendKey = table==='economic_policies'?'orientation':null;
+  let trendKey = table==='economic_policies'?'orientation':table==='political_events'?'event_types':null;
   const trendPanel = panel.querySelector('.inst-policy-trends');
   const asOf = DATA.updated_at.slice(0,10);
-  let granularity = 60;
+  let granularity = table==='political_events'?'week':60;
   const policyFocus = new Set(['all']);
-  const expandedGroups = {orientation:new Set(), policy_actions:new Set()};
+  const expandedGroups = {orientation:new Set(), policy_actions:new Set(), event_types:new Set()};
   trendPanel?.addEventListener('click',event => {
     const mark = event.target.closest('button');
     if (!mark || mark.dataset.scroll || mark.hasAttribute('data-group-toggle') || mark.hasAttribute('data-expand-groups')) return;
@@ -333,6 +333,7 @@ function renderInstitutionPage(id, requestedPartition) {
   if (table === 'job_postings' && partition==='unresolved' && data.employment_surveys?.length) {
     const survey = document.createElement('details');
     survey.className = 'inspector institution-survey';
+    survey.tabIndex = 0;
     survey.innerHTML = '<summary>2025 年就业调研 · BOSS 直聘抽样</summary>' +
       '<p>每家企业每期抽取 20 条，以实习岗位为主。表中为样本内条数。</p>' +
       '<table><thead><tr><th>企业</th><th>月份</th><th>开发岗</th><th>AI 岗</th><th>原始出处</th></tr></thead><tbody>' +

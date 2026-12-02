@@ -8,6 +8,9 @@ const POLICY_START_YEAR = 1978;
 const PLAN_START_YEAR = 1976;
 const PLAN_NAMES = ['五五','六五','七五','八五','九五','十五','十一五','十二五','十三五','十四五','十五五'];
 const POLICY_TIME_SCALES = [[60, '五年规划'], [12, '逐年'], [3, '按季度'], [1, '按月']];
+const EVENT_TIME_SCALES = [[60, '五年规划'], [12, '逐年'], [1, '按月'], ['week', '按周'], ['day', '按日']];
+const EVENT_STEP_DAYS = {week:7, day:1};
+const DAY_MS = 86400000;
 const POLICY_SHARE_BANDS = [[2, '<2%'], [5, '2–<5%'], [10, '5–<10%'], [20, '10–<20%'], [40, '20–<40%'], [Infinity, '≥40%']];
 const POLICY_THEME_COLORS = ['#7be3d2','#87bcff','#c4a8ff','#f7c57e','#f297ac','#a1d77f','#f4a077','#8ad9ef'];
 
@@ -65,7 +68,7 @@ function policyTopics(row,key) {
   return topics.length ? topics : [POLICY_UNVERIFIED[key]];
 }
 
-const POLICY_UNVERIFIED = {orientation:'主题待核验',policy_actions:'措施待核验'};
+const POLICY_UNVERIFIED = {orientation:'主题待核验',policy_actions:'措施待核验',event_types:'类型待核验'};
 
 function policyPeriodMatch(row,selection,key,dated) {
   const date = dated(row);
@@ -103,6 +106,30 @@ function policyTimelinePeriods(step, today) {
     const start = new Date(Date.UTC(year, month, 1)).toISOString().slice(0,10);
     periods.push({start:year < POLICY_START_YEAR ? POLICY_START_YEAR+'-01-01' : start,
       end:end < today ? end : today, label, years, total:0, available:0, counts:new Map(), groupCounts:new Map()});
+  }
+  return periods;
+}
+
+function eventTimelinePeriods(step, today, {from = '', to = ''} = {}) {
+  const days = EVENT_STEP_DAYS[step];
+  const width = days * DAY_MS;
+  const floor = value => {
+    const date = new Date(value);
+    return step === 'week' ? value - ((date.getUTCDay() + 6) % 7) * DAY_MS : value;
+  };
+  const end = Date.parse(to && to < today ? to : today);
+  const last = floor(end);
+  const limit = from ? (step === 'week' ? 104 : 366) : (step === 'week' ? 26 : 45);
+  const lower = Math.max(Date.parse(from || POLICY_START_YEAR+'-01-01'), Date.parse(POLICY_START_YEAR+'-01-01'));
+  if (lower > end) return [];
+  const first = Math.max(last - (limit-1) * width, floor(lower));
+  const format = value => new Date(value).toISOString().slice(0,10);
+  const periods = [];
+  for (let bucket = first; bucket <= last; bucket += width) {
+    const start = format(Math.max(lower, bucket));
+    const stop = format(Math.min(end, bucket + width - DAY_MS));
+    periods.push({start, end:stop, label:start, years:step==='week'?'至 '+stop:'', bucket,
+      total:0, available:0, counts:new Map(), groupCounts:new Map()});
   }
   return periods;
 }
@@ -386,7 +413,7 @@ function attachPolicyTimelineScroll(container, step, previous) {
   return () => observer.disconnect();
 }
 
-function drawPolicyTimeline(container,rows,key,step,today,selected,dated,policyFocus,expandedGroups) {
+function drawPolicyTimeline(container,rows,key,step,today,selected,dated,policyFocus,dateRange,expandedGroups) {
   const previousChart = policyTimelineScrollState(container.querySelector('.inst-theme-trend .inst-scroll'));
   const previousHeatmap = policyTimelineScrollState(container.querySelector('.inst-topic-heatmap .inst-scroll'));
   const hiddenThemes = new Set(Array.from(container.querySelectorAll('.inst-theme-legend [aria-pressed=false]'), button => button.textContent));
@@ -395,7 +422,12 @@ function drawPolicyTimeline(container,rows,key,step,today,selected,dated,policyF
   const recentStart = rangeEnd.toISOString().slice(0,10);
   const recent = {start:recentStart,end:today,total:0,available:0,counts:new Map(),groupCounts:new Map()};
   const recentRows = [];
-  const periods = policyTimelinePeriods(step, today);
+  const eventPage = key === 'event_types';
+  const heading = eventPage ? '政治事件类型' : key === 'policy_actions' ? '政策措施取向' : '政策导向';
+  const shareHeading = eventPage ? '政治事件类型占比随时间变化' :
+    key === 'policy_actions' ? '政策措施占比随时间变化' : '政策主题占比随时间变化';
+  const eventDays = EVENT_STEP_DAYS[step];
+  const periods = eventDays ? eventTimelinePeriods(step,today,dateRange) : policyTimelinePeriods(step,today);
   const includeYearOnly = step >= 12;
   const focus = key === 'orientation' && !policyFocus.has('all')
     ? new Set([...policyFocus].flatMap(id => INSTITUTION_ATLAS.policyFocus[id].topics)) : null;
@@ -410,8 +442,10 @@ function drawPolicyTimeline(container,rows,key,step,today,selected,dated,policyF
     if (date.length === 10 && date >= recentStart && countPolicyRecord(recent,topics,focus,groupForTopic,unknown)) {
       recentRows.push(row);
     }
-    if (date.length < (includeYearOnly ? 4 : 7)) continue;
-    const index = Math.floor(policyTimelineOffset(date, step) / step);
+    if (date.length < (eventDays ? 10 : includeYearOnly ? 4 : 7)) continue;
+    const index = eventDays
+      ? Math.floor((Date.parse(date) - periods[0]?.bucket) / (eventDays * DAY_MS))
+      : Math.floor(policyTimelineOffset(date, step) / step);
     const period = periods[index];
     if (!period) continue;
     countPolicyRecord(period,topics,focus,groupForTopic,unknown);
@@ -469,14 +503,14 @@ function drawPolicyTimeline(container,rows,key,step,today,selected,dated,policyF
     return '<th scope="col" data-period-end="'+p.end+'" data-period-label="'+esc(caption)+'" title="'+p.start+' 至 '+p.end+'">'+esc(p.label)+
       (hasSubtitle?'<small>'+esc(p.years)+'</small>':'')+'<small>'+p.total+(focus?' / '+p.available:'')+' 条</small></th>';
   }).join('');
-  const trend = '<section class="inst-theme-trend"><h4>大主题占比随时间变化</h4>'+
+  const trend = '<section class="inst-trend inst-theme-trend"><h3>'+shareHeading+'</h3>'+
     (groupNames.length && periods.some(p=>p.total)
       ? '<div class="inst-theme-legend" role="group" aria-label="显示或隐藏主题曲线">'+
         groupNames.map((name,index)=>'<button class="btn" type="button" data-series="'+index+'" aria-pressed="'+
           !hiddenThemes.has(name)+'" style="--theme-line:'+POLICY_THEME_COLORS[index % POLICY_THEME_COLORS.length]+'">'+esc(name)+'</button>').join('')+
         '</div>'+
         POLICY_TIMELINE_SCROLL_CONTROLS+
-        '<div class="inst-scroll" tabindex="0" role="region" aria-label="可横向滚动的大主题占比曲线图" data-step="'+step+'">'+
+        '<div class="inst-scroll" tabindex="0" role="region" aria-label="'+shareHeading+'" data-step="'+step+'">'+
         '<table class="inst-theme-chart"><thead><tr><th scope="col">占比</th>'+periodHeaders+'</tr></thead><tbody>'+
         '<tr><th scope="row"><div class="inst-theme-axis"><span>100%</span><span>75%</span><span>50%</span><span>25%</span><span>0%</span></div></th>'+
         periods.map((period,index)=>policyThemeCell(period,groupNames,index===0)).join('')+'</tr></tbody></table></div>'+
@@ -484,7 +518,7 @@ function drawPolicyTimeline(container,rows,key,step,today,selected,dated,policyF
         '<p>圆点表示各期实际占比，斜纹表示当期暂无收录。鼠标靠近曲线时高亮该主题。</p>'
       : '<p>当前范围暂无可绘制的大主题记录。</p>')+'</section>';
   const recentTopics = topics.filter(topic=>recent.counts.has(topic)).map(topic=>[topic, recent.counts.get(topic)]);
-  const recentPanel='<section class="inst-recent-summary"><div class="inst-recent"><h4>近 30 天收录</h4><strong>'+
+  const recentPanel='<section class="inst-trend inst-recent-summary"><div class="inst-recent"><h3>近 30 天收录</h3><strong>'+
     (focus?'所选 '+recent.total+' / 全部 '+recent.available:recent.total)+' 条</strong><span>'+recent.start+' 至 '+today+'</span></div>'+
     (recentRows.length?'<div class="inst-recent-records" role="region" aria-label="近 30 天收录记录" tabindex="0">'+
       '<ol class="inst-compact-records"></ol></div>':'<p>当前范围近 30 天暂无收录。</p>')+
@@ -497,22 +531,25 @@ function drawPolicyTimeline(container,rows,key,step,today,selected,dated,policyF
     POLICY_SHARE_BANDS.map(([,text],i)=>'<span class="inst-share-'+(i+1)+'">'+esc(text)+'</span>').join('')+
     '<span class="inst-unsampled">— 暂无收录</span>'+
     (groups.some(([name])=>name)?'<button type="button" class="btn" data-expand-groups>全部展开</button>':'')+'</div>';
-  container.innerHTML='<section class="inst-trend"><div class="inst-trend-head"><h3>政策导向变化</h3><div class="inst-trend-controls">'+
-    [['orientation','政策主题'],['policy_actions','政策措施取向']].map(([axis,title])=>
-      '<button type="button" class="btn" data-trend="'+axis+'" aria-pressed="'+(axis===key)+'">'+title+'</button>').join('')+
-    '<span class="inst-time-scales" role="group" aria-label="时间刻度">'+POLICY_TIME_SCALES.map(([n,text])=>
+  const scales = eventPage ? EVENT_TIME_SCALES : POLICY_TIME_SCALES;
+  container.innerHTML='<div class="inst-policy-controls" role="group" aria-label="图表筛选"><div class="inst-trend-controls">'+
+    (eventPage?'':[['orientation','政策主题'],['policy_actions','政策措施取向']].map(([axis,title])=>
+      '<button type="button" class="btn" data-trend="'+axis+'" aria-pressed="'+(axis===key)+'">'+title+'</button>').join(''))+
+    '<span class="inst-time-scales" role="group" aria-label="时间刻度">'+scales.map(([n,text])=>
       '<button type="button" class="btn" data-step="'+n+'" aria-pressed="'+(step===n)+'">'+text+'</button>').join('')+'</span>'+
-    '</div></div>'+(key==='orientation'?'<div class="inst-topic-focus" role="group" aria-label="经济政策专题">'+
+    '</div>'+(key==='orientation'?'<div class="inst-topic-focus" role="group" aria-label="经济政策专题">'+
       Object.entries({all:{label:'全部主题'},...INSTITUTION_ATLAS.policyFocus}).map(([id,item])=>
         '<button type="button" class="btn" data-focus="'+id+'" aria-pressed="'+policyFocus.has(id)+'">'+esc(item.label)+'</button>').join('')+'</div>':'')+
-    recentPanel+trend+'<div class="inst-topic-heatmap">'+legend+POLICY_TIMELINE_SCROLL_CONTROLS+
-    '<div class="inst-scroll" tabindex="0" role="region" aria-label="可横向滚动的政策导向热图" data-step="'+step+
+    '</div>'+recentPanel+trend+'<section class="inst-trend inst-topic-heatmap"><h3>'+heading+'变化</h3>'+legend+POLICY_TIMELINE_SCROLL_CONTROLS+
+    '<div class="inst-scroll" tabindex="0" role="region" aria-label="可横向滚动的'+heading+'热图" data-step="'+step+
     '"><table class="inst-matrix"><thead><tr><th scope="col">主题 / 收录</th>'+
     periodHeaders+'</tr></thead>'+
-    groups.map(topicGroup).join('')+'</table></div></div>'+
+    groups.map(topicGroup).join('')+'</table></div>'+
     '<p>大主题按当期命中任一开启细项的文件去重计算。点击大主题展开，点击细项色块可查看原文。'+
     (focus?'列头显示所选主题与全部收录条数。占比分母按当期命中任一开启主题的文件去重计算。':'')+
     (step===60?'五年周期沿用中国规划时间表。历史收录从 '+POLICY_START_YEAR+' 年开始，当前周期统计至 '+today+'。':'')+
+    (eventDays && periods.length ? '当前时间轴 '+periods[0].start+' 至 '+periods.at(-1).end+
+      '，修改截止日期可回看历史。'+(step==='week'?'每周从周一开始。':'') : '')+
     (!includeYearOnly?'仅记录年份的文件计入年度或五年视图。':'')+'各时期的档案来源和数量可能不同。</p></section>';
   if (recentRows.length) {
     container.querySelector('.inst-recent-records ol').replaceChildren(...recentRows.map(compactInstitutionRecord));
@@ -563,7 +600,7 @@ function axisBars(entries, key, heading, fixed, selected, labelFor = value => va
       (selected?.axis===key && selected.value===name)+'" '+(n?'':'disabled')+'><span>'+esc(labelFor(name))+'</span>'+
       '<i><b style="width:'+(100*n/max)+'%"></b></i><strong>'+n+'</strong></button>';
   }).join('');
-  return '<section class="inst-axis"><h4>'+heading+'</h4><div class="inst-axis-items">'+
+  return '<section class="inst-axis"><h4>'+heading+'</h4><div class="inst-axis-items" tabindex="0" role="region" aria-label="'+esc(heading)+'">'+
     (bars || '<p class="inst-axis-empty">暂无记录</p>')+'</div></section>';
 }
 
