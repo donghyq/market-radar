@@ -52,7 +52,8 @@ class SyncFilesTest(unittest.TestCase):
 
         page = render_page({"signals": []})
         remote = {path: git_blob_sha(page.encode("utf-8")) for path in PAGE_FILES}
-        remote.update({path: git_blob_sha(b"fixture\n") for path in RENDERER_FILES})
+        fixtures = {name: b"{}\n" if name.endswith(".json") else b"fixture\n" for name in RENDERER_FILES}
+        remote.update({path: git_blob_sha(data) for path, data in fixtures.items()})
         content = b"x" * 400_001
         with tempfile.TemporaryDirectory() as folder, patch("sync_github.api") as api:
             root = pathlib.Path(folder)
@@ -62,7 +63,7 @@ class SyncFilesTest(unittest.TestCase):
                 if name in PAGE_FILES:
                     path.write_bytes(page.encode("utf-8"))
                 elif name in RENDERER_FILES:
-                    path.write_bytes(b"fixture\r\n")
+                    path.write_bytes(fixtures[name].replace(b"\n", b"\r\n"))
                 else:
                     path.write_bytes(content)
             files = prepare_files(root, remote, check_only=True)

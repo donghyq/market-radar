@@ -21,6 +21,7 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import radar_cli
 from collab_utils import dump_db_to_jsonl, restore_signal, sync_db_from_jsonl
 from export_dashboard import export_all, render_page
+from enterprise_profiles import enterprise_directory
 from domain_libraries import TABLES, archive_rows, domain_snapshot, technology_snapshot
 from persona_and_freshness import ensure_columns, enrich_all_signals
 
@@ -32,12 +33,18 @@ PAGE_FILES = ("index.html", "docs/index.html")
 RENDERER_FILES = (
     "scripts/export_dashboard.py",
     "scripts/domain_libraries.py",
+    "scripts/enterprise_profiles.py",
+    "scripts/employment_refresh.py",
     "scripts/database_paths.py",
     "scripts/dashboard/institution_pages.js",
     "scripts/dashboard/institution_overview.js",
+    "scripts/dashboard/enterprise_directory.js",
     "scripts/dashboard/institution_atlas.json",
     "scripts/dashboard/china_vector_map.json",
     "data/enterprise_locations.json",
+    "data/enterprise_profiles.json", "data/research_institutions.json", "rules/enterprise/industries.json",
+    "rules/enterprise/development_topics.json",
+    "data/employment_2026.json",
     "rules/institutions/rules.json", "rules/institutions/countries.json", "rules/institutions/classifier.py",
     "rules/institutions/policy_verification.json",
     "scripts/institution_rules.py", "scripts/dashboard/world_atlas.json",
@@ -180,6 +187,7 @@ def prepare_files(root, remote, include_code=False, *, check_only=False):
                 key = lambda row: (row["source_url"],row.get("source_id",""),row["title"])
                 stale |= sorted(current_domains.get(table,[]),key=key) != sorted(archive_rows(snapshot,table),key=key)
     if (has_local_comments or private_jobs or "employment_surveys" in current_domains or stale
+            or bundle.get("enterprise_directory", {"profiles": {}}) != enterprise_directory(root)
             or html != render_page(bundle) or html != (root / PAGE_FILES[1]).read_text(encoding="utf-8")):
         export_all(None, root)
 

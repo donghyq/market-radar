@@ -1072,6 +1072,7 @@ function switchTab(id) {
   }
   if (id === 'tab-heat') renderMarketHeat();
   if (id === 'tab-product-aggregation') renderProductAggregation();
+  if (id === 'tab-directions') renderEnterpriseDirectory();
   if (Object.hasOwn(INSTITUTION_PAGES, id)) renderInstitutionPage(id);
 }
 

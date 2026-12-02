@@ -8,6 +8,7 @@ import shutil
 
 from collab_utils import atomic_text, sync_db_from_jsonl
 from domain_libraries import domain_snapshot, technology_snapshot
+from enterprise_profiles import enterprise_directory
 from evidence.evidence_cache import signal_record
 from evidence.record_identity import comment_number
 from evidence.user_comments import COMMENT_ARCHIVE, assess_comments, load_comments, restore_comments
@@ -27,7 +28,7 @@ ASSESSMENT_FIELDS = ("rule_version", "evidence_status", "counts_as_demand", "mat
 def render_page(bundle):
     page = TPL_PATH.read_text(encoding="utf-8")
     for name in ("dashboard_app.js", "research_workstation.js", "market_heat.js", "product_aggregation.js",
-                 "institution_overview.js", "institution_pages.js"):
+                 "institution_overview.js", "enterprise_directory.js", "institution_pages.js"):
         code = TPL_PATH.with_name(name).read_text(encoding="utf-8")
         page = page.replace(f'<script src="{name}"></script>', f"<script>\n{code}\n</script>")
     css = TPL_PATH.with_name("workstation.css").read_text(encoding="utf-8")
@@ -202,7 +203,8 @@ def export_all(conn=None, base_dir=BASE_DIR, *, with_comments=False):
         "persona_stats": persona_stats,
         "tech_radar": technology_snapshot(base_dir),
         "institutions": {**domain_snapshot(base_dir, "policy"),
-                         **domain_snapshot(base_dir, "enterprise", include_history=with_comments)},
+                         **domain_snapshot(base_dir, "enterprise")},
+        "enterprise_directory": enterprise_directory(base_dir),
         "updated_at": datetime.datetime.now().strftime("%Y-%m-%d %H:%M"),
         "projects": projects,
         "existing_ideas": cfg.get("existing_ideas", []),

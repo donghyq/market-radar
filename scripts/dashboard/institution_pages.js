@@ -1,11 +1,9 @@
 const INSTITUTION_PAGES = {
   'tab-economic': ['economic_policies', '经济政策', []],
   'tab-events': ['political_events', '政治事件', []],
-  'tab-directions': ['research_directions', '公开研发方向', ['entity', 'industry', 'region']],
   'tab-products': ['research_directions', '产品发布', ['entity', 'industry', 'region']],
   'tab-finance': ['financial_reports', '财务与营收', ['entity', 'region']],
   'tab-discussions': ['public_discussions', '舆论动态', ['entity', 'region','publisher']],
-  'tab-jobs': ['job_postings', '招聘岗位', ['status', 'entity', 'industry', 'region']],
 };
 
 function institutionPageRows(id) {
@@ -16,7 +14,7 @@ function institutionPageRows(id) {
 
 function showDashboardNavCounts() {
   const number = new Intl.NumberFormat('zh-CN');
-  const sources = {policy:new Set(), enterprise:new Set()};
+  const sources = {policy:new Set(), enterprise:new Set(ENTERPRISE_TABLES)};
   function addCount(button, total, breakdown = '') {
     const badge = document.createElement('span');
     badge.className = 'nav-record-count';
@@ -33,6 +31,11 @@ function showDashboardNavCounts() {
     (DATA.comment_coverage || commentCount ? ' · 评论 '+number.format(commentCount) : '');
   addCount(dashboardNav.querySelector('.nav-primary [data-section="market"]'),records.length,marketBreakdown);
   addCount(document.getElementById('navRecords'),records.length,marketBreakdown);
+  const jobs=(DATA.institutions?.job_postings || []);
+  const surveyYear=DATA.enterprise_directory?.employment?.year;
+  const developmentCount=jobs.filter(row=>!surveyYear||employmentDate(row,surveyYear)).length+
+    (DATA.institutions?.research_directions || []).filter(row=>row.classification.category!=='产品发布').length;
+  addCount(dashboardNav.querySelector('[data-panel="tab-directions"]'),developmentCount);
   for (const [id,[table]] of Object.entries(INSTITUTION_PAGES)) {
     const button = dashboardNav.querySelector('[data-panel="'+id+'"]');
     sources[button.closest('nav').dataset.section].add(table);
@@ -64,14 +67,21 @@ function compactInstitutionRecord(row) {
 
 function renderInstitutionPage(id, requestedPartition) {
   const panel = document.getElementById(id);
-  if (panel.childElementCount) return;
   const [table, heading, keys] = INSTITUTION_PAGES[id];
-  const data = DATA.institutions || {};
+  const policy = ['economic_policies','political_events'].includes(table);
+  const directory = policy ? null : enterpriseDirectory();
+  const scoped = !policy && enterpriseScope.partition && (!requestedPartition || requestedPartition===enterpriseScope.partition);
+  const scopeKey = JSON.stringify(scoped ? [enterpriseScope.partition,enterpriseScope.sector,enterpriseScope.industry,enterpriseScope.company] : []);
+  if (panel.childElementCount && (policy || panel.dataset.scope===scopeKey)) return;
+  panel.dataset.scope=scopeKey;
   const all = institutionPageRows(id);
   const partitions = {domestic:'国内',international:'国外',unresolved:'待核验'};
-  const sizes = Object.fromEntries(Object.keys(partitions).map(k=>[k,all.filter(r=>r.classification.partition===k).length]));
-  const partition = requestedPartition || Object.keys(partitions).find(k=>sizes[k]) || 'domestic';
-  const rows = all.filter(r=>r.classification.partition===partition);
+  const firmFor = row => directory?.firms.get(directory.firmId(row.entity));
+  const partFor = row => firmFor(row)?.partition || row.classification.partition;
+  const sizes = Object.fromEntries(Object.keys(partitions).map(k=>[k,all.filter(r=>partFor(r)===k).length]));
+  const partition = requestedPartition || (scoped && enterpriseScope.partition) || Object.keys(partitions).find(k=>sizes[k]) || 'domestic';
+  const firms = scoped ? new Set(scopedEnterpriseFirms(directory,enterpriseScope).map(firm=>firm.id)) : null;
+  const rows = all.filter(r=>partFor(r)===partition && (!firms || firms.has(firmFor(r)?.id)));
   const labels = {region:'地区',entity:'企业',industry:'产业',status:'岗位状态',publisher:'来源'};
   panel.innerHTML = '<section class="inspector institution-page"><div class="inst-heading"><h2>' + heading +
     '</h2><span class="inst-head-count"></span></div><nav class="inst-partitions" aria-label="资料地域">'+
@@ -99,7 +109,14 @@ function renderInstitutionPage(id, requestedPartition) {
   let sector = '';
   let entries = [];
   let stopTimelineResize;
-  const facetMap = new Map(rows.map(row=>[row,institutionFacets(row,table)]));
+  const facetMap = new Map(rows.map(row=>{
+    const facets=institutionFacets(row,table), industry=firmFor(row)?.industry;
+    if (industry && industry!==UNKNOWN_INDUSTRY) {
+      facets.industry=[industry.name];
+      facets.sector=[directory.sectors.get(industry.sector).name];
+    }
+    return [row,facets];
+  }));
   const orientationGroups = table==='economic_policies' ? policyTopicGroupIndex('orientation') : null;
   const orientationFocus = orientationGroups ? Object.values(INSTITUTION_ATLAS.policyFocus) : [];
   const selects = {};
@@ -113,7 +130,7 @@ function renderInstitutionPage(id, requestedPartition) {
     }
   };
   const choices = (row, key) => key === 'region' ? row.classification.countries.map(code=>COUNTRY_NAMES[code]) :
-    key==='industry' ? facetMap.get(row).industry : [row[key]];
+    key==='industry' ? facetMap.get(row).industry : key==='entity' ? [firmFor(row)?.name || row.entity] : [row[key]];
   function control(label, node) {
     const wrapper = document.createElement('label');
     wrapper.append(label, node);
@@ -137,8 +154,7 @@ function renderInstitutionPage(id, requestedPartition) {
   const from = dateInput('起始日期'), to = dateInput('截止日期');
   const query = control('搜索', document.createElement('input'));
   query.type = 'search';
-  query.placeholder = table === 'job_postings' ? '岗位、企业或技能' :
-    table === 'economic_policies' ? '标题、地区、专题或文号' : '标题、主体或文号';
+  query.placeholder = table === 'economic_policies' ? '标题、地区、专题或文号' : '标题、主体或文号';
   function detail(caption, value) {
     return value ? '<div><dt>' + caption + '</dt><dd>' + esc(value) + '</dd></div>' : '';
   }
@@ -146,33 +162,35 @@ function renderInstitutionPage(id, requestedPartition) {
     const item = document.createElement('details');
     const source = sourceLink(row.source_url);
     const meta = [row.entity || row.publisher, row.region, row.status, row.cohort].filter(Boolean).join(' · ');
-    const preview = row.revenue ? '季度营收 '+institutionRevenue(row)+(row.gross_margin?' · 毛利率 '+row.gross_margin+'%':'')
-      : table==='public_discussions' ? row.publisher+' · '+row.replies+' 条回复'
+    const valuation = row.equity_value ? institutionValuation(row).join(' · ') : '';
+    const preview = valuation || (row.revenue ? (row.period_kind==='annual'?'年度营收 ':'季度营收 ')+institutionRevenue(row)+(row.gross_margin?' · 毛利率 '+row.gross_margin+'%':'')
+      : table==='public_discussions' ? row.publisher+' · '+(row.replies ? row.replies+' 条回复' : row.classification.category)
       : table==='political_events' ? [...row.classification.event_types,...row.classification.case_stages].join(' · ')
-      : row.scope || (table==='job_postings' ? row.location : '') || row.summary;
+      : row.scope || row.summary);
     item.innerHTML = '<summary><span>' + esc(row.title) + '<small>' + esc(meta) + '</small>'+
       (preview?'<small class="inst-preview">'+esc(preview.slice(0,110))+'</small>':'')+'</span><time>' +
       esc(institutionDateLabel(row) + ' ' + institutionDate(row)) + '</time></summary><dl>' +
       detail('来源', row.publisher) + detail('分类', row.classification.category) + detail('文号', row.document_no) +
-      detail('原始岗位类别',table==='job_postings'?row.category:'') + detail('原始主题',row.source_topic) +
+      detail('原始主题',row.source_topic) +
       detail('事件类型',row.classification.event_types.join('、')) + detail('案件进展',row.classification.case_stages.join('、')) +
       detail('政策主题',row.classification.orientation.join('、')) + detail('措施取向',row.classification.policy_actions.join('、')) +
       detail('决策原句',row.decision_excerpt) +
       detail('档案所属日期',row.reference_date) +
       detail('匹配规则',row.classification.rule_version+' · '+row.classification.matches.map(m=>m.rule+'「'+m.evidence+'」').join(' / ')) +
-      detail('发布主体', row.entity) + detail('产业大类', row.classification.sector) +
+      detail('发布主体', row.entity) + detail('产业大类', facetMap.get(row).sector[0]) +
       detail('细分产业', facetMap.get(row).industry[0]) + detail('适用范围', row.scope) +
       detail('地域层级',facetMap.get(row).level.join('、')) +
       detail('地域依据',row.geo_basis) + detail('报告期',row.period_label) + detail('期末日期',row.period_end) +
-      detail('营收原文',row.revenue_evidence) + detail('计价币种',row.currency) + detail('讨论回复数',row.replies) +
+      detail('营收原文',row.revenue_evidence) + detail('市值与融资估值',valuation) + detail('计价币种',row.currency) + detail('讨论回复数',row.replies) +
+      detail('应收账款',row.accounts_receivable ? institutionRevenue({...row,revenue:row.accounts_receivable}) : '') +
       detail('发布日', row.published_at) + detail('发生日', row.occurred_on) + detail('生效日', row.effective_on) +
-      detail('岗位更新时间', row.updated_on) + detail('工作地点', row.location) +
-      detail('学历范围', row.education) + detail('原表招聘数量', row.places) + detail('原表时间及资格', row.eligibility) +
-      detail(table === 'job_postings' ? '岗位职责' : '内容摘要', row.summary) + detail('岗位要求', row.skills) +
+      detail('内容摘要', row.summary) +
       detail('采集或导入时间', row.observed_at) + detail('文件出处', row.source_refs) + '</dl>';
     if (source) item.append(evidenceLink(source, row.cohort ? '表内来源' : '查看原文'));
-    const office = !['economic_policies','political_events','job_postings'].includes(table) && INSTITUTION_ATLAS.offices[row.entity];
-    if (office) item.append(evidenceLink(office.source, '企业办公地 · '+office.city));
+    if (valuation) for (const [url,label] of institutionValuationLinks(row)) item.append(evidenceLink(url,label));
+    const office = !policy && (firmFor(row)?.profile?.sites?.[0] || INSTITUTION_ATLAS.offices[row.entity]);
+    const officeSource=sourceLink(office?.source);
+    if (officeSource) item.append(evidenceLink(officeSource, '企业办公地 · '+office.city));
     const article=sourceLink(row.article_url);
     if (article) item.append(evidenceLink(article,'讨论引用文章'));
     return item;
@@ -239,7 +257,8 @@ function renderInstitutionPage(id, requestedPartition) {
     reset.hidden = !scope;
     if (scope) reset.textContent = '清除 · '+scope+' ×';
     count.textContent = matches.length + ' / ' + rows.length + ' 条';
-    panel.querySelector('.inst-head-count').textContent = (selection ? selection.label+' · '+matches.length+' 条 / ' : '')+
+    panel.querySelector('.inst-head-count').textContent = (firms ? enterpriseScopeName(directory,enterpriseScope)+' · ' : '')+
+      (selection ? selection.label+' · '+matches.length+' 条 / ' : '')+
       '当前范围 '+entries.length+' 条';
     results.replaceChildren(...matches.slice(0,limit).map(record));
     if (!matches.length) results.textContent = '当前筛选下没有记录';
@@ -330,17 +349,6 @@ function renderInstitutionPage(id, requestedPartition) {
     else paintChartSelection();
   };
   more.onclick = () => { limit += 25; drawResults(); };
-  if (table === 'job_postings' && partition==='unresolved' && data.employment_surveys?.length) {
-    const survey = document.createElement('details');
-    survey.className = 'inspector institution-survey';
-    survey.tabIndex = 0;
-    survey.innerHTML = '<summary>2025 年就业调研 · BOSS 直聘抽样</summary>' +
-      '<p>每家企业每期抽取 20 条，以实习岗位为主。表中为样本内条数。</p>' +
-      '<table><thead><tr><th>企业</th><th>月份</th><th>开发岗</th><th>AI 岗</th><th>原始出处</th></tr></thead><tbody>' +
-      data.employment_surveys.map(r => '<tr>' + [r.entity,r.month,r.dev_count,r.ai_count,r.source_ref].map(
-        value => '<td>' + esc(String(value)) + '</td>').join('') + '</tr>').join('') + '</tbody></table>';
-    panel.append(survey);
-  }
   draw();
 }
 

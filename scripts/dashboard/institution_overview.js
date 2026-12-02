@@ -633,7 +633,7 @@ function axisBars(entries, key, heading, fixed, selected, labelFor = value => va
     (bars || '<p class="inst-axis-empty">暂无记录</p>')+'</div></section>';
 }
 
-function chinaMap(entries, table, selection) {
+function chinaMap(entries, table, selection, unit = '条') {
   const map = INSTITUTION_ATLAS.chinaMap;
   const counts = institutionTotals(entries,'places');
   const countryCounts = institutionTotals(entries,'countries');
@@ -647,19 +647,21 @@ function chinaMap(entries, table, selection) {
     const axis = province ? 'places' : 'countries';
     const n = (province ? counts : countryCounts).get(code) || 0;
     const active = selection?.axis===axis && selection.value===code;
-    const label = esc(name)+' · '+n+' 条';
+    const label = esc(name)+' · '+n+' '+unit;
+    const controls = n || unit==='条' ? ' data-axis="'+axis+'" data-value="'+code+'" tabindex="0" role="button" aria-label="'+label+
+      '" aria-pressed="'+active+'"' : '';
     return '<path class="inst-area '+(n?'observed ':'')+(n>=5?'frequent ':'')+(active?'selected':'')+'" d="'+path+
-      '" data-axis="'+axis+'" data-value="'+code+'" tabindex="0" role="button" aria-label="'+label+
-      '" aria-pressed="'+active+'"><title>'+label+'</title></path>';
+      '"'+controls+'><title>'+label+'</title></path>';
   }).join('');
   const cities = Object.entries(map.cities).flatMap(([name,[x,y]])=>counts.has('city:'+name)?[{name,x,y}]:[]);
   const shoreCodes = new Set(['CN-GX','CN-GD','CN-HI','CN-FJ','TW','HK','MO']);
   const shore = map.regions.filter(({code})=>shoreCodes.has(code)).map(({path})=>
     '<path class="inst-sea-land" d="'+path+'"/>').join('');
-  return '<section class="inst-country"><header><h4>中国</h4><span>'+entries.length+' 条国内记录</span></header>'+
+  const total = unit==='条' ? entries.length+' 条国内记录' : entries.length+' '+unit;
+  return '<section class="inst-country"><header><h4>中国</h4><span>'+total+'</span></header>'+
     '<figure class="inst-china-figure" aria-label="中国地域分布">'+
     '<svg class="inst-provinces inst-china-map" viewBox="0 0 '+map.width+' '+map.height+
-    '" role="group" aria-label="省市分布">'+areas+mapCityPins(cities,counts,selection,map.width-120)+'</svg>'+
+    '" role="group" aria-label="省市分布">'+areas+mapCityPins(cities,counts,selection,map.width-120,unit)+'</svg>'+
     '<figure class="inst-sea-inset"><svg viewBox="'+map.sea.viewBox.join(' ')+'" role="img" aria-label="南海诸岛附图">'+
     shore+'<path class="inst-sea-land" d="'+map.sea.islands+'"/>'+
     '<path class="inst-south-sea" d="'+map.sea.dashes+'" aria-label="南海断续线"/></svg>'+
@@ -668,12 +670,12 @@ function chinaMap(entries, table, selection) {
     badge('countryOnly',policy?'未定位至具体范围':'仅国家归属',unlocated)+'</div></section>';
 }
 
-function mapCityPins(cities, counts, selection, labelBoundary) {
+function mapCityPins(cities, counts, selection, labelBoundary, unit = '条') {
   const labels = [];
   return cities.sort((a,b)=>counts.get('city:'+b.name)-counts.get('city:'+a.name)).map(city=>{
     const key = 'city:'+city.name, n = counts.get(key), radius = Math.min(10,3+Math.sqrt(n));
     const active = selection?.axis==='places' && selection.value===key;
-    const label = esc(city.name)+' · '+n+' 条';
+    const label = esc(city.name)+' · '+n+' '+unit;
     const canLabel = labels.length<4 && labels.every(p=>Math.abs(city.x-p.x)>75 || Math.abs(city.y-p.y)>20);
     if (canLabel) labels.push(city);
     const left = city.x>labelBoundary, x = city.x+(left?-1:1)*(radius+4);
@@ -685,7 +687,7 @@ function mapCityPins(cities, counts, selection, labelBoundary) {
   }).join('');
 }
 
-function countryMap(entries, code, table, chosen) {
+function countryMap(entries, code, table, chosen, unit = '条') {
   const group = entries.filter(e => e.facets.countries.includes(code));
   const counts = institutionTotals(group,'places');
   const active = key => chosen?.axis === 'places' && chosen.value === key;
@@ -694,7 +696,8 @@ function countryMap(entries, code, table, chosen) {
   const areas = INSTITUTION_ATLAS.regions.filter(a => a.code.startsWith(code+'-')).map(a => {
     const n = counts.get(a.code)||0;
     return '<path class="inst-area '+(n?'observed ':'')+(n>=5?'frequent ':'')+(active(a.code)?'selected':'')+'" d="'+a.path+'"'+
-      (n?attributes(a.code,a.name+' '+n+' 条'):'')+'><title>'+esc(a.name)+' · '+n+' 条直接定位到省州的记录</title></path>';
+      (n?attributes(a.code,a.name+' '+n+' '+unit):'')+'><title>'+esc(a.name)+' · '+n+' '+unit+
+      (unit==='条'?'直接定位到省州的记录':'')+'</title></path>';
   }).join('');
   const cities = INSTITUTION_ATLAS.cities.filter(c => c.country===code && counts.has('city:'+c.name))
     .sort((a,b) => counts.get('city:'+b.name)-counts.get('city:'+a.name));
@@ -705,8 +708,8 @@ function countryMap(entries, code, table, chosen) {
     const canLabel = labels.length<4 && labels.every(p => Math.abs(c.x-p.x)>75 || Math.abs(c.y-p.y)>20);
     if (canLabel) labels.push(c);
     const left = c.x>380, x=c.x+(left?-1:1)*(radius+4);
-    return '<g class="inst-pin '+(active(key)?'selected':'')+'"'+attributes(key,label+' 条')+'><title>'+esc(label)+
-      ' 条</title><circle class="pin-target" cx="'+c.x+'" cy="'+c.y+'" r="'+Math.max(10,radius)+'"/><circle cx="'+c.x+
+    return '<g class="inst-pin '+(active(key)?'selected':'')+'"'+attributes(key,label+' '+unit)+'><title>'+esc(label)+
+      ' '+unit+'</title><circle class="pin-target" cx="'+c.x+'" cy="'+c.y+'" r="'+Math.max(10,radius)+'"/><circle cx="'+c.x+
       '" cy="'+c.y+'" r="'+radius+'"/>'+(canLabel?'<text x="'+x+'" y="'+(c.y+3)+'" text-anchor="'+(left?'end':'start')+
       '">'+esc(label)+'</text>':'')+'</g>';
   }).join('');
@@ -714,7 +717,7 @@ function countryMap(entries, code, table, chosen) {
   const policy = ['economic_policies','political_events'].includes(table);
   const badge = (text,n,key,axis) => n ? '<button type="button" data-axis="'+axis+'" data-value="'+esc(key)+'">'+
     text+' <b>'+n+'</b></button>' : '';
-  return '<section class="inst-country"><header><h4>'+COUNTRY_NAMES[code]+'</h4><span>'+group.length+' 条</span></header>'+
+  return '<section class="inst-country"><header><h4>'+COUNTRY_NAMES[code]+'</h4><span>'+group.length+' '+unit+'</span></header>'+
     '<svg class="inst-provinces" viewBox="0 0 485 295" role="group" aria-label="'+COUNTRY_NAMES[code]+'地域分布">'+areas+pins+'</svg>'+
     '<div class="inst-map-notes">'+badge('国家级',nat,code,'places')+
     (unknown ? '<button type="button" data-axis="countryOnly" data-value="'+code+'">'+
@@ -727,10 +730,43 @@ function institutionRevenue(row) {
     (row.currency==='USD'?' 亿美元':row.currency==='CNY'?' 亿元人民币':' 亿 '+row.currency);
 }
 
+function institutionValuation(row) {
+  const label = {market_cap:'收盘市值估算', post_money:'投后估值', funding_value:'融资估值'}[row.valuation_kind];
+  const units = {USD:'亿美元', CNY:'亿元人民币', HKD:'亿港元', EUR:'亿欧元'};
+  const prefix = row.valuation_qualifier==='over' ? '超过 ' : row.valuation_kind==='market_cap' ? '约 ' : '';
+  const amount = (Number(row.equity_value)/1e8).toLocaleString('zh-CN',{maximumFractionDigits:2});
+  return [label, prefix+amount+' '+(units[row.currency] || '亿 '+row.currency)];
+}
+
+function institutionValuationLinks(row) {
+  let sources;
+  try { sources = JSON.parse(row.valuation_sources || '[]'); } catch { sources = []; }
+  return (Array.isArray(sources) ? sources : []).flatMap(source => {
+    const link = sourceLink(source?.url);
+    return link ? [[link, source.label]] : [];
+  });
+}
+
+function financeValuations(entries) {
+  const rows = entries.map(({row})=>row).filter(row=>row.equity_value && row.valuation_kind);
+  if (!rows.length) return '';
+  const list=records=>'<ul>'+records.map(row=>{
+    const [kind, amount] = institutionValuation(row);
+    const links = [[sourceLink(row.source_url), '原文'], ...institutionValuationLinks(row)]
+      .filter(([source])=>source).map(([source,label])=>'<a href="'+esc(source.url)+'" target="_blank" rel="noopener noreferrer">'+esc(label)+' ↗</a>');
+    return '<li><strong>'+esc(row.entity)+'</strong><span>'+esc(kind)+'</span><b>'+esc(amount)+
+      '</b><time>'+esc(row.period_end)+'</time><span>'+links.join(' · ')+'</span></li>';
+  }).join('')+'</ul>';
+  const rest=rows.slice(8);
+  return '<section class="inst-valuations"><h3>市值与融资估值</h3>'+list(rows.slice(0,8))+
+    (rest.length?'<details><summary>查看其余 '+rest.length+' 条</summary>'+list(rest)+'</details>':'')+
+    '<p>市值为收盘快照，估算口径见各条来源。融资估值按对应轮次原币列示。</p></section>';
+}
+
 function financeTrends(entries) {
   const firms = new Map();
   for (const {row} of entries) {
-    if (!row.revenue || !row.currency || !row.period_end) continue;
+    if (!row.revenue || !row.currency || !row.period_end || row.period_kind==='annual') continue;
     const key = row.entity+' · '+row.currency;
     if (!firms.has(key)) firms.set(key,[]);
     firms.get(key).push(row);
@@ -744,20 +780,21 @@ function financeTrends(entries) {
   }).join('')+'</div><p class="inst-finance-note">'+(firms.size?'集团季度营收按企业和原币分别绘制。各组内以最高季度为满格。':'当前筛选范围暂无可核实的季度营收。')+'</p>';
 }
 
-function worldMap(entries, selection) {
+function worldMap(entries, selection, unit = '条') {
   const totals = institutionTotals(entries,'countries');
   const isForeign = code => !INSTITUTION_ATLAS.domestic.includes(code);
   const paths = INSTITUTION_ATLAS.world.map(({code,name,path}) => {
     const n = isForeign(code) ? totals.get(code) || 0 : 0;
     const label = esc(COUNTRY_NAMES[code] || name);
     const selected = selection?.axis==='countries' && selection.value===code;
-    const attrs = n ? ' role="button" tabindex="0" data-axis="countries" data-value="'+esc(code)+'" aria-label="'+label+' '+n+' 条" aria-pressed="'+selected+'"' : '';
-    return '<path class="inst-area '+(n?'observed ':'')+(n>=5?'frequent ':'')+(selected?'selected':'')+'" d="'+path+'"'+attrs+'><title>'+label+' · '+n+' 条</title></path>';
+    const attrs = n ? ' role="button" tabindex="0" data-axis="countries" data-value="'+esc(code)+'" aria-label="'+label+' '+n+' '+unit+'" aria-pressed="'+selected+'"' : '';
+    return '<path class="inst-area '+(n?'observed ':'')+(n>=5?'frequent ':'')+(selected?'selected':'')+'" d="'+path+'"'+attrs+'><title>'+label+' · '+n+' '+unit+'</title></path>';
   }).join('');
   const badges = [...totals].filter(([code])=>isForeign(code)).sort((a,b)=>b[1]-a[1]).map(([code,n]) =>
     '<button data-axis="countries" data-value="'+esc(code)+'">'+esc(COUNTRY_NAMES[code])+' '+n+'</button>').join('');
-  return '<section class="inst-country"><header><h4>世界地图</h4><span>'+entries.length+' 条国外记录</span></header>'+
-    '<svg viewBox="0 0 720 345" role="group" aria-label="国外记录世界分布">'+paths+'</svg><div class="inst-map-notes">'+badges+'</div></section>';
+  const total = unit==='条' ? entries.length+' 条国外记录' : entries.length+' '+unit;
+  return '<section class="inst-country"><header><h4>世界地图</h4><span>'+total+'</span></header>'+
+    '<svg viewBox="0 0 720 345" role="group" aria-label="国外世界分布">'+paths+'</svg><div class="inst-map-notes">'+badges+'</div></section>';
 }
 
 function drawInstitutionOverview(container, entries, table, partition, selection, sectorFilter) {
@@ -788,7 +825,7 @@ function drawInstitutionOverview(container, entries, table, partition, selection
     axisBars(entries,'level',policy?'地域层级 · 条':'定位精度 · 条',levels,selection)+
     (domestic ? axisBars(entries,'tier','中国城市分层 · 条',
       [...CITY_TIERS,...(entries.some(e=>e.facets.tier.includes('样本外城市'))?['样本外城市']:[])],selection)+chinaControls:'')+'</div>';
-  container.innerHTML = (table==='financial_reports'?financeTrends(entries):'')+'<div class="inst-overview-grid'+
+  container.innerHTML = (table==='financial_reports'?financeValuations(entries)+financeTrends(entries):'')+'<div class="inst-overview-grid'+
     (domestic?' inst-overview-wide-map':'')+'">'+geo+axes+
     '</div><details class="inst-method"><summary>地图与统计口径</summary><p>统计当前筛选下的收录条数。全国文件只计一次。'+
     '国内记录可通过地图或省级行政区与城市条形图筛选。中央发文与中央层级统计已核实的发布或事件层级，适用地或事发地仍需原文依据。企业按集团公开办公地归集，岗位按披露的工作地定位。营收覆盖集团业务，社区讨论的作者所在地另待核验。'+
