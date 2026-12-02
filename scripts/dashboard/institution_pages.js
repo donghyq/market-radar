@@ -14,15 +14,25 @@ function institutionPageRows(id) {
   return id === 'tab-products' ? rows.filter(row=>row.classification.category==='产品发布') : rows;
 }
 
-function showInstitutionNavCounts() {
+function showDashboardNavCounts() {
   const number = new Intl.NumberFormat('zh-CN');
   const sources = {policy:new Set(), enterprise:new Set()};
-  function addCount(button, total) {
+  function addCount(button, total, breakdown = '') {
     const badge = document.createElement('span');
     badge.className = 'nav-record-count';
     badge.textContent = number.format(total);
+    if (breakdown) {
+      button.title = breakdown;
+      button.setAttribute('aria-label',button.textContent.trim()+' '+badge.textContent+'，'+breakdown);
+    }
     button.append(' ',badge);
   }
+  const records = DATA.signals || [];
+  const commentCount = records.reduce((count,row)=>count+Number(row.record_type==='comment'),0);
+  const marketBreakdown = '信号 '+number.format(records.length-commentCount)+
+    (DATA.comment_coverage || commentCount ? ' · 评论 '+number.format(commentCount) : '');
+  addCount(dashboardNav.querySelector('.nav-primary [data-section="market"]'),records.length,marketBreakdown);
+  addCount(document.getElementById('navRecords'),records.length,marketBreakdown);
   for (const [id,[table]] of Object.entries(INSTITUTION_PAGES)) {
     const button = dashboardNav.querySelector('[data-panel="'+id+'"]');
     sources[button.closest('nav').dataset.section].add(table);
@@ -276,4 +286,4 @@ function renderInstitutionPage(id, requestedPartition) {
   draw();
 }
 
-showInstitutionNavCounts();
+showDashboardNavCounts();
