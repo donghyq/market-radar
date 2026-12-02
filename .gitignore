@@ -3,6 +3,7 @@ __pycache__/
 .DS_Store
 *.db
 *.db-journal
+/db/
 .browser_profile/
 .market-radar/
 inbox/comments_*.csv

@@ -4,8 +4,11 @@
 
 - **信号与评论证据规则**负责意图、推广、可信度和付费证据判定。配置在 [evidence_rules.json](evidence_rules.json)。
 - **分类规则**负责按用途归品类、按源站产品 ID 和别名归产品。配置独立维护，市场热度和产品聚合图可共用。 [分类规则配置](classification/classification_rules.json) · [分类执行器](classification/classifier.py)
+- **政策与企业规则**负责地域分表、产业、资料类型、政策导向、政治事件和案件阶段。修改 JSON 后重新采集或导出即可回算已有记录。每项命中保存规则名、版本与依据。该执行器可在其他 Python 工具中使用，调用 `default_rules().classify(table, row)`。地名基表来自 Natural Earth 5.1.2，别名和采集范围单独维护。 [领域规则](institutions/rules.json) · [领域执行器](institutions/classifier.py)
 
 分类配置用 `categories` 维护细分用途的稳定 `id`、匹配表达式和采集上下文，用 `groups` 维护看板统计的大类。产品可配置别名、源站 ID 和有歧义别名的上下文。修改分类时更新分类库自己的 `rule_version`。证据快照和 CSV 保留细分用途、分类依据及关联信号编号。
+
+政策核验配置维护官方目录子类到主题的映射、补充产业规则、标题中明确的适用地域和热图的主题分组。目录中的「其他」仍需标题或原文支持。中央机构发布的文件保留发文层级，明确全国适用或地方适用的证据另外记录。 [政策核验配置](institutions/policy_verification.json)
 
 将根目录下的 `rules/` 整体复制到其他工具即可复用。规则放在 `evidence_rules.json`，执行器是 `engine.py`，只使用 Python 3.11 标准库并读写 UTF-8 JSONL。
 

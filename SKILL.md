@@ -12,5 +12,5 @@ description: 中国互联网真实商机挖掘与AI锐评立项评估工具。�
    `python3 /Users/hanyudong/.codex/skills/market-radar/scripts/export_dashboard.py`
 3. **数据与看板路径**：
    - 本地交互式看板：`/Users/hanyudong/Desktop/catClaw/market-radar/index.html`
-   - SQLite 数据库：`/Users/hanyudong/Desktop/catClaw/market-radar/radar.db`
+   - SQLite 数据库目录：仓库根目录下的 `db/`。市场库为 `db/market.db`。
    - 蝉妈妈/闲鱼 CSV 导入目录：`/Users/hanyudong/Desktop/catClaw/market-radar/inbox/`

@@ -17,6 +17,7 @@ import re
 import ssl
 import urllib.parse
 import urllib.request
+from domain_libraries import technology_snapshot
 from typing import Any, Dict, List
 
 BASE_DIR = pathlib.Path(__file__).resolve().parent.parent
@@ -133,19 +134,7 @@ def main():
     gh_list = fetch_github_trending_repos()
     hn_list = fetch_hn_show_tools()
     all_items = gh_list + hn_list
-    OUT_JSON.parent.mkdir(parents=True, exist_ok=True)
-    OUT_JSON.write_text(
-        json.dumps(
-            {
-                "updated_at": datetime.datetime.now().strftime("%Y-%m-%d %H:%M"),
-                "total": len(all_items),
-                "items": all_items,
-            },
-            ensure_ascii=False,
-            indent=2,
-        ),
-        encoding="utf-8",
-    )
+    technology_snapshot(BASE_DIR, all_items)
     print(f"[TECH-RADAR] 采集完成：GitHub飙升项目={len(gh_list)}, HackerNews工具={len(hn_list)} -> 已写入 {OUT_JSON}")
 
 

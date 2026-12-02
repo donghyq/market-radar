@@ -30,12 +30,13 @@ from urllib.error import HTTPError
 from typing import Any, Dict, List, Optional, Tuple
 
 from evidence.evidence_cache import init_evidence_cache, update_signal_assessments
+from database_paths import database_path
 from evidence.record_identity import appstore_id, duplicate_legacy_review, init_record_identity, normalized_text, signal_origin
 from evidence.user_comments import assess_comments, load_comments, sample_public_reviews, save_comment
 from signal_time import epoch_time, market_today, newest_results, observed_now, source_day, source_time
 
 BASE_WORKSPACE = pathlib.Path(__file__).resolve().parent.parent
-DB_PATH = BASE_WORKSPACE / "radar.db"
+DB_PATH = BASE_WORKSPACE / "db" / "market.db"
 INBOX_DIR = BASE_WORKSPACE / "inbox"
 EXPORT_DIR = BASE_WORKSPACE / "exports"
 HTML_PATH = BASE_WORKSPACE / "index.html"
@@ -52,6 +53,9 @@ def now_str() -> str:
 
 
 def get_conn(db_path: pathlib.Path = DB_PATH) -> sqlite3.Connection:
+    if db_path.name in ("radar.db", "market.db"):
+        root = db_path.parent.parent if db_path.parent.name == "db" else db_path.parent
+        db_path = database_path(root, "market")
     db_path.parent.mkdir(parents=True, exist_ok=True)
     conn = sqlite3.connect(str(db_path))
     conn.row_factory = sqlite3.Row
@@ -671,7 +675,7 @@ def collect_public_comments(conn):
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Market Radar CLI (多渠道采集 + AI锐评评估 + 团队人脉提报)")
-    parser.add_argument("action", choices=["run-all", "collect", "collect-comments", "collect-consumer-reviews", "import-csv", "clean",
+    parser.add_argument("action", choices=["run-all", "update-market", "collect", "collect-comments", "collect-consumer-reviews", "import-csv", "clean",
                                            "evaluate", "export", "submit-idea"], default="run-all", nargs="?")
     parser.add_argument("--title", default="", help="人脉新方向标题")
     parser.add_argument("--proposer", default="团队成员", help="提报人姓名/人脉来源")
@@ -739,7 +743,7 @@ def main() -> None:
         print(f"[COMMENTS] 公开消费品评价补采: {totals}")
         return
 
-    if args.action in ("run-all", "collect"):
+    if args.action in ("run-all", "update-market", "collect"):
         from discovery_scanner import collect_discovery
 
         c_csv = ingest_inbox_csv(conn)
@@ -748,13 +752,13 @@ def main() -> None:
             archive_comments(conn, BASE_WORKSPACE)
         print(f"[COLLECT] 本地导表={c_csv}，各渠道新增信号: {added}")
 
-    if args.action in ("run-all", "clean"):
+    if args.action in ("run-all", "update-market", "clean"):
         stats = clean_and_tag_signals(conn)
         dump_db_to_jsonl(conn, BASE_WORKSPACE)
         archive_comments(conn, BASE_WORKSPACE)
         print(f"[CLEAN & ARCHIVE] 信号清洗与历史归档完成: 总计={stats['total']}, 有效={stats['valid']}, 拦截噪音={stats['noise']}")
 
-    if args.action in ("run-all", "evaluate"):
+    if args.action in ("run-all", "update-market", "evaluate"):
         opp_cnt = evaluate_opportunities(conn)
         print(f"[EVALUATE] 已评估并更新立项卡: {opp_cnt} 个")
 
