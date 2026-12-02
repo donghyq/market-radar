@@ -100,6 +100,7 @@ function renderInstitutionPage(id, requestedPartition) {
   let entries = [];
   let stopTimelineResize;
   const facetMap = new Map(rows.map(row=>[row,institutionFacets(row,table)]));
+  const orientationGroups = table==='economic_policies' ? policyTopicGroupIndex('orientation') : null;
   const selects = {};
   let limit = 25;
   panel.querySelector('.inst-partitions').onclick = event => {
@@ -184,7 +185,8 @@ function renderInstitutionPage(id, requestedPartition) {
         keys.every(k => !selects[k].value || choices(row,k).includes(selects[k].value)) &&
         (!from.value || (date && (date.length===4 ? date+'-12-31' : date) >= from.value)) && (!to.value || (date && date <= to.value)) &&
         (!q || [row.title,row.entity,row.publisher,row.skills,row.document_no,row.summary,row.scope,
-          row.classification.orientation.join('、'), ...facetMap.get(row).places.map(place=>AREA_BY_KEY.get(place)?.name || place.replace(/^city:/,''))].join(' ').toLowerCase().includes(q));
+          row.classification.orientation.join('、'), ...row.classification.orientation.map(topic=>orientationGroups?.get(topic)),
+          ...facetMap.get(row).places.map(place=>AREA_BY_KEY.get(place)?.name || place.replace(/^city:/,''))].join(' ').toLowerCase().includes(q));
     });
     entries = filtered.map(row=>({row,facets:facetMap.get(row)}));
     if (subsidies) {

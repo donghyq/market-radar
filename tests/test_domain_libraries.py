@@ -113,6 +113,17 @@ class DomainLibrariesTest(unittest.TestCase):
         self.assertIn("扶持与促进",policy["policy_actions"])
         self.assertEqual(rules.classify("economic_policies",{"title":"不再禁止进口"})["policy_actions"],[])
 
+    def test_small_business_theme_collects_subsidies_and_explicit_support(self):
+        rules = default_rules()
+        classify = lambda **fields: rules.classify("economic_policies", fields)["orientation"]
+        topics = rules.policy_topic_groups["orientation"]["小微企业扶持"]
+        self.assertEqual(topics, ["小微企业补贴", "小微企业综合扶持"])
+        self.assertIn("小微企业补贴", classify(title="关于发放小微企业就业补贴的通知"))
+        self.assertIn("小微企业综合扶持", classify(title="加强信用信息共享应用促进中小微企业融资实施方案"))
+        self.assertIn("小微企业综合扶持", classify(
+            title="税收优惠申报指南", summary="符合条件的小型微利企业可按规定享受所得税优惠"))
+        self.assertFalse(set(topics) & set(classify(title="关于统计本市小微企业登记数量的通知")))
+
     def test_fed_policy_stance_requires_a_disclosed_decision(self):
         rules = default_rules()
         row = dict(title="FOMC 货币政策声明", publisher="美联储")

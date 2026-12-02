@@ -120,6 +120,11 @@ function policyTopicGroups(config, topics, unknown) {
   return groups;
 }
 
+function policyTopicGroupIndex(key) {
+  return new Map(Object.entries(INSTITUTION_ATLAS.policyTopicGroups[key])
+    .flatMap(([name,labels])=>labels.map(label=>[label,name])));
+}
+
 function countPolicyRecord(period, topics, focus, groupForTopic, unknown) {
   period.available++;
   const enabled = new Set(focus ? topics.filter(topic => focus.has(topic)) : topics);
@@ -391,7 +396,7 @@ function drawPolicyTimeline(container,rows,key,step,today,selected,dated,policyF
   const focus = key === 'orientation' && !policyFocus.has('all')
     ? new Set([...policyFocus].flatMap(id => INSTITUTION_ATLAS.policyFocus[id].topics)) : null;
   const config = INSTITUTION_ATLAS.policyTopicGroups[key];
-  const groupForTopic = new Map(Object.entries(config).flatMap(([name, labels]) => labels.map(label => [label,name])));
+  const groupForTopic = policyTopicGroupIndex(key);
   const unknown = POLICY_UNVERIFIED[key];
   const all = new Set();
   for (const row of rows) {
