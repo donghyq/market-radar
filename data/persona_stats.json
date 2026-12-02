@@ -1,12 +1,12 @@
 {
   "ref_date": "2026-12-02",
   "freshness_breakdown": {
-    "7d_hot": 199,
+    "7d_hot": 200,
     "30d_active": 872,
     "90d_recent": 387,
     "180d_halfyear": 479,
     "stale_archive": 2035,
-    "recent_unverified": 1257
+    "recent_unverified": 1259
   },
   "audience_personas": [
     {
@@ -47,8 +47,8 @@
     },
     {
       "audience": "极客与AI/硬件开发者",
-      "total": 170,
-      "fresh_30d": 117,
+      "total": 171,
+      "fresh_30d": 118,
       "stale_cnt": 9,
       "pay_habit": "愿为免配环境整合包、校准固件与节省折腾时间买单",
       "price_band": "99~399 元 镜像/买断包",
@@ -65,7 +65,7 @@
     },
     {
       "audience": "大众效率与副业人群",
-      "total": 2927,
+      "total": 2929,
       "fresh_30d": 93,
       "stale_cnt": 1381,
       "pay_habit": "关注实用工具与性价比",
