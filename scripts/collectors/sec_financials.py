@@ -1,6 +1,6 @@
 """Collect consolidated revenues from companies' SEC EDGAR filings."""
 import json
-from datetime import date
+from datetime import date, timedelta
 
 from collectors.public_institutions import fetch
 
@@ -35,7 +35,30 @@ def consolidated_reports(payload, company, config, as_of):
         if prior is None or item["filed"] < prior["filed"]:
             relevant[key] = item
 
+    derived = {}
+    for (kind, end), annual in relevant.items():
+        if kind != "annual" or ("quarter", end) in relevant:
+            continue
+        preceding = [row for (report_kind, _), row in relevant.items()
+                     if report_kind == "quarter" and row["fy"] == annual["fy"]
+                     and annual["start"] <= row["start"] < row["end"] < end]
+        preceding.sort(key=lambda row: row["start"])
+        if [row["fp"] for row in preceding] != ["Q1", "Q2", "Q3"] or preceding[0]["start"] != annual["start"]:
+            continue
+        next_day = lambda row: date.fromisoformat(row["end"]) + timedelta(days=1)
+        if any(next_day(a).isoformat() != b["start"] for a, b in zip(preceding, preceding[1:])):
+            continue
+        start = next_day(preceding[-1])
+        if not 75 <= (date.fromisoformat(end) - start).days + 1 <= 105:
+            continue
+        amount = annual["val"] - sum(row["val"] for row in preceding)
+        if amount < 0:
+            continue
+        derived[("quarter", end)] = dict(annual, fp="Q4", start=start.isoformat(), val=amount,
+            basis=f"同一 SEC 合并报表营收标签 {tag}，全年 {annual['val']} 美元减前三季度 "
+                  + "、".join(str(row["val"]) for row in preceding) + " 美元。")
     rows = []
+    relevant.update(derived)
     for (kind, end), item in sorted(relevant.items()):
         fy = item["fy"]
         label = f"{fy} 财年" if kind == "annual" else f"{fy} 财年 {item['fp']}"
@@ -47,7 +70,7 @@ def consolidated_reports(payload, company, config, as_of):
                          published_at=item["filed"], period_label=label, period_kind=kind, period_end=end,
                          currency="USD", revenue=str(item["val"]),
                          accounts_receivable=receivables.get((accession, end), ""),
-                         revenue_evidence=f"{item['form']} 合并报表（{tag}，{item['start']} 至 {end}）"))
+                         revenue_evidence=item.get("basis") or f"{item['form']} 合并报表（{tag}，{item['start']} 至 {end}）"))
     return rows
 
 
