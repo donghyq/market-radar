@@ -284,10 +284,10 @@ def save_appstore_feedback(conn, app, category, term, reviews, *, include_commen
         "SELECT id FROM raw_signals WHERE channel=? AND source_url=?", (channel, parent_url)
     ).fetchone()
     added = False
+    rating_count = app.get("userRatingCount") or 0
+    average = round(float(app.get("averageUserRating") or 0), 2)
     if existing is None:
         name = app.get("trackName") or f"App Store 应用 {app_id}"
-        rating_count = app.get("userRatingCount") or 0
-        average = round(float(app.get("averageUserRating") or 0), 2)
         added = insert_signal(
             conn=conn, channel=channel, source_tier="实时API抓取", category=category, query_term=term,
             title=name, content=strip_html(app.get("description") or "") or f"App Store 应用：{name}",
@@ -296,6 +296,9 @@ def save_appstore_feedback(conn, app, category, term, reviews, *, include_commen
             source_url=parent_url, source_published_at=app.get("releaseDate") or "",
             published_time_source="appstore_release_date",
         )
+    elif reviews:
+        conn.execute("UPDATE raw_signals SET metric_primary=?,metric_secondary=? WHERE id=? AND metric_secondary=?",
+                     (f"App总评 {rating_count} 条", f"均分 {average}", existing[0], "评论未获取"))
     comments = save_appstore_reviews(conn, app_id, reviews)
     return (int(added), comments) if include_comment_count else int(added)
 
@@ -702,7 +705,8 @@ def main() -> None:
     from collab_utils import sync_db_from_jsonl, dump_db_to_jsonl, submit_custom_idea
     from evidence.user_comments import archive_comments, restore_comments
     sync_db_from_jsonl(conn, BASE_WORKSPACE, insert_signal)
-    restore_comments(conn, BASE_WORKSPACE)
+    if args.action != "export" or args.with_comments:
+        restore_comments(conn, BASE_WORKSPACE)
 
     if args.action == "submit-idea":
         if not args.title or not args.what:

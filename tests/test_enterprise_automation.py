@@ -9,7 +9,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 from collectors.china_financials import cumulative_revenues
 from collectors.policy_notices import miit_candidates
-from collectors.product_feedback import product_manifest, read_app, store_release
+from collectors.product_feedback import listed_app_reviews, product_manifest, read_app, store_release
 from collectors.sec_financials import consolidated_reports
 from institution_rules import default_rules
 
@@ -27,6 +27,20 @@ class EnterpriseAutomationTest(unittest.TestCase):
         release = store_release(dict(assistant, region="中国"), app)
         self.assertEqual(default_rules().classify("research_directions", release)["category"], "产品发布")
         self.assertEqual(release["source_id"], f"appstore-{assistant['app_id']}-1.2.3")
+
+    def test_public_store_page_rejects_editorial_entries_and_other_apps(self):
+        review = {"$kind": "Review", "id": "51", "rating": 3, "contents": "实际应用体验", "date": "2026-11-02"}
+        payload = {"data": [{"intent": {"storefront": "cn", "id": "101"}, "data": {"items": [
+            {"sourceType": "user", "review": review},
+            {"sourceType": "editorsChoice", "review": dict(review, id="52")},
+            {"sourceType": "user", "review": dict(review, id="53", moreAction={"pageData": {"adamId": "102"}})},
+        ]}}]}
+        html = '<script id="serialized-server-data">' + json.dumps(payload) + '</script>'
+        reviews = listed_app_reviews(html, 101)
+        self.assertEqual([(row["comment_id"], row["source_metric"]) for row in reviews], [("51", "3 星")])
+        self.assertEqual(reviews[0]["comment_time_source"], "appstore_product_page_review_date")
+        with self.assertRaises(ValueError):
+            listed_app_reviews(html, 100)
 
     def test_policy_discovery_normalizes_link_duplicates_and_rejects_drafts_and_reposts(self):
         config = json.loads((ROOT / "rules/institutions/collection.json").read_text("utf-8"))["miit"]

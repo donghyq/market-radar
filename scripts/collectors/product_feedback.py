@@ -60,6 +60,45 @@ def store_release(product, app):
     )
 
 
+def listed_app_reviews(page, app_id):
+    payload = re.search(r'<script\b[^>]*id="serialized-server-data"[^>]*>(.*?)</script>', page, re.S)
+    if not payload:
+        raise ValueError(f"应用商店页面缺少公开数据 {app_id}")
+    storefront = next((entry["data"] for entry in json.loads(payload[1])["data"] if
+                       str(entry.get("intent", {}).get("id")) == str(app_id) and
+                       entry["intent"].get("storefront") == "cn"), None)
+    if storefront is None:
+        raise ValueError(f"应用商店页面与产品不一致 {app_id}")
+    parent = f"https://apps.apple.com/cn/app/id{app_id}"
+    found = {}
+    pending = [storefront]
+    while pending:
+        item = pending.pop()
+        if isinstance(item, list):
+            pending.extend(item)
+        if not isinstance(item, dict):
+            continue
+        review = item.get("review") if item.get("sourceType") == "user" else None
+        if not review or review.get("$kind") != "Review":
+            pending.extend(item.values())
+            continue
+        ident, rating, body = str(review.get("id", "")), review.get("rating"), (review.get("contents") or "").strip()
+        owner = ((review.get("moreAction") or {}).get("pageData") or {}).get("adamId")
+        if not ident.isdecimal() or rating not in range(1, 6) or not body or (owner is not None and str(owner) != str(app_id)):
+            continue
+        title = (review.get("title") or "").strip()
+        found[ident] = dict(channel="App Store", comment_id=ident, parent_url=parent, source_url=parent,
+                            thread_id=str(app_id), content=f"{title}\n{body}" if title and title != body else body,
+                            author_or_app=review.get("reviewerName") or "", commented_at=review.get("date") or "",
+                            comment_time_source="appstore_product_page_review_date", source_metric=f"{rating} 星")
+    return list(found.values())
+
+
+def page_reviews(app_id):
+    page = fetch(f"https://apps.apple.com/cn/app/id{app_id}").decode("utf-8")
+    return listed_app_reviews(page, app_id)
+
+
 def collect_feedback(conn, root, *, read=read_app, reviews=None):
     from radar_cli import fetch_appstore_reviews, save_appstore_feedback
 
@@ -76,6 +115,8 @@ def collect_feedback(conn, root, *, read=read_app, reviews=None):
         try:
             sample = reviews(product["app_id"], page_limit=rules["review_window_pages"], strict=True,
                              review_sample=lambda rows: sample_public_reviews(rows, rules["reviews_per_product"]))
+            if not sample:
+                sample = sample_public_reviews(page_reviews(product["app_id"]), rules["reviews_per_product"])
             return app, sample, None
         except (OSError, ValueError) as exc:
             return app, [], exc

@@ -86,13 +86,14 @@ function renderEnterpriseProducts() {
       const signal=product.signals[0];
       const signalButton=signal?'<button class="btn" type="button" data-product-evidence="'+esc(recordKey(signal))+'">查看信号 '+esc(recordIdLabel(signal))+'</button>':'';
       const reviewRow=row=>'<li><span>'+esc(signalExcerpt(row.content,135))+'<small>'+esc([
-        signalPublishedText(row),row.metric_primary,row.app_version && '版本 '+row.app_version].filter(Boolean).join(' · '))+
+        signalPublishedText(row),row.metric_primary,row.app_version && '版本 '+row.app_version,
+        row.published_time_source==='appstore_product_page_review_date' && '商店展示评价'].filter(Boolean).join(' · '))+
         '</small></span><button type="button" class="btn" data-product-evidence="'+esc(recordKey(row))+'">'+esc(recordIdLabel(row))+'</button></li>';
       outlet.innerHTML='<div class="enterprise-card-head"><h3>'+esc(product.name)+'</h3><span>'+esc(product.company+' · '+product.form)+'</span></div>'+
         '<section><div class="enterprise-card-head"><h4>产品发布</h4><span>'+releases.length+' 条</span></div>'+
         (releases.length?'<ul class="inst-compact-records">'+releases.map(row=>record(row)).join('')+'</ul>':'<p class="enterprise-note">暂无已关联的发布资料。</p>')+'</section>'+
         '<section><div class="enterprise-card-head"><h4>市场反响</h4>'+signalButton+'</div>'+
-        (product.app_id?'<p class="enterprise-note">中国区 App Store。评价按应用 ID 关联，来源提供版本时显示原版本号。 '+
+        (product.app_id?'<p class="enterprise-note">中国区 App Store，评价按应用 ID 关联。评价源为空时收录商店展示的评价。 '+
           sourceAnchor('https://apps.apple.com/cn/app/id'+product.app_id,'应用商店')+'</p>':'')+
         (comments.length?'<p class="enterprise-note">库内 '+comments.length+' 条评价，按来源日期从新到旧。</p><ul class="inst-compact-records product-reviews">'+
           comments.slice(0,12).map(reviewRow).join('')+'</ul>'+(comments.length>12?'<button type="button" class="btn product-review-more">显示更多</button>':''):
