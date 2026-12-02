@@ -20,12 +20,20 @@ class InstitutionRules:
         raw = (directory / "rules.json").read_bytes()
         countries = (directory / "countries.json").read_bytes()
         verification = (directory / "policy_verification.json").read_bytes()
-        self.digest = hashlib.sha256(raw + countries + verification + Path(__file__).read_bytes()).hexdigest()
+        enterprise_path = directory.parent / "enterprise" / "institution_records.json"
+        enterprise_raw = enterprise_path.read_bytes() if enterprise_path.is_file() else b""
+        industries_path = enterprise_path.with_name("industries.json")
+        industries_raw = industries_path.read_bytes() if industries_path.is_file() else b"{}"
+        self.digest = hashlib.sha256(raw + countries + verification + enterprise_raw + industries_raw
+                                     + Path(__file__).read_bytes()).hexdigest()
         spec = json.loads(raw)
+        enterprise = json.loads(enterprise_raw) if enterprise_raw else spec
         policy = json.loads(verification)
         self.version = spec["rule_version"]
+        self.enterprise_industries = {label for sector in json.loads(industries_raw).get("sectors", {}).values()
+                                      for label in sector["industries"].values()}
         self.domestic = set(spec["domestic_codes"])
-        self.job_countries = set(spec["job_source_countries"])
+        self.job_countries = set(enterprise["job_source_countries"])
         self.nationwide = {k:re.compile(v) for k,v in spec["nationwide_policy_scope"].items()}
         geography = spec["geographic_verification"]
         self.local_places = {name: code for code, name in geography["provinces"].items()}
@@ -46,9 +54,9 @@ class InstitutionRules:
             self.country_names[code] = names[0]
             for token in [code, *names]:
                 self.aliases[normalized(token)] = code
-        self.work_locations = {k: re.compile(p, re.I) for k, p in spec["work_locations"].items()}
+        self.work_locations = {k: re.compile(p, re.I) for k, p in enterprise["work_locations"].items()}
         self.subjects = [(k, re.compile(v["pattern"], re.I), v["region"])
-                         for k, v in spec["discussion_entities"].items()]
+                         for k, v in enterprise["discussion_entities"].items()]
         self.catalog_economy = re.compile(spec["catalog_economy"])
         self.topics = {key: [(label, re.compile(pattern,re.I)) for label,pattern in spec[key].items()]
                        for key in ("orientation","policy_actions","event_types","case_stages")}
@@ -84,7 +92,7 @@ class InstitutionRules:
         for field in ("industry", "category"):
             ids = set()
             rules = []
-            for item in spec[field]:
+            for item in spec[field] + (enterprise[field] if enterprise_raw else []):
                 if item["id"] in ids:
                     raise ValueError(f"Duplicate {field} rule ID: {item['id']}")
                 ids.add(item["id"])
@@ -184,6 +192,10 @@ class InstitutionRules:
         labels = {}
         for key, fallback in (("industry", "产业待核验"), ("category", "待核验")):
             labels[key] = fallback
+            if key == "industry" and table not in ("economic_policies", "political_events") and fields.get("industry") in self.enterprise_industries:
+                labels[key] = fields[key]
+                matches.append({"rule": "industry.enterprise_directory", "evidence": labels[key]})
+                continue
             for rule, patterns in self.rules[key]:
                 if table not in rule["tables"]:
                     continue
