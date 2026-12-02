@@ -1,0 +1,84 @@
+{
+  "day": "2026-12-02",
+  "observed_at": "2026-12-02T08:04:51+00:00",
+  "source": "App Store",
+  "review_pages": 1,
+  "reviews_per_source_day": 6,
+  "targets": [
+    {
+      "product": "wechat-ios",
+      "catalog_status": "read",
+      "review_status": "sampled",
+      "visible_reviews": 50,
+      "visible_by_source_day": {
+        "2026-12-01": 11,
+        "2026-11-30": 39
+      },
+      "sampled_reviews": 6,
+      "added_comments": 6
+    },
+    {
+      "product": "doubao-ios",
+      "catalog_status": "read",
+      "review_status": "empty_feed",
+      "visible_reviews": 0,
+      "visible_by_source_day": {},
+      "sampled_reviews": 0,
+      "added_comments": 0
+    },
+    {
+      "product": "doubao-study-ios",
+      "catalog_status": "read",
+      "review_status": "empty_feed",
+      "visible_reviews": 0,
+      "visible_by_source_day": {},
+      "sampled_reviews": 0,
+      "added_comments": 0
+    },
+    {
+      "product": "qwen-ios",
+      "catalog_status": "read",
+      "review_status": "empty_feed",
+      "visible_reviews": 0,
+      "visible_by_source_day": {},
+      "sampled_reviews": 0,
+      "added_comments": 0
+    },
+    {
+      "product": "deepseek-ios",
+      "catalog_status": "read",
+      "review_status": "empty_feed",
+      "visible_reviews": 0,
+      "visible_by_source_day": {},
+      "sampled_reviews": 0,
+      "added_comments": 0
+    },
+    {
+      "product": "duolingo-ios",
+      "catalog_status": "read",
+      "review_status": "empty_feed",
+      "visible_reviews": 0,
+      "visible_by_source_day": {},
+      "sampled_reviews": 0,
+      "added_comments": 0
+    },
+    {
+      "product": "bilibili-ios",
+      "catalog_status": "read",
+      "review_status": "empty_feed",
+      "visible_reviews": 0,
+      "visible_by_source_day": {},
+      "sampled_reviews": 0,
+      "added_comments": 0
+    },
+    {
+      "product": "netease-cloudmusic-ios",
+      "catalog_status": "read",
+      "review_status": "empty_feed",
+      "visible_reviews": 0,
+      "visible_by_source_day": {},
+      "sampled_reviews": 0,
+      "added_comments": 0
+    }
+  ]
+}
