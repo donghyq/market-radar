@@ -1301,6 +1301,141 @@
         }
       },
       {
+        "source_url": "https://wap.miit.gov.cn/zwgk/zcwj/wjfb/tz/art/2026/art_2d781a7a08e24b648c914b5b332509de.html",
+        "source_id": "",
+        "title": "工业和信息化部关于公布2026年国家先进制造业集群名单的通知",
+        "publisher": "工业和信息化部",
+        "entity": "",
+        "region": "中国",
+        "category": "",
+        "published_at": "2026-12-04",
+        "observed_at": "2026-12-04T18:32:00+00:00",
+        "summary": "工信部规函〔2026〕394号有关省、自治区、直辖市及计划单列市工业和信息化主管部门：为深入贯彻党中央、国务院决策部署，落实全国先进制造业大会精神，工业和信息化部组织开展2026年国家先进制造业集群遴选。经评审并向社会公示，现公布上海人工智能集群等16个集群为国家先进制造业集群（以下简称国家级集群），有关事项通知如下。",
+        "status": "已发布",
+        "reference_date": "",
+        "source_topic": "工信部政策文件",
+        "document_no": "工信部规函〔2026〕394号",
+        "industry": "",
+        "scope": "",
+        "effective_on": "",
+        "geo": "",
+        "geo_basis": "",
+        "decision_excerpt": "",
+        "classification": {
+          "rule_version": "0.3.2.8",
+          "partition": "domestic",
+          "countries": [
+            "CN"
+          ],
+          "places": [],
+          "jurisdiction": "中央发文",
+          "matches": [
+            {
+              "rule": "region.name",
+              "evidence": "中国"
+            },
+            {
+              "rule": "geo.central_issuer",
+              "evidence": "发布来源 · 工业和信息化部"
+            },
+            {
+              "rule": "industry.manufacturing",
+              "evidence": "制造业"
+            },
+            {
+              "rule": "category.sector",
+              "evidence": "制造业"
+            },
+            {
+              "rule": "sector.title",
+              "evidence": "制造业"
+            },
+            {
+              "rule": "orientation.产业与创新",
+              "evidence": "标题 · 制造"
+            },
+            {
+              "rule": "orientation.数字经济与软件",
+              "evidence": "标题 · 信息化"
+            },
+            {
+              "rule": "orientation.先进制造与新材料",
+              "evidence": "标题 · 先进制造"
+            }
+          ],
+          "industry": "制造业",
+          "category": "产业经济政策",
+          "sector": "工业",
+          "orientation": [
+            "产业与创新",
+            "数字经济与软件",
+            "先进制造与新材料"
+          ],
+          "policy_actions": [],
+          "event_types": [],
+          "case_stages": []
+        }
+      },
+      {
+        "source_url": "https://wap.miit.gov.cn/zwgk/zcwj/wjfb/tz/art/2026/art_5adc87567b0d45458cb8c0e59b3fe903.html",
+        "source_id": "",
+        "title": "工业和信息化部关于印发《道路机动车辆生产企业及产品应用新技术、新工艺、新材料准入管理办法（试行）》的通知",
+        "publisher": "工业和信息化部",
+        "entity": "",
+        "region": "中国",
+        "category": "",
+        "published_at": "2026-12-04",
+        "observed_at": "2026-12-04T18:32:00+00:00",
+        "summary": "各省、自治区、直辖市及新疆生产建设兵团工业和信息化主管部门，有关道路机动车辆生产企业和技术服务机构： 现将《道路机动车辆生产企业及产品应用新技术、新工艺、新材料准入管理办法（试行）》印发给你们，自2027年1月1日起施行。工业和信息化部2026年11月22日",
+        "status": "已发布",
+        "reference_date": "",
+        "source_topic": "工信部政策文件",
+        "document_no": "",
+        "industry": "",
+        "scope": "",
+        "effective_on": "",
+        "geo": "",
+        "geo_basis": "",
+        "decision_excerpt": "",
+        "classification": {
+          "rule_version": "0.3.2.8",
+          "partition": "domestic",
+          "countries": [
+            "CN"
+          ],
+          "places": [],
+          "jurisdiction": "中央发文",
+          "matches": [
+            {
+              "rule": "region.name",
+              "evidence": "中国"
+            },
+            {
+              "rule": "geo.central_issuer",
+              "evidence": "发布来源 · 工业和信息化部"
+            },
+            {
+              "rule": "orientation.数字经济与软件",
+              "evidence": "标题 · 信息化"
+            },
+            {
+              "rule": "orientation.先进制造与新材料",
+              "evidence": "标题 · 新材料"
+            }
+          ],
+          "industry": "产业待核验",
+          "category": "待核验",
+          "sector": "归属待核验",
+          "orientation": [
+            "数字经济与软件",
+            "先进制造与新材料"
+          ],
+          "policy_actions": [],
+          "event_types": [],
+          "case_stages": []
+        }
+      },
+      {
         "source_url": "https://wap.miit.gov.cn/zwgk/zcwj/wjfb/tz/art/2026/art_7f415b669f314e2793a0c426f35f6de3.html",
         "source_id": "",
         "title": "两部门关于公布农业领域机器人典型应用场景的通知",
@@ -1309,7 +1444,7 @@
         "region": "中国",
         "category": "",
         "published_at": "2026-11-19",
-        "observed_at": "2026-12-03T12:08:55+00:00",
+        "observed_at": "2026-12-04T18:32:00+00:00",
         "summary": "工信厅联通装函〔2026〕541号各省、自治区、直辖市工业和信息化主管部门、农业农村（农牧）厅（局、委），新疆生产建设兵团工业和信息化局、农业农村局，北大荒农垦集团有限公司、广东省农垦总局：根据《工业和信息化部办公厅 农业农村部办公厅关于开展农业领域机器人典型应用场景遴选工作的通知》（工信厅联通装函〔2026〕269号），经企业申报、有关单位推荐、专家评审、征求意见、社会公示，确定55个农业...",
         "status": "已发布",
         "reference_date": "",
@@ -1371,7 +1506,7 @@
         "region": "中国",
         "category": "",
         "published_at": "2026-11-26",
-        "observed_at": "2026-12-03T12:08:55+00:00",
+        "observed_at": "2026-12-04T18:32:00+00:00",
         "summary": "工信部联通信〔2026〕267号各省、自治区、直辖市人民政府，国务院各部委、各直属机构及有关中央企业： 《新一代通信网建设实施方案》已经国务院同意，现印发给你们，请认真贯彻执行。",
         "status": "已发布",
         "reference_date": "",
@@ -1437,7 +1572,7 @@
         "region": "中国",
         "category": "",
         "published_at": "2026-11-16",
-        "observed_at": "2026-12-03T12:08:55+00:00",
+        "observed_at": "2026-12-04T18:32:00+00:00",
         "summary": "工信部联消费〔2026〕252号各省、自治区、直辖市及计划单列市、新疆生产建设兵团工业和信息化、市场监管主管部门：现将《以标准提升引领轻工业优化升级实施方案》印发给你们，请结合实际，认真抓好落实。工业和信息化部市场监管总局2026年10月15日",
         "status": "已发布",
         "reference_date": "",
@@ -1559,7 +1694,7 @@
         "region": "中国",
         "category": "",
         "published_at": "2026-11-30",
-        "observed_at": "2026-12-03T12:08:55+00:00",
+        "observed_at": "2026-12-04T18:32:00+00:00",
         "summary": "工信部联规〔2026〕227号各省、自治区、直辖市及计划单列市、新疆生产建设兵团工业和信息化、发展改革、教育主管部门，各省、自治区、直辖市通信管理局，国家制造业转型升级基金、国家中小企业发展基金，中国科学院有关研究院所，各相关单位：现将《生物制造产业发展“十五五”规划》印发给你们，请结合实际，认真贯彻实施。工业和信息化部国家发展改革委教育部中国科学院2026年9月15日",
         "status": "已发布",
         "reference_date": "",
@@ -1636,7 +1771,7 @@
         "region": "中国",
         "category": "",
         "published_at": "2026-10-08",
-        "observed_at": "2026-12-03T12:08:55+00:00",
+        "observed_at": "2026-12-04T18:32:00+00:00",
         "summary": "",
         "status": "效力待核验",
         "reference_date": "",
@@ -1700,7 +1835,7 @@
         "region": "中国",
         "category": "",
         "published_at": "2026-10-09",
-        "observed_at": "2026-12-03T12:08:55+00:00",
+        "observed_at": "2026-12-04T18:32:00+00:00",
         "summary": "",
         "status": "效力待核验",
         "reference_date": "",
@@ -1775,7 +1910,7 @@
         "region": "中国",
         "category": "",
         "published_at": "2026-10-10",
-        "observed_at": "2026-12-03T12:08:55+00:00",
+        "observed_at": "2026-12-04T18:32:00+00:00",
         "summary": "",
         "status": "效力待核验",
         "reference_date": "",
@@ -1839,7 +1974,7 @@
         "region": "中国",
         "category": "",
         "published_at": "2026-10-12",
-        "observed_at": "2026-12-03T12:08:55+00:00",
+        "observed_at": "2026-12-04T18:32:00+00:00",
         "summary": "",
         "status": "效力待核验",
         "reference_date": "",
@@ -1914,7 +2049,7 @@
         "region": "中国",
         "category": "",
         "published_at": "2026-10-28",
-        "observed_at": "2026-12-03T12:08:55+00:00",
+        "observed_at": "2026-12-04T18:32:00+00:00",
         "summary": "",
         "status": "效力待核验",
         "reference_date": "",
@@ -1984,7 +2119,7 @@
         "region": "中国",
         "category": "",
         "published_at": "2026-11-23",
-        "observed_at": "2026-12-03T12:08:55+00:00",
+        "observed_at": "2026-12-04T18:32:00+00:00",
         "summary": "",
         "status": "效力待核验",
         "reference_date": "",
@@ -275840,7 +275975,7 @@
         "region": "中国",
         "category": "",
         "published_at": "2026-08-27",
-        "observed_at": "2026-12-03T12:08:55+00:00",
+        "observed_at": "2026-12-04T18:32:00+00:00",
         "summary": "",
         "status": "效力待核验",
         "reference_date": "",
@@ -275906,7 +276041,7 @@
         "region": "中国",
         "category": "",
         "published_at": "2026-09-10",
-        "observed_at": "2026-12-03T12:08:55+00:00",
+        "observed_at": "2026-12-04T18:32:00+00:00",
         "summary": "",
         "status": "效力待核验",
         "reference_date": "",
@@ -275972,7 +276107,7 @@
         "region": "中国",
         "category": "",
         "published_at": "2026-09-21",
-        "observed_at": "2026-12-03T12:08:55+00:00",
+        "observed_at": "2026-12-04T18:32:00+00:00",
         "summary": "",
         "status": "效力待核验",
         "reference_date": "",
@@ -276043,7 +276178,7 @@
         "region": "中国",
         "category": "",
         "published_at": "2026-10-16",
-        "observed_at": "2026-12-03T12:08:55+00:00",
+        "observed_at": "2026-12-04T18:32:00+00:00",
         "summary": "",
         "status": "效力待核验",
         "reference_date": "",
@@ -276119,7 +276254,7 @@
         "region": "中国",
         "category": "",
         "published_at": "2026-10-28",
-        "observed_at": "2026-12-03T12:08:55+00:00",
+        "observed_at": "2026-12-04T18:32:00+00:00",
         "summary": "",
         "status": "效力待核验",
         "reference_date": "",
@@ -276185,7 +276320,7 @@
         "region": "中国",
         "category": "",
         "published_at": "2026-10-30",
-        "observed_at": "2026-12-03T12:08:55+00:00",
+        "observed_at": "2026-12-04T18:32:00+00:00",
         "summary": "",
         "status": "效力待核验",
         "reference_date": "",
@@ -276267,7 +276402,7 @@
         "region": "中国",
         "category": "",
         "published_at": "2026-11-04",
-        "observed_at": "2026-12-03T12:08:55+00:00",
+        "observed_at": "2026-12-04T18:32:00+00:00",
         "summary": "",
         "status": "效力待核验",
         "reference_date": "",
@@ -276329,7 +276464,7 @@
         "region": "中国",
         "category": "",
         "published_at": "2026-11-04",
-        "observed_at": "2026-12-03T12:08:55+00:00",
+        "observed_at": "2026-12-04T18:32:00+00:00",
         "summary": "",
         "status": "效力待核验",
         "reference_date": "",
@@ -276395,7 +276530,7 @@
         "region": "中国",
         "category": "",
         "published_at": "2026-11-04",
-        "observed_at": "2026-12-03T12:08:55+00:00",
+        "observed_at": "2026-12-04T18:32:00+00:00",
         "summary": "",
         "status": "效力待核验",
         "reference_date": "",
@@ -276461,7 +276596,7 @@
         "region": "中国",
         "category": "",
         "published_at": "2026-11-09",
-        "observed_at": "2026-12-03T12:08:55+00:00",
+        "observed_at": "2026-12-04T18:32:00+00:00",
         "summary": "",
         "status": "效力待核验",
         "reference_date": "",
@@ -276519,7 +276654,7 @@
         "region": "中国",
         "category": "",
         "published_at": "2026-11-13",
-        "observed_at": "2026-12-03T12:08:55+00:00",
+        "observed_at": "2026-12-04T18:32:00+00:00",
         "summary": "",
         "status": "效力待核验",
         "reference_date": "",
@@ -276590,7 +276725,7 @@
         "region": "中国",
         "category": "",
         "published_at": "2026-11-23",
-        "observed_at": "2026-12-03T12:08:55+00:00",
+        "observed_at": "2026-12-04T18:32:00+00:00",
         "summary": "",
         "status": "效力待核验",
         "reference_date": "",
@@ -276650,7 +276785,7 @@
         "region": "中国",
         "category": "",
         "published_at": "2026-11-26",
-        "observed_at": "2026-12-03T12:08:55+00:00",
+        "observed_at": "2026-12-04T18:32:00+00:00",
         "summary": "",
         "status": "效力待核验",
         "reference_date": "",
@@ -276716,7 +276851,7 @@
         "region": "中国",
         "category": "",
         "published_at": "2026-12-01",
-        "observed_at": "2026-12-03T12:08:55+00:00",
+        "observed_at": "2026-12-04T18:32:00+00:00",
         "summary": "",
         "status": "效力待核验",
         "reference_date": "",
@@ -281438,7 +281573,7 @@
         "region": "中国",
         "category": "",
         "published_at": "2026-09-29",
-        "observed_at": "2026-12-03T12:08:55+00:00",
+        "observed_at": "2026-12-04T18:32:00+00:00",
         "summary": "",
         "status": "公开通报 · 日期为发布日",
         "reference_date": "",
@@ -281493,7 +281628,7 @@
         "region": "中国",
         "category": "",
         "published_at": "2026-09-30",
-        "observed_at": "2026-12-03T12:08:55+00:00",
+        "observed_at": "2026-12-04T18:32:00+00:00",
         "summary": "",
         "status": "公开通报 · 日期为发布日",
         "reference_date": "",
@@ -281558,7 +281693,7 @@
         "region": "中国",
         "category": "",
         "published_at": "2026-10-16",
-        "observed_at": "2026-12-03T12:08:55+00:00",
+        "observed_at": "2026-12-04T18:32:00+00:00",
         "summary": "",
         "status": "公开通报 · 日期为发布日",
         "reference_date": "",
@@ -281613,7 +281748,7 @@
         "region": "中国",
         "category": "",
         "published_at": "2026-10-23",
-        "observed_at": "2026-12-03T12:08:55+00:00",
+        "observed_at": "2026-12-04T18:32:00+00:00",
         "summary": "",
         "status": "公开通报 · 日期为发布日",
         "reference_date": "",
@@ -281729,7 +281864,7 @@
         "region": "中国",
         "category": "",
         "published_at": "2026-10-24",
-        "observed_at": "2026-12-03T12:08:55+00:00",
+        "observed_at": "2026-12-04T18:32:00+00:00",
         "summary": "",
         "status": "公开通报 · 日期为发布日",
         "reference_date": "",
@@ -281780,7 +281915,7 @@
         "region": "中国",
         "category": "",
         "published_at": "2026-10-24",
-        "observed_at": "2026-12-03T12:08:55+00:00",
+        "observed_at": "2026-12-04T18:32:00+00:00",
         "summary": "",
         "status": "公开通报 · 日期为发布日",
         "reference_date": "",
@@ -281845,7 +281980,7 @@
         "region": "中国",
         "category": "",
         "published_at": "2026-10-23",
-        "observed_at": "2026-12-03T12:08:55+00:00",
+        "observed_at": "2026-12-04T18:32:00+00:00",
         "summary": "",
         "status": "公开通报 · 日期为发布日",
         "reference_date": "",
@@ -281910,7 +282045,7 @@
         "region": "中国",
         "category": "",
         "published_at": "2026-10-30",
-        "observed_at": "2026-12-03T12:08:55+00:00",
+        "observed_at": "2026-12-04T18:32:00+00:00",
         "summary": "",
         "status": "公开通报 · 日期为发布日",
         "reference_date": "",
@@ -281965,7 +282100,7 @@
         "region": "中国",
         "category": "",
         "published_at": "2026-10-30",
-        "observed_at": "2026-12-03T12:08:55+00:00",
+        "observed_at": "2026-12-04T18:32:00+00:00",
         "summary": "",
         "status": "公开通报 · 日期为发布日",
         "reference_date": "",
@@ -282067,7 +282202,7 @@
         "region": "中国",
         "category": "",
         "published_at": "2026-11-02",
-        "observed_at": "2026-12-03T12:08:55+00:00",
+        "observed_at": "2026-12-04T18:32:00+00:00",
         "summary": "",
         "status": "公开通报 · 日期为发布日",
         "reference_date": "",
@@ -282118,7 +282253,7 @@
         "region": "中国",
         "category": "",
         "published_at": "2026-11-04",
-        "observed_at": "2026-12-03T12:08:55+00:00",
+        "observed_at": "2026-12-04T18:32:00+00:00",
         "summary": "",
         "status": "公开通报 · 日期为发布日",
         "reference_date": "",
@@ -282173,7 +282308,7 @@
         "region": "中国",
         "category": "",
         "published_at": "2026-11-04",
-        "observed_at": "2026-12-03T12:08:55+00:00",
+        "observed_at": "2026-12-04T18:32:00+00:00",
         "summary": "",
         "status": "公开通报 · 日期为发布日",
         "reference_date": "",
@@ -282224,7 +282359,7 @@
         "region": "中国",
         "category": "",
         "published_at": "2026-11-06",
-        "observed_at": "2026-12-03T12:08:55+00:00",
+        "observed_at": "2026-12-04T18:32:00+00:00",
         "summary": "",
         "status": "公开通报 · 日期为发布日",
         "reference_date": "",
@@ -282279,7 +282414,7 @@
         "region": "中国",
         "category": "",
         "published_at": "2026-11-06",
-        "observed_at": "2026-12-03T12:08:55+00:00",
+        "observed_at": "2026-12-04T18:32:00+00:00",
         "summary": "",
         "status": "公开通报 · 日期为发布日",
         "reference_date": "",
@@ -282334,7 +282469,7 @@
         "region": "中国",
         "category": "",
         "published_at": "2026-11-07",
-        "observed_at": "2026-12-03T12:08:55+00:00",
+        "observed_at": "2026-12-04T18:32:00+00:00",
         "summary": "",
         "status": "公开通报 · 日期为发布日",
         "reference_date": "",
@@ -282399,7 +282534,7 @@
         "region": "中国",
         "category": "",
         "published_at": "2026-11-12",
-        "observed_at": "2026-12-03T12:08:55+00:00",
+        "observed_at": "2026-12-04T18:32:00+00:00",
         "summary": "",
         "status": "公开通报 · 日期为发布日",
         "reference_date": "",
@@ -282454,7 +282589,7 @@
         "region": "中国",
         "category": "",
         "published_at": "2026-11-27",
-        "observed_at": "2026-12-03T12:08:55+00:00",
+        "observed_at": "2026-12-04T18:32:00+00:00",
         "summary": "",
         "status": "公开通报 · 日期为发布日",
         "reference_date": "",
@@ -282509,7 +282644,7 @@
         "region": "中国",
         "category": "",
         "published_at": "2026-11-27",
-        "observed_at": "2026-12-03T12:08:55+00:00",
+        "observed_at": "2026-12-04T18:32:00+00:00",
         "summary": "",
         "status": "公开通报 · 日期为发布日",
         "reference_date": "",
@@ -282574,7 +282709,7 @@
         "region": "中国",
         "category": "",
         "published_at": "2026-11-29",
-        "observed_at": "2026-12-03T12:08:55+00:00",
+        "observed_at": "2026-12-04T18:32:00+00:00",
         "summary": "",
         "status": "公开通报 · 日期为发布日",
         "reference_date": "",
@@ -282639,7 +282774,7 @@
         "region": "中国",
         "category": "",
         "published_at": "2026-11-29",
-        "observed_at": "2026-12-03T12:08:55+00:00",
+        "observed_at": "2026-12-04T18:32:00+00:00",
         "summary": "",
         "status": "公开通报 · 日期为发布日",
         "reference_date": "",
@@ -282704,7 +282839,7 @@
         "region": "中国",
         "category": "",
         "published_at": "2026-11-29",
-        "observed_at": "2026-12-03T12:08:55+00:00",
+        "observed_at": "2026-12-04T18:32:00+00:00",
         "summary": "",
         "status": "公开通报 · 日期为发布日",
         "reference_date": "",
@@ -282769,7 +282904,7 @@
         "region": "中国",
         "category": "",
         "published_at": "2026-11-29",
-        "observed_at": "2026-12-03T12:08:55+00:00",
+        "observed_at": "2026-12-04T18:32:00+00:00",
         "summary": "",
         "status": "公开通报 · 日期为发布日",
         "reference_date": "",
@@ -282834,7 +282969,7 @@
         "region": "中国",
         "category": "",
         "published_at": "2026-11-30",
-        "observed_at": "2026-12-03T12:08:55+00:00",
+        "observed_at": "2026-12-04T18:32:00+00:00",
         "summary": "",
         "status": "公开通报 · 日期为发布日",
         "reference_date": "",
@@ -282899,7 +283034,7 @@
         "region": "中国",
         "category": "",
         "published_at": "2026-11-30",
-        "observed_at": "2026-12-03T12:08:55+00:00",
+        "observed_at": "2026-12-04T18:32:00+00:00",
         "summary": "",
         "status": "公开通报 · 日期为发布日",
         "reference_date": "",
@@ -282964,7 +283099,7 @@
         "region": "中国",
         "category": "",
         "published_at": "2026-12-02",
-        "observed_at": "2026-12-03T12:08:55+00:00",
+        "observed_at": "2026-12-04T18:32:00+00:00",
         "summary": "",
         "status": "公开通报 · 日期为发布日",
         "reference_date": "",
@@ -283029,7 +283164,7 @@
         "region": "CN",
         "category": "",
         "published_at": "2026-11-21",
-        "observed_at": "2026-12-03T12:08:55+00:00",
+        "observed_at": "2026-12-04T18:32:00+00:00",
         "summary": "会址 Shenzhen, People's Republic of China · 会议日期 November 18 to 19, 2026",
         "status": "会议已举行 · 发生日期为会议最后一天",
         "reference_date": "",
@@ -283096,7 +283231,7 @@
         "region": "中国",
         "category": "",
         "published_at": "2026-10-24",
-        "observed_at": "2026-12-03T12:08:55+00:00",
+        "observed_at": "2026-12-04T18:32:00+00:00",
         "summary": "10月23日，市政协与市委统战部联合召开议政会，就“推动先进制造业和现代服务业融合发展，增强高质量发展新动能”主题协商议政。市委副书记、市长殷勇出席并讲话。",
         "status": "事件日期已核对",
         "reference_date": "",
@@ -283153,7 +283288,7 @@
         "region": "中国",
         "category": "",
         "published_at": "2026-11-07",
-        "observed_at": "2026-12-03T12:08:55+00:00",
+        "observed_at": "2026-12-04T18:32:00+00:00",
         "summary": "11月6日是本市区和乡镇人民代表大会代表换届选举的投票选举日。市委书记尹力，市委副书记、市长殷勇，市人大常委会主任李秀领与市老领导和全市广大选民共同依法行使民主权利，投下神圣庄严一票。",
         "status": "事件日期已核对",
         "reference_date": "",
@@ -284333,7 +284468,7 @@
         "region": "中国",
         "category": "",
         "published_at": "2026-12-03",
-        "observed_at": "2026-12-03T12:08:55+00:00",
+        "observed_at": "2026-12-04T18:32:00+00:00",
         "summary": "",
         "status": "公开通报 · 日期为发布日",
         "reference_date": "",
@@ -284399,7 +284534,7 @@
         "region": "中国",
         "category": "",
         "published_at": "2026-12-03",
-        "observed_at": "2026-12-03T12:08:55+00:00",
+        "observed_at": "2026-12-04T18:32:00+00:00",
         "summary": "",
         "status": "公开通报 · 日期为发布日",
         "reference_date": "",
@@ -284465,7 +284600,7 @@
         "region": "中国",
         "category": "",
         "published_at": "2026-12-03",
-        "observed_at": "2026-12-03T12:08:55+00:00",
+        "observed_at": "2026-12-04T18:32:00+00:00",
         "summary": "",
         "status": "公开通报 · 日期为发布日",
         "reference_date": "",
@@ -284523,6 +284658,135 @@
         }
       },
       {
+        "source_url": "https://www.news.cn/legal/20261203/69c65b50f9bc4b53bd491d6a91ab6157/c.html",
+        "source_id": "",
+        "title": "广西壮族自治区商务厅原党组书记、厅长杨春庭被开除党籍和公职",
+        "publisher": "新华网廉政资讯",
+        "entity": "",
+        "region": "中国",
+        "category": "",
+        "published_at": "2026-12-03",
+        "observed_at": "2026-12-04T18:32:00+00:00",
+        "summary": "",
+        "status": "公开通报 · 日期为发布日",
+        "reference_date": "",
+        "source_topic": "",
+        "occurred_on": "",
+        "document_no": "",
+        "geo": "",
+        "geo_basis": "",
+        "industry": "",
+        "classification": {
+          "rule_version": "0.3.2.8",
+          "partition": "domestic",
+          "countries": [
+            "CN"
+          ],
+          "places": [],
+          "jurisdiction": "",
+          "matches": [
+            {
+              "rule": "region.name",
+              "evidence": "中国"
+            },
+            {
+              "rule": "category.domestic",
+              "evidence": "domestic"
+            },
+            {
+              "rule": "event_types.违纪与监察",
+              "evidence": "标题 · 开除党籍"
+            },
+            {
+              "rule": "event_types.纪律处分与问责",
+              "evidence": "标题 · 开除党籍"
+            },
+            {
+              "rule": "case_stages.纪律处分",
+              "evidence": "标题 · 开除党籍"
+            }
+          ],
+          "industry": "产业待核验",
+          "category": "国内政治事件",
+          "orientation": [],
+          "policy_actions": [],
+          "event_types": [
+            "违纪与监察",
+            "纪律处分与问责"
+          ],
+          "case_stages": [
+            "纪律处分"
+          ]
+        }
+      },
+      {
+        "source_url": "https://www.news.cn/legal/20261203/a269c9682f2444d5a51e43492f5dfa6b/c.html",
+        "source_id": "",
+        "title": "广西壮族自治区商务厅原党组书记、厅长杨春庭严重违纪违法被开除党籍和公职",
+        "publisher": "新华网廉政资讯",
+        "entity": "",
+        "region": "中国",
+        "category": "",
+        "published_at": "2026-12-03",
+        "observed_at": "2026-12-04T18:32:00+00:00",
+        "summary": "",
+        "status": "公开通报 · 日期为发布日",
+        "reference_date": "",
+        "source_topic": "",
+        "occurred_on": "",
+        "document_no": "",
+        "geo": "",
+        "geo_basis": "",
+        "industry": "",
+        "classification": {
+          "rule_version": "0.3.2.8",
+          "partition": "domestic",
+          "countries": [
+            "CN"
+          ],
+          "places": [],
+          "jurisdiction": "",
+          "matches": [
+            {
+              "rule": "region.name",
+              "evidence": "中国"
+            },
+            {
+              "rule": "category.domestic",
+              "evidence": "domestic"
+            },
+            {
+              "rule": "event_types.违纪与监察",
+              "evidence": "标题 · 违纪"
+            },
+            {
+              "rule": "event_types.纪律处分与问责",
+              "evidence": "标题 · 开除党籍"
+            },
+            {
+              "rule": "event_types.违法与司法案件",
+              "evidence": "标题 · 违法"
+            },
+            {
+              "rule": "case_stages.纪律处分",
+              "evidence": "标题 · 开除党籍"
+            }
+          ],
+          "industry": "产业待核验",
+          "category": "国内政治事件",
+          "orientation": [],
+          "policy_actions": [],
+          "event_types": [
+            "违纪与监察",
+            "纪律处分与问责",
+            "违法与司法案件"
+          ],
+          "case_stages": [
+            "纪律处分"
+          ]
+        }
+      },
+      {
         "source_url": "https://www.news.cn/legal/20261203/b627455dff9a41a4baab20eea5187474/c.html",
         "source_id": "",
         "title": "青海省文化和旅游厅原二级巡视员方明接受纪律审查和监察调查",
@@ -284531,7 +284795,7 @@
         "region": "中国",
         "category": "",
         "published_at": "2026-12-03",
-        "observed_at": "2026-12-03T12:08:55+00:00",
+        "observed_at": "2026-12-04T18:32:00+00:00",
         "summary": "",
         "status": "公开通报 · 日期为发布日",
         "reference_date": "",
@@ -284597,7 +284861,7 @@
         "region": "中国",
         "category": "",
         "published_at": "2026-12-03",
-        "observed_at": "2026-12-03T12:08:55+00:00",
+        "observed_at": "2026-12-04T18:32:00+00:00",
         "summary": "",
         "status": "公开通报 · 日期为发布日",
         "reference_date": "",
@@ -284663,7 +284927,7 @@
         "region": "中国",
         "category": "",
         "published_at": "2026-12-03",
-        "observed_at": "2026-12-03T12:08:55+00:00",
+        "observed_at": "2026-12-04T18:32:00+00:00",
         "summary": "",
         "status": "公开通报 · 日期为发布日",
         "reference_date": "",
@@ -284713,6 +284977,457 @@
           ],
           "case_stages": [
             "纪律处分"
+          ]
+        }
+      },
+      {
+        "source_url": "https://www.news.cn/legal/20261204/0f8aa5fde7fe4533be4c48f87aa85056/c.html",
+        "source_id": "",
+        "title": "重庆银行股份有限公司原党委副书记、行长冉海陵严重违纪违法被开除党籍",
+        "publisher": "新华网廉政资讯",
+        "entity": "",
+        "region": "中国",
+        "category": "",
+        "published_at": "2026-12-04",
+        "observed_at": "2026-12-04T18:32:00+00:00",
+        "summary": "",
+        "status": "公开通报 · 日期为发布日",
+        "reference_date": "",
+        "source_topic": "",
+        "occurred_on": "",
+        "document_no": "",
+        "geo": "",
+        "geo_basis": "",
+        "industry": "",
+        "classification": {
+          "rule_version": "0.3.2.8",
+          "partition": "domestic",
+          "countries": [
+            "CN"
+          ],
+          "places": [],
+          "jurisdiction": "",
+          "matches": [
+            {
+              "rule": "region.name",
+              "evidence": "中国"
+            },
+            {
+              "rule": "category.domestic",
+              "evidence": "domestic"
+            },
+            {
+              "rule": "event_types.违纪与监察",
+              "evidence": "标题 · 违纪"
+            },
+            {
+              "rule": "event_types.纪律处分与问责",
+              "evidence": "标题 · 开除党籍"
+            },
+            {
+              "rule": "event_types.违法与司法案件",
+              "evidence": "标题 · 违法"
+            },
+            {
+              "rule": "case_stages.纪律处分",
+              "evidence": "标题 · 开除党籍"
+            }
+          ],
+          "industry": "产业待核验",
+          "category": "国内政治事件",
+          "orientation": [],
+          "policy_actions": [],
+          "event_types": [
+            "违纪与监察",
+            "纪律处分与问责",
+            "违法与司法案件"
+          ],
+          "case_stages": [
+            "纪律处分"
+          ]
+        }
+      },
+      {
+        "source_url": "https://www.news.cn/legal/20261204/12b0d7a0bcfd4270a99172b1a623e809/c.html",
+        "source_id": "",
+        "title": "重庆银行股份有限公司原党委副书记、行长冉海陵被开除党籍",
+        "publisher": "新华网廉政资讯",
+        "entity": "",
+        "region": "中国",
+        "category": "",
+        "published_at": "2026-12-04",
+        "observed_at": "2026-12-04T18:32:00+00:00",
+        "summary": "",
+        "status": "公开通报 · 日期为发布日",
+        "reference_date": "",
+        "source_topic": "",
+        "occurred_on": "",
+        "document_no": "",
+        "geo": "",
+        "geo_basis": "",
+        "industry": "",
+        "classification": {
+          "rule_version": "0.3.2.8",
+          "partition": "domestic",
+          "countries": [
+            "CN"
+          ],
+          "places": [],
+          "jurisdiction": "",
+          "matches": [
+            {
+              "rule": "region.name",
+              "evidence": "中国"
+            },
+            {
+              "rule": "category.domestic",
+              "evidence": "domestic"
+            },
+            {
+              "rule": "event_types.违纪与监察",
+              "evidence": "标题 · 开除党籍"
+            },
+            {
+              "rule": "event_types.纪律处分与问责",
+              "evidence": "标题 · 开除党籍"
+            },
+            {
+              "rule": "case_stages.纪律处分",
+              "evidence": "标题 · 开除党籍"
+            }
+          ],
+          "industry": "产业待核验",
+          "category": "国内政治事件",
+          "orientation": [],
+          "policy_actions": [],
+          "event_types": [
+            "违纪与监察",
+            "纪律处分与问责"
+          ],
+          "case_stages": [
+            "纪律处分"
+          ]
+        }
+      },
+      {
+        "source_url": "https://www.news.cn/legal/20261204/16e7d06187c4444a90a6bb136dcace98/c.html",
+        "source_id": "",
+        "title": "江苏省盐城市人大常委会党组副书记杨雪峰接受纪律审查和监察调查",
+        "publisher": "新华网廉政资讯",
+        "entity": "",
+        "region": "中国",
+        "category": "",
+        "published_at": "2026-12-04",
+        "observed_at": "2026-12-04T18:32:00+00:00",
+        "summary": "",
+        "status": "公开通报 · 日期为发布日",
+        "reference_date": "",
+        "source_topic": "",
+        "occurred_on": "",
+        "document_no": "",
+        "geo": "",
+        "geo_basis": "",
+        "industry": "",
+        "classification": {
+          "rule_version": "0.3.2.8",
+          "partition": "domestic",
+          "countries": [
+            "CN"
+          ],
+          "places": [],
+          "jurisdiction": "",
+          "matches": [
+            {
+              "rule": "region.name",
+              "evidence": "中国"
+            },
+            {
+              "rule": "industry.political-justice",
+              "evidence": "纪律审查"
+            },
+            {
+              "rule": "category.domestic",
+              "evidence": "domestic"
+            },
+            {
+              "rule": "event_types.违纪与监察",
+              "evidence": "标题 · 纪律审查"
+            },
+            {
+              "rule": "event_types.监察与立案调查",
+              "evidence": "标题 · 接受纪律审查和监察调查"
+            },
+            {
+              "rule": "case_stages.审查调查",
+              "evidence": "标题 · 接受纪律审查和监察调查"
+            }
+          ],
+          "industry": "司法与执法",
+          "category": "国内政治事件",
+          "orientation": [],
+          "policy_actions": [],
+          "event_types": [
+            "违纪与监察",
+            "监察与立案调查"
+          ],
+          "case_stages": [
+            "审查调查"
+          ]
+        }
+      },
+      {
+        "source_url": "https://www.news.cn/legal/20261204/52b29c552d3b4587baec57a13c767823/c.html",
+        "source_id": "",
+        "title": "中国邮政集团有限公司内蒙古自治区分公司原党委委员、副总经理兰利厚被开除党籍",
+        "publisher": "新华网廉政资讯",
+        "entity": "",
+        "region": "中国",
+        "category": "",
+        "published_at": "2026-12-04",
+        "observed_at": "2026-12-04T18:32:00+00:00",
+        "summary": "",
+        "status": "公开通报 · 日期为发布日",
+        "reference_date": "",
+        "source_topic": "",
+        "occurred_on": "",
+        "document_no": "",
+        "geo": "",
+        "geo_basis": "",
+        "industry": "",
+        "classification": {
+          "rule_version": "0.3.2.8",
+          "partition": "domestic",
+          "countries": [
+            "CN"
+          ],
+          "places": [],
+          "jurisdiction": "",
+          "matches": [
+            {
+              "rule": "region.name",
+              "evidence": "中国"
+            },
+            {
+              "rule": "category.domestic",
+              "evidence": "domestic"
+            },
+            {
+              "rule": "event_types.违纪与监察",
+              "evidence": "标题 · 开除党籍"
+            },
+            {
+              "rule": "event_types.纪律处分与问责",
+              "evidence": "标题 · 开除党籍"
+            },
+            {
+              "rule": "case_stages.纪律处分",
+              "evidence": "标题 · 开除党籍"
+            }
+          ],
+          "industry": "产业待核验",
+          "category": "国内政治事件",
+          "orientation": [],
+          "policy_actions": [],
+          "event_types": [
+            "违纪与监察",
+            "纪律处分与问责"
+          ],
+          "case_stages": [
+            "纪律处分"
+          ]
+        }
+      },
+      {
+        "source_url": "https://www.news.cn/legal/20261204/7566bdafdbfc4887a56ad66857d0ff37/c.html",
+        "source_id": "",
+        "title": "拱北海关原一级巡视员彭伟鹏被开除党籍",
+        "publisher": "新华网廉政资讯",
+        "entity": "",
+        "region": "中国",
+        "category": "",
+        "published_at": "2026-12-04",
+        "observed_at": "2026-12-04T18:32:00+00:00",
+        "summary": "",
+        "status": "公开通报 · 日期为发布日",
+        "reference_date": "",
+        "source_topic": "",
+        "occurred_on": "",
+        "document_no": "",
+        "geo": "",
+        "geo_basis": "",
+        "industry": "",
+        "classification": {
+          "rule_version": "0.3.2.8",
+          "partition": "domestic",
+          "countries": [
+            "CN"
+          ],
+          "places": [],
+          "jurisdiction": "",
+          "matches": [
+            {
+              "rule": "region.name",
+              "evidence": "中国"
+            },
+            {
+              "rule": "category.domestic",
+              "evidence": "domestic"
+            },
+            {
+              "rule": "event_types.违纪与监察",
+              "evidence": "标题 · 开除党籍"
+            },
+            {
+              "rule": "event_types.纪律处分与问责",
+              "evidence": "标题 · 开除党籍"
+            },
+            {
+              "rule": "case_stages.纪律处分",
+              "evidence": "标题 · 开除党籍"
+            }
+          ],
+          "industry": "产业待核验",
+          "category": "国内政治事件",
+          "orientation": [],
+          "policy_actions": [],
+          "event_types": [
+            "违纪与监察",
+            "纪律处分与问责"
+          ],
+          "case_stages": [
+            "纪律处分"
+          ]
+        }
+      },
+      {
+        "source_url": "https://www.news.cn/legal/20261204/b53ce79be9c5408684f09136b59c2a0e/c.html",
+        "source_id": "",
+        "title": "海南港航控股有限公司原党委副书记、总经理司迺超接受纪律审查和监察调查",
+        "publisher": "新华网廉政资讯",
+        "entity": "",
+        "region": "中国",
+        "category": "",
+        "published_at": "2026-12-04",
+        "observed_at": "2026-12-04T18:32:00+00:00",
+        "summary": "",
+        "status": "公开通报 · 日期为发布日",
+        "reference_date": "",
+        "source_topic": "",
+        "occurred_on": "",
+        "document_no": "",
+        "geo": "",
+        "geo_basis": "",
+        "industry": "",
+        "classification": {
+          "rule_version": "0.3.2.8",
+          "partition": "domestic",
+          "countries": [
+            "CN"
+          ],
+          "places": [],
+          "jurisdiction": "",
+          "matches": [
+            {
+              "rule": "region.name",
+              "evidence": "中国"
+            },
+            {
+              "rule": "industry.political-justice",
+              "evidence": "纪律审查"
+            },
+            {
+              "rule": "category.domestic",
+              "evidence": "domestic"
+            },
+            {
+              "rule": "event_types.违纪与监察",
+              "evidence": "标题 · 纪律审查"
+            },
+            {
+              "rule": "event_types.监察与立案调查",
+              "evidence": "标题 · 接受纪律审查和监察调查"
+            },
+            {
+              "rule": "case_stages.审查调查",
+              "evidence": "标题 · 接受纪律审查和监察调查"
+            }
+          ],
+          "industry": "司法与执法",
+          "category": "国内政治事件",
+          "orientation": [],
+          "policy_actions": [],
+          "event_types": [
+            "违纪与监察",
+            "监察与立案调查"
+          ],
+          "case_stages": [
+            "审查调查"
+          ]
+        }
+      },
+      {
+        "source_url": "https://www.news.cn/legal/20261204/f9571c6f4b1c480db07071d0b1c8f88e/c.html",
+        "source_id": "",
+        "title": "广东省江门市人大常委会党组副书记、副主任凌传茂接受纪律审查和监察调查",
+        "publisher": "新华网廉政资讯",
+        "entity": "",
+        "region": "中国",
+        "category": "",
+        "published_at": "2026-12-04",
+        "observed_at": "2026-12-04T18:32:00+00:00",
+        "summary": "",
+        "status": "公开通报 · 日期为发布日",
+        "reference_date": "",
+        "source_topic": "",
+        "occurred_on": "",
+        "document_no": "",
+        "geo": "",
+        "geo_basis": "",
+        "industry": "",
+        "classification": {
+          "rule_version": "0.3.2.8",
+          "partition": "domestic",
+          "countries": [
+            "CN"
+          ],
+          "places": [],
+          "jurisdiction": "",
+          "matches": [
+            {
+              "rule": "region.name",
+              "evidence": "中国"
+            },
+            {
+              "rule": "industry.political-justice",
+              "evidence": "纪律审查"
+            },
+            {
+              "rule": "category.domestic",
+              "evidence": "domestic"
+            },
+            {
+              "rule": "event_types.违纪与监察",
+              "evidence": "标题 · 纪律审查"
+            },
+            {
+              "rule": "event_types.监察与立案调查",
+              "evidence": "标题 · 接受纪律审查和监察调查"
+            },
+            {
+              "rule": "case_stages.审查调查",
+              "evidence": "标题 · 接受纪律审查和监察调查"
+            }
+          ],
+          "industry": "司法与执法",
+          "category": "国内政治事件",
+          "orientation": [],
+          "policy_actions": [],
+          "event_types": [
+            "违纪与监察",
+            "监察与立案调查"
+          ],
+          "case_stages": [
+            "审查调查"
           ]
         }
       }
@@ -285183,7 +285898,7 @@
         "region": "美国",
         "category": "",
         "published_at": "2026-01-20",
-        "observed_at": "2026-12-03T12:08:55+00:00",
+        "observed_at": "2026-12-04T18:32:00+00:00",
         "summary": "",
         "status": "最终规则已公布",
         "reference_date": "",
@@ -285241,7 +285956,7 @@
         "region": "美国",
         "category": "",
         "published_at": "2026-02-02",
-        "observed_at": "2026-12-03T12:08:55+00:00",
+        "observed_at": "2026-12-04T18:32:00+00:00",
         "summary": "",
         "status": "最终规则已公布",
         "reference_date": "",
@@ -285444,7 +286159,7 @@
         "region": "美国",
         "category": "",
         "published_at": "2026-03-24",
-        "observed_at": "2026-12-03T12:08:55+00:00",
+        "observed_at": "2026-12-04T18:32:00+00:00",
         "summary": "",
         "status": "最终规则已公布",
         "reference_date": "",
@@ -285508,7 +286223,7 @@
         "region": "美国",
         "category": "",
         "published_at": "2026-04-21",
-        "observed_at": "2026-12-03T12:08:55+00:00",
+        "observed_at": "2026-12-04T18:32:00+00:00",
         "summary": "",
         "status": "最终规则已公布",
         "reference_date": "",
@@ -285572,7 +286287,7 @@
         "region": "美国",
         "category": "",
         "published_at": "2026-05-28",
-        "observed_at": "2026-12-03T12:08:55+00:00",
+        "observed_at": "2026-12-04T18:32:00+00:00",
         "summary": "",
         "status": "最终规则已公布",
         "reference_date": "",
@@ -285630,7 +286345,7 @@
         "region": "美国",
         "category": "",
         "published_at": "2026-07-23",
-        "observed_at": "2026-12-03T12:08:55+00:00",
+        "observed_at": "2026-12-04T18:32:00+00:00",
         "summary": "",
         "status": "最终规则已公布",
         "reference_date": "",
@@ -285746,7 +286461,7 @@
         "region": "美国",
         "category": "",
         "published_at": "2026-11-02",
-        "observed_at": "2026-12-03T12:08:55+00:00",
+        "observed_at": "2026-12-04T18:32:00+00:00",
         "summary": "In this document, the Wireline Competition Bureau (Bureau) withdraws all amendatory instructions inadvertently included in the notification published on October 1, 2026, announcing the effective dates of amendments to the Federal Communications Commission's network change disclosure and discontinuan",
         "status": "最终规则已公布",
         "reference_date": "",
@@ -285804,7 +286519,7 @@
         "region": "美国",
         "category": "",
         "published_at": "2026-11-03",
-        "observed_at": "2026-12-03T12:08:55+00:00",
+        "observed_at": "2026-12-04T18:32:00+00:00",
         "summary": "In this document, the Media Bureau of the Federal Communications Commission (Commission) adopts an Order that removes a section of the Commission's Rules and references to that section to conform the Commission's Rules to the decision of the Fifth Circuit Court of Appeals in National Religious Broad",
         "status": "最终规则已公布",
         "reference_date": "",
@@ -285862,7 +286577,7 @@
         "region": "美国",
         "category": "",
         "published_at": "2026-11-05",
-        "observed_at": "2026-12-03T12:08:55+00:00",
+        "observed_at": "2026-12-04T18:32:00+00:00",
         "summary": "In this document, the Federal Communications Commission (Commission) announces that the Office of Management and Budget has approved new information collection requirements under OMB Control Number 3060-1089, as adopted in the Commission's Report and Orders, FCC 23-116, FCC 24-75 and FCC 24-95.",
         "status": "最终规则已公布",
         "reference_date": "",
@@ -285920,7 +286635,7 @@
         "region": "美国",
         "category": "",
         "published_at": "2026-11-12",
-        "observed_at": "2026-12-03T12:08:55+00:00",
+        "observed_at": "2026-12-04T18:32:00+00:00",
         "summary": "In this document, the Federal Communications Commission (Commission) repeals the national television multiple ownership rule (national cap), which prohibits a commercial television licensee from having a cognizable interest in television stations that have an aggregate national audience reach above",
         "status": "最终规则已公布",
         "reference_date": "",
@@ -285978,7 +286693,7 @@
         "region": "美国",
         "category": "",
         "published_at": "2026-11-12",
-        "observed_at": "2026-12-03T12:08:55+00:00",
+        "observed_at": "2026-12-04T18:32:00+00:00",
         "summary": "This document amends the Table of TV Allotments (Table) of the Federal Communications Commission's (Commission) rules by substituting VHF channel 9 for UHF channel 21 at St. George, Utah in response to a petition for rulemaking filed by KUTV Licensee, LLC (Licensee), licensee of full power televisio",
         "status": "最终规则已公布",
         "reference_date": "",
@@ -286036,7 +286751,7 @@
         "region": "美国",
         "category": "",
         "published_at": "2026-11-16",
-        "observed_at": "2026-12-03T12:08:55+00:00",
+        "observed_at": "2026-12-04T18:32:00+00:00",
         "summary": "On July 8, 2026, the Federal Communications Commission announced the effective date of the Commission's rules. That document inadvertently failed to update the effective date in amendatory instructions 13, 17, and 19. This document corrects the final regulations.",
         "status": "最终规则已公布",
         "reference_date": "",
@@ -286100,7 +286815,7 @@
         "region": "美国",
         "category": "",
         "published_at": "2026-11-17",
-        "observed_at": "2026-12-03T12:08:55+00:00",
+        "observed_at": "2026-12-04T18:32:00+00:00",
         "summary": "In this document (Order), the Federal Communications Commission (\"Commission\" or \"FCC\") takes action to cut through outdated and unnecessary burdens that have slowed deployment of critical communications networks. These reforms restore balance to the Commission's National Environmental Policy Act (N",
         "status": "最终规则已公布",
         "reference_date": "",
@@ -286158,7 +286873,7 @@
         "region": "美国",
         "category": "",
         "published_at": "2026-11-17",
-        "observed_at": "2026-12-03T12:08:55+00:00",
+        "observed_at": "2026-12-04T18:32:00+00:00",
         "summary": "In this document, the Wireline Competition Bureau (Bureau) announces that the Office of Management and Budget (OMB) has approved, for a period of three years, the information collection associated with the Commission's rules adopted in the SIM Swap and Port-Out Fraud Order, FCC 23-95. This document",
         "status": "最终规则已公布",
         "reference_date": "",
@@ -286216,7 +286931,7 @@
         "region": "美国",
         "category": "",
         "published_at": "2026-11-18",
-        "observed_at": "2026-12-03T12:08:55+00:00",
+        "observed_at": "2026-12-04T18:32:00+00:00",
         "summary": "In this document, the Wireline Competition Bureau (Bureau) announces that the Office of Management and Budget (OMB) has approved, for a period of three years, the information collection associated with Telephone Number Portability. This document is consistent with the SIM Swap and Port-Out Fraud Ord",
         "status": "最终规则已公布",
         "reference_date": "",
@@ -286338,7 +287053,7 @@
         "region": "美国",
         "category": "",
         "published_at": "2026-11-24",
-        "observed_at": "2026-12-03T12:08:55+00:00",
+        "observed_at": "2026-12-04T18:32:00+00:00",
         "summary": "",
         "status": "最终规则已公布",
         "reference_date": "",
@@ -286396,7 +287111,7 @@
         "region": "美国",
         "category": "",
         "published_at": "2026-12-03",
-        "observed_at": "2026-12-03T12:08:55+00:00",
+        "observed_at": "2026-12-04T18:32:00+00:00",
         "summary": "In this document, the Federal Communications Commission (the Commission) extends the support term for Alternative Connect America Cost Model (A-CAM) I carriers by two years, through December 31, 2028, aligning their support term with those of Revised A-CAM I and A-CAM II carriers. The extension appl",
         "status": "最终规则已公布",
         "reference_date": "",
@@ -316250,7 +316965,7 @@
         "region": "美国",
         "category": "",
         "published_at": "2026-06-17",
-        "observed_at": "2026-12-03T12:08:55+00:00",
+        "observed_at": "2026-12-04T18:32:00+00:00",
         "summary": "",
         "status": "已发布声明",
         "reference_date": "",
@@ -316325,7 +317040,7 @@
         "region": "美国",
         "category": "",
         "published_at": "2026-07-29",
-        "observed_at": "2026-12-03T12:08:55+00:00",
+        "observed_at": "2026-12-04T18:32:00+00:00",
         "summary": "",
         "status": "已发布声明",
         "reference_date": "",
@@ -316400,7 +317115,7 @@
         "region": "美国",
         "category": "",
         "published_at": "2026-09-16",
-        "observed_at": "2026-12-03T12:08:55+00:00",
+        "observed_at": "2026-12-04T18:32:00+00:00",
         "summary": "",
         "status": "已发布声明",
         "reference_date": "",
@@ -316475,7 +317190,7 @@
         "region": "美国",
         "category": "",
         "published_at": "2026-10-28",
-        "observed_at": "2026-12-03T12:08:55+00:00",
+        "observed_at": "2026-12-04T18:32:00+00:00",
         "summary": "",
         "status": "已发布声明",
         "reference_date": "",
@@ -316621,7 +317336,7 @@
         "region": "美国",
         "category": "",
         "published_at": "2026-10-27",
-        "observed_at": "2026-12-03T12:08:55+00:00",
+        "observed_at": "2026-12-04T18:32:00+00:00",
         "summary": "",
         "status": "公开通报 · 日期为发布日",
         "reference_date": "",
@@ -316687,7 +317402,7 @@
         "region": "美国",
         "category": "",
         "published_at": "2026-10-28",
-        "observed_at": "2026-12-03T12:08:55+00:00",
+        "observed_at": "2026-12-04T18:32:00+00:00",
         "summary": "",
         "status": "公开通报 · 日期为发布日",
         "reference_date": "",
@@ -316748,7 +317463,7 @@
         "region": "美国",
         "category": "",
         "published_at": "2026-11-03",
-        "observed_at": "2026-12-03T12:08:55+00:00",
+        "observed_at": "2026-12-04T18:32:00+00:00",
         "summary": "",
         "status": "公开通报 · 日期为发布日",
         "reference_date": "",
@@ -316809,7 +317524,7 @@
         "region": "美国",
         "category": "",
         "published_at": "2026-11-05",
-        "observed_at": "2026-12-03T12:08:55+00:00",
+        "observed_at": "2026-12-04T18:32:00+00:00",
         "summary": "",
         "status": "公开通报 · 日期为发布日",
         "reference_date": "",
@@ -316875,7 +317590,7 @@
         "region": "美国",
         "category": "",
         "published_at": "2026-10-27",
-        "observed_at": "2026-12-03T12:08:55+00:00",
+        "observed_at": "2026-12-04T18:32:00+00:00",
         "summary": "",
         "status": "公开通报 · 日期为发布日",
         "reference_date": "",
@@ -316941,7 +317656,7 @@
         "region": "PE",
         "category": "",
         "published_at": "2024-11-16",
-        "observed_at": "2026-12-03T12:08:55+00:00",
+        "observed_at": "2026-12-04T18:32:00+00:00",
         "summary": "会址 Lima, Peru · 会议日期 November 16, 2024",
         "status": "会议已举行 · 发生日期为会议最后一天",
         "reference_date": "",
@@ -317001,7 +317716,7 @@
         "region": "KR",
         "category": "",
         "published_at": "2025-11-01",
-        "observed_at": "2026-12-03T12:08:55+00:00",
+        "observed_at": "2026-12-04T18:32:00+00:00",
         "summary": "会址 Gyeongju, Republic of Korea · 会议日期 October 31 to November 1, 2025",
         "status": "会议已举行 · 发生日期为会议最后一天",
         "reference_date": "",
@@ -317061,7 +317776,7 @@
         "region": "美国",
         "category": "",
         "published_at": "2026-09-21",
-        "observed_at": "2026-12-03T12:08:55+00:00",
+        "observed_at": "2026-12-04T18:32:00+00:00",
         "summary": "",
         "status": "签署日期已核对",
         "reference_date": "",
@@ -317118,7 +317833,7 @@
         "region": "美国",
         "category": "",
         "published_at": "2026-09-22",
-        "observed_at": "2026-12-03T12:08:55+00:00",
+        "observed_at": "2026-12-04T18:32:00+00:00",
         "summary": "",
         "status": "签署日期已核对",
         "reference_date": "",
@@ -317175,7 +317890,7 @@
         "region": "美国",
         "category": "",
         "published_at": "2026-09-22",
-        "observed_at": "2026-12-03T12:08:55+00:00",
+        "observed_at": "2026-12-04T18:32:00+00:00",
         "summary": "",
         "status": "签署日期已核对",
         "reference_date": "",
@@ -317232,7 +317947,7 @@
         "region": "美国",
         "category": "",
         "published_at": "2026-09-23",
-        "observed_at": "2026-12-03T12:08:55+00:00",
+        "observed_at": "2026-12-04T18:32:00+00:00",
         "summary": "",
         "status": "签署日期已核对",
         "reference_date": "",
@@ -317285,7 +318000,7 @@
         "region": "美国",
         "category": "",
         "published_at": "2026-10-02",
-        "observed_at": "2026-12-03T12:08:55+00:00",
+        "observed_at": "2026-12-04T18:32:00+00:00",
         "summary": "",
         "status": "签署日期已核对",
         "reference_date": "",
@@ -317342,7 +318057,7 @@
         "region": "美国",
         "category": "",
         "published_at": "2026-10-02",
-        "observed_at": "2026-12-03T12:08:55+00:00",
+        "observed_at": "2026-12-04T18:32:00+00:00",
         "summary": "",
         "status": "签署日期已核对",
         "reference_date": "",
@@ -317399,7 +318114,7 @@
         "region": "美国",
         "category": "",
         "published_at": "2026-10-02",
-        "observed_at": "2026-12-03T12:08:55+00:00",
+        "observed_at": "2026-12-04T18:32:00+00:00",
         "summary": "",
         "status": "签署日期已核对",
         "reference_date": "",
@@ -317456,7 +318171,7 @@
         "region": "美国",
         "category": "",
         "published_at": "2026-10-09",
-        "observed_at": "2026-12-03T12:08:55+00:00",
+        "observed_at": "2026-12-04T18:32:00+00:00",
         "summary": "",
         "status": "签署日期已核对",
         "reference_date": "",
@@ -317513,7 +318228,7 @@
         "region": "美国",
         "category": "",
         "published_at": "2026-10-21",
-        "observed_at": "2026-12-03T12:08:55+00:00",
+        "observed_at": "2026-12-04T18:32:00+00:00",
         "summary": "",
         "status": "签署日期已核对",
         "reference_date": "",
@@ -317566,7 +318281,7 @@
         "region": "美国",
         "category": "",
         "published_at": "2026-10-22",
-        "observed_at": "2026-12-03T12:08:55+00:00",
+        "observed_at": "2026-12-04T18:32:00+00:00",
         "summary": "",
         "status": "签署日期已核对",
         "reference_date": "",
@@ -317623,7 +318338,7 @@
         "region": "美国",
         "category": "",
         "published_at": "2026-10-28",
-        "observed_at": "2026-12-03T12:08:55+00:00",
+        "observed_at": "2026-12-04T18:32:00+00:00",
         "summary": "",
         "status": "签署日期已核对",
         "reference_date": "",
@@ -317680,7 +318395,7 @@
         "region": "美国",
         "category": "",
         "published_at": "2026-11-25",
-        "observed_at": "2026-12-03T12:08:55+00:00",
+        "observed_at": "2026-12-04T18:32:00+00:00",
         "summary": "",
         "status": "签署日期已核对",
         "reference_date": "",
@@ -320519,7 +321234,7 @@
         "region": "美国",
         "category": "",
         "published_at": "2026-09-14",
-        "observed_at": "2026-12-03T12:08:55+00:00",
+        "observed_at": "2026-12-04T18:32:00+00:00",
         "summary": "",
         "status": "公开通报 · 日期为发布日",
         "reference_date": "",
@@ -320579,7 +321294,7 @@
         "region": "美国",
         "category": "",
         "published_at": "2026-09-28",
-        "observed_at": "2026-12-03T12:08:55+00:00",
+        "observed_at": "2026-12-04T18:32:00+00:00",
         "summary": "",
         "status": "公开通报 · 日期为发布日",
         "reference_date": "",
@@ -320639,7 +321354,7 @@
         "region": "美国",
         "category": "",
         "published_at": "2026-09-17",
-        "observed_at": "2026-12-03T12:08:55+00:00",
+        "observed_at": "2026-12-04T18:32:00+00:00",
         "summary": "",
         "status": "公开通报 · 日期为发布日",
         "reference_date": "",
@@ -320684,7 +321399,7 @@
         "region": "美国",
         "category": "",
         "published_at": "2026-11-10",
-        "observed_at": "2026-12-03T12:08:55+00:00",
+        "observed_at": "2026-12-04T18:32:00+00:00",
         "summary": "",
         "status": "公开通报 · 日期为发布日",
         "reference_date": "",
@@ -320744,7 +321459,7 @@
         "region": "美国",
         "category": "",
         "published_at": "2026-11-09",
-        "observed_at": "2026-12-03T12:08:55+00:00",
+        "observed_at": "2026-12-04T18:32:00+00:00",
         "summary": "",
         "status": "公开通报 · 日期为发布日",
         "reference_date": "",
@@ -320804,7 +321519,7 @@
         "region": "美国",
         "category": "",
         "published_at": "2026-11-12",
-        "observed_at": "2026-12-03T12:08:55+00:00",
+        "observed_at": "2026-12-04T18:32:00+00:00",
         "summary": "",
         "status": "公开通报 · 日期为发布日",
         "reference_date": "",
@@ -320864,7 +321579,7 @@
         "region": "美国",
         "category": "",
         "published_at": "2026-11-16",
-        "observed_at": "2026-12-03T12:08:55+00:00",
+        "observed_at": "2026-12-04T18:32:00+00:00",
         "summary": "",
         "status": "公开通报 · 日期为发布日",
         "reference_date": "",
@@ -320924,7 +321639,7 @@
         "region": "美国",
         "category": "",
         "published_at": "2026-11-30",
-        "observed_at": "2026-12-03T12:08:55+00:00",
+        "observed_at": "2026-12-04T18:32:00+00:00",
         "summary": "",
         "status": "公开通报 · 日期为发布日",
         "reference_date": "",
@@ -320984,7 +321699,67 @@
         "region": "美国",
         "category": "",
         "published_at": "2026-11-30",
-        "observed_at": "2026-12-03T12:08:55+00:00",
+        "observed_at": "2026-12-04T18:32:00+00:00",
+        "summary": "",
+        "status": "公开通报 · 日期为发布日",
+        "reference_date": "",
+        "source_topic": "",
+        "occurred_on": "",
+        "document_no": "",
+        "geo": "",
+        "geo_basis": "",
+        "industry": "",
+        "classification": {
+          "rule_version": "0.3.2.8",
+          "partition": "international",
+          "countries": [
+            "US"
+          ],
+          "places": [],
+          "jurisdiction": "",
+          "matches": [
+            {
+              "rule": "region.name",
+              "evidence": "美国"
+            },
+            {
+              "rule": "industry.political-governance",
+              "evidence": "Nomination"
+            },
+            {
+              "rule": "category.foreign",
+              "evidence": "international"
+            },
+            {
+              "rule": "event_types.人事任免与提名",
+              "evidence": "标题 · Nominations"
+            },
+            {
+              "rule": "event_types.提名与任前公示",
+              "evidence": "标题 · Nominations"
+            }
+          ],
+          "industry": "公共管理",
+          "category": "国外政治事件",
+          "orientation": [],
+          "policy_actions": [],
+          "event_types": [
+            "人事任免与提名",
+            "提名与任前公示"
+          ],
+          "case_stages": []
+        }
+      },
+      {
+        "source_url": "https://www.whitehouse.gov/presidential-actions/2026/12/nominations-sent-to-the-senate-d0e6/",
+        "source_id": "",
+        "title": "Nominations Sent to the Senate",
+        "publisher": "美国白宫提名与任命公告",
+        "entity": "",
+        "region": "美国",
+        "category": "",
+        "published_at": "2026-12-03",
+        "observed_at": "2026-12-04T18:32:00+00:00",
         "summary": "",
         "status": "公开通报 · 日期为发布日",
         "reference_date": "",

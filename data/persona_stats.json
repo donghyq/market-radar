@@ -1,27 +1,27 @@
 {
-  "ref_date": "2026-12-03",
+  "ref_date": "2026-12-05",
   "freshness_breakdown": {
-    "7d_hot": 183,
-    "30d_active": 896,
-    "90d_recent": 394,
-    "180d_halfyear": 476,
-    "stale_archive": 2053,
+    "7d_hot": 129,
+    "30d_active": 936,
+    "90d_recent": 400,
+    "180d_halfyear": 484,
+    "stale_archive": 2065,
     "recent_unverified": 1265
   },
   "audience_personas": [
     {
       "audience": "电商与跨境卖家",
       "total": 326,
-      "fresh_30d": 236,
-      "stale_cnt": 36,
+      "fresh_30d": 235,
+      "stale_cnt": 37,
       "pay_habit": "按 ROI 算账，凡能防违规封店、提效测款均爽快付费",
       "price_band": "39~299 元/月 订阅制",
       "channels": "抖音电商群、小红书店群帖、深圳/义乌卖家圈"
     },
     {
       "audience": "年轻玩家与桌宠受众",
-      "total": 499,
-      "fresh_30d": 162,
+      "total": 503,
+      "fresh_30d": 161,
       "stale_cnt": 201,
       "pay_habit": "为情绪陪伴、摸鱼解压与捏 OC 外观冲动付费，适合全球买断+DLC",
       "price_band": "18~29 元 Steam 本体 + 6~12 元 DLC",
@@ -30,15 +30,15 @@
     {
       "audience": "B端企业与招投标专员",
       "total": 297,
-      "fresh_30d": 136,
-      "stale_cnt": 63,
+      "fresh_30d": 132,
+      "stale_cnt": 66,
       "pay_habit": "防损失驱动（防废标/防泄密），客单价高且年卡续费稳，重视本地隐私",
       "price_band": "49 元/次 或 699~1980 元/年",
       "channels": "招投标社群、工程造价论坛、闲鱼企业代查服务"
     },
     {
       "audience": "极客与AI/硬件开发者",
-      "total": 179,
+      "total": 183,
       "fresh_30d": 125,
       "stale_cnt": 10,
       "pay_habit": "愿为免配环境整合包、校准固件与节省折腾时间买单",
@@ -48,26 +48,26 @@
     {
       "audience": "视频博主与内容创作者",
       "total": 293,
-      "fresh_30d": 123,
-      "stale_cnt": 25,
+      "fresh_30d": 119,
+      "stale_cnt": 26,
       "pay_habit": "高频生产刚需，极其反感流氓自动续费，偏好买断或按量计费",
       "price_band": "29.9~69 元 买断或月卡",
       "channels": "B站教程评论区、小红书剪辑/口播痛点帖"
     },
     {
       "audience": "备考学生与K12家长",
-      "total": 548,
+      "total": 549,
       "fresh_30d": 106,
-      "stale_cnt": 277,
+      "stale_cnt": 281,
       "pay_habit": "焦虑驱动型即时付费，先款后货零账期，极重打印排版体验",
       "price_band": "9.9~49.9 元 单次定制/打印包",
       "channels": "闲鱼搜索、小红书备考/鸡娃笔记、家长微信群"
     },
     {
       "audience": "大众效率与副业人群",
-      "total": 2943,
-      "fresh_30d": 94,
-      "stale_cnt": 1389,
+      "total": 2946,
+      "fresh_30d": 91,
+      "stale_cnt": 1392,
       "pay_habit": "关注实用工具与性价比",
       "price_band": "19.9~99 元",
       "channels": "小红书 / 闲鱼 / B站"
@@ -75,7 +75,7 @@
     {
       "audience": "线下门店与个体商户",
       "total": 98,
-      "fresh_30d": 53,
+      "fresh_30d": 52,
       "stale_cnt": 25,
       "pay_habit": "不懂电脑 Excel，只认手机点选 30 秒出图，偏好百元内一次买断",
       "price_band": "99~199 元/年 或买断",

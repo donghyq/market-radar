@@ -1,0 +1,49 @@
+{
+  "code": "RADAR-14C6",
+  "pool_stage": "raw_pool",
+  "source_repo": "nvdriver/nvdriver",
+  "source_url": "https://github.com/nvdriver/nvdriver",
+  "stars": 6594,
+  "forks": 855,
+  "category_tag": "研发向内提效参考",
+  "title": "开发工具 · 近两周高热仓库 nvdriver/nvdriver 获 （nvdriver）",
+  "score": 48,
+  "score_detail": "需求与热度 20/30 · 人群与变现 10/30 · 交付成本 18/20 · 主线契合度 0/20",
+  "plain_what_to_do": "近两周高热仓库 nvdriver/nvdriver 获 6594 Stars / 855 Forks（Fork率 13.0%）。功能描述：近期快速飙升开源项目",
+  "why_hot": "近期在 GitHub 社区获得高星关注，反映一线开发者与极客的真实兴趣点。",
+  "ai_sharp_review": "偏极客或底层开发工具，对外直接卖钱受众窄，归入「研发提效参考池」按需自用。",
+  "intel": {
+    "target_audience": "纯开发者",
+    "delivery_form": "Web/SaaS",
+    "compliance_risk": "无",
+    "pet_line_fit": "无关",
+    "plain_title": "开发工具 · 近两周高热仓库 nvdriver/nvdriver 获 （nvdriver）",
+    "what_it_does": "近两周高热仓库 nvdriver/nvdriver 获 6594 Stars / 855 Forks（Fork率 13.0%）。功能描述：近期快速飙升开源项目",
+    "why_hot": "近期在 GitHub 社区获得高星关注，反映一线开发者与极客的真实兴趣点。",
+    "disposal_advice": "偏极客或底层开发工具，对外直接卖钱受众窄，归入「研发提效参考池」按需自用。",
+    "extract_mode": "rule_fallback"
+  },
+  "rule_score": {
+    "total": 48,
+    "raw_total": 48,
+    "capped": false,
+    "cap_reason": "",
+    "blocked": false,
+    "block_reason": "",
+    "track": "internal_dev",
+    "track_label": "研发向内提效参考",
+    "pool_stage": "raw_pool",
+    "breakdown": {
+      "需求与热度": "20/30",
+      "人群与变现": "10/30",
+      "交付成本": "18/20",
+      "主线契合度": "0/20"
+    },
+    "score_detail": "需求与热度 20/30 · 人群与变现 10/30 · 交付成本 18/20 · 主线契合度 0/20"
+  },
+  "cross_signals": [],
+  "evidence_ids": [
+    16784
+  ],
+  "plan_48h": "偏极客或底层开发工具，对外直接卖钱受众窄，归入「研发提效参考池」按需自用。"
+}
