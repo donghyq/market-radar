@@ -137,12 +137,14 @@ def heuristic_extract_tags(name: str, desc: str, readme: str = "", topics: Optio
     elif pet_fit == "直接可复用":
         scene_label = "主线技术参考"
 
+    title_snip = re.sub(r"\s+\S*$", "", clean_desc[:34]) if (len(clean_desc) > 34 and clean_desc[:34].isascii()) else clean_desc[:28]
+    title_snip = title_snip.rstrip(".,;，。-")
     return {
         "target_audience": audience,
         "delivery_form": form,
         "compliance_risk": risk,
         "pet_line_fit": pet_fit,
-        "plain_title": f"{scene_label} · {re.sub(r'\s+\S*$', '', clean_desc[:34]) if len(clean_desc) > 34 and clean_desc[:34].isascii() else clean_desc[:28]}（{short}）",
+        "plain_title": f"{scene_label} · {title_snip}（{short}）",
         "what_it_does": clean_desc[:120],
         "why_hot": "近期在 GitHub 社区获得高星关注，反映一线开发者与极客的真实兴趣点。",
         "disposal_advice": disposal,
