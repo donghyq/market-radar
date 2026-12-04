@@ -34,6 +34,7 @@ PAGE_FILES = ("index.html", "docs/index.html", f"docs/{HOSTED_MARKET_ASSET}", f"
 COMMENT_ASSETS = (PUBLISHED_COMMENT_ASSET, f"docs/{PUBLISHED_COMMENT_ASSET}")
 RENDERER_FILES = (
     "scripts/export_dashboard.py",
+    "scripts/opportunity_scoring.py",
     "scripts/domain_libraries.py",
     "scripts/enterprise_profiles.py",
     "scripts/employment_refresh.py",

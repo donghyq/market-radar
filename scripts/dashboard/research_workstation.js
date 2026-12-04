@@ -125,16 +125,18 @@ function renderProjects() {
       <div class="mode-select" aria-label="查看方式">
         <button type="button" class="btn" id="quickMode" aria-pressed="${workMode === 'quick'}" onclick="setWorkMode('quick')">速读概览</button>
         <button type="button" class="btn" id="focusMode" aria-pressed="${workMode === 'focus'}" onclick="setWorkMode('focus')">完整深度</button>
+        <button type="button" class="btn" id="testingMode" aria-pressed="${workMode === 'testing'}" onclick="setWorkMode('testing')">48h 验证中</button>
         <button type="button" class="btn" id="matrixMode" aria-pressed="${workMode === 'matrix'}" onclick="setWorkMode('matrix')">横向比较</button>
       </div>
     </div>
+    ${renderDailyBrief()}
     <div class="research-stats" aria-label="本期数据概况">
       <div><span>候选方向</span><strong id="kpiProjects">${list.length}</strong><small>包含本机提报</small></div>
       <div><span>有效信号</span><strong>${valid}</strong><small>采集 ${totalSignals} · 过滤 ${totalSignals - valid}</small></div>
       <div><span>实际来源渠道</span><strong>${channelCount}</strong><small>按来源平台统计</small></div>
       <div><span>已归档批次</span><strong>${archived}</strong><small>按采集批次归档</small></div>
     </div>
-    ${list.length ? workMode === 'matrix' ? renderMatrix(list) : `
+    ${list.length ? workMode === 'matrix' ? renderMatrix(list) : workMode === 'testing' ? renderTestingView(list) : `
     <div class="research-desk">
       <aside class="desk-panel watch-panel">
         <div class="panel-head"><h3>候选方向</h3><span class="panel-count">${list.length} 个</span></div>
@@ -144,7 +146,7 @@ function renderProjects() {
       <div id="researchSelection" class="research-selection"></div>
     </div>` : '<div class="inspector">当前批次暂无候选方向。</div>'}
   `;
-  if (list.length && workMode !== 'matrix') updateSelection(list);
+  if (list.length && workMode !== 'matrix' && workMode !== 'testing') updateSelection(list);
 }
 
 function renderWatchlist(list) {
@@ -264,7 +266,7 @@ function setWorkMode(mode) {
   workMode = mode;
   try { localStorage.setItem('mr_work_mode', mode); } catch {}
   renderProjects();
-  document.getElementById(mode === 'quick' ? 'quickMode' : mode === 'focus' ? 'focusMode' : 'matrixMode')?.focus();
+  document.getElementById(mode === 'quick' ? 'quickMode' : mode === 'focus' ? 'focusMode' : mode === 'testing' ? 'testingMode' : 'matrixMode')?.focus();
 }
 
 function renderFactors(p) {
@@ -456,4 +458,63 @@ function renderUnfoldedArchive(p) {
       </div>
     </div>
   `;
+}
+
+
+function renderDailyBrief() {
+  const b = DATA.daily_brief;
+  if (!b || !b.highlights || !b.highlights.length) return "";
+  const st = b.stats || {};
+  const cards = b.highlights.map((h, i) => `
+    <div class="card-cell" style="border-left:3px solid ${i===2 ? 'var(--gold)' : 'var(--accent)'};padding:11px 13px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;gap:8px;">
+        <span class="pill ${i<2 ? 'pill-s' : ''}" style="font-size:11px;">${esc(h.kind)}</span>
+        <strong class="mono" style="color:var(--accent);font-size:13px;">${esc(String(h.score))} 分</strong>
+      </div>
+      <div style="font-weight:600;color:var(--text);font-size:13px;margin-bottom:4px;">${esc(h.title)}</div>
+      <div style="font-size:12px;color:var(--text-secondary);line-height:1.48;">${esc(h.reason)}</div>
+    </div>
+  `).join("");
+  return `
+    <section class="desk-panel" style="margin-bottom:14px;padding:13px 16px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+        <div>
+          <strong style="font-size:13.5px;color:var(--text);">今日 Top 3 决策简报</strong>
+          <span style="font-size:12px;color:var(--text-muted);margin-left:10px;">主榜精选 ${st.main_board_count || 0} 个 · 技术原料池分流 ${st.raw_pool_count || 0} 个 · 需求×技术碰撞 ${st.cross_matched_count || 0} 个 · 风险门控拦截 ${st.blocked_high_risk_count || 0} 个</span>
+        </div>
+        <button type="button" class="btn" onclick="switchTab('tab-tech')">查看技术原料池 →</button>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;">${cards}</div>
+    </section>
+  `;
+}
+
+function renderTestingView(list) {
+  const active = list.filter(p => ["running", "pass", "fail", "unclear"].includes(savedReports[p.code]?.stage));
+  const shown = active.length ? active : list.slice(0, 4);
+  const hint = active.length
+    ? `当前正在跟进或已出结果的验证项目（共 ${active.length} 个）`
+    : "尚未手动标记「验证中」项目，以下默认展示排名前 4 的优先测款队列（点击项目右侧可记录实测状态）";
+  const rows = shown.map((p, idx) => {
+    const rep = savedReports[p.code] || {};
+    const origIdx = list.findIndex(x => x.code === p.code);
+    return `
+      <div class="card-cell" style="margin-bottom:10px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:6px;">
+          <div>
+            <span class="pill pill-s">${esc(stageName(rep.stage))}</span>
+            <strong style="margin-left:8px;color:var(--text);font-size:14px;">${esc(heroTitle(p))}</strong>
+          </div>
+          <div style="display:flex;gap:8px;align-items:center;">
+            <span class="mono" style="font-weight:700;color:var(--accent);">${scoreText(p)} 分</span>
+            <button type="button" class="btn" onclick="selectProject(${origIdx})">进入记录结果 →</button>
+          </div>
+        </div>
+        <div style="font-size:12.5px;color:var(--text-secondary);margin-bottom:6px;"><strong style="color:var(--text);">48h 测款动作：</strong>${esc(p.plan_48h)}</div>
+        ${rep.criterion ? `<div style="font-size:12px;color:var(--text-muted);">通过条件：${esc(rep.criterion)}</div>` : ""}
+        ${rep.result ? `<div style="font-size:12px;color:var(--accent);margin-top:3px;">实际结果：${esc(rep.result)}</div>` : ""}
+      </div>
+    `;
+  }).join("");
+  return `<section class="desk-panel" style="padding:16px 18px;"><div style="margin-bottom:12px;font-size:12.5px;color:var(--text-secondary);">${hint}</div>${rows}</section>`;
 }

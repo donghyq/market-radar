@@ -21,6 +21,7 @@ from typing import Any, Dict, List
 
 import radar_cli
 from collab_utils import dump_db_to_jsonl, sync_db_from_jsonl
+from opportunity_scoring import compute_rule_score, extract_intel_with_llm, fetch_github_readme_excerpt, match_market_signals
 from signal_time import epoch_time
 
 BASE_DIR = pathlib.Path(__file__).resolve().parent.parent
@@ -169,35 +170,32 @@ def synthesize_emergent_ideas(conn: sqlite3.Connection, base_dir: pathlib.Path) 
         if cand_path.exists():
             continue
 
+        m_fk = re.search(r"(\d+)\s*Forks", r["metric_primary"])
+        forks = int(m_fk.group(1)) if m_fk else 0
+        all_sigs = [dict(x) for x in conn.execute("SELECT id, channel, title, content, category, is_noise FROM raw_signals WHERE is_noise=0").fetchall()]
+        readme = fetch_github_readme_excerpt(repo_name)
+        intel = extract_intel_with_llm(repo_name, r["content"], readme=readme, stars=stars, forks=forks)
+        cross_hits = match_market_signals(repo_name, r["content"], intel["what_it_does"], all_sigs)
+        rs = compute_rule_score(intel, stars=stars, forks=forks, cross_signal_count=len(cross_hits))
         cand_obj = {
             "code": cand_code,
-            "category_tag": "自动发现候选 · 近期高星开源项目",
-            "title": f"[自动发现候选] 基于近期飙升开源项目 {short_repo} 的本土化工具/服务封装",
-            "score": 81,
-            "score_detail": "付费意愿 31/40 · 获客截流 20/25 · 研发交付 13/15 · 竞争缝隙 9/10 · 48h测款 8/10",
-            "plain_what_to_do": f"系统监测到开源新项目 {repo_name} 在近两周快速突破 {stars} Stars。针对国内用户配不通英文 CLI 环境或缺乏图形界面的痛点，评估将其封装为免配置中文桌面版或垂直工作流服务。",
-            "workflow_steps": [
-                f"【信号触发】{r['title']}",
-                "【本土化封装】拉取开源底座实测核心效果，剥离繁琐依赖并接入 DeepSeek-V4.1-Flash 中文界面",
-                "【快速测款】在小红书/B站发布中文实机演示视频，测试评论区求安装包/代部署转化率",
-            ],
-            "who_pays_and_price": "国内对新工具敏感但不会配环境的创作者、运营或中小团队；建议定价 29.9~99 元买断或月卡。",
-            "ai_sharp_review": f"由 GitHub 近期高星扫描自动捕获（{r['metric_primary']}，{r['metric_secondary']}）。海外刚爆火 1~2 周的新项目在国内通常存在 1~3 个月的信息差与使用门槛红利，建议研发花 30 分钟跑通 Demo 评估是否值得深挖。",
-            "plan_48h": f"克隆 {repo_name} 跑通 1 个中文案例录屏发小红书/B站，若 48 小时内收藏率 >5% 且超 30 人求一键包则转正式立项，否则归档淘汰。",
-            "evidence_ids": [r["id"]],
-            "compounding": {
-                "tier": "自动捕获候选",
-                "snowball": "利用早期时间窗口切入种子用户，若需求高频则沉淀为行业专用工作台，若为一次性尝鲜则仅赚取早期信息差现金流。",
-                "skill_gain": "保持团队对全球最新开源架构的第一手实操敏感度。"
-            },
-            "biz_eval": {
-                "cost": "验证成本趋近于 0（基于现成开源底座打包测试）。",
-                "profit": "早期信息差阶段毛利率 95%+，具体空间视 48h 视频测款询单量定。",
-                "time": "半天内可完成本地跑通与录屏测款。",
-                "team": "1 人（0.5 天技术实测 + 发帖验证）。",
-                "landing": "录屏发帖测热度 -> 闲鱼/面包多发一键整合包 -> 高留存则转正式产品。",
-                "compliance": "务必核查原仓库开源许可证（MIT/Apache-2.0 可商用封装，GPL/AGPL 或 Non-Commercial 需注意授权边界）。"
-            }
+            "pool_stage": "raw_pool",
+            "source_repo": repo_name,
+            "source_url": r["source_url"],
+            "stars": stars,
+            "forks": forks,
+            "category_tag": rs["track_label"],
+            "title": intel["plain_title"],
+            "score": rs["total"],
+            "score_detail": rs["score_detail"],
+            "plain_what_to_do": intel["what_it_does"],
+            "why_hot": intel["why_hot"],
+            "ai_sharp_review": intel["disposal_advice"],
+            "intel": intel,
+            "rule_score": rs,
+            "cross_signals": cross_hits,
+            "evidence_ids": [r["id"], *[h["id"] for h in cross_hits[:4]]],
+            "plan_48h": intel["disposal_advice"],
         }
         cand_path.write_text(json.dumps(cand_obj, ensure_ascii=False, indent=2), encoding="utf-8")
         created += 1

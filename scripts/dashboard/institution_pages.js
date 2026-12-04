@@ -47,7 +47,7 @@ function showDashboardNavCounts() {
     addCount(button,tabCnt);
   }
   for (const [section,tables] of Object.entries(sources)) {
-    const total = useInstSummary && section === 'policy' ? nc.policy_total : [...tables].reduce((count,table)=>count+(DATA.institutions?.[table]?.length || 0),0);
+    const total = useInstSummary ? (section === 'policy' ? nc.policy_total : section === 'enterprise' ? nc.enterprise_total : 0) : [...tables].reduce((count,table)=>count+(DATA.institutions?.[table]?.length || 0),0);
     addCount(dashboardNav.querySelector('.nav-primary [data-section="'+section+'"]'),total);
   }
 }

@@ -5,6 +5,7 @@ import datetime
 import hashlib
 import json
 import pathlib
+import re
 import shutil
 
 from collab_utils import atomic_text, sync_db_from_jsonl
@@ -18,6 +19,7 @@ from evidence.user_comments import (
 )
 from evidence_rules import PROFILE_FIELDS, default_rules
 from market_heat import build_market_heat
+from opportunity_scoring import build_daily_top3_brief, compute_rule_score, evaluate_raw_pool_item, extract_intel_with_llm, match_market_signals
 from persona_and_freshness import enrich_signal_rows
 from signal_time import market_today
 
@@ -79,6 +81,7 @@ def build_hosted_split(bundle):
         "economic": len(inst.get("economic_policies") or []),
         "events": len(inst.get("political_events") or []),
         "policy_total": len(inst.get("economic_policies") or []) + len(inst.get("political_events") or []),
+        "enterprise_total": len(jobs) + len(rd) + len(inst.get("financial_reports") or []),
     }
 
     market_payload = {
@@ -295,14 +298,21 @@ def export_all(conn=None, base_dir=BASE_DIR, *, with_comments=False):
     cfg = json.loads(CFG_PATH.read_text(encoding="utf-8"))
     wp = json.loads(WP_PATH.read_text(encoding="utf-8")) if WP_PATH.exists() else {}
 
-    # 读取团队人脉提报的独立 JSON 文件 (data/ideas/*.json) 并与基准项目合并按分数排序
+    # 漏斗分层：人工精选与主线项目进主候选榜(projects)；自动抓取的 RADAR-* 开源项默认留在技术原料池(raw_pool)
     projects = list(cfg.get("projects", []))
+    raw_pool_ideas = []
     ideas_dir = base_dir / "data" / "ideas"
     if ideas_dir.exists():
         for jf in sorted(ideas_dir.glob("*.json")):
             try:
                 obj = json.loads(jf.read_text(encoding="utf-8"))
-                if obj.get("code") and obj.get("title"):
+                code = obj.get("code", "")
+                if not code or not obj.get("title"):
+                    continue
+                is_auto_raw = code.startswith("RADAR-") and obj.get("pool_stage") != "promoted_main"
+                if is_auto_raw:
+                    raw_pool_ideas.append(obj)
+                else:
                     projects.append(obj)
             except Exception:
                 pass
@@ -319,9 +329,42 @@ def export_all(conn=None, base_dir=BASE_DIR, *, with_comments=False):
                 pass
 
     persona_stats = enrich_signal_rows(signals, market_today())
+    raw_tech_items = technology_snapshot(base_dir)
+    # 合并 tech_radar 与自动发现的 RADAR-* 进入统一技术原料池，执行「AI/规则抽标签 + 固定规则硬算分 + 需求×技术交叉印证」
+    evaluated_tech = [evaluate_raw_pool_item(item, signals, fetch_readme=False) for item in raw_tech_items]
+    seen_repo_names = {str(x.get("name", "")).lower() for x in evaluated_tech}
+    sig_by_id = {row.get("id"): row for row in signals}
+    for r_obj in raw_pool_ideas:
+        src_sig = next((sig_by_id[eid] for eid in (r_obj.get("evidence_ids") or []) if eid in sig_by_id), None)
+        repo_name = r_obj.get("source_repo") or (src_sig.get("author_or_app") if src_sig else r_obj.get("code"))
+        if str(repo_name).lower() in seen_repo_names:
+            continue
+        seen_repo_names.add(str(repo_name).lower())
+        m_st = re.search(r"(\d+)\s*Stars", str((src_sig or {}).get("metric_primary", "")))
+        m_fk = re.search(r"(\d+)\s*Forks", str((src_sig or {}).get("metric_primary", "")))
+        stars = int(r_obj.get("stars") or (m_st.group(1) if m_st else 0))
+        forks = int(r_obj.get("forks") or (m_fk.group(1) if m_fk else 0))
+        desc = (src_sig or {}).get("content") or r_obj.get("plain_what_to_do") or ""
+        desc = re.sub(r"^近两周高热仓库\s+\S+\s+获\s+\d+\s+Stars\s*/\s*\d+\s+Forks（Fork率\s*[\d.]+%）。功能描述：", "", desc).strip()
+        evaluated_tech.append(evaluate_raw_pool_item({
+            "code": r_obj.get("code"),
+            "source": "每日自动捕获开源仓",
+            "name": repo_name,
+            "description": desc[:220],
+            "stars": stars,
+            "forks": forks,
+            "language": "GitHub",
+            "url": r_obj.get("source_url") or (src_sig or {}).get("source_url", ""),
+            "updated_at": (src_sig or {}).get("published_at", ""),
+        }, signals, fetch_readme=False))
+
+    evaluated_tech.sort(key=lambda x: ((x.get("rule_score") or {}).get("blocked", False), -(x.get("rule_score") or {}).get("total", 0), -(x.get("stars") or 0)))
+    daily_brief = build_daily_top3_brief(projects, evaluated_tech, signals)
+
     bundle = {
         "persona_stats": persona_stats,
-        "tech_radar": technology_snapshot(base_dir),
+        "tech_radar": evaluated_tech,
+        "daily_brief": daily_brief,
         "institutions": {**domain_snapshot(base_dir, "policy"),
                          **domain_snapshot(base_dir, "enterprise")},
         "enterprise_directory": enterprise_directory(base_dir),

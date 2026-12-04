@@ -34,7 +34,11 @@ jobs:
           key: institution-http-v1-${{ github.ref_name }}-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: institution-http-v1-${{ github.ref_name }}-
 
-      - name: Run incremental collection, cleaning, archive and dashboard build
+      - name: Run incremental collection
+        env:
+          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+          DEEPSEEK_API_BASE: ${{ secrets.DEEPSEEK_API_BASE }}
+          DEEPSEEK_MODEL: ${{ secrets.DEEPSEEK_MODEL }}, cleaning, archive and dashboard build
         env:
           MARKET_RADAR_SEC_CONTACT: ${{ vars.MARKET_RADAR_SEC_CONTACT }}
         run: python3 run_radar.py run-all --allow-partial --publish-comments
