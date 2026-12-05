@@ -1,0 +1,851 @@
+{
+  "day": "2026-12-06",
+  "observed_at": "2026-12-05T18:31:36+00:00",
+  "sources": [
+    {
+      "source": "tencent_releases",
+      "table": "research_directions",
+      "status": "read",
+      "rows": 10
+    },
+    {
+      "source": "qwen_announcements",
+      "table": "research_directions",
+      "status": "read",
+      "rows": 20
+    },
+    {
+      "source": "product_announcements",
+      "table": "research_directions",
+      "status": "read",
+      "rows": 8
+    },
+    {
+      "source": "deepseek_announcements",
+      "table": "research_directions",
+      "status": "read",
+      "rows": 10
+    },
+    {
+      "source": "nio_earnings",
+      "table": "financial_reports",
+      "status": "read",
+      "rows": 3
+    },
+    {
+      "source": "brave_news",
+      "table": "research_directions",
+      "status": "read",
+      "rows": 8
+    },
+    {
+      "source": "美团 官网岗位采样 · 财务",
+      "table": "job_postings",
+      "status": "read",
+      "rows": 10
+    },
+    {
+      "source": "小米 官网岗位采样 · 芯片",
+      "table": "job_postings",
+      "status": "read",
+      "rows": 10
+    },
+    {
+      "source": "京东 官网岗位采样 · 产品",
+      "table": "job_postings",
+      "status": "read",
+      "rows": 10
+    },
+    {
+      "source": "Duolingo 招聘",
+      "table": "job_postings",
+      "status": "read",
+      "rows": 54,
+      "listed_jobs": 58
+    },
+    {
+      "source": "Brave 招聘",
+      "table": "job_postings",
+      "status": "read",
+      "rows": 6,
+      "listed_jobs": 11
+    },
+    {
+      "source": "Komodo Health 招聘",
+      "table": "job_postings",
+      "status": "read",
+      "rows": 14,
+      "listed_jobs": 19
+    },
+    {
+      "source": "Nuro 招聘",
+      "table": "job_postings",
+      "status": "read",
+      "rows": 86,
+      "listed_jobs": 99
+    },
+    {
+      "source": "Rocket Lab 招聘",
+      "table": "job_postings",
+      "status": "read",
+      "rows": 467,
+      "listed_jobs": 544
+    },
+    {
+      "source": "Cloudflare 招聘",
+      "table": "job_postings",
+      "status": "read",
+      "rows": 291,
+      "listed_jobs": 539
+    },
+    {
+      "source": "Instacart 招聘",
+      "table": "job_postings",
+      "status": "read",
+      "rows": 103,
+      "listed_jobs": 104
+    },
+    {
+      "source": "Planet Labs 招聘",
+      "table": "job_postings",
+      "status": "read",
+      "rows": 75,
+      "listed_jobs": 111
+    },
+    {
+      "source": "CoreWeave 招聘",
+      "table": "job_postings",
+      "status": "read",
+      "rows": 325,
+      "listed_jobs": 331
+    },
+    {
+      "source": "Waymo 招聘",
+      "table": "job_postings",
+      "status": "read",
+      "rows": 298,
+      "listed_jobs": 333
+    },
+    {
+      "source": "Stack AV 招聘",
+      "table": "job_postings",
+      "status": "read",
+      "rows": 15,
+      "listed_jobs": 15
+    },
+    {
+      "source": "Figure 招聘",
+      "table": "job_postings",
+      "status": "read",
+      "rows": 98,
+      "listed_jobs": 103
+    },
+    {
+      "source": "Agility Robotics 招聘",
+      "table": "job_postings",
+      "status": "read",
+      "rows": 65,
+      "listed_jobs": 65
+    },
+    {
+      "source": "Jane Street 招聘",
+      "table": "job_postings",
+      "status": "read",
+      "rows": 158,
+      "listed_jobs": 223
+    },
+    {
+      "source": "Anthropic 招聘",
+      "table": "job_postings",
+      "status": "read",
+      "rows": 564,
+      "listed_jobs": 667
+    },
+    {
+      "source": "Scale AI 招聘",
+      "table": "job_postings",
+      "status": "read",
+      "rows": 119,
+      "listed_jobs": 160
+    },
+    {
+      "source": "Apptronik 招聘",
+      "table": "job_postings",
+      "status": "read",
+      "rows": 81,
+      "listed_jobs": 81
+    },
+    {
+      "source": "Together AI 招聘",
+      "table": "job_postings",
+      "status": "read",
+      "rows": 63,
+      "listed_jobs": 82
+    },
+    {
+      "source": "SambaNova Systems 招聘",
+      "table": "job_postings",
+      "status": "read",
+      "rows": 84,
+      "listed_jobs": 96
+    },
+    {
+      "source": "OpenAI 招聘",
+      "table": "job_postings",
+      "status": "read",
+      "rows": 777,
+      "listed_jobs": 884
+    },
+    {
+      "source": "Cohere 招聘",
+      "table": "job_postings",
+      "status": "read",
+      "rows": 92,
+      "listed_jobs": 113
+    },
+    {
+      "source": "Mistral AI 招聘",
+      "table": "job_postings",
+      "status": "read",
+      "rows": 108,
+      "listed_jobs": 288
+    },
+    {
+      "source": "Physical Intelligence 招聘",
+      "table": "job_postings",
+      "status": "read",
+      "rows": 45,
+      "listed_jobs": 45
+    },
+    {
+      "source": "1X Technologies 招聘",
+      "table": "job_postings",
+      "status": "read",
+      "rows": 121,
+      "listed_jobs": 121
+    },
+    {
+      "source": "Applied Intuition 招聘",
+      "table": "job_postings",
+      "status": "read",
+      "rows": 287,
+      "listed_jobs": 321
+    },
+    {
+      "source": "Crusoe 招聘",
+      "table": "job_postings",
+      "status": "read",
+      "rows": 283,
+      "listed_jobs": 296
+    },
+    {
+      "source": "Zoox 招聘",
+      "table": "job_postings",
+      "status": "read",
+      "rows": 245,
+      "listed_jobs": 247
+    },
+    {
+      "source": "深度求索 招聘",
+      "table": "job_postings",
+      "status": "read",
+      "rows": 31,
+      "listed_jobs": 31
+    },
+    {
+      "source": "Deere & Company SEC 财报",
+      "table": "financial_reports",
+      "status": "failed"
+    },
+    {
+      "source": "Delta Air Lines SEC 财报",
+      "table": "financial_reports",
+      "status": "failed"
+    },
+    {
+      "source": "Chipotle SEC 财报",
+      "table": "financial_reports",
+      "status": "failed"
+    },
+    {
+      "source": "First Solar SEC 财报",
+      "table": "financial_reports",
+      "status": "failed"
+    },
+    {
+      "source": "Moderna SEC 财报",
+      "table": "financial_reports",
+      "status": "failed"
+    },
+    {
+      "source": "Nordson SEC 财报",
+      "table": "financial_reports",
+      "status": "failed"
+    },
+    {
+      "source": "SkyWater Technology SEC 财报",
+      "table": "financial_reports",
+      "status": "failed"
+    },
+    {
+      "source": "Rocket Lab SEC 财报",
+      "table": "financial_reports",
+      "status": "failed"
+    },
+    {
+      "source": "Cloudflare SEC 财报",
+      "table": "financial_reports",
+      "status": "failed"
+    },
+    {
+      "source": "Instacart SEC 财报",
+      "table": "financial_reports",
+      "status": "failed"
+    },
+    {
+      "source": "NAPCO Security Technologies SEC 财报",
+      "table": "financial_reports",
+      "status": "failed"
+    },
+    {
+      "source": "Planet Labs SEC 财报",
+      "table": "financial_reports",
+      "status": "failed"
+    },
+    {
+      "source": "APPLIED OPTOELECTRONICS, INC. SEC 财报",
+      "table": "financial_reports",
+      "status": "failed"
+    },
+    {
+      "source": "Airbnb, Inc. SEC 财报",
+      "table": "financial_reports",
+      "status": "failed"
+    },
+    {
+      "source": "ABBOTT LABORATORIES SEC 财报",
+      "table": "financial_reports",
+      "status": "failed"
+    },
+    {
+      "source": "AXCELIS TECHNOLOGIES INC SEC 财报",
+      "table": "financial_reports",
+      "status": "failed"
+    },
+    {
+      "source": "ADOBE INC. SEC 财报",
+      "table": "financial_reports",
+      "status": "failed"
+    },
+    {
+      "source": "Analog Devices SEC 财报",
+      "table": "financial_reports",
+      "status": "failed"
+    },
+    {
+      "source": "ADTRAN Holdings, Inc. SEC 财报",
+      "table": "financial_reports",
+      "status": "failed"
+    },
+    {
+      "source": "Aeva Technologies SEC 财报",
+      "table": "financial_reports",
+      "status": "failed"
+    },
+    {
+      "source": "AKAMAI TECHNOLOGIES INC SEC 财报",
+      "table": "financial_reports",
+      "status": "failed"
+    },
+    {
+      "source": "ALLEGRO MICROSYSTEMS, INC. SEC 财报",
+      "table": "financial_reports",
+      "status": "failed"
+    },
+    {
+      "source": "APPLIED MATERIALS INC /DE SEC 财报",
+      "table": "financial_reports",
+      "status": "failed"
+    },
+    {
+      "source": "AMBARELLA INC SEC 财报",
+      "table": "financial_reports",
+      "status": "failed"
+    },
+    {
+      "source": "AMD SEC 财报",
+      "table": "financial_reports",
+      "status": "failed"
+    },
+    {
+      "source": "Amazon SEC 财报",
+      "table": "financial_reports",
+      "status": "failed"
+    },
+    {
+      "source": "Arista Networks SEC 财报",
+      "table": "financial_reports",
+      "status": "failed"
+    },
+    {
+      "source": "Applied Digital Corp. SEC 财报",
+      "table": "financial_reports",
+      "status": "failed"
+    },
+    {
+      "source": "Broadcom SEC 财报",
+      "table": "financial_reports",
+      "status": "failed"
+    },
+    {
+      "source": "BlackSky Technology Inc. SEC 财报",
+      "table": "financial_reports",
+      "status": "failed"
+    },
+    {
+      "source": "CALIX, INC SEC 财报",
+      "table": "financial_reports",
+      "status": "failed"
+    },
+    {
+      "source": "Chemours Co SEC 财报",
+      "table": "financial_reports",
+      "status": "failed"
+    },
+    {
+      "source": "Ciena SEC 财报",
+      "table": "financial_reports",
+      "status": "failed"
+    },
+    {
+      "source": "COHERENT CORP. SEC 财报",
+      "table": "financial_reports",
+      "status": "failed"
+    },
+    {
+      "source": "COHU INC SEC 财报",
+      "table": "financial_reports",
+      "status": "failed"
+    },
+    {
+      "source": "Core Scientific, Inc./tx SEC 财报",
+      "table": "financial_reports",
+      "status": "failed"
+    },
+    {
+      "source": "Salesforce, Inc. SEC 财报",
+      "table": "financial_reports",
+      "status": "failed"
+    },
+    {
+      "source": "Cirrus Logic SEC 财报",
+      "table": "financial_reports",
+      "status": "failed"
+    },
+    {
+      "source": "CrowdStrike Holdings, Inc. SEC 财报",
+      "table": "financial_reports",
+      "status": "failed"
+    },
+    {
+      "source": "CoreWeave SEC 财报",
+      "table": "financial_reports",
+      "status": "failed"
+    },
+    {
+      "source": "Cisco Systems SEC 财报",
+      "table": "financial_reports",
+      "status": "failed"
+    },
+    {
+      "source": "DoorDash, Inc. SEC 财报",
+      "table": "financial_reports",
+      "status": "failed"
+    },
+    {
+      "source": "Datadog, Inc. SEC 财报",
+      "table": "financial_reports",
+      "status": "failed"
+    },
+    {
+      "source": "Dell Technologies SEC 财报",
+      "table": "financial_reports",
+      "status": "failed"
+    },
+    {
+      "source": "Digital Realty SEC 财报",
+      "table": "financial_reports",
+      "status": "failed"
+    },
+    {
+      "source": "DOCUSIGN, INC. SEC 财报",
+      "table": "financial_reports",
+      "status": "failed"
+    },
+    {
+      "source": "EBAY INC SEC 财报",
+      "table": "financial_reports",
+      "status": "failed"
+    },
+    {
+      "source": "EMERSON ELECTRIC CO SEC 财报",
+      "table": "financial_reports",
+      "status": "failed"
+    },
+    {
+      "source": "Enphase Energy, Inc. SEC 财报",
+      "table": "financial_reports",
+      "status": "failed"
+    },
+    {
+      "source": "ENTEGRIS INC SEC 财报",
+      "table": "financial_reports",
+      "status": "failed"
+    },
+    {
+      "source": "Equinix SEC 财报",
+      "table": "financial_reports",
+      "status": "failed"
+    },
+    {
+      "source": "ETSY INC SEC 财报",
+      "table": "financial_reports",
+      "status": "failed"
+    },
+    {
+      "source": "FEDEX CORP SEC 财报",
+      "table": "financial_reports",
+      "status": "failed"
+    },
+    {
+      "source": "FORMFACTOR INC SEC 财报",
+      "table": "financial_reports",
+      "status": "failed"
+    },
+    {
+      "source": "Fastly, Inc. SEC 财报",
+      "table": "financial_reports",
+      "status": "failed"
+    },
+    {
+      "source": "Alphabet SEC 财报",
+      "table": "financial_reports",
+      "status": "failed"
+    },
+    {
+      "source": "HONEYWELL INTERNATIONAL INC SEC 财报",
+      "table": "financial_reports",
+      "status": "failed"
+    },
+    {
+      "source": "Hewlett Packard Enterprise SEC 财报",
+      "table": "financial_reports",
+      "status": "failed"
+    },
+    {
+      "source": "HUBSPOT INC SEC 财报",
+      "table": "financial_reports",
+      "status": "failed"
+    },
+    {
+      "source": "INTERNATIONAL BUSINESS MACHINES CORP SEC 财报",
+      "table": "financial_reports",
+      "status": "failed"
+    },
+    {
+      "source": "ICHOR HOLDINGS, LTD. SEC 财报",
+      "table": "financial_reports",
+      "status": "failed"
+    },
+    {
+      "source": "Intel SEC 财报",
+      "table": "financial_reports",
+      "status": "failed"
+    },
+    {
+      "source": "Iridium Communications Inc. SEC 财报",
+      "table": "financial_reports",
+      "status": "failed"
+    },
+    {
+      "source": "INTUITIVE SURGICAL INC SEC 财报",
+      "table": "financial_reports",
+      "status": "failed"
+    },
+    {
+      "source": "ITT INC. SEC 财报",
+      "table": "financial_reports",
+      "status": "failed"
+    },
+    {
+      "source": "JABIL INC SEC 财报",
+      "table": "financial_reports",
+      "status": "failed"
+    },
+    {
+      "source": "JOHNSON & JOHNSON SEC 财报",
+      "table": "financial_reports",
+      "status": "failed"
+    },
+    {
+      "source": "KLA CORP SEC 财报",
+      "table": "financial_reports",
+      "status": "failed"
+    },
+    {
+      "source": "KRATOS DEFENSE & SECURITY SOLUTIONS, INC. SEC 财报",
+      "table": "financial_reports",
+      "status": "failed"
+    },
+    {
+      "source": "L3HARRIS TECHNOLOGIES, INC. /DE/ SEC 财报",
+      "table": "financial_reports",
+      "status": "failed"
+    },
+    {
+      "source": "Lumentum Holdings Inc. SEC 财报",
+      "table": "financial_reports",
+      "status": "failed"
+    },
+    {
+      "source": "LAM RESEARCH CORP SEC 财报",
+      "table": "financial_reports",
+      "status": "failed"
+    },
+    {
+      "source": "Lumen Technologies, Inc. SEC 财报",
+      "table": "financial_reports",
+      "status": "failed"
+    },
+    {
+      "source": "Lyft SEC 财报",
+      "table": "financial_reports",
+      "status": "failed"
+    },
+    {
+      "source": "MICROCHIP TECHNOLOGY INC SEC 财报",
+      "table": "financial_reports",
+      "status": "failed"
+    },
+    {
+      "source": "MongoDB, Inc. SEC 财报",
+      "table": "financial_reports",
+      "status": "failed"
+    },
+    {
+      "source": "Meta Platforms SEC 财报",
+      "table": "financial_reports",
+      "status": "failed"
+    },
+    {
+      "source": "MONOLITHIC POWER SYSTEMS, INC. SEC 财报",
+      "table": "financial_reports",
+      "status": "failed"
+    },
+    {
+      "source": "Marvell Technology SEC 财报",
+      "table": "financial_reports",
+      "status": "failed"
+    },
+    {
+      "source": "Microsoft SEC 财报",
+      "table": "financial_reports",
+      "status": "failed"
+    },
+    {
+      "source": "Micron Technology SEC 财报",
+      "table": "financial_reports",
+      "status": "failed"
+    },
+    {
+      "source": "MICROVISION, INC. SEC 财报",
+      "table": "financial_reports",
+      "status": "failed"
+    },
+    {
+      "source": "Northrop Grumman SEC 财报",
+      "table": "financial_reports",
+      "status": "failed"
+    },
+    {
+      "source": "ServiceNow, Inc. SEC 财报",
+      "table": "financial_reports",
+      "status": "failed"
+    },
+    {
+      "source": "NVIDIA SEC 财报",
+      "table": "financial_reports",
+      "status": "failed"
+    },
+    {
+      "source": "Okta, Inc. SEC 财报",
+      "table": "financial_reports",
+      "status": "failed"
+    },
+    {
+      "source": "ON SEMICONDUCTOR CORP SEC 财报",
+      "table": "financial_reports",
+      "status": "failed"
+    },
+    {
+      "source": "ORACLE CORP SEC 财报",
+      "table": "financial_reports",
+      "status": "failed"
+    },
+    {
+      "source": "Ouster SEC 财报",
+      "table": "financial_reports",
+      "status": "failed"
+    },
+    {
+      "source": "Palo Alto Networks Inc SEC 财报",
+      "table": "financial_reports",
+      "status": "failed"
+    },
+    {
+      "source": "PINTEREST, INC. SEC 财报",
+      "table": "financial_reports",
+      "status": "failed"
+    },
+    {
+      "source": "POWER INTEGRATIONS INC SEC 财报",
+      "table": "financial_reports",
+      "status": "failed"
+    },
+    {
+      "source": "Qualcomm SEC 财报",
+      "table": "financial_reports",
+      "status": "failed"
+    },
+    {
+      "source": "Roblox SEC 财报",
+      "table": "financial_reports",
+      "status": "failed"
+    },
+    {
+      "source": "Reddit SEC 财报",
+      "table": "financial_reports",
+      "status": "failed"
+    },
+    {
+      "source": "ROCKWELL AUTOMATION, INC SEC 财报",
+      "table": "financial_reports",
+      "status": "failed"
+    },
+    {
+      "source": "RTX Corporation SEC 财报",
+      "table": "financial_reports",
+      "status": "failed"
+    },
+    {
+      "source": "SILICON LABORATORIES INC. SEC 财报",
+      "table": "financial_reports",
+      "status": "failed"
+    },
+    {
+      "source": "Super Micro Computer SEC 财报",
+      "table": "financial_reports",
+      "status": "failed"
+    },
+    {
+      "source": "Snap Inc SEC 财报",
+      "table": "financial_reports",
+      "status": "failed"
+    },
+    {
+      "source": "Snowflake Inc. SEC 财报",
+      "table": "financial_reports",
+      "status": "failed"
+    },
+    {
+      "source": "Sonos Inc SEC 财报",
+      "table": "financial_reports",
+      "status": "failed"
+    },
+    {
+      "source": "Spire Global, Inc. SEC 财报",
+      "table": "financial_reports",
+      "status": "failed"
+    },
+    {
+      "source": "SKYWORKS SOLUTIONS, INC. SEC 财报",
+      "table": "financial_reports",
+      "status": "failed"
+    },
+    {
+      "source": "SYNAPTICS Inc SEC 财报",
+      "table": "financial_reports",
+      "status": "failed"
+    },
+    {
+      "source": "AT&T SEC 财报",
+      "table": "financial_reports",
+      "status": "failed"
+    },
+    {
+      "source": "TERADYNE, INC SEC 财报",
+      "table": "financial_reports",
+      "status": "failed"
+    },
+    {
+      "source": "TARGET CORP SEC 财报",
+      "table": "financial_reports",
+      "status": "failed"
+    },
+    {
+      "source": "T-Mobile US SEC 财报",
+      "table": "financial_reports",
+      "status": "failed"
+    },
+    {
+      "source": "Tesla, Inc. SEC 财报",
+      "table": "financial_reports",
+      "status": "failed"
+    },
+    {
+      "source": "Texas Instruments SEC 财报",
+      "table": "financial_reports",
+      "status": "failed"
+    },
+    {
+      "source": "Uber Technologies, Inc SEC 财报",
+      "table": "financial_reports",
+      "status": "failed"
+    },
+    {
+      "source": "Ultra Clean Holdings, Inc. SEC 财报",
+      "table": "financial_reports",
+      "status": "failed"
+    },
+    {
+      "source": "UNITED PARCEL SERVICE INC SEC 财报",
+      "table": "financial_reports",
+      "status": "failed"
+    },
+    {
+      "source": "Vertiv SEC 财报",
+      "table": "financial_reports",
+      "status": "failed"
+    },
+    {
+      "source": "VIASAT INC SEC 财报",
+      "table": "financial_reports",
+      "status": "failed"
+    },
+    {
+      "source": "Verizon SEC 财报",
+      "table": "financial_reports",
+      "status": "failed"
+    },
+    {
+      "source": "Walmart Inc. SEC 财报",
+      "table": "financial_reports",
+      "status": "failed"
+    },
+    {
+      "source": "TERAWULF INC. SEC 财报",
+      "table": "financial_reports",
+      "status": "failed"
+    }
+  ]
+}
