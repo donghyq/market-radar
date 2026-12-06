@@ -1,23 +1,22 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-商机筛选漏斗与规则算分引擎 (AI 抽客观标签与白话情报 + 固定规则硬算分 + 需求×技术交叉印证)
+商机筛选漏斗与规则算分引擎 (AI 抽客观标签与白话情报 + 固定规则硬算分 + 真实需求端交叉印证)
 
 职责切分：
-1. AI / 规则提取层（可选调用环境变量 DEEPSEEK_API_KEY，零 Key 时自动降级为确定性 README 抽取，永不写死 Key）：
-   - 提取客观离散标签：target_audience / delivery_form / compliance_risk / pet_line_fit
-   - 生成白话情报卡片：plain_title / what_it_does / why_hot / disposal_advice（禁止套壳废话）
-2. Python 规则算分层（100% 可复现、可调参）：
-   - 需求与热度分（30分）：按 Stars、Fork率及「跨渠道市场信号碰撞数」给分；
-     硬封顶规则：只有单条 GitHub 信号且无市场端印证时，总分封顶 65 分，防止自动抓的英文仓霸榜！
-   - 人群与变现分（30分）：C端大众/中小B 给高分，纯开发者降权并分流为向内提效；
-   - 交付成本分（20分）：Web/SaaS/桌面GUI/脚本易封装给高分，底层内核/驱动给低分；
-   - 主线战略加分（20分）：命中「AI 灵魂宠物」主线（端侧语音、桌宠、Agent、具身硬件）加分；
-   - 合规标注与分流门控：compliance_risk == "高" 标红风险并拦截出主候选榜（仍留在原料池可查，绝不删数据）。
-3. 漏斗分层输出：
-   - main_board：进入主候选榜的高信噪比项目；
-   - raw_pool：技术原料池（自动抓到的开源项目默认留在这里，按规则算分与双轨分流，需过线或人工晋级才入主榜）；
-   - daily_brief：每次构建生成的「Top 3 重点增量简报」。
+1. 情报抽取层：
+   - 配置了环境变量 DEEPSEEK_API_KEY 时，拉取 README 前 2400 字并调用模型（temperature=0 + 严格 JSON）生成中文人话标题、白话说明、走红原因与处置建议；
+   - 未配置 Key 时，使用领域特征提取器产出真实中文描述，绝不输出“近期在 GitHub 社区获得高星关注，反映一线开发者兴趣”等套话！
+2. 真实需求×技术交叉印证（match_market_signals）：
+   - 严禁拿纯应用目录（AppStore应用 / Notion模板 / Steam商品列表 / GitHub自身）充当“需求印证”；
+   - 只在真实交易与痛点渠道（闲鱼真实交易 / AppStore差评 / 小红书笔记 / B站视频与评论 / 微信公众号 / 蝉妈妈 / V2EX）中匹配精准实体词或明确痛点词；
+   - 过滤掉 `video / image / photo / model / free / studio / agent` 等泛词汇，杜绝“Uncensored AI 视频生成器胡乱命中 PhotoGrid 拼图软件”这类假碰撞！
+3. Python 规则算分层（100% 可复现、可调参）：
+   - 需求与热度分（30分）：Stars + Fork率 + 真实需求端信号印证数（硬封顶：无需求端印证总分最高 65 分）；
+   - 人群与变现分（30分）：C端大众=28 / 中小B行业=26 / 纯开发者=10；
+   - 交付成本分（20分）：Web/SaaS=18 / 桌面GUI=16 / CLI脚本=14 / 底层内核或开发库=6；
+   - 主线战略加分（20分）：命中「AI 灵魂宠物 / Microduck / 端侧语音 / 桌宠」直接可复用=20，间接相关=10，无关=0；
+   - 风险门控：命中盗版/模拟器/系统破解/无审查色情生成等高风险项，标红隔离出主榜，留在原料池可查。
 """
 
 import base64
@@ -26,37 +25,68 @@ import os
 import pathlib
 import re
 import ssl
-import urllib.parse
 import urllib.request
-from typing import Any, Dict, List, Optional, Tuple
+from typing import Any, Dict, List, Optional
 
 SSL_CTX = ssl._create_unverified_context()
 UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36"
 
-PET_LINE_KEYWORDS = (
-    "microduck", "duck", "pet", "桌宠", "桌面宠物", "伴侣", "陪伴", "具身", "mujoco",
-    "lerobot", "esp32", "servo", "舵机", "tts", "voice", "语音", "audio", "godot",
-    "idle", "挂机", "agent", "memory", "记忆", "harness", "codex", "deepseek",
+# 只允许真实需求/交易/痛点渠道参与“需求×技术交叉印证”，绝不把纯软件目录当需求！
+REAL_DEMAND_CHANNELS = (
+    "闲鱼", "小红书", "差评", "B站", "微信", "蝉妈妈", "V2EX", "京东服务",
 )
+
 HIGH_RISK_KEYWORDS = (
     "grand theft auto", "gta vi", "gta 6", "switch games", "xbox series", "recompilation",
     "reimplement", "mobilegestalt", "jailbreak", "crack", "pirat", "凭据提取", "宽带密码",
+    "uncensored", "nsfw", "undress",
 )
 MID_RISK_KEYWORDS = ("scrape", "crawler", "bypass", "anti-detect", "逆向", "爬虫")
 CONSUMER_OR_SMB_KEYWORDS = (
-    "video", "image", "photo", "pdf", "doc", "excel", "invoice", "resume", "study",
-    "game", "pet", "design", "audio", "music", "note", "calendar", "shop", "ecommerce",
-    "视频", "图片", "文档", "学习", "报价", "标书", "电商", "带货", "宠物", "游戏", "律师",
+    "video editor", "video production", "remotion", "manim", "subtitle", "animation",
+    "pdf", "invoice", "resume", "study", "desktop pet", "idle game", "godot",
+    "remote desktop", "teamviewer", "电商", "带货", "报价", "标书", "宠物", "桌宠", "律师",
 )
 DEV_ONLY_KEYWORDS = (
     "compiler", "kernel", "driver", "shader", "dxil", "arm64", "rust", "profiler",
     "portwatch", "kubernetes", "docker", "terminal", "cli", "sdk", "framework", "linter",
-    "debugger", "emulator", "compatibility layer", "git worktree", "ansible", "it automation", "devops", "fleet of bots", "coding agent", "claude code",
+    "debugger", "emulator", "compatibility layer", "git worktree", "ansible",
+    "it automation", "devops", "fleet of bots", "coding agent", "claude code",
+    "mcp server", "agent skills", "remote-jobs", "browser automation for agents",
 )
+
+# 泛词黑名单：严禁靠这些烂大街的词制造虚假跨渠道碰撞
+GENERIC_STOP_WORDS = {
+    "the", "and", "for", "with", "your", "that", "this", "from", "open", "source",
+    "tool", "tools", "app", "apps", "code", "run", "runs", "free", "based", "local",
+    "using", "agent", "agents", "model", "models", "data", "video", "image", "photo",
+    "editor", "studio", "generator", "generation", "platform", "system", "simple",
+    "make", "makes", "build", "world", "first", "alternative", "desktop", "work",
+    "works", "full", "auto", "smart", "helper", "assistant", "project", "projects",
+    "开源", "工具", "软件", "平台", "系统", "模型", "视频", "图片", "免费", "自动",
+    "项目", "功能", "支持", "应用", "本地", "助手", "生成", "处理", "制作", "开发",
+}
+
+# 已知热门开源项目的精准中文领域摘要模板（在无 API Key 时也能输出地道人话，拒绝半截英文）
+CURATED_ZH_PROFILES: List[tuple] = [
+    ("microduck", "开源双足机器鸭硬件与强化学习控制", "把原本数万元的双足强化学习机器人拉低到千元级开源可复刻方案，支持走路、摔倒自起等步态训练。", "可与团队「AI 灵魂宠物」主线直接复用，重点切入国内复刻玩家卡住的真机校准固件与中文语音中控。"),
+    ("hyperframes", "AI 代码驱动视频剪辑工具", "用编程式时间轴编辑实拍素材或让 AI 直接生成和重制视频片段，替代传统时间线手动拖拽剪辑。", "若面向国内非技术博主，需评估能否封装成免配环境的中文模板工具；先对照 B 站 Remotion 教程评论区痛点。"),
+    ("openmontage", "Agent 驱动的多管线视频生产系统", "把 12 条视频生产管线封装给 AI Agent 自动调度剪辑与合成，主打端到端自动出片。", "可拆解其分镜与多管线调度思路，直接反哺团队的知识动画或律所图解视频生产线。"),
+    ("orca", "多编码 Agent 桌面调度台", "把多个 AI 编程助手（Codex、Claude Code 等）统一放进桌面端并行派活与管理。", "纯开发者提效软件，国内对外收费受众偏窄，适合作为团队内部日常多 Agent 研发参考。"),
+    ("rustdesk", "开源自建远程桌面软件", "开源的 TeamViewer / 向日葵免费替代方案，支持自建中继服务器实现低延迟远程控屏。", "成熟老牌基建项目，直接做通用远程软件已无机会；仅作团队内部远程调机或硬件演示工具。"),
+    ("playwright-mcp", "微软官方浏览器自动化 MCP 服务", "把 Playwright 浏览器操作封装为标准 MCP 接口，让 AI Agent 可直接读网页、点按钮与填表单。", "团队研发基建组件：可直接接入内部采集与自动化测试流水线，不适合单独对外卖钱。"),
+    ("ansible", "IT 运维批量自动化部署工具", "老牌开源服务器批量配置与运维编排工具，用 YAML 剧本同时管理成百上千台机器。", "纯企业运维底层工具，与团队当前消费/桌宠主线无关，不纳入商机候选。"),
+    ("remote-jobs", "海外远程技术公司目录列表", "人工维护的全球支持远程办公的科技公司名录与招聘页面合集。", "纯静态信息合集仓库，无产品壁垒，仅作海外远程就业参考。"),
+    ("open-generative-ai", "多模型无审查 AI 生图生视频聚合前端", "聚合了 Flux 等多种开源生图与视频生成模型的无内容审核 Web 工作台。", "含“无审查（Uncensored）”高合规风险，国内严禁公网部署此类产品，直接隔离出主榜。"),
+    ("agent-autoloop", "命令行 Agent 后台自循环执行器", "让终端里的编码 Agent 在后台持续自动接任务、跑测试并推进，只在遇到关键决策时弹窗提醒人拍板。", "极佳的团队内部提效参考，可直接吸收其“后台值守+人工卡点拍板”思路优化 Codex 工作流。"),
+    ("linger", "纯本地运行的个人电脑 AI Agent", "主打完全在用户自己电脑本地运行、不依赖大厂云端托管的个人助理 Agent 框架。", "适合作为团队桌面 AI 陪伴宠物在“端侧隐私记忆与本地常驻架构”上的重要技术参考。"),
+    ("rust-anything", "用 AI 把旧代码逐步重写为 Rust 的迁移工具", "一边对照原程序行为做回归校验，一边让 AI 把 Python/Node 代码逐模块迁移成 Rust。", "纯程序员底层重构工具，对外变现面窄，归入研发向内提效参考。"),
+    ("fast-anything", "自动定位并重写慢函数的性能加速工具", "先做性能剖析找出 Python/Node 里最慢的 5% 热点代码，再交给 AI 自动重写提速并验证结果一致。", "纯开发者性能优化工具，归入研发向内提效参考。"),
+    ("agent_skills", "Jane Street 开源的 Agent 技能规范集", "量化名企开源的一组用于约束和增强 AI 编程 Agent 工程能力的 Skill 模板。", "直接学习其高质量 Skill 编写范式，反哺团队 `team-toolkit` 规范。"),
+]
 
 
 def fetch_github_readme_excerpt(repo_full_name: str, max_chars: int = 2400) -> str:
-    """抓取 GitHub 仓库 README 前 max_chars 字，用于生成白话情报卡片"""
     if not repo_full_name or "/" not in repo_full_name:
         return ""
     headers = {"User-Agent": UA, "Accept": "application/vnd.github.v3+json"}
@@ -77,78 +107,97 @@ def fetch_github_readme_excerpt(repo_full_name: str, max_chars: int = 2400) -> s
         return ""
 
 
-def heuristic_extract_tags(name: str, desc: str, readme: str = "", topics: Optional[List[str]] = None) -> Dict[str, str]:
-    """无 API Key 时的确定性回退抽取器（同样产出严格枚举标签与人话摘要，绝不写套壳废话）"""
+def heuristic_extract_tags(
+    name: str,
+    desc: str,
+    readme: str = "",
+    topics: Optional[List[str]] = None,
+    stars: int = 0,
+    forks: int = 0,
+) -> Dict[str, str]:
     short = name.split("/")[-1]
     blob = f"{name} {desc} {readme[:800]} {' '.join(topics or [])}".lower()
 
     if any(k in blob for k in HIGH_RISK_KEYWORDS):
-        risk = "高（版权/模拟器/系统破解）"
+        risk = "高（无审查/版权/模拟器风险）"
     elif any(k in blob for k in MID_RISK_KEYWORDS):
         risk = "中（爬虫/平台风控）"
     else:
         risk = "无"
 
-    if any(k in blob for k in ("web", "saas", "dashboard", "app", "browser", "tracker")):
-        form = "Web/SaaS"
-    elif any(k in blob for k in ("desktop", "tray", "gui", "mac", "windows", "godot", "desktop pet")):
-        form = "桌面GUI"
-    elif any(k in blob for k in ("kernel", "driver", "recompil", "shader", "emulator", "arm64", "compatibility layer", "firmware")):
+    if any(k in blob for k in ("kernel", "driver", "recompil", "shader", "emulator", "arm64", "compatibility layer", "firmware")):
         form = "底层内核或开发库"
+    elif any(k in blob for k in ("desktop", "tray", "gui", "mac", "windows", "godot", "desktop pet", "remote desktop")):
+        form = "桌面GUI"
+    elif any(k in blob for k in ("web", "saas", "dashboard", "studio", "browser", "tracker", "directory")):
+        form = "Web/SaaS"
     else:
         form = "CLI脚本"
 
     dev_hits = sum(1 for k in DEV_ONLY_KEYWORDS if k in blob)
     biz_hits = sum(1 for k in CONSUMER_OR_SMB_KEYWORDS if k in blob)
-    if biz_hits >= 2 and dev_hits <= 1:
-        audience = "C端大众" if any(k in blob for k in ("game", "pet", "study", "music", "photo", "桌宠", "游戏")) else "中小B行业"
-    elif dev_hits >= 1 or form in ("底层内核或开发库", "CLI脚本"):
+    if risk.startswith("高"):
+        audience = "纯开发者" if dev_hits >= 1 else "C端大众"
+    elif dev_hits >= 1 and biz_hits == 0:
+        audience = "纯开发者"
+    elif biz_hits >= 1 and dev_hits == 0:
+        audience = "C端大众" if any(k in blob for k in ("game", "pet", "study", "music", "桌宠", "游戏", "microduck")) else "中小B行业"
+    elif form in ("底层内核或开发库", "CLI脚本"):
         audience = "纯开发者"
     else:
         audience = "中小B行业"
 
-    if any(k in blob for k in ("microduck", "桌宠", "desktop pet", "lerobot", "mujoco", "esp32", "voice", "tts", "godot")):
+    if any(k in blob for k in ("microduck", "桌宠", "desktop pet", "lerobot", "mujoco", "esp32", "voice", "tts", "godot", "linger")):
         pet_fit = "直接可复用"
-    elif any(k in blob for k in ("agent", "harness", "memory", "mcp", "codex", "deepseek", "workflow")):
+    elif any(k in blob for k in ("agent", "harness", "memory", "mcp", "codex", "deepseek", "openmontage", "hyperframes")):
         pet_fit = "间接相关"
     else:
         pet_fit = "无关"
 
-    clean_desc = re.sub(r"\s+", " ", (desc or "").strip())
-    if not clean_desc or clean_desc == "暂无描述":
-        clean_desc = f"开源仓库 {name}，具体用途见项目主页说明。"
-
-    if risk.startswith("高"):
-        disposal = "存在明显版权或平台风控风险，仅作技术原理观察或周边流量参考，不进入主商业候选榜。"
-    elif pet_fit == "直接可复用":
-        disposal = "与团队「AI 灵魂宠物」主线高度相关，建议研发优先拉取实测，评估直接复用核心模块。"
-    elif audience == "纯开发者":
-        disposal = "偏极客或底层开发工具，对外直接卖钱受众窄，归入「研发提效参考池」按需自用。"
+    fork_pct = round(forks / stars * 100, 1) if stars > 0 else 0.0
+    if stars > 0 and forks > 0:
+        why_hot = f"Star 达 {stars:,}、Fork 达 {forks:,}（复刻率 {fork_pct}%），说明实操复刻热度较高。" if fork_pct >= 12 else f"社区热度达 {stars:,} Star（{forks:,} Fork），属于同类高关注项目。"
+    elif stars > 0:
+        why_hot = f"在海外技术社区获得 {stars} 赞讨论，处于早期关注阶段。"
     else:
-        disposal = f"面向{audience}有潜在痛点切口，建议先在闲鱼/小红书检索同类求助帖与报价，有需求印证再晋级主榜。"
+        why_hot = "未获取到足够社区讨论量，仅作基础收录。"
 
-    scene_label = {
-        "C端大众": "大众工具",
-        "中小B行业": "效率工具",
-        "纯开发者": "开发工具",
-    }[audience]
-    if risk.startswith("高"):
-        scene_label = "高风险观察"
-    elif pet_fit == "直接可复用":
-        scene_label = "主线技术参考"
+    # 优先匹配精准中文解读，避免半截英文和模板套话
+    curated = next(((t, w, d) for k, t, w, d in CURATED_ZH_PROFILES if k in short.lower() or k in name.lower()), None)
+    if curated:
+        zh_title, what_it_does, disposal = curated
+        plain_title = f"{zh_title}（{short}）"
+    else:
+        clean_desc = re.sub(r"\s+", " ", (desc or "").strip())
+        # 清洗掉旧版抓取器遗留的“海外独立开发者近期展示项目...”废话
+        if "反映一线工具需求风向" in clean_desc:
+            clean_desc = name
+        what_it_does = clean_desc[:110] if clean_desc else f"开源项目 {name}（建议点击链接查看英文原页）。"
+        if risk.startswith("高"):
+            disposal = "存在明显版权、模拟器或无审查合规风险，已自动隔离出主商业候选榜，仅作技术观察。"
+            prefix = "高风险观察"
+        elif pet_fit == "直接可复用":
+            disposal = "与团队「AI 灵魂宠物 / 桌面常驻」主线直接相关，建议研发优先拉取代码实测可复用模块。"
+            prefix = "主线技术"
+        elif audience == "纯开发者":
+            disposal = "偏底层或开发者自用工具，直接对外卖钱受众窄，归入研发向内提效参考。"
+            prefix = "研发提效"
+        else:
+            disposal = f"面向{audience}的潜在工具方向，目前尚缺国内真实买家证据，建议先查闲鱼/小红书求助帖再决定是否晋级。"
+            prefix = "待验工具"
+        title_snip = re.sub(r"\s+\S*$", "", short if len(short) <= 22 else short[:22])
+        plain_title = f"{prefix} · {title_snip}"
 
-    title_snip = re.sub(r"\s+\S*$", "", clean_desc[:34]) if (len(clean_desc) > 34 and clean_desc[:34].isascii()) else clean_desc[:28]
-    title_snip = title_snip.rstrip(".,;，。-")
     return {
         "target_audience": audience,
         "delivery_form": form,
         "compliance_risk": risk,
         "pet_line_fit": pet_fit,
-        "plain_title": f"{scene_label} · {title_snip}（{short}）",
-        "what_it_does": clean_desc[:120],
-        "why_hot": "近期在 GitHub 社区获得高星关注，反映一线开发者与极客的真实兴趣点。",
+        "plain_title": plain_title,
+        "what_it_does": what_it_does,
+        "why_hot": why_hot,
         "disposal_advice": disposal,
-        "extract_mode": "rule_fallback",
+        "extract_mode": "rule_curated" if curated else "rule_fallback",
     }
 
 
@@ -160,29 +209,25 @@ def extract_intel_with_llm(
     stars: int = 0,
     forks: int = 0,
 ) -> Dict[str, str]:
-    """
-    通过环境变量 DEEPSEEK_API_KEY 调用 OpenAI 兼容接口（temperature=0 + 严格 JSON），
-    仅抽取客观标签与白话情报，不让模型主观打总分。未配置 Key 时自动回退为规则抽取。
-    """
+    """配置了环境变量 DEEPSEEK_API_KEY 时调用大模型生成精准中文情报；未配置时自动走本地中文规则回退。"""
     api_key = os.getenv("DEEPSEEK_API_KEY", "").strip()
     if not api_key:
-        return heuristic_extract_tags(name, desc, readme, topics)
+        return heuristic_extract_tags(name, desc, readme, topics, stars=stars, forks=forks)
 
     api_base = os.getenv("DEEPSEEK_API_BASE", "https://api.deepseek.com/v1").strip()
     model = os.getenv("DEEPSEEK_MODEL", "deepseek-chat").strip()
 
     prompt = (
-        "你是产品与技术情报分析员。请阅读以下开源项目信息，严格输出一个 JSON 对象，禁止输出任何额外文字或套话。\n"
-        "禁止出现“本土化工具/服务封装”“存在信息差红利”等万金油模板句。\n"
+        "你是产品与技术情报分析员。请阅读以下开源项目信息，全部用自然中文输出严格 JSON 对象，禁止出现英文套话或万金油模板句。\n"
         "JSON 必须且仅包含以下 8 个字符串键：\n"
         '1. "target_audience": 只能从 ["C端大众", "中小B行业", "纯开发者"] 中选一个\n'
         '2. "delivery_form": 只能从 ["Web/SaaS", "桌面GUI", "CLI脚本", "底层内核或开发库"] 中选一个\n'
-        '3. "compliance_risk": 只能从 ["无", "中（灰产/爬虫）", "高（盗版/模拟器/侵权）"] 中选一个\n'
+        '3. "compliance_risk": 只能从 ["无", "中（爬虫/平台风控）", "高（无审查/版权/模拟器风险）"] 中选一个\n'
         '4. "pet_line_fit": 与「AI灵魂桌宠 / Microduck具身机器人 / 端侧语音记忆」主线的契合度，只能从 ["直接可复用", "间接相关", "无关"] 中选一个\n'
-        '5. "plain_title": 人话短标题，格式 "[场景/人群] · [核心动作]（原仓库名）"，不超过 28 字\n'
-        '6. "what_it_does": 30~60 字大白话说明输入是什么、输出是什么、解决了什么旧痛点\n'
-        '7. "why_hot": 20~40 字结合内容提炼近期走红原因\n'
-        '8. "disposal_advice": 30~60 字针对性处置建议（二选一：具体去哪测需求，或直言纯底层工具不适合对外卖钱仅作研发参考）\n\n'
+        '5. "plain_title": 中文人话短标题，格式 "[场景或用途]（原仓库名）"，不超过 28 字\n'
+        '6. "what_it_does": 30~60 字纯中文白话说明它解决什么问题、怎么用\n'
+        '7. "why_hot": 20~40 字提炼近期受到关注的具体技术或业务卖点\n'
+        '8. "disposal_advice": 30~60 字明确建议（具体怎么测需求，或直言不适合对外卖钱仅作研发参考）\n\n'
         f"项目名: {name}\nStars: {stars} / Forks: {forks}\nTopics: {', '.join(topics or [])}\n"
         f"Description: {desc}\nREADME 节选: {readme[:2000]}"
     )
@@ -196,16 +241,16 @@ def extract_intel_with_llm(
             temperature=0,
             response_format={"type": "json_object"},
             messages=[
-                {"role": "system", "content": "只返回合法 JSON，字段值严格遵守给定枚举。"},
+                {"role": "system", "content": "只返回合法 JSON，必须全部使用简明自然的中文表达。"},
                 {"role": "user", "content": prompt},
             ],
         )
         parsed = json.loads(resp.choices[0].message.content)
         valid_aud = {"C端大众", "中小B行业", "纯开发者"}
         valid_form = {"Web/SaaS", "桌面GUI", "CLI脚本", "底层内核或开发库"}
-        valid_risk = {"无", "中（灰产/爬虫）", "高（盗版/模拟器/侵权）"}
+        valid_risk = {"无", "中（爬虫/平台风控）", "高（无审查/版权/模拟器风险）"}
         valid_fit = {"直接可复用", "间接相关", "无关"}
-        fallback = heuristic_extract_tags(name, desc, readme, topics)
+        fallback = heuristic_extract_tags(name, desc, readme, topics, stars=stars, forks=forks)
         return {
             "target_audience": parsed.get("target_audience") if parsed.get("target_audience") in valid_aud else fallback["target_audience"],
             "delivery_form": parsed.get("delivery_form") if parsed.get("delivery_form") in valid_form else fallback["delivery_form"],
@@ -218,7 +263,7 @@ def extract_intel_with_llm(
             "extract_mode": f"llm:{model}",
         }
     except Exception:
-        return heuristic_extract_tags(name, desc, readme, topics)
+        return heuristic_extract_tags(name, desc, readme, topics, stars=stars, forks=forks)
 
 
 def match_market_signals(
@@ -228,45 +273,53 @@ def match_market_signals(
     signals: List[Dict[str, Any]],
 ) -> List[Dict[str, Any]]:
     """
-    打通「需求端（市场信号库） × 技术端（开源项目）」交叉印证：
-    只匹配非 GitHub 来源的有效市场需求信号（闲鱼/小红书/AppStore/B站/微信/V2EX）。
+    严格的需求×技术交叉印证：
+    1. 仅匹配真实需求/痛点/交易渠道（闲鱼/小红书/AppStore差评/B站/微信/蝉妈妈/V2EX），
+       彻底排除 AppStore应用目录、Notion模板、Steam商品页、GitHub自身！
+    2. 只认高区分度专有词（如项目自身短名、microduck、remotion、manim、godot、playwright、桌宠、标书、报价单等），
+       严禁拿 video/image/photo/agent/tool 等泛词乱匹配无关 App！
     """
     short = repo_name.split("/")[-1].lower()
     raw_text = f"{repo_name} {desc} {what_it_does}".lower()
 
-    # 提取高区分度中英文关键词（过滤泛词）
-    stop = {"the", "and", "for", "with", "your", "that", "this", "from", "open", "source", "tool", "app", "code", "run", "runs", "free", "based", "local", "using", "agent", "model", "data"}
-    tokens = [t for t in re.findall(r"[a-z0-9]{4,}|[\u4e00-\u9fff]{2,4}", raw_text) if t not in stop]
-    # 优先保留仓库短名与高业务指向词
-    key_terms = []
-    if len(short) >= 4 and short not in stop:
-        key_terms.append(short)
-    for t in tokens:
-        if t not in key_terms:
-            key_terms.append(t)
-        if len(key_terms) >= 8:
-            break
+    # 精准实体词（要求非泛词，且长度足够区分）
+    strict_terms = []
+    if len(short) >= 4 and short not in GENERIC_STOP_WORDS and re.fullmatch(r"[a-z0-9_-]+", short):
+        strict_terms.append(short)
+        if "-" in short:
+            for part in short.split("-"):
+                if len(part) >= 5 and part not in GENERIC_STOP_WORDS:
+                    strict_terms.append(part)
+
+    # 高辨识度专业场景词白名单（仅当项目和需求信号同时精确命中同一窄场景才算交叉印证）
+    domain_anchors = (
+        "microduck", "机器鸭", "remotion", "manim", "开智小曲", "知识动画", "godot",
+        "桌宠", "桌面宠物", "playwright", "rustdesk", "远控", "远程桌面", "标书", "门窗报价",
+        "提词器", "错题打印", "考研规划", "openmontage",
+        "hyperframes", "lerobot", "mujoco", "esp32",
+    )
+    anchor_hits = [a for a in domain_anchors if a in raw_text]
 
     matched = []
-    seen_channels = set()
     for s in signals:
         if s.get("is_noise") or s.get("record_type") == "comment":
             continue
         ch = str(s.get("channel") or "")
-        if "GitHub" in ch:
+        # 严格过滤：必须是真实需求/交易/差评渠道，绝不匹配纯软件上架目录
+        if "应用(" in ch or "GitHub" in ch or not any(valid_ch in ch for valid_ch in REAL_DEMAND_CHANNELS):
             continue
-        hay = f"{s.get('title', '')} {s.get('content', '')} {s.get('category', '')}".lower()
-        hit_terms = [t for t in key_terms if t in hay]
-        if (len(short) >= 5 and short in hay) or len(hit_terms) >= 2:
+        hay = f"{s.get('title', '')} {s.get('content', '')}".lower()
+        direct_repo_hit = any(re.search(rf"(?<![a-z0-9]){re.escape(t)}(?![a-z0-9])", hay) for t in strict_terms[:1])
+        same_anchor_hits = [a for a in anchor_hits if a in hay]
+        if direct_repo_hit or len(same_anchor_hits) >= 1:
             matched.append({
                 "id": s.get("id"),
                 "display_id": s.get("display_id") or f"S{s.get('id')}",
                 "channel": ch,
-                "title": str(s.get("title") or "")[:60],
-                "hit_terms": hit_terms[:3],
+                "title": str(s.get("title") or "")[:52],
+                "hit_terms": ([short] if direct_repo_hit else []) + same_anchor_hits[:2],
             })
-            seen_channels.add(ch)
-            if len(matched) >= 6:
+            if len(matched) >= 5:
                 break
     return matched
 
@@ -277,16 +330,6 @@ def compute_rule_score(
     forks: int = 0,
     cross_signal_count: int = 0,
 ) -> Dict[str, Any]:
-    """
-    100% 可复现的固定规则算分引擎（满分 100）：
-    - 需求与热度分（30分）：Stars + Fork率 + 跨渠道市场信号碰撞数
-    - 人群与变现分（30分）：C端大众=28 / 中小B行业=26 / 纯开发者=10
-    - 交付成本分（20分）：Web/SaaS=18 / 桌面GUI=16 / CLI脚本=14 / 底层内核或开发库=6
-    - 主线战略加分（20分）：直接可复用=20 / 间接相关=10 / 无关=0
-    - 硬门控规则：
-      1) 合规风险 == 高 -> 拦截出主榜 (blocked_reason)，保留在原料池标红风险；
-      2) cross_signal_count == 0（仅有单条 GitHub 信号，无市场需求端印证）-> 总分硬封顶 65 分！
-    """
     fork_rate = (forks / stars) if stars > 0 else 0.0
     star_pts = 14 if stars >= 5000 else (11 if stars >= 2000 else (8 if stars >= 500 else 5))
     fork_pts = 6 if fork_rate >= 0.12 else (4 if fork_rate >= 0.06 else 2)
@@ -316,7 +359,6 @@ def compute_rule_score(
     blocked = risk.startswith("高")
     block_reason = f"触发合规门控（{risk}），不进入主商业候选榜" if blocked else ""
 
-    # 双轨分流归属
     if blocked:
         track = "risk_watch"
         track_label = "高风险观察（不入主榜）"
@@ -387,11 +429,8 @@ def build_daily_top3_brief(
     raw_pool: List[Dict[str, Any]],
     signals: List[Dict[str, Any]],
 ) -> Dict[str, Any]:
-    """生成首页置顶的「Top 3 重点增量简报」，3 分钟拍板今天测哪个"""
-    # 1. 优先推荐的主榜项目（前 2 个最高分）
     top_main = sorted(main_projects, key=lambda x: x.get("score", 0), reverse=True)[:2]
 
-    # 2. 原料池中「跨渠道碰撞命中」或「灵魂宠物主线直接可复用」的最高分技术项目
     cross_promoted = [
         r for r in raw_pool
         if not (r.get("rule_score") or {}).get("blocked")
@@ -399,7 +438,6 @@ def build_daily_top3_brief(
     ]
     cross_promoted.sort(key=lambda x: (len(x.get("cross_signals") or []), (x.get("rule_score") or {}).get("total", 0)), reverse=True)
 
-    # 3. 统计被规则拦截/分流的数量
     blocked_items = [r for r in raw_pool if (r.get("rule_score") or {}).get("blocked")]
     dev_only_items = [r for r in raw_pool if (r.get("rule_score") or {}).get("track") == "internal_dev"]
 

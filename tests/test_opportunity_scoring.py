@@ -74,5 +74,19 @@ class OpportunityScoringTest(unittest.TestCase):
         self.assertEqual(brief["stats"]["cross_matched_count"], 1)
 
 
+    def test_uncensored_video_repo_is_blocked_and_never_matches_appstore_listing(self):
+        tags = heuristic_extract_tags(
+            "Anil-matcha/Open-Generative-AI",
+            "Uncensored AI Image & Video Generator — Free AI image & video generation studio",
+            stars=37000,
+            forks=7100,
+        )
+        self.assertTrue(tags["compliance_risk"].startswith("高"))
+        signals = [
+            {"id": 13406, "display_id": "S13406", "channel": "AppStore应用(实时API)", "title": "PhotoGrid: Video Collage", "content": "Free AI photo & video editor", "is_noise": 0},
+        ]
+        hits = match_market_signals("Anil-matcha/Open-Generative-AI", "Uncensored AI Image & Video Generator", tags["what_it_does"], signals)
+        self.assertEqual(hits, [])
+
 if __name__ == "__main__":
     unittest.main()
