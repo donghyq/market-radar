@@ -1,0 +1,49 @@
+{
+  "code": "RADAR-9384",
+  "pool_stage": "raw_pool",
+  "source_repo": "gamingwithhomie/larp",
+  "source_url": "https://github.com/gamingwithhomie/larp",
+  "stars": 4888,
+  "forks": 887,
+  "category_tag": "高风险观察（不入主榜）",
+  "title": "高风险观察 · larp",
+  "score": 33,
+  "score_detail": "需求与热度 17/30 · 人群与变现 10/30 · 交付成本 6/20 · 主线契合度 0/20",
+  "plain_what_to_do": "近两周高热仓库 gamingwithhomie/larp 获 4888 Stars / 887 Forks（Fork率 18.1%）。功能描述：larp (CNF Build) - GPL-3.0-or-later Xb",
+  "why_hot": "Star 达 4,888、Fork 达 887（复刻率 18.1%），说明实操复刻热度较高。",
+  "ai_sharp_review": "存在明显版权、模拟器或无审查合规风险，已自动隔离出主商业候选榜，仅作技术观察。",
+  "intel": {
+    "target_audience": "纯开发者",
+    "delivery_form": "底层内核或开发库",
+    "compliance_risk": "高（无审查/版权/模拟器风险）",
+    "pet_line_fit": "无关",
+    "plain_title": "高风险观察 · larp",
+    "what_it_does": "近两周高热仓库 gamingwithhomie/larp 获 4888 Stars / 887 Forks（Fork率 18.1%）。功能描述：larp (CNF Build) - GPL-3.0-or-later Xb",
+    "why_hot": "Star 达 4,888、Fork 达 887（复刻率 18.1%），说明实操复刻热度较高。",
+    "disposal_advice": "存在明显版权、模拟器或无审查合规风险，已自动隔离出主商业候选榜，仅作技术观察。",
+    "extract_mode": "rule_fallback"
+  },
+  "rule_score": {
+    "total": 33,
+    "raw_total": 33,
+    "capped": false,
+    "cap_reason": "",
+    "blocked": true,
+    "block_reason": "触发合规门控（高（无审查/版权/模拟器风险）），不进入主商业候选榜",
+    "track": "risk_watch",
+    "track_label": "高风险观察（不入主榜）",
+    "pool_stage": "raw_pool",
+    "breakdown": {
+      "需求与热度": "17/30",
+      "人群与变现": "10/30",
+      "交付成本": "6/20",
+      "主线契合度": "0/20"
+    },
+    "score_detail": "需求与热度 17/30 · 人群与变现 10/30 · 交付成本 6/20 · 主线契合度 0/20"
+  },
+  "cross_signals": [],
+  "evidence_ids": [
+    16805
+  ],
+  "plan_48h": "存在明显版权、模拟器或无审查合规风险，已自动隔离出主商业候选榜，仅作技术观察。"
+}

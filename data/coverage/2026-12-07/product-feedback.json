@@ -1,0 +1,105 @@
+{
+  "day": "2026-12-07",
+  "observed_at": "2026-12-06T18:25:58+00:00",
+  "source": "App Store",
+  "review_pages": 1,
+  "reviews_per_source_day": 6,
+  "targets": [
+    {
+      "product": "wechat-ios",
+      "catalog_status": "read",
+      "review_status": "no_recent_reviews",
+      "visible_reviews": 50,
+      "visible_by_source_day": {
+        "2026-12-05": 50
+      },
+      "sampled_reviews": 0,
+      "added_comments": 0
+    },
+    {
+      "product": "doubao-ios",
+      "catalog_status": "read",
+      "review_status": "no_recent_reviews",
+      "visible_reviews": 50,
+      "visible_by_source_day": {
+        "2026-12-05": 50
+      },
+      "sampled_reviews": 0,
+      "added_comments": 0
+    },
+    {
+      "product": "doubao-study-ios",
+      "catalog_status": "read",
+      "review_status": "no_recent_reviews",
+      "visible_reviews": 50,
+      "visible_by_source_day": {
+        "2026-12-05": 8,
+        "2026-12-04": 8,
+        "2026-12-03": 17,
+        "2026-12-02": 15,
+        "2026-12-01": 2
+      },
+      "sampled_reviews": 0,
+      "added_comments": 0
+    },
+    {
+      "product": "qwen-ios",
+      "catalog_status": "read",
+      "review_status": "no_recent_reviews",
+      "visible_reviews": 50,
+      "visible_by_source_day": {
+        "2026-12-05": 50
+      },
+      "sampled_reviews": 0,
+      "added_comments": 0
+    },
+    {
+      "product": "deepseek-ios",
+      "catalog_status": "read",
+      "review_status": "no_recent_reviews",
+      "visible_reviews": 50,
+      "visible_by_source_day": {
+        "2026-12-05": 49,
+        "2026-12-04": 1
+      },
+      "sampled_reviews": 0,
+      "added_comments": 0
+    },
+    {
+      "product": "duolingo-ios",
+      "catalog_status": "read",
+      "review_status": "no_recent_reviews",
+      "visible_reviews": 50,
+      "visible_by_source_day": {
+        "2026-12-05": 50
+      },
+      "sampled_reviews": 0,
+      "added_comments": 0
+    },
+    {
+      "product": "bilibili-ios",
+      "catalog_status": "read",
+      "review_status": "no_recent_reviews",
+      "visible_reviews": 50,
+      "visible_by_source_day": {
+        "2026-12-05": 26,
+        "2026-12-04": 24
+      },
+      "sampled_reviews": 0,
+      "added_comments": 0
+    },
+    {
+      "product": "netease-cloudmusic-ios",
+      "catalog_status": "read",
+      "review_status": "no_recent_reviews",
+      "visible_reviews": 50,
+      "visible_by_source_day": {
+        "2026-12-05": 17,
+        "2026-12-04": 20,
+        "2026-12-03": 13
+      },
+      "sampled_reviews": 0,
+      "added_comments": 0
+    }
+  ]
+}
