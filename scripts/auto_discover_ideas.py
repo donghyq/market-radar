@@ -173,10 +173,18 @@ def synthesize_emergent_ideas(conn: sqlite3.Connection, base_dir: pathlib.Path) 
         m_fk = re.search(r"(\d+)\s*Forks", r["metric_primary"])
         forks = int(m_fk.group(1)) if m_fk else 0
         all_sigs = [dict(x) for x in conn.execute("SELECT id, channel, title, content, category, is_noise FROM raw_signals WHERE is_noise=0").fetchall()]
+        raw_desc = re.sub(r"^近两周高热仓库\s+\S+\s+获\s+\d+\s+Stars\s*/\s*\d+\s+Forks（Fork率\s*[\d.]+%）。功能描述：", "", r["content"] or "").strip()
+        if len(raw_desc) < 15 or raw_desc.lower() == short_repo.lower():
+            continue
         readme = fetch_github_readme_excerpt(repo_name)
-        intel = extract_intel_with_llm(repo_name, r["content"], readme=readme, stars=stars, forks=forks)
-        cross_hits = match_market_signals(repo_name, r["content"], intel["what_it_does"], all_sigs)
+        intel = extract_intel_with_llm(repo_name, raw_desc, readme=readme, stars=stars, forks=forks)
+        # 过滤底层内核/驱动/模拟器等纯底层玩具，防止垃圾仓继续污染 data/ideas/
+        if intel.get("positioning") == "底层玩具（丢弃）":
+            continue
+        cross_hits = match_market_signals(repo_name, raw_desc, intel["what_it_does"], all_sigs)
         rs = compute_rule_score(intel, stars=stars, forks=forks, cross_signal_count=len(cross_hits))
+        if rs.get("track") == "discard_toy":
+            continue
         cand_obj = {
             "code": cand_code,
             "pool_stage": "raw_pool",

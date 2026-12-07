@@ -88,5 +88,63 @@ class OpportunityScoringTest(unittest.TestCase):
         hits = match_market_signals("Anil-matcha/Open-Generative-AI", "Uncensored AI Image & Video Generator", tags["what_it_does"], signals)
         self.assertEqual(hits, [])
 
+    def test_four_questions_and_discard_toy_classification(self):
+        toy = heuristic_extract_tags(
+            "nvdriver/nvdriver",
+            "Experimental open-source GPU kernel driver rewrite in Rust",
+            stars=6500,
+            forks=850,
+            age_days=20,
+        )
+        self.assertEqual(toy["positioning"], "底层玩具（丢弃）")
+        self.assertEqual(toy["radar_channel"], "discard_toy")
+        self.assertIn("cost_reduction", toy)
+        self.assertIn("fork_issue_signal", toy)
+        self.assertIn("landing_gap", toy)
+
+        biz = heuristic_extract_tags(
+            "storytold/filmcraft",
+            "An open-source nonlinear video editor with subtitle automation",
+            stars=19000,
+            forks=7600,
+            open_issues=120,
+            age_days=60,
+            explicit_channel="wrapper_biz",
+        )
+        self.assertEqual(biz["positioning"], "适合封装变现（待测需求）")
+        self.assertEqual(biz["radar_channel"], "wrapper_biz")
+        self.assertIn("40.0%", biz["fork_issue_signal"])
+
+    def test_persona_stats_isolates_static_catalog_directories(self):
+        from datetime import date
+        from persona_and_freshness import enrich_signal_rows
+
+        rows = [
+            {
+                "id": 1, "channel": "AppStore应用(实时API)", "source_tier": "公开目录",
+                "category": "效率", "query_term": "提词", "title": "提词器App", "content": "提词",
+                "source_published_at": "2026-12-05", "published_time_source": "appstore_release_date",
+                "published_at": "2026-12-05", "is_noise": 0,
+            },
+            {
+                "id": 2, "channel": "Notion 模板", "source_tier": "公开目录",
+                "category": "模板", "query_term": "考研", "title": "考研打卡模板", "content": "考研",
+                "source_published_at": "2026-12-05", "published_time_source": "notion",
+                "published_at": "2026-12-05", "is_noise": 0,
+            },
+            {
+                "id": 3, "channel": "闲鱼真实交易(自动抓包)", "source_tier": "登录态抓包",
+                "category": "桌宠", "query_term": "桌宠", "title": "桌宠实测卖单", "content": "桌面宠物",
+                "source_published_at": "2026-12-05", "published_time_source": "goofish",
+                "published_at": "2026-12-05", "is_noise": 0,
+            },
+        ]
+        stats = enrich_signal_rows(rows, date(2026, 12, 7))
+        self.assertEqual(stats["signal_layer_breakdown"], {"demand": 1, "catalog": 2})
+        self.assertEqual(sum(p["total"] for p in stats["audience_personas"]), 1)
+        self.assertEqual(rows[0]["signal_layer"], "catalog")
+        self.assertEqual(rows[1]["signal_layer"], "catalog")
+        self.assertEqual(rows[2]["signal_layer"], "demand")
+
 if __name__ == "__main__":
     unittest.main()
