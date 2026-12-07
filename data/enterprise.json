@@ -78691,6 +78691,2406 @@
           "event_types": [],
           "case_stages": []
         }
+      },
+      {
+        "source_url": "https://arashivision.jobs.feishu.cn/referral/campus/position/share/?token=NTsxNzc0MjI5NTk4NzgxOzc1MjE1NTExMzQ0MjUxMzcxNTU7NzUyNzEzODIwMzUxNTMwODM0MjsxLzE",
+        "source_id": "employment-2026-0ab98f310dc58bac2518",
+        "title": "影像软件工程师-2027校招",
+        "publisher": "影石 Insta360 校招职位公开分享",
+        "entity": "影石创新",
+        "region": "中国",
+        "category": "招聘岗位",
+        "published_at": "",
+        "observed_at": "2026-12-07T06:31:57+00:00",
+        "summary": "负责相机嵌入式软件，涉及 Camera Pipeline、ISP 与多媒体性能优化。",
+        "status": "公开职位快照",
+        "reference_date": "",
+        "source_topic": "2026 就业调研 · 公开职位快照",
+        "industry": "消费电子",
+        "location": "深圳",
+        "skills": "",
+        "updated_on": "",
+        "cohort": "",
+        "source_refs": "",
+        "classification": {
+          "rule_version": "0.3.2.8",
+          "partition": "domestic",
+          "countries": [
+            "CN"
+          ],
+          "places": [],
+          "jurisdiction": "",
+          "matches": [
+            {
+              "rule": "location.CN",
+              "evidence": "深圳"
+            },
+            {
+              "rule": "industry.enterprise_directory",
+              "evidence": "消费电子"
+            },
+            {
+              "rule": "category.job",
+              "evidence": "job_postings"
+            }
+          ],
+          "industry": "消费电子",
+          "category": "招聘岗位",
+          "orientation": [],
+          "policy_actions": [],
+          "event_types": [],
+          "case_stages": []
+        }
+      },
+      {
+        "source_url": "https://arashivision.jobs.feishu.cn/referral/campus/position/share/?token=NTsxNzc0MjI5NTk4NzgxOzc1MjE1NTExMzQ0MjUxMzcxNTU7NzUyNzEzODIwMzUxNTMwODM0MjsxLzE",
+        "source_id": "employment-2026-4a22a13487744faf9a13",
+        "title": "影像算法工程师--2027校招",
+        "publisher": "影石 Insta360 校招职位公开分享",
+        "entity": "影石创新",
+        "region": "中国",
+        "category": "招聘岗位",
+        "published_at": "",
+        "observed_at": "2026-12-07T06:31:57+00:00",
+        "summary": "面向影石相机，开展客观画质增强、色彩亮度和影像特效算法研发。",
+        "status": "公开职位快照",
+        "reference_date": "",
+        "source_topic": "2026 就业调研 · 公开职位快照",
+        "industry": "消费电子",
+        "location": "上海",
+        "skills": "",
+        "updated_on": "",
+        "cohort": "",
+        "source_refs": "",
+        "classification": {
+          "rule_version": "0.3.2.8",
+          "partition": "domestic",
+          "countries": [
+            "CN"
+          ],
+          "places": [],
+          "jurisdiction": "",
+          "matches": [
+            {
+              "rule": "location.CN",
+              "evidence": "上海"
+            },
+            {
+              "rule": "industry.enterprise_directory",
+              "evidence": "消费电子"
+            },
+            {
+              "rule": "category.job",
+              "evidence": "job_postings"
+            }
+          ],
+          "industry": "消费电子",
+          "category": "招聘岗位",
+          "orientation": [],
+          "policy_actions": [],
+          "event_types": [],
+          "case_stages": []
+        }
+      },
+      {
+        "source_url": "https://career.muc.edu.cn/front/zwxx.jspa?xqzwId=37798&zpxxId=31827",
+        "source_id": "employment-2026-7b632f509801be41674a",
+        "title": "大模型算法工程师",
+        "publisher": "中央民族大学就业网（顺丰科技招聘）",
+        "entity": "顺丰控股",
+        "region": "中国",
+        "category": "招聘岗位",
+        "published_at": "",
+        "observed_at": "2026-12-07T06:31:57+00:00",
+        "summary": "顺丰科技 2027 届提前批 AI 算法及大数据岗位。公告的深圳、武汉、成都为整批工作地点。",
+        "status": "公告收录",
+        "reference_date": "",
+        "source_topic": "2026 就业调研 · 招聘公告",
+        "industry": "港口、航运与综合物流",
+        "location": "",
+        "skills": "",
+        "updated_on": "",
+        "cohort": "",
+        "source_refs": "",
+        "classification": {
+          "rule_version": "0.3.2.8",
+          "partition": "domestic",
+          "countries": [
+            "CN"
+          ],
+          "places": [],
+          "jurisdiction": "",
+          "matches": [
+            {
+              "rule": "region.name",
+              "evidence": "中国"
+            },
+            {
+              "rule": "industry.enterprise_directory",
+              "evidence": "港口、航运与综合物流"
+            },
+            {
+              "rule": "category.job",
+              "evidence": "job_postings"
+            }
+          ],
+          "industry": "港口、航运与综合物流",
+          "category": "招聘岗位",
+          "orientation": [],
+          "policy_actions": [],
+          "event_types": [],
+          "case_stages": []
+        }
+      },
+      {
+        "source_url": "https://career.muc.edu.cn/front/zwxx.jspa?xqzwId=37798&zpxxId=31827",
+        "source_id": "employment-2026-ee24f204f722f18c02d4",
+        "title": "运筹优化算法工程师",
+        "publisher": "中央民族大学就业网（顺丰科技招聘）",
+        "entity": "顺丰控股",
+        "region": "中国",
+        "category": "招聘岗位",
+        "published_at": "",
+        "observed_at": "2026-12-07T06:31:57+00:00",
+        "summary": "顺丰科技 2027 届提前批 AI 算法及大数据岗位，归属顺丰科技。",
+        "status": "公告收录",
+        "reference_date": "",
+        "source_topic": "2026 就业调研 · 招聘公告",
+        "industry": "港口、航运与综合物流",
+        "location": "",
+        "skills": "",
+        "updated_on": "",
+        "cohort": "",
+        "source_refs": "",
+        "classification": {
+          "rule_version": "0.3.2.8",
+          "partition": "domestic",
+          "countries": [
+            "CN"
+          ],
+          "places": [],
+          "jurisdiction": "",
+          "matches": [
+            {
+              "rule": "region.name",
+              "evidence": "中国"
+            },
+            {
+              "rule": "industry.enterprise_directory",
+              "evidence": "港口、航运与综合物流"
+            },
+            {
+              "rule": "category.job",
+              "evidence": "job_postings"
+            }
+          ],
+          "industry": "港口、航运与综合物流",
+          "category": "招聘岗位",
+          "orientation": [],
+          "policy_actions": [],
+          "event_types": [],
+          "case_stages": []
+        }
+      },
+      {
+        "source_url": "https://career.nankai.edu.cn/correcruit/content/id/109429.html",
+        "source_id": "employment-2026-3fcaa8644e1f2e423371",
+        "title": "软件开发类",
+        "publisher": "南开大学学生就业指导中心",
+        "entity": "潍柴动力",
+        "region": "中国",
+        "category": "招聘岗位",
+        "published_at": "",
+        "observed_at": "2026-12-07T06:31:57+00:00",
+        "summary": "潍柴动力发布的 2027 届校招数智化方向，涉及业务软件设计、代码交付和性能优化。",
+        "status": "公告收录",
+        "reference_date": "",
+        "source_topic": "2026 就业调研 · 招聘公告",
+        "industry": "汽车与零部件",
+        "location": "",
+        "skills": "",
+        "updated_on": "",
+        "cohort": "",
+        "source_refs": "",
+        "classification": {
+          "rule_version": "0.3.2.8",
+          "partition": "domestic",
+          "countries": [
+            "CN"
+          ],
+          "places": [],
+          "jurisdiction": "",
+          "matches": [
+            {
+              "rule": "region.name",
+              "evidence": "中国"
+            },
+            {
+              "rule": "industry.enterprise_directory",
+              "evidence": "汽车与零部件"
+            },
+            {
+              "rule": "category.job",
+              "evidence": "job_postings"
+            }
+          ],
+          "industry": "汽车与零部件",
+          "category": "招聘岗位",
+          "orientation": [],
+          "policy_actions": [],
+          "event_types": [],
+          "case_stages": []
+        }
+      },
+      {
+        "source_url": "https://career.nankai.edu.cn/correcruit/content/id/109429.html",
+        "source_id": "employment-2026-85cd9f20b960bb0a1a1d",
+        "title": "算法开发类",
+        "publisher": "南开大学学生就业指导中心",
+        "entity": "潍柴动力",
+        "region": "中国",
+        "category": "招聘岗位",
+        "published_at": "",
+        "observed_at": "2026-12-07T06:31:57+00:00",
+        "summary": "潍柴动力发布的 2027 届校招数智化方向，涉及大模型应用、智能驾驶、具身智能和数据建模。",
+        "status": "公告收录",
+        "reference_date": "",
+        "source_topic": "2026 就业调研 · 招聘公告",
+        "industry": "汽车与零部件",
+        "location": "",
+        "skills": "",
+        "updated_on": "",
+        "cohort": "",
+        "source_refs": "",
+        "classification": {
+          "rule_version": "0.3.2.8",
+          "partition": "domestic",
+          "countries": [
+            "CN"
+          ],
+          "places": [],
+          "jurisdiction": "",
+          "matches": [
+            {
+              "rule": "region.name",
+              "evidence": "中国"
+            },
+            {
+              "rule": "industry.enterprise_directory",
+              "evidence": "汽车与零部件"
+            },
+            {
+              "rule": "category.job",
+              "evidence": "job_postings"
+            }
+          ],
+          "industry": "汽车与零部件",
+          "category": "招聘岗位",
+          "orientation": [],
+          "policy_actions": [],
+          "event_types": [],
+          "case_stages": []
+        }
+      },
+      {
+        "source_url": "https://career.nankai.edu.cn/correcruit/content/id/117003.html",
+        "source_id": "employment-2026-026a4d42da6fe1d664d2",
+        "title": "大模型算法（智能NPC方向）",
+        "publisher": "南开大学学生就业指导中心",
+        "entity": "网易雷火",
+        "region": "中国",
+        "category": "招聘岗位",
+        "published_at": "",
+        "observed_at": "2026-12-07T06:31:57+00:00",
+        "summary": "雷火秋招人工智能类方向，面向游戏智能 NPC。",
+        "status": "公告收录",
+        "reference_date": "",
+        "source_topic": "2026 就业调研 · 招聘公告",
+        "industry": "互联网平台与数字内容",
+        "location": "",
+        "skills": "",
+        "updated_on": "",
+        "cohort": "",
+        "source_refs": "",
+        "classification": {
+          "rule_version": "0.3.2.8",
+          "partition": "domestic",
+          "countries": [
+            "CN"
+          ],
+          "places": [],
+          "jurisdiction": "",
+          "matches": [
+            {
+              "rule": "region.name",
+              "evidence": "中国"
+            },
+            {
+              "rule": "industry.enterprise_directory",
+              "evidence": "互联网平台与数字内容"
+            },
+            {
+              "rule": "category.job",
+              "evidence": "job_postings"
+            }
+          ],
+          "industry": "互联网平台与数字内容",
+          "category": "招聘岗位",
+          "orientation": [],
+          "policy_actions": [],
+          "event_types": [],
+          "case_stages": []
+        }
+      },
+      {
+        "source_url": "https://career.nankai.edu.cn/correcruit/content/id/117003.html",
+        "source_id": "employment-2026-f8eef6bde48c0c2d9b2c",
+        "title": "游戏客户端",
+        "publisher": "南开大学学生就业指导中心",
+        "entity": "网易雷火",
+        "region": "中国",
+        "category": "招聘岗位",
+        "published_at": "",
+        "observed_at": "2026-12-07T06:31:57+00:00",
+        "summary": "网易游戏雷火 2027 届秋招的技术类方向，公告将客户端、服务端和引擎渲染分别列出。",
+        "status": "公告收录",
+        "reference_date": "",
+        "source_topic": "2026 就业调研 · 招聘公告",
+        "industry": "互联网平台与数字内容",
+        "location": "",
+        "skills": "",
+        "updated_on": "",
+        "cohort": "",
+        "source_refs": "",
+        "classification": {
+          "rule_version": "0.3.2.8",
+          "partition": "domestic",
+          "countries": [
+            "CN"
+          ],
+          "places": [],
+          "jurisdiction": "",
+          "matches": [
+            {
+              "rule": "region.name",
+              "evidence": "中国"
+            },
+            {
+              "rule": "industry.enterprise_directory",
+              "evidence": "互联网平台与数字内容"
+            },
+            {
+              "rule": "category.job",
+              "evidence": "job_postings"
+            }
+          ],
+          "industry": "互联网平台与数字内容",
+          "category": "招聘岗位",
+          "orientation": [],
+          "policy_actions": [],
+          "event_types": [],
+          "case_stages": []
+        }
+      },
+      {
+        "source_url": "https://career.nankai.edu.cn/recruitment/content/type/2/id/6037.html",
+        "source_id": "employment-2026-3d6cf556c6690571ccd4",
+        "title": "AIGC图像视频生成算法工程师",
+        "publisher": "南开大学学生就业指导中心",
+        "entity": "荣耀",
+        "region": "中国",
+        "category": "招聘岗位",
+        "published_at": "",
+        "observed_at": "2026-12-07T06:31:57+00:00",
+        "summary": "研发图像和视频生成算法，公告列出常用深度学习框架和视觉生成相关要求。",
+        "status": "公告收录",
+        "reference_date": "",
+        "source_topic": "2026 就业调研 · 招聘公告",
+        "industry": "消费电子",
+        "location": "北京、上海、深圳、西安",
+        "skills": "",
+        "updated_on": "",
+        "cohort": "",
+        "source_refs": "",
+        "classification": {
+          "rule_version": "0.3.2.8",
+          "partition": "domestic",
+          "countries": [
+            "CN"
+          ],
+          "places": [],
+          "jurisdiction": "",
+          "matches": [
+            {
+              "rule": "location.CN",
+              "evidence": "北京"
+            },
+            {
+              "rule": "industry.enterprise_directory",
+              "evidence": "消费电子"
+            },
+            {
+              "rule": "category.job",
+              "evidence": "job_postings"
+            }
+          ],
+          "industry": "消费电子",
+          "category": "招聘岗位",
+          "orientation": [],
+          "policy_actions": [],
+          "event_types": [],
+          "case_stages": []
+        }
+      },
+      {
+        "source_url": "https://career.nankai.edu.cn/recruitment/content/type/2/id/6037.html",
+        "source_id": "employment-2026-7aa04ceb4cf31fa8bd1c",
+        "title": "机器人仿真能力与仿真平台工程师",
+        "publisher": "南开大学学生就业指导中心",
+        "entity": "荣耀",
+        "region": "中国",
+        "category": "招聘岗位",
+        "published_at": "",
+        "observed_at": "2026-12-07T06:31:57+00:00",
+        "summary": "建设机器人仿真和评测平台，涵盖仿真数据、ROS2 集成与整机测试。",
+        "status": "公告收录",
+        "reference_date": "",
+        "source_topic": "2026 就业调研 · 招聘公告",
+        "industry": "消费电子",
+        "location": "北京、上海、深圳",
+        "skills": "",
+        "updated_on": "",
+        "cohort": "",
+        "source_refs": "",
+        "classification": {
+          "rule_version": "0.3.2.8",
+          "partition": "domestic",
+          "countries": [
+            "CN"
+          ],
+          "places": [],
+          "jurisdiction": "",
+          "matches": [
+            {
+              "rule": "location.CN",
+              "evidence": "北京"
+            },
+            {
+              "rule": "industry.enterprise_directory",
+              "evidence": "消费电子"
+            },
+            {
+              "rule": "category.job",
+              "evidence": "job_postings"
+            }
+          ],
+          "industry": "消费电子",
+          "category": "招聘岗位",
+          "orientation": [],
+          "policy_actions": [],
+          "event_types": [],
+          "case_stages": []
+        }
+      },
+      {
+        "source_url": "https://ejob.dhu.edu.cn/single/2026/11/02/2611021330276101039819111514160682210002.html",
+        "source_id": "employment-2026-d2ab5f76832a73268a85",
+        "title": "算法专项（硕士）",
+        "publisher": "东华大学学生就业创业服务网",
+        "entity": "海能达",
+        "region": "中国",
+        "category": "招聘岗位",
+        "published_at": "2026-11-02",
+        "observed_at": "2026-12-07T06:31:57+00:00",
+        "summary": "2027 届专项涵盖图像、音频、物理层、雷达、多源数据融合和 AI 算法，主要岗位在东莞。",
+        "status": "公告收录",
+        "reference_date": "",
+        "source_topic": "2026 就业调研 · 招聘公告",
+        "industry": "通信与网络设备",
+        "location": "东莞、哈尔滨",
+        "skills": "",
+        "updated_on": "",
+        "cohort": "",
+        "source_refs": "",
+        "classification": {
+          "rule_version": "0.3.2.8",
+          "partition": "domestic",
+          "countries": [
+            "CN"
+          ],
+          "places": [],
+          "jurisdiction": "",
+          "matches": [
+            {
+              "rule": "location.CN",
+              "evidence": "东莞"
+            },
+            {
+              "rule": "industry.enterprise_directory",
+              "evidence": "通信与网络设备"
+            },
+            {
+              "rule": "category.job",
+              "evidence": "job_postings"
+            }
+          ],
+          "industry": "通信与网络设备",
+          "category": "招聘岗位",
+          "orientation": [],
+          "policy_actions": [],
+          "event_types": [],
+          "case_stages": []
+        }
+      },
+      {
+        "source_url": "https://ejob.dhu.edu.cn/single/2026/11/03/2611031442537891168119111514160682210002.html",
+        "source_id": "employment-2026-86b184603391ce9d2cf3",
+        "title": "AI应用开发",
+        "publisher": "东华大学学生就业创业服务网",
+        "entity": "联想",
+        "region": "中国",
+        "category": "招聘岗位",
+        "published_at": "2026-11-03",
+        "observed_at": "2026-12-07T06:31:57+00:00",
+        "summary": "联想 2027 届校招网申公告列出的技术方向。东华大学 11 月 9 日公告也明确武汉开放 AI 系统／应用开发岗位。",
+        "status": "公告收录",
+        "reference_date": "",
+        "source_topic": "2026 就业调研 · 招聘公告",
+        "industry": "消费电子",
+        "location": "",
+        "skills": "",
+        "updated_on": "",
+        "cohort": "",
+        "source_refs": "",
+        "classification": {
+          "rule_version": "0.3.2.8",
+          "partition": "domestic",
+          "countries": [
+            "CN"
+          ],
+          "places": [],
+          "jurisdiction": "",
+          "matches": [
+            {
+              "rule": "region.name",
+              "evidence": "中国"
+            },
+            {
+              "rule": "industry.enterprise_directory",
+              "evidence": "消费电子"
+            },
+            {
+              "rule": "category.job",
+              "evidence": "job_postings"
+            }
+          ],
+          "industry": "消费电子",
+          "category": "招聘岗位",
+          "orientation": [],
+          "policy_actions": [],
+          "event_types": [],
+          "case_stages": []
+        }
+      },
+      {
+        "source_url": "https://jdjyw.jlu.edu.cn/portal/jyzp/recruit/details?id=871075439f614c3dbdf8368b835de976",
+        "source_id": "employment-2026-9ab635e8ea4bf9571913",
+        "title": "智能驾驶规控算法开发岗",
+        "publisher": "吉林大学就业网",
+        "entity": "吉利控股集团",
+        "region": "中国",
+        "category": "招聘岗位",
+        "published_at": "",
+        "observed_at": "2026-12-07T06:31:57+00:00",
+        "summary": "2027 届秋招研发岗位，聚焦智能驾驶规划与控制。",
+        "status": "公告收录",
+        "reference_date": "",
+        "source_topic": "2026 就业调研 · 招聘公告",
+        "industry": "汽车与零部件",
+        "location": "",
+        "skills": "",
+        "updated_on": "",
+        "cohort": "",
+        "source_refs": "",
+        "classification": {
+          "rule_version": "0.3.2.8",
+          "partition": "domestic",
+          "countries": [
+            "CN"
+          ],
+          "places": [],
+          "jurisdiction": "",
+          "matches": [
+            {
+              "rule": "region.name",
+              "evidence": "中国"
+            },
+            {
+              "rule": "industry.enterprise_directory",
+              "evidence": "汽车与零部件"
+            },
+            {
+              "rule": "category.job",
+              "evidence": "job_postings"
+            }
+          ],
+          "industry": "汽车与零部件",
+          "category": "招聘岗位",
+          "orientation": [],
+          "policy_actions": [],
+          "event_types": [],
+          "case_stages": []
+        }
+      },
+      {
+        "source_url": "https://jdjyw.jlu.edu.cn/portal/jyzp/recruit/details?id=871075439f614c3dbdf8368b835de976",
+        "source_id": "employment-2026-e4ab6f67b25032d239de",
+        "title": "AI智能座舱软件开发岗",
+        "publisher": "吉林大学就业网",
+        "entity": "吉利控股集团",
+        "region": "中国",
+        "category": "招聘岗位",
+        "published_at": "",
+        "observed_at": "2026-12-07T06:31:57+00:00",
+        "summary": "2027 届秋招研发岗位，聚焦 AI 智能座舱软件开发。",
+        "status": "公告收录",
+        "reference_date": "",
+        "source_topic": "2026 就业调研 · 招聘公告",
+        "industry": "汽车与零部件",
+        "location": "",
+        "skills": "",
+        "updated_on": "",
+        "cohort": "",
+        "source_refs": "",
+        "classification": {
+          "rule_version": "0.3.2.8",
+          "partition": "domestic",
+          "countries": [
+            "CN"
+          ],
+          "places": [],
+          "jurisdiction": "",
+          "matches": [
+            {
+              "rule": "region.name",
+              "evidence": "中国"
+            },
+            {
+              "rule": "industry.enterprise_directory",
+              "evidence": "汽车与零部件"
+            },
+            {
+              "rule": "category.job",
+              "evidence": "job_postings"
+            }
+          ],
+          "industry": "汽车与零部件",
+          "category": "招聘岗位",
+          "orientation": [],
+          "policy_actions": [],
+          "event_types": [],
+          "case_stages": []
+        }
+      },
+      {
+        "source_url": "https://jdjyw.jlu.edu.cn/portal/jyzp/recruit/details?id=9215f5d5dc2b45f8a6447fbb436eb4f3",
+        "source_id": "employment-2026-a435aa712854f27b8874",
+        "title": "通信算法工程师",
+        "publisher": "吉林大学就业网",
+        "entity": "珠海杰理科技",
+        "region": "中国",
+        "category": "招聘岗位",
+        "published_at": "2026-09-01",
+        "observed_at": "2026-12-07T06:31:57+00:00",
+        "summary": "公告列信号处理、算法仿真和工程化实现等要求，发布主体为珠海市杰理科技股份有限公司。",
+        "status": "公告收录",
+        "reference_date": "",
+        "source_topic": "2026 就业调研 · 招聘公告",
+        "industry": "集成电路设计与芯片",
+        "location": "",
+        "skills": "",
+        "updated_on": "",
+        "cohort": "",
+        "source_refs": "",
+        "classification": {
+          "rule_version": "0.3.2.8",
+          "partition": "domestic",
+          "countries": [
+            "CN"
+          ],
+          "places": [],
+          "jurisdiction": "",
+          "matches": [
+            {
+              "rule": "region.name",
+              "evidence": "中国"
+            },
+            {
+              "rule": "industry.enterprise_directory",
+              "evidence": "集成电路设计与芯片"
+            },
+            {
+              "rule": "category.job",
+              "evidence": "job_postings"
+            }
+          ],
+          "industry": "集成电路设计与芯片",
+          "category": "招聘岗位",
+          "orientation": [],
+          "policy_actions": [],
+          "event_types": [],
+          "case_stages": []
+        }
+      },
+      {
+        "source_url": "https://jdjyw.jlu.edu.cn/portal/jyzp/recruit/details?id=9215f5d5dc2b45f8a6447fbb436eb4f3",
+        "source_id": "employment-2026-e90d383d72d6504db00b",
+        "title": "嵌入式软件工程师",
+        "publisher": "吉林大学就业网",
+        "entity": "珠海杰理科技",
+        "region": "中国",
+        "category": "招聘岗位",
+        "published_at": "2026-09-01",
+        "observed_at": "2026-12-07T06:31:57+00:00",
+        "summary": "2027 届秋招软件方向，面向电子、计算机、自动化等相关专业。",
+        "status": "公告收录",
+        "reference_date": "",
+        "source_topic": "2026 就业调研 · 招聘公告",
+        "industry": "集成电路设计与芯片",
+        "location": "",
+        "skills": "",
+        "updated_on": "",
+        "cohort": "",
+        "source_refs": "",
+        "classification": {
+          "rule_version": "0.3.2.8",
+          "partition": "domestic",
+          "countries": [
+            "CN"
+          ],
+          "places": [],
+          "jurisdiction": "",
+          "matches": [
+            {
+              "rule": "region.name",
+              "evidence": "中国"
+            },
+            {
+              "rule": "industry.enterprise_directory",
+              "evidence": "集成电路设计与芯片"
+            },
+            {
+              "rule": "category.job",
+              "evidence": "job_postings"
+            }
+          ],
+          "industry": "集成电路设计与芯片",
+          "category": "招聘岗位",
+          "orientation": [],
+          "policy_actions": [],
+          "event_types": [],
+          "case_stages": []
+        }
+      },
+      {
+        "source_url": "https://jid.wfu.edu.cn/2026/0920/c1038a272743/page.htm",
+        "source_id": "employment-2026-50ba26198368e4006ab4",
+        "title": "机器视觉开发岗",
+        "publisher": "潍坊学院就业指导处",
+        "entity": "歌尔股份",
+        "region": "中国",
+        "category": "招聘岗位",
+        "published_at": "2026-09-20",
+        "observed_at": "2026-12-07T06:31:57+00:00",
+        "summary": "校招简章列电子信息、通信、算法、软件及电气等相关专业。",
+        "status": "公告收录",
+        "reference_date": "",
+        "source_topic": "2026 就业调研 · 招聘公告",
+        "industry": "消费电子",
+        "location": "潍坊、威海",
+        "skills": "",
+        "updated_on": "",
+        "cohort": "",
+        "source_refs": "",
+        "classification": {
+          "rule_version": "0.3.2.8",
+          "partition": "domestic",
+          "countries": [
+            "CN"
+          ],
+          "places": [],
+          "jurisdiction": "",
+          "matches": [
+            {
+              "rule": "region.name",
+              "evidence": "中国"
+            },
+            {
+              "rule": "industry.enterprise_directory",
+              "evidence": "消费电子"
+            },
+            {
+              "rule": "category.job",
+              "evidence": "job_postings"
+            }
+          ],
+          "industry": "消费电子",
+          "category": "招聘岗位",
+          "orientation": [],
+          "policy_actions": [],
+          "event_types": [],
+          "case_stages": []
+        }
+      },
+      {
+        "source_url": "https://jid.wfu.edu.cn/2026/0920/c1038a272743/page.htm",
+        "source_id": "employment-2026-ab046352d76a9e539e8b",
+        "title": "算法研发岗",
+        "publisher": "潍坊学院就业指导处",
+        "entity": "歌尔股份",
+        "region": "中国",
+        "category": "招聘岗位",
+        "published_at": "2026-09-20",
+        "observed_at": "2026-12-07T06:31:57+00:00",
+        "summary": "校招简章列算法、软件、数学及自动化等相关专业。",
+        "status": "公告收录",
+        "reference_date": "",
+        "source_topic": "2026 就业调研 · 招聘公告",
+        "industry": "消费电子",
+        "location": "潍坊、青岛、济南、深圳、上海、北京、成都",
+        "skills": "",
+        "updated_on": "",
+        "cohort": "",
+        "source_refs": "",
+        "classification": {
+          "rule_version": "0.3.2.8",
+          "partition": "domestic",
+          "countries": [
+            "CN"
+          ],
+          "places": [],
+          "jurisdiction": "",
+          "matches": [
+            {
+              "rule": "location.CN",
+              "evidence": "青岛"
+            },
+            {
+              "rule": "industry.enterprise_directory",
+              "evidence": "消费电子"
+            },
+            {
+              "rule": "category.job",
+              "evidence": "job_postings"
+            }
+          ],
+          "industry": "消费电子",
+          "category": "招聘岗位",
+          "orientation": [],
+          "policy_actions": [],
+          "event_types": [],
+          "case_stages": []
+        }
+      },
+      {
+        "source_url": "https://jinliqiuzhi.com/jobs/189796.html",
+        "source_id": "employment-2026-2fa525fb9779dad87162",
+        "title": "27校招-FPGA工程师（西安）(J12272)",
+        "publisher": "锦鲤求职（诺瓦星云公开岗位快照）",
+        "entity": "诺瓦星云",
+        "region": "中国",
+        "category": "招聘岗位",
+        "published_at": "2026-08-20",
+        "observed_at": "2026-12-07T06:31:57+00:00",
+        "summary": "公开快照列出 LED 显控与视频处理的 FPGA 开发、自测和硬件调试职责，要求硕士及以上。",
+        "status": "第三方职位快照",
+        "reference_date": "",
+        "source_topic": "2026 就业调研 · 第三方公开职位快照",
+        "industry": "消费电子",
+        "location": "西安",
+        "skills": "",
+        "updated_on": "",
+        "cohort": "",
+        "source_refs": "",
+        "classification": {
+          "rule_version": "0.3.2.8",
+          "partition": "domestic",
+          "countries": [
+            "CN"
+          ],
+          "places": [],
+          "jurisdiction": "",
+          "matches": [
+            {
+              "rule": "location.CN",
+              "evidence": "西安"
+            },
+            {
+              "rule": "industry.enterprise_directory",
+              "evidence": "消费电子"
+            },
+            {
+              "rule": "category.job",
+              "evidence": "job_postings"
+            }
+          ],
+          "industry": "消费电子",
+          "category": "招聘岗位",
+          "orientation": [],
+          "policy_actions": [],
+          "event_types": [],
+          "case_stages": []
+        }
+      },
+      {
+        "source_url": "https://jinliqiuzhi.com/jobs/566448.html",
+        "source_id": "employment-2026-547fe07869e1dc0f0abc",
+        "title": "电池管理系统工程师（软件方向）",
+        "publisher": "锦鲤求职（宁德时代公开岗位快照）",
+        "entity": "宁德时代",
+        "region": "中国",
+        "category": "招聘岗位",
+        "published_at": "2026-09-07",
+        "observed_at": "2026-12-07T06:31:57+00:00",
+        "summary": "公开快照列 BMS 应用层开发、充电和热管理算法、单元测试及实车或台架测试。",
+        "status": "第三方职位快照",
+        "reference_date": "",
+        "source_topic": "2026 就业调研 · 第三方公开职位快照",
+        "industry": "电池与储能设备",
+        "location": "宁德",
+        "skills": "",
+        "updated_on": "",
+        "cohort": "",
+        "source_refs": "",
+        "classification": {
+          "rule_version": "0.3.2.8",
+          "partition": "domestic",
+          "countries": [
+            "CN"
+          ],
+          "places": [],
+          "jurisdiction": "",
+          "matches": [
+            {
+              "rule": "region.name",
+              "evidence": "中国"
+            },
+            {
+              "rule": "industry.enterprise_directory",
+              "evidence": "电池与储能设备"
+            },
+            {
+              "rule": "category.job",
+              "evidence": "job_postings"
+            }
+          ],
+          "industry": "电池与储能设备",
+          "category": "招聘岗位",
+          "orientation": [],
+          "policy_actions": [],
+          "event_types": [],
+          "case_stages": []
+        }
+      },
+      {
+        "source_url": "https://jinliqiuzhi.com/jobs/573017.html",
+        "source_id": "employment-2026-dd427ec258939df5d82f",
+        "title": "算法工程师",
+        "publisher": "锦鲤求职（翱捷科技公开岗位快照）",
+        "entity": "翱捷科技",
+        "region": "中国",
+        "category": "招聘岗位",
+        "published_at": "2026-08-13",
+        "observed_at": "2026-12-07T06:31:57+00:00",
+        "summary": "公开快照列大模型和图像 AI 算法设计，以及面向 NPU 的算法实现验证，要求硕士及以上。",
+        "status": "第三方职位快照",
+        "reference_date": "",
+        "source_topic": "2026 就业调研 · 第三方公开职位快照",
+        "industry": "集成电路设计与芯片",
+        "location": "上海",
+        "skills": "",
+        "updated_on": "",
+        "cohort": "",
+        "source_refs": "",
+        "classification": {
+          "rule_version": "0.3.2.8",
+          "partition": "domestic",
+          "countries": [
+            "CN"
+          ],
+          "places": [],
+          "jurisdiction": "",
+          "matches": [
+            {
+              "rule": "location.CN",
+              "evidence": "上海"
+            },
+            {
+              "rule": "industry.enterprise_directory",
+              "evidence": "集成电路设计与芯片"
+            },
+            {
+              "rule": "category.job",
+              "evidence": "job_postings"
+            }
+          ],
+          "industry": "集成电路设计与芯片",
+          "category": "招聘岗位",
+          "orientation": [],
+          "policy_actions": [],
+          "event_types": [],
+          "case_stages": []
+        }
+      },
+      {
+        "source_url": "https://jinliqiuzhi.com/jobs/946796.html",
+        "source_id": "employment-2026-cb84e2194314e4120057",
+        "title": "创新研发方向-底盘与运动控制",
+        "publisher": "锦鲤求职（上汽乘用车公开岗位快照）",
+        "entity": "上汽乘用车",
+        "region": "中国",
+        "category": "招聘岗位",
+        "published_at": "",
+        "observed_at": "2026-12-07T06:31:57+00:00",
+        "summary": "2027 届岗位公开快照列整车运动控制、线控底盘系统及软件集成和测试。",
+        "status": "第三方职位快照",
+        "reference_date": "",
+        "source_topic": "2026 就业调研 · 第三方公开职位快照",
+        "industry": "汽车与零部件",
+        "location": "上海",
+        "skills": "",
+        "updated_on": "",
+        "cohort": "",
+        "source_refs": "",
+        "classification": {
+          "rule_version": "0.3.2.8",
+          "partition": "domestic",
+          "countries": [
+            "CN"
+          ],
+          "places": [],
+          "jurisdiction": "",
+          "matches": [
+            {
+              "rule": "location.CN",
+              "evidence": "上海"
+            },
+            {
+              "rule": "industry.enterprise_directory",
+              "evidence": "汽车与零部件"
+            },
+            {
+              "rule": "category.job",
+              "evidence": "job_postings"
+            }
+          ],
+          "industry": "汽车与零部件",
+          "category": "招聘岗位",
+          "orientation": [],
+          "policy_actions": [],
+          "event_types": [],
+          "case_stages": []
+        }
+      },
+      {
+        "source_url": "https://jinliqiuzhi.com/jobs/946799.html",
+        "source_id": "employment-2026-a684bd57c5602b83da34",
+        "title": "创新研发方向-智能座舱与软件开发",
+        "publisher": "锦鲤求职（上汽乘用车公开岗位快照）",
+        "entity": "上汽乘用车",
+        "region": "中国",
+        "category": "招聘岗位",
+        "published_at": "2026-09-01",
+        "observed_at": "2026-12-07T06:31:57+00:00",
+        "summary": "2027 届岗位公开快照列车载应用、车云服务与基础软件开发，招聘主体为上汽乘用车。",
+        "status": "第三方职位快照",
+        "reference_date": "",
+        "source_topic": "2026 就业调研 · 第三方公开职位快照",
+        "industry": "汽车与零部件",
+        "location": "上海",
+        "skills": "",
+        "updated_on": "",
+        "cohort": "",
+        "source_refs": "",
+        "classification": {
+          "rule_version": "0.3.2.8",
+          "partition": "domestic",
+          "countries": [
+            "CN"
+          ],
+          "places": [],
+          "jurisdiction": "",
+          "matches": [
+            {
+              "rule": "location.CN",
+              "evidence": "上海"
+            },
+            {
+              "rule": "industry.enterprise_directory",
+              "evidence": "汽车与零部件"
+            },
+            {
+              "rule": "category.job",
+              "evidence": "job_postings"
+            }
+          ],
+          "industry": "汽车与零部件",
+          "category": "招聘岗位",
+          "orientation": [],
+          "policy_actions": [],
+          "event_types": [],
+          "case_stages": []
+        }
+      },
+      {
+        "source_url": "https://jiuye.szpu.edu.cn/info/1007/1969.htm",
+        "source_id": "employment-2026-45b9ca988f565655a260",
+        "title": "AI应用工程师",
+        "publisher": "深圳职业技术大学就业创业信息网",
+        "entity": "腾讯",
+        "region": "中国",
+        "category": "招聘岗位",
+        "published_at": "",
+        "observed_at": "2026-12-07T06:31:57+00:00",
+        "summary": "2027 届腾讯校园招聘公告列出的 AI 应用方向。",
+        "status": "公告收录",
+        "reference_date": "",
+        "source_topic": "2026 就业调研 · 招聘公告",
+        "industry": "互联网平台与数字内容",
+        "location": "",
+        "skills": "",
+        "updated_on": "",
+        "cohort": "",
+        "source_refs": "",
+        "classification": {
+          "rule_version": "0.3.2.8",
+          "partition": "domestic",
+          "countries": [
+            "CN"
+          ],
+          "places": [],
+          "jurisdiction": "",
+          "matches": [
+            {
+              "rule": "region.name",
+              "evidence": "中国"
+            },
+            {
+              "rule": "industry.enterprise_directory",
+              "evidence": "互联网平台与数字内容"
+            },
+            {
+              "rule": "category.job",
+              "evidence": "job_postings"
+            }
+          ],
+          "industry": "互联网平台与数字内容",
+          "category": "招聘岗位",
+          "orientation": [],
+          "policy_actions": [],
+          "event_types": [],
+          "case_stages": []
+        }
+      },
+      {
+        "source_url": "https://jiuye.szpu.edu.cn/info/1007/1969.htm",
+        "source_id": "employment-2026-6b4e267c4b4878948d48",
+        "title": "AI算法工程",
+        "publisher": "深圳职业技术大学就业创业信息网",
+        "entity": "腾讯",
+        "region": "中国",
+        "category": "招聘岗位",
+        "published_at": "",
+        "observed_at": "2026-12-07T06:31:57+00:00",
+        "summary": "2027 届腾讯校园招聘公告列出的技术方向。",
+        "status": "公告收录",
+        "reference_date": "",
+        "source_topic": "2026 就业调研 · 招聘公告",
+        "industry": "互联网平台与数字内容",
+        "location": "",
+        "skills": "",
+        "updated_on": "",
+        "cohort": "",
+        "source_refs": "",
+        "classification": {
+          "rule_version": "0.3.2.8",
+          "partition": "domestic",
+          "countries": [
+            "CN"
+          ],
+          "places": [],
+          "jurisdiction": "",
+          "matches": [
+            {
+              "rule": "region.name",
+              "evidence": "中国"
+            },
+            {
+              "rule": "industry.enterprise_directory",
+              "evidence": "互联网平台与数字内容"
+            },
+            {
+              "rule": "category.job",
+              "evidence": "job_postings"
+            }
+          ],
+          "industry": "互联网平台与数字内容",
+          "category": "招聘岗位",
+          "orientation": [],
+          "policy_actions": [],
+          "event_types": [],
+          "case_stages": []
+        }
+      },
+      {
+        "source_url": "https://jiuye.uestc.edu.cn/career/recruitment/online/fysa62ijxh4x",
+        "source_id": "employment-2026-4f59b3b4b6b7f607ac2b",
+        "title": "大模型算法工程师",
+        "publisher": "电子科技大学就业网",
+        "entity": "网易",
+        "region": "中国",
+        "category": "招聘岗位",
+        "published_at": "",
+        "observed_at": "2026-12-07T06:31:57+00:00",
+        "summary": "网易有道的 2027 届秋招简章列出该方向，同时单列视觉多模态和语音交互算法。",
+        "status": "公告收录",
+        "reference_date": "",
+        "source_topic": "2026 就业调研 · 招聘公告",
+        "industry": "互联网平台与数字内容",
+        "location": "",
+        "skills": "",
+        "updated_on": "",
+        "cohort": "",
+        "source_refs": "",
+        "classification": {
+          "rule_version": "0.3.2.8",
+          "partition": "domestic",
+          "countries": [
+            "CN"
+          ],
+          "places": [],
+          "jurisdiction": "",
+          "matches": [
+            {
+              "rule": "region.name",
+              "evidence": "中国"
+            },
+            {
+              "rule": "industry.enterprise_directory",
+              "evidence": "互联网平台与数字内容"
+            },
+            {
+              "rule": "category.job",
+              "evidence": "job_postings"
+            }
+          ],
+          "industry": "互联网平台与数字内容",
+          "category": "招聘岗位",
+          "orientation": [],
+          "policy_actions": [],
+          "event_types": [],
+          "case_stages": []
+        }
+      },
+      {
+        "source_url": "https://job.0voice.com/c/2050",
+        "source_id": "employment-2026-7a9156689fb0497c49c5",
+        "title": "2027校招-GPU芯片软件研发工程师",
+        "publisher": "校招星（海光信息岗位快照）",
+        "entity": "海光信息",
+        "region": "中国",
+        "category": "招聘岗位",
+        "published_at": "",
+        "observed_at": "2026-12-07T06:31:57+00:00",
+        "summary": "公开岗位快照列出具体 GPU 芯片软件研发职位，补充已有的 CPU/GPU 软件开发类公告。",
+        "status": "第三方职位快照",
+        "reference_date": "",
+        "source_topic": "2026 就业调研 · 第三方公开职位快照",
+        "industry": "集成电路设计与芯片",
+        "location": "上海、成都、西安、天津、北京、重庆、深圳、南京、郑州、青岛",
+        "skills": "",
+        "updated_on": "",
+        "cohort": "",
+        "source_refs": "",
+        "classification": {
+          "rule_version": "0.3.2.8",
+          "partition": "domestic",
+          "countries": [
+            "CN"
+          ],
+          "places": [],
+          "jurisdiction": "",
+          "matches": [
+            {
+              "rule": "location.CN",
+              "evidence": "上海"
+            },
+            {
+              "rule": "industry.enterprise_directory",
+              "evidence": "集成电路设计与芯片"
+            },
+            {
+              "rule": "category.job",
+              "evidence": "job_postings"
+            }
+          ],
+          "industry": "集成电路设计与芯片",
+          "category": "招聘岗位",
+          "orientation": [],
+          "policy_actions": [],
+          "event_types": [],
+          "case_stages": []
+        }
+      },
+      {
+        "source_url": "https://job.hust.edu.cn/zpinfo1/2410968.htm",
+        "source_id": "employment-2026-58a7e88d6f5419aa69b9",
+        "title": "AI软件工程师",
+        "publisher": "华中科技大学就业信息网",
+        "entity": "景嘉微",
+        "region": "中国",
+        "category": "招聘岗位",
+        "published_at": "",
+        "observed_at": "2026-12-07T06:31:57+00:00",
+        "summary": "2027 届景星计划软件类岗位，公告列计算机、电子信息和数学等专业。",
+        "status": "公告收录",
+        "reference_date": "",
+        "source_topic": "2026 就业调研 · 招聘公告",
+        "industry": "集成电路设计与芯片",
+        "location": "",
+        "skills": "",
+        "updated_on": "",
+        "cohort": "",
+        "source_refs": "",
+        "classification": {
+          "rule_version": "0.3.2.8",
+          "partition": "domestic",
+          "countries": [
+            "CN"
+          ],
+          "places": [],
+          "jurisdiction": "",
+          "matches": [
+            {
+              "rule": "region.name",
+              "evidence": "中国"
+            },
+            {
+              "rule": "industry.enterprise_directory",
+              "evidence": "集成电路设计与芯片"
+            },
+            {
+              "rule": "category.job",
+              "evidence": "job_postings"
+            }
+          ],
+          "industry": "集成电路设计与芯片",
+          "category": "招聘岗位",
+          "orientation": [],
+          "policy_actions": [],
+          "event_types": [],
+          "case_stages": []
+        }
+      },
+      {
+        "source_url": "https://job.hust.edu.cn/zpinfo1/2410968.htm",
+        "source_id": "employment-2026-74b8577e7b25fd7c6e4a",
+        "title": "GPU软件工程师",
+        "publisher": "华中科技大学就业信息网",
+        "entity": "景嘉微",
+        "region": "中国",
+        "category": "招聘岗位",
+        "published_at": "",
+        "observed_at": "2026-12-07T06:31:57+00:00",
+        "summary": "2027 届景星计划软件类岗位，公告列计算机相关专业和硕士学历。",
+        "status": "公告收录",
+        "reference_date": "",
+        "source_topic": "2026 就业调研 · 招聘公告",
+        "industry": "集成电路设计与芯片",
+        "location": "长沙、上海、北京",
+        "skills": "",
+        "updated_on": "",
+        "cohort": "",
+        "source_refs": "",
+        "classification": {
+          "rule_version": "0.3.2.8",
+          "partition": "domestic",
+          "countries": [
+            "CN"
+          ],
+          "places": [],
+          "jurisdiction": "",
+          "matches": [
+            {
+              "rule": "location.CN",
+              "evidence": "长沙"
+            },
+            {
+              "rule": "industry.enterprise_directory",
+              "evidence": "集成电路设计与芯片"
+            },
+            {
+              "rule": "category.job",
+              "evidence": "job_postings"
+            }
+          ],
+          "industry": "集成电路设计与芯片",
+          "category": "招聘岗位",
+          "orientation": [],
+          "policy_actions": [],
+          "event_types": [],
+          "case_stages": []
+        }
+      },
+      {
+        "source_url": "https://job.zte.com.cn/cn/",
+        "source_id": "employment-2026-7ac34c55a76b3786bf50",
+        "title": "MKT经理-技术",
+        "publisher": "中兴通讯招聘",
+        "entity": "中兴通讯",
+        "region": "中国",
+        "category": "招聘岗位",
+        "published_at": "",
+        "observed_at": "2026-12-07T06:31:57+00:00",
+        "summary": "中兴官网招聘岗位清单将技术方向与商务方向分别列出，关联 2027 届秋招市场技术方向。",
+        "status": "公开职位快照",
+        "reference_date": "",
+        "source_topic": "2026 就业调研 · 公开职位快照",
+        "industry": "通信与网络设备",
+        "location": "",
+        "skills": "",
+        "updated_on": "",
+        "cohort": "",
+        "source_refs": "",
+        "classification": {
+          "rule_version": "0.3.2.8",
+          "partition": "domestic",
+          "countries": [
+            "CN"
+          ],
+          "places": [],
+          "jurisdiction": "",
+          "matches": [
+            {
+              "rule": "region.name",
+              "evidence": "中国"
+            },
+            {
+              "rule": "industry.enterprise_directory",
+              "evidence": "通信与网络设备"
+            },
+            {
+              "rule": "category.job",
+              "evidence": "job_postings"
+            }
+          ],
+          "industry": "通信与网络设备",
+          "category": "招聘岗位",
+          "orientation": [],
+          "policy_actions": [],
+          "event_types": [],
+          "case_stages": []
+        }
+      },
+      {
+        "source_url": "https://jx.gcut.edu.cn/2026/0914/c428a214246/page.htm",
+        "source_id": "employment-2026-a8fff742b24908f66930",
+        "title": "AI Infra（大模型分布式训练、推理优化、Kernel开发、模型压缩工程）",
+        "publisher": "广州城市理工学院机械工程学院",
+        "entity": "深信服",
+        "region": "中国",
+        "category": "招聘岗位",
+        "published_at": "2026-09-14",
+        "observed_at": "2026-12-07T06:31:57+00:00",
+        "summary": "公告该方向涵盖分布式训练、推理服务架构、内核开发及模型压缩。",
+        "status": "公告收录",
+        "reference_date": "",
+        "source_topic": "2026 就业调研 · 招聘公告",
+        "industry": "互联网与企业软件",
+        "location": "",
+        "skills": "",
+        "updated_on": "",
+        "cohort": "",
+        "source_refs": "",
+        "classification": {
+          "rule_version": "0.3.2.8",
+          "partition": "domestic",
+          "countries": [
+            "CN"
+          ],
+          "places": [],
+          "jurisdiction": "",
+          "matches": [
+            {
+              "rule": "region.name",
+              "evidence": "中国"
+            },
+            {
+              "rule": "industry.enterprise_directory",
+              "evidence": "互联网与企业软件"
+            },
+            {
+              "rule": "category.job",
+              "evidence": "job_postings"
+            }
+          ],
+          "industry": "互联网与企业软件",
+          "category": "招聘岗位",
+          "orientation": [],
+          "policy_actions": [],
+          "event_types": [],
+          "case_stages": []
+        }
+      },
+      {
+        "source_url": "https://jx.gcut.edu.cn/2026/0914/c428a214246/page.htm",
+        "source_id": "employment-2026-eea22c192053c0e8ffd9",
+        "title": "AI算法（NLP、CV、多模态、强化学习）",
+        "publisher": "广州城市理工学院机械工程学院",
+        "entity": "深信服",
+        "region": "中国",
+        "category": "招聘岗位",
+        "published_at": "2026-09-14",
+        "observed_at": "2026-12-07T06:31:57+00:00",
+        "summary": "公告该方向面向博士，涉及大语言模型、多模态模型架构、训练策略与强化学习优化。",
+        "status": "公告收录",
+        "reference_date": "",
+        "source_topic": "2026 就业调研 · 招聘公告",
+        "industry": "互联网与企业软件",
+        "location": "",
+        "skills": "",
+        "updated_on": "",
+        "cohort": "",
+        "source_refs": "",
+        "classification": {
+          "rule_version": "0.3.2.8",
+          "partition": "domestic",
+          "countries": [
+            "CN"
+          ],
+          "places": [],
+          "jurisdiction": "",
+          "matches": [
+            {
+              "rule": "region.name",
+              "evidence": "中国"
+            },
+            {
+              "rule": "industry.enterprise_directory",
+              "evidence": "互联网与企业软件"
+            },
+            {
+              "rule": "category.job",
+              "evidence": "job_postings"
+            }
+          ],
+          "industry": "互联网与企业软件",
+          "category": "招聘岗位",
+          "orientation": [],
+          "policy_actions": [],
+          "event_types": [],
+          "case_stages": []
+        }
+      },
+      {
+        "source_url": "https://jy.cumtb.edu.cn/Zhaopin/xiaozhao.html?+type=1&id=7bbbb5b0-3afb-fa22-78ed-412aa7cdf1e3",
+        "source_id": "employment-2026-1b5eba7e000c632bfd9a",
+        "title": "算法类",
+        "publisher": "中国矿业大学（北京）就业创业信息网",
+        "entity": "智元机器人",
+        "region": "中国",
+        "category": "招聘岗位",
+        "published_at": "2026-10-12",
+        "observed_at": "2026-12-07T06:31:57+00:00",
+        "summary": "2027 届招聘公告列出算法方向，涉及人形机器人业务。该公告按招聘类别披露。",
+        "status": "公告收录",
+        "reference_date": "",
+        "source_topic": "2026 就业调研 · 招聘公告",
+        "industry": "具身智能与机器人本体",
+        "location": "",
+        "skills": "",
+        "updated_on": "",
+        "cohort": "",
+        "source_refs": "",
+        "classification": {
+          "rule_version": "0.3.2.8",
+          "partition": "domestic",
+          "countries": [
+            "CN"
+          ],
+          "places": [],
+          "jurisdiction": "",
+          "matches": [
+            {
+              "rule": "region.name",
+              "evidence": "中国"
+            },
+            {
+              "rule": "industry.enterprise_directory",
+              "evidence": "具身智能与机器人本体"
+            },
+            {
+              "rule": "category.job",
+              "evidence": "job_postings"
+            }
+          ],
+          "industry": "具身智能与机器人本体",
+          "category": "招聘岗位",
+          "orientation": [],
+          "policy_actions": [],
+          "event_types": [],
+          "case_stages": []
+        }
+      },
+      {
+        "source_url": "https://jy.cumtb.edu.cn/Zhaopin/xiaozhao.html?+type=1&id=7bbbb5b0-3afb-fa22-78ed-412aa7cdf1e3",
+        "source_id": "employment-2026-1babfefe5b2ac0dce54e",
+        "title": "软件系统类",
+        "publisher": "中国矿业大学（北京）就业创业信息网",
+        "entity": "智元机器人",
+        "region": "中国",
+        "category": "招聘岗位",
+        "published_at": "2026-10-12",
+        "observed_at": "2026-12-07T06:31:57+00:00",
+        "summary": "2027 届招聘公告列出软件系统方向，该公告按招聘类别披露。",
+        "status": "公告收录",
+        "reference_date": "",
+        "source_topic": "2026 就业调研 · 招聘公告",
+        "industry": "具身智能与机器人本体",
+        "location": "",
+        "skills": "",
+        "updated_on": "",
+        "cohort": "",
+        "source_refs": "",
+        "classification": {
+          "rule_version": "0.3.2.8",
+          "partition": "domestic",
+          "countries": [
+            "CN"
+          ],
+          "places": [],
+          "jurisdiction": "",
+          "matches": [
+            {
+              "rule": "region.name",
+              "evidence": "中国"
+            },
+            {
+              "rule": "industry.enterprise_directory",
+              "evidence": "具身智能与机器人本体"
+            },
+            {
+              "rule": "category.job",
+              "evidence": "job_postings"
+            }
+          ],
+          "industry": "具身智能与机器人本体",
+          "category": "招聘岗位",
+          "orientation": [],
+          "policy_actions": [],
+          "event_types": [],
+          "case_stages": []
+        }
+      },
+      {
+        "source_url": "https://myjob.dlmu.edu.cn/campus/view/id/868464",
+        "source_id": "employment-2026-1419a9ef073ad0817c76",
+        "title": "算法工程师",
+        "publisher": "大连海事大学就业信息网",
+        "entity": "经纬恒润",
+        "region": "中国",
+        "category": "招聘岗位",
+        "published_at": "",
+        "observed_at": "2026-12-07T06:31:57+00:00",
+        "summary": "经纬恒润（天津）研究开发有限公司校招，全职，优先对应电子与通信工程或电子信息硕士。该校公告已过期。",
+        "status": "公告收录",
+        "reference_date": "",
+        "source_topic": "2026 就业调研 · 招聘公告",
+        "industry": "车载感知与智能交通",
+        "location": "天津",
+        "skills": "",
+        "updated_on": "",
+        "cohort": "",
+        "source_refs": "",
+        "classification": {
+          "rule_version": "0.3.2.8",
+          "partition": "domestic",
+          "countries": [
+            "CN"
+          ],
+          "places": [],
+          "jurisdiction": "",
+          "matches": [
+            {
+              "rule": "location.CN",
+              "evidence": "天津"
+            },
+            {
+              "rule": "industry.enterprise_directory",
+              "evidence": "车载感知与智能交通"
+            },
+            {
+              "rule": "category.job",
+              "evidence": "job_postings"
+            }
+          ],
+          "industry": "车载感知与智能交通",
+          "category": "招聘岗位",
+          "orientation": [],
+          "policy_actions": [],
+          "event_types": [],
+          "case_stages": []
+        }
+      },
+      {
+        "source_url": "https://myjob.dlmu.edu.cn/campus/view/id/868464",
+        "source_id": "employment-2026-f9fbbd2e04e20782bf6b",
+        "title": "BMS系统工程师",
+        "publisher": "大连海事大学就业信息网",
+        "entity": "经纬恒润",
+        "region": "中国",
+        "category": "招聘岗位",
+        "published_at": "",
+        "observed_at": "2026-12-07T06:31:57+00:00",
+        "summary": "经纬恒润（天津）研究开发有限公司校招岗位，公告列硕士及电子信息专业。该校公告已过期。",
+        "status": "公告收录",
+        "reference_date": "",
+        "source_topic": "2026 就业调研 · 招聘公告",
+        "industry": "车载感知与智能交通",
+        "location": "天津",
+        "skills": "",
+        "updated_on": "",
+        "cohort": "",
+        "source_refs": "",
+        "classification": {
+          "rule_version": "0.3.2.8",
+          "partition": "domestic",
+          "countries": [
+            "CN"
+          ],
+          "places": [],
+          "jurisdiction": "",
+          "matches": [
+            {
+              "rule": "location.CN",
+              "evidence": "天津"
+            },
+            {
+              "rule": "industry.enterprise_directory",
+              "evidence": "车载感知与智能交通"
+            },
+            {
+              "rule": "category.job",
+              "evidence": "job_postings"
+            }
+          ],
+          "industry": "车载感知与智能交通",
+          "category": "招聘岗位",
+          "orientation": [],
+          "policy_actions": [],
+          "event_types": [],
+          "case_stages": []
+        }
+      },
+      {
+        "source_url": "https://myjob.dlmu.edu.cn/teachin/view/id/150600",
+        "source_id": "employment-2026-28c5bc803c8769667865",
+        "title": "研发设计类",
+        "publisher": "大连海事大学就业信息网",
+        "entity": "恒立液压",
+        "region": "中国",
+        "category": "招聘岗位",
+        "published_at": "",
+        "observed_at": "2026-12-07T06:31:57+00:00",
+        "summary": "江苏恒立液压科技有限公司校招，简章的研发设计方向含软件、硬件和仿真等。该校岗位已过期。",
+        "status": "公告收录",
+        "reference_date": "",
+        "source_topic": "2026 就业调研 · 招聘公告",
+        "industry": "工业仪器与设备",
+        "location": "常州",
+        "skills": "",
+        "updated_on": "",
+        "cohort": "",
+        "source_refs": "",
+        "classification": {
+          "rule_version": "0.3.2.8",
+          "partition": "domestic",
+          "countries": [
+            "CN"
+          ],
+          "places": [],
+          "jurisdiction": "",
+          "matches": [
+            {
+              "rule": "region.name",
+              "evidence": "中国"
+            },
+            {
+              "rule": "industry.enterprise_directory",
+              "evidence": "工业仪器与设备"
+            },
+            {
+              "rule": "category.job",
+              "evidence": "job_postings"
+            }
+          ],
+          "industry": "工业仪器与设备",
+          "category": "招聘岗位",
+          "orientation": [],
+          "policy_actions": [],
+          "event_types": [],
+          "case_stages": []
+        }
+      },
+      {
+        "source_url": "https://offerseek.ai/jobs/61314",
+        "source_id": "employment-2026-b92fbf902e249502987b",
+        "title": "〖27届校招〗电驱项目管理培训生",
+        "publisher": "OfferSeek（小鹏汽车公开岗位快照）",
+        "entity": "小鹏汽车",
+        "region": "中国",
+        "category": "招聘岗位",
+        "published_at": "",
+        "observed_at": "2026-12-07T06:31:57+00:00",
+        "summary": "公开快照列车辆工程、机械、机电和自动化等相关专业，面向 2027 届硕士及以上。",
+        "status": "第三方职位快照",
+        "reference_date": "",
+        "source_topic": "2026 就业调研 · 第三方公开职位快照",
+        "industry": "汽车与零部件",
+        "location": "",
+        "skills": "",
+        "updated_on": "",
+        "cohort": "",
+        "source_refs": "",
+        "classification": {
+          "rule_version": "0.3.2.8",
+          "partition": "domestic",
+          "countries": [
+            "CN"
+          ],
+          "places": [],
+          "jurisdiction": "",
+          "matches": [
+            {
+              "rule": "region.name",
+              "evidence": "中国"
+            },
+            {
+              "rule": "industry.enterprise_directory",
+              "evidence": "汽车与零部件"
+            },
+            {
+              "rule": "category.job",
+              "evidence": "job_postings"
+            }
+          ],
+          "industry": "汽车与零部件",
+          "category": "招聘岗位",
+          "orientation": [],
+          "policy_actions": [],
+          "event_types": [],
+          "case_stages": []
+        }
+      },
+      {
+        "source_url": "https://recruit.inovance.com/jobs/01a0c7f4-588f-7e96-b25d-8782116f97e6",
+        "source_id": "employment-2026-ada64ede7c83bcd236c5",
+        "title": "〖27校招 - 数字化〗应用开发工程师",
+        "publisher": "汇川技术招聘官网",
+        "entity": "汇川技术",
+        "region": "中国",
+        "category": "招聘岗位",
+        "published_at": "",
+        "observed_at": "2026-12-07T06:31:57+00:00",
+        "summary": "招聘官网公开列表列该集团数字化岗位，可选苏州及全国。",
+        "status": "公开职位快照",
+        "reference_date": "",
+        "source_topic": "2026 就业调研 · 公开职位快照",
+        "industry": "工业仪器与设备",
+        "location": "苏州",
+        "skills": "",
+        "updated_on": "",
+        "cohort": "",
+        "source_refs": "",
+        "classification": {
+          "rule_version": "0.3.2.8",
+          "partition": "domestic",
+          "countries": [
+            "CN"
+          ],
+          "places": [],
+          "jurisdiction": "",
+          "matches": [
+            {
+              "rule": "location.CN",
+              "evidence": "苏州"
+            },
+            {
+              "rule": "industry.enterprise_directory",
+              "evidence": "工业仪器与设备"
+            },
+            {
+              "rule": "category.job",
+              "evidence": "job_postings"
+            }
+          ],
+          "industry": "工业仪器与设备",
+          "category": "招聘岗位",
+          "orientation": [],
+          "policy_actions": [],
+          "event_types": [],
+          "case_stages": []
+        }
+      },
+      {
+        "source_url": "https://recruit.inovance.com/jobs/01a0c7f4-588f-7e96-b25d-8782116f97e6",
+        "source_id": "employment-2026-adf1db22b4946b45e271",
+        "title": "〖27校招 - 数字化〗嵌入式开发工程师",
+        "publisher": "汇川技术招聘官网",
+        "entity": "汇川技术",
+        "region": "中国",
+        "category": "招聘岗位",
+        "published_at": "",
+        "observed_at": "2026-12-07T06:31:57+00:00",
+        "summary": "招聘官网公开列表中的集团数字化方向职位。",
+        "status": "公开职位快照",
+        "reference_date": "",
+        "source_topic": "2026 就业调研 · 公开职位快照",
+        "industry": "工业仪器与设备",
+        "location": "东莞",
+        "skills": "",
+        "updated_on": "",
+        "cohort": "",
+        "source_refs": "",
+        "classification": {
+          "rule_version": "0.3.2.8",
+          "partition": "domestic",
+          "countries": [
+            "CN"
+          ],
+          "places": [],
+          "jurisdiction": "",
+          "matches": [
+            {
+              "rule": "location.CN",
+              "evidence": "东莞"
+            },
+            {
+              "rule": "industry.enterprise_directory",
+              "evidence": "工业仪器与设备"
+            },
+            {
+              "rule": "category.job",
+              "evidence": "job_postings"
+            }
+          ],
+          "industry": "工业仪器与设备",
+          "category": "招聘岗位",
+          "orientation": [],
+          "policy_actions": [],
+          "event_types": [],
+          "case_stages": []
+        }
+      },
+      {
+        "source_url": "https://smics.zhiye.com/campus?c=1100&p=1%5E-1%2C3%5E-1",
+        "source_id": "employment-2026-3c82668fe1612e57e5e9",
+        "title": "设备工程师（2027届校招）(J13331)",
+        "publisher": "中芯国际校园招聘",
+        "entity": "中芯国际",
+        "region": "中国",
+        "category": "招聘岗位",
+        "published_at": "",
+        "observed_at": "2026-12-07T06:31:57+00:00",
+        "summary": "官网校招清单的设备管理类职位，面向硕士。",
+        "status": "公开职位快照",
+        "reference_date": "",
+        "source_topic": "2026 就业调研 · 公开职位快照",
+        "industry": "晶圆制造与代工",
+        "location": "北京",
+        "skills": "",
+        "updated_on": "",
+        "cohort": "",
+        "source_refs": "",
+        "classification": {
+          "rule_version": "0.3.2.8",
+          "partition": "domestic",
+          "countries": [
+            "CN"
+          ],
+          "places": [],
+          "jurisdiction": "",
+          "matches": [
+            {
+              "rule": "location.CN",
+              "evidence": "北京"
+            },
+            {
+              "rule": "industry.enterprise_directory",
+              "evidence": "晶圆制造与代工"
+            },
+            {
+              "rule": "category.job",
+              "evidence": "job_postings"
+            }
+          ],
+          "industry": "晶圆制造与代工",
+          "category": "招聘岗位",
+          "orientation": [],
+          "policy_actions": [],
+          "event_types": [],
+          "case_stages": []
+        }
+      },
+      {
+        "source_url": "https://smics.zhiye.com/campus?c=1100&p=1%5E-1%2C3%5E-1",
+        "source_id": "employment-2026-d23a47d6640ee019ce31",
+        "title": "智能制造算法工程师（2027届校招）(J13335)",
+        "publisher": "中芯国际校园招聘",
+        "entity": "中芯国际",
+        "region": "中国",
+        "category": "招聘岗位",
+        "published_at": "",
+        "observed_at": "2026-12-07T06:31:57+00:00",
+        "summary": "官网校招清单的软件算法类职位，面向硕士。",
+        "status": "公开职位快照",
+        "reference_date": "",
+        "source_topic": "2026 就业调研 · 公开职位快照",
+        "industry": "晶圆制造与代工",
+        "location": "北京",
+        "skills": "",
+        "updated_on": "",
+        "cohort": "",
+        "source_refs": "",
+        "classification": {
+          "rule_version": "0.3.2.8",
+          "partition": "domestic",
+          "countries": [
+            "CN"
+          ],
+          "places": [],
+          "jurisdiction": "",
+          "matches": [
+            {
+              "rule": "location.CN",
+              "evidence": "北京"
+            },
+            {
+              "rule": "industry.enterprise_directory",
+              "evidence": "晶圆制造与代工"
+            },
+            {
+              "rule": "category.job",
+              "evidence": "job_postings"
+            }
+          ],
+          "industry": "晶圆制造与代工",
+          "category": "招聘岗位",
+          "orientation": [],
+          "policy_actions": [],
+          "event_types": [],
+          "case_stages": []
+        }
+      },
+      {
+        "source_url": "https://wsyu.91wllm.cn/campus/view/id/1003576",
+        "source_id": "employment-2026-d81fc916c69ead9cebf5",
+        "title": "AI算法",
+        "publisher": "武昌首义学院就业信息网",
+        "entity": "奇瑞汽车",
+        "region": "中国",
+        "category": "招聘岗位",
+        "published_at": "",
+        "observed_at": "2026-12-07T06:31:57+00:00",
+        "summary": "2027 届招聘简章列大模型、智能驾驶、智能座舱和数据分析等方向。",
+        "status": "公告收录",
+        "reference_date": "",
+        "source_topic": "2026 就业调研 · 招聘公告",
+        "industry": "汽车与零部件",
+        "location": "",
+        "skills": "",
+        "updated_on": "",
+        "cohort": "",
+        "source_refs": "",
+        "classification": {
+          "rule_version": "0.3.2.8",
+          "partition": "domestic",
+          "countries": [
+            "CN"
+          ],
+          "places": [],
+          "jurisdiction": "",
+          "matches": [
+            {
+              "rule": "region.name",
+              "evidence": "中国"
+            },
+            {
+              "rule": "industry.enterprise_directory",
+              "evidence": "汽车与零部件"
+            },
+            {
+              "rule": "category.job",
+              "evidence": "job_postings"
+            }
+          ],
+          "industry": "汽车与零部件",
+          "category": "招聘岗位",
+          "orientation": [],
+          "policy_actions": [],
+          "event_types": [],
+          "case_stages": []
+        }
+      },
+      {
+        "source_url": "https://wsyu.91wllm.cn/campus/view/id/1003576",
+        "source_id": "employment-2026-fac24e86ecc5e594dc44",
+        "title": "整车研发",
+        "publisher": "武昌首义学院就业信息网",
+        "entity": "奇瑞汽车",
+        "region": "中国",
+        "category": "招聘岗位",
+        "published_at": "",
+        "observed_at": "2026-12-07T06:31:57+00:00",
+        "summary": "2027 届招聘简章列底盘、车身等开发方向，以及性能集成、试制和试验验证。",
+        "status": "公告收录",
+        "reference_date": "",
+        "source_topic": "2026 就业调研 · 招聘公告",
+        "industry": "汽车与零部件",
+        "location": "",
+        "skills": "",
+        "updated_on": "",
+        "cohort": "",
+        "source_refs": "",
+        "classification": {
+          "rule_version": "0.3.2.8",
+          "partition": "domestic",
+          "countries": [
+            "CN"
+          ],
+          "places": [],
+          "jurisdiction": "",
+          "matches": [
+            {
+              "rule": "region.name",
+              "evidence": "中国"
+            },
+            {
+              "rule": "industry.enterprise_directory",
+              "evidence": "汽车与零部件"
+            },
+            {
+              "rule": "category.job",
+              "evidence": "job_postings"
+            }
+          ],
+          "industry": "汽车与零部件",
+          "category": "招聘岗位",
+          "orientation": [],
+          "policy_actions": [],
+          "event_types": [],
+          "case_stages": []
+        }
+      },
+      {
+        "source_url": "https://www.career.zju.edu.cn/jyxt/sczp/zpztgl/ckZpgwXq.zf?zpxxbh=532843F41C158C76E0653A68DD0E9B18",
+        "source_id": "employment-2026-58d4940639d0e0ffbc1c",
+        "title": "数字电路",
+        "publisher": "浙江大学就业服务平台",
+        "entity": "长鑫存储",
+        "region": "中国",
+        "category": "招聘岗位",
+        "published_at": "",
+        "observed_at": "2026-12-07T06:31:57+00:00",
+        "summary": "2027 届提前批电路设计类职位，简章列集成电路、微电子、通信等相关专业。",
+        "status": "公告收录",
+        "reference_date": "",
+        "source_topic": "2026 就业调研 · 招聘公告",
+        "industry": "集成电路设计与芯片",
+        "location": "",
+        "skills": "",
+        "updated_on": "",
+        "cohort": "",
+        "source_refs": "",
+        "classification": {
+          "rule_version": "0.3.2.8",
+          "partition": "domestic",
+          "countries": [
+            "CN"
+          ],
+          "places": [],
+          "jurisdiction": "",
+          "matches": [
+            {
+              "rule": "region.name",
+              "evidence": "中国"
+            },
+            {
+              "rule": "industry.enterprise_directory",
+              "evidence": "集成电路设计与芯片"
+            },
+            {
+              "rule": "category.job",
+              "evidence": "job_postings"
+            }
+          ],
+          "industry": "集成电路设计与芯片",
+          "category": "招聘岗位",
+          "orientation": [],
+          "policy_actions": [],
+          "event_types": [],
+          "case_stages": []
+        }
+      },
+      {
+        "source_url": "https://www.career.zju.edu.cn/jyxt/sczp/zpztgl/ckZpgwXq.zf?zpxxbh=532843F41C158C76E0653A68DD0E9B18",
+        "source_id": "employment-2026-66874b62b5dc7b0ed875",
+        "title": "模拟电路",
+        "publisher": "浙江大学就业服务平台",
+        "entity": "长鑫存储",
+        "region": "中国",
+        "category": "招聘岗位",
+        "published_at": "",
+        "observed_at": "2026-12-07T06:31:57+00:00",
+        "summary": "2027 届提前批电路设计类职位，简章要求硕士及以上，博士优先。",
+        "status": "公告收录",
+        "reference_date": "",
+        "source_topic": "2026 就业调研 · 招聘公告",
+        "industry": "集成电路设计与芯片",
+        "location": "",
+        "skills": "",
+        "updated_on": "",
+        "cohort": "",
+        "source_refs": "",
+        "classification": {
+          "rule_version": "0.3.2.8",
+          "partition": "domestic",
+          "countries": [
+            "CN"
+          ],
+          "places": [],
+          "jurisdiction": "",
+          "matches": [
+            {
+              "rule": "region.name",
+              "evidence": "中国"
+            },
+            {
+              "rule": "industry.enterprise_directory",
+              "evidence": "集成电路设计与芯片"
+            },
+            {
+              "rule": "category.job",
+              "evidence": "job_postings"
+            }
+          ],
+          "industry": "集成电路设计与芯片",
+          "category": "招聘岗位",
+          "orientation": [],
+          "policy_actions": [],
+          "event_types": [],
+          "case_stages": []
+        }
+      },
+      {
+        "source_url": "https://www.shushuqiuzhi.com/position/588378",
+        "source_id": "employment-2026-dac084f45bb0ee5995da",
+        "title": "SW Engineer (Campus)",
+        "publisher": "鼠鼠求职（大众安徽公开岗位快照）",
+        "entity": "大众安徽",
+        "region": "中国",
+        "category": "招聘岗位",
+        "published_at": "",
+        "observed_at": "2026-12-07T06:31:57+00:00",
+        "summary": "公开职位页面归属大众汽车（安徽）有限公司 2027 届校招，岗位详情以招聘方为准。",
+        "status": "第三方职位快照",
+        "reference_date": "",
+        "source_topic": "2026 就业调研 · 第三方公开职位快照",
+        "industry": "汽车与零部件",
+        "location": "",
+        "skills": "",
+        "updated_on": "",
+        "cohort": "",
+        "source_refs": "",
+        "classification": {
+          "rule_version": "0.3.2.8",
+          "partition": "domestic",
+          "countries": [
+            "CN"
+          ],
+          "places": [],
+          "jurisdiction": "",
+          "matches": [
+            {
+              "rule": "region.name",
+              "evidence": "中国"
+            },
+            {
+              "rule": "industry.enterprise_directory",
+              "evidence": "汽车与零部件"
+            },
+            {
+              "rule": "category.job",
+              "evidence": "job_postings"
+            }
+          ],
+          "industry": "汽车与零部件",
+          "category": "招聘岗位",
+          "orientation": [],
+          "policy_actions": [],
+          "event_types": [],
+          "case_stages": []
+        }
+      },
+      {
+        "source_url": "https://xiaomi.jobs.f.mioffice.cn/campus/position/7670893035149052211/detail",
+        "source_id": "employment-2026-e8fc35af71fbbf933075",
+        "title": "嵌入式软件研发工程师",
+        "publisher": "小米校园招聘",
+        "entity": "小米",
+        "region": "中国",
+        "category": "招聘岗位",
+        "published_at": "",
+        "observed_at": "2026-12-07T06:31:57+00:00",
+        "summary": "面向 2027 届的 SoC 多媒体和 Android 驱动开发岗位，涉及相机、音视频、显示及系统框架。",
+        "status": "公开职位快照",
+        "reference_date": "",
+        "source_topic": "2026 就业调研 · 公开职位快照",
+        "industry": "消费电子",
+        "location": "",
+        "skills": "",
+        "updated_on": "",
+        "cohort": "",
+        "source_refs": "",
+        "classification": {
+          "rule_version": "0.3.2.8",
+          "partition": "domestic",
+          "countries": [
+            "CN"
+          ],
+          "places": [],
+          "jurisdiction": "",
+          "matches": [
+            {
+              "rule": "region.name",
+              "evidence": "中国"
+            },
+            {
+              "rule": "industry.enterprise_directory",
+              "evidence": "消费电子"
+            },
+            {
+              "rule": "category.job",
+              "evidence": "job_postings"
+            }
+          ],
+          "industry": "消费电子",
+          "category": "招聘岗位",
+          "orientation": [],
+          "policy_actions": [],
+          "event_types": [],
+          "case_stages": []
+        }
       }
     ],
     "financial_reports": [
