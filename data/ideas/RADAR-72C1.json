@@ -1,0 +1,55 @@
+{
+  "code": "RADAR-72C1",
+  "pool_stage": "raw_pool",
+  "source_repo": "wrong-nebula/sculta",
+  "source_url": "https://github.com/wrong-nebula/sculta",
+  "stars": 12668,
+  "forks": 1018,
+  "category_tag": "内部提效（团队试用）",
+  "title": "AI代理用3D建模引擎（sculta）",
+  "score": 44,
+  "score_detail": "需求与热度 18/30 · 人群与变现 10/30 · 交付成本 6/20 · 主线契合度 10/20",
+  "plain_what_to_do": "给AI代理用的纯Rust无头3D建模引擎，用管道语言拼几何体，输出GLB模型，可当命令行工具或MCP服务调用。",
+  "why_hot": "体积仅1.7MB、冷启动快约80倍、token消耗降3倍多，替代953MB无头Blender跑AI建模。",
+  "ai_sharp_review": "先拿几个自家建模任务对比Blender的通过率和耗时，验证稳定后再考虑接入；不建议直接对外卖。",
+  "intel": {
+    "target_audience": "纯开发者",
+    "delivery_form": "底层内核或开发库",
+    "compliance_risk": "无",
+    "pet_line_fit": "间接相关",
+    "plain_title": "AI代理用3D建模引擎（sculta）",
+    "what_it_does": "给AI代理用的纯Rust无头3D建模引擎，用管道语言拼几何体，输出GLB模型，可当命令行工具或MCP服务调用。",
+    "why_hot": "体积仅1.7MB、冷启动快约80倍、token消耗降3倍多，替代953MB无头Blender跑AI建模。",
+    "disposal_advice": "先拿几个自家建模任务对比Blender的通过率和耗时，验证稳定后再考虑接入；不建议直接对外卖。",
+    "cost_reduction": "把无头Blender的953MB安装、秒级冷启动和高token消耗压到MB级与毫秒级，AI建模迭代成本降一个量级。",
+    "fork_issue_signal": "1.2万星、千余fork但零issue，说明关注度高、复刻意愿强，暂无集中报错，打包付费需求尚未验证。",
+    "positioning": "可复用零件（收进产品线）",
+    "landing_gap": "非技术用户还差图形界面、中文文档和一键安装包；把命令行和MCP封装成可视化工具就是收费点。",
+    "radar_channel": "internal_eff",
+    "radar_channel_label": "内部提效池",
+    "extract_mode": "llm:deepseek-chat"
+  },
+  "rule_score": {
+    "total": 44,
+    "raw_total": 44,
+    "capped": false,
+    "cap_reason": "",
+    "blocked": false,
+    "block_reason": "",
+    "track": "internal_dev",
+    "track_label": "内部提效（团队试用）",
+    "pool_stage": "raw_pool",
+    "breakdown": {
+      "需求与热度": "18/30",
+      "人群与变现": "10/30",
+      "交付成本": "6/20",
+      "主线契合度": "10/20"
+    },
+    "score_detail": "需求与热度 18/30 · 人群与变现 10/30 · 交付成本 6/20 · 主线契合度 10/20"
+  },
+  "cross_signals": [],
+  "evidence_ids": [
+    16824
+  ],
+  "plan_48h": "先拿几个自家建模任务对比Blender的通过率和耗时，验证稳定后再考虑接入；不建议直接对外卖。"
+}
