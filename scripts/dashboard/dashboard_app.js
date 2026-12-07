@@ -132,6 +132,13 @@ function renderPersonaAndFreshness() {
     `;
   }).join("");
 
+  const layer = ps.signal_layer_breakdown || {};
+  const demandCnt = Number(layer.demand || 0);
+  const catalogCnt = Number(layer.catalog || 0);
+  const layerNote = catalogCnt > 0
+    ? `仅统计真实需求与交易信号 ${demandCnt.toLocaleString('zh-CN')} 条（已自动隔离 ${catalogCnt.toLocaleString('zh-CN')} 条静态应用/模板上架目录干扰）`
+    : `按近 30 天当下信号热度排序`;
+
   const el = document.getElementById("tab-persona");
   if (!el) return;
   el.innerHTML = `
@@ -148,7 +155,7 @@ function renderPersonaAndFreshness() {
     <div class="inspector">
       <div class="ins-head" style="margin-bottom:14px;padding-bottom:12px;">
         <div>
-          <span class="sec-label">02 / 买单人群标签与付费画像统计（按近 30 天当下信号热度排序）</span>
+          <span class="sec-label">02 / 买单人群标签与付费画像统计（${esc(layerNote)}）</span>
           <h2 class="ins-title">目标客群盘子对比：谁在当下最活跃、怎么付钱、去哪获客截流</h2>
         </div>
       </div>
@@ -1066,7 +1073,7 @@ function openSnap(key) {
   commentList.scrollTop = 0;
 }
 
-let TECH_TRACK_FILTER = "all";
+let TECH_TRACK_FILTER = "active";
 
 function promoteTechToMain(idx) {
   const item = (DATA.tech_radar || [])[idx];
@@ -1077,12 +1084,12 @@ function promoteTechToMain(idx) {
   const promoted = {
     code: code,
     pool_stage: "promoted_main",
-    category_tag: "从技术原料池人工晋级 · " + (rs.track_label || "技术候选"),
+    category_tag: "从技术原料池人工晋级 · " + (intel.positioning || rs.track_label || "技术候选"),
     title: intel.plain_title || item.name,
     score: rs.total || 65,
     score_detail: rs.score_detail || "规则算分",
     plain_what_to_do: intel.what_it_does || item.description || "",
-    ai_sharp_review: (intel.why_hot || "") + " " + (intel.disposal_advice || ""),
+    ai_sharp_review: [intel.cost_reduction, intel.landing_gap, intel.disposal_advice].filter(Boolean).join(" "),
     who_pays_and_price: "目标人群：" + (intel.target_audience || "待验证") + " · 形态：" + (intel.delivery_form || "待定"),
     plan_48h: intel.disposal_advice || "先在社区或目标用户群发布演示案例验证付费意愿。",
     evidence_ids: (item.cross_signals || []).map(x => x.id).filter(Boolean),
@@ -1113,14 +1120,22 @@ function setTechTrackFilter(track) {
 
 function renderTechRadar() {
   const items = DATA.tech_radar || [];
+  const isDiscard = (it) => ((it.rule_score || {}).track === "discard_toy") || ((it.intel || {}).positioning === "底层玩具（丢弃）");
+  const activeCount = items.filter(it => !isDiscard(it)).length;
   const cntEl = document.getElementById("lblTechCnt");
-  if (cntEl) cntEl.innerText = items.length;
+  if (cntEl) cntEl.innerText = activeCount;
 
   const filtered = items.map((it, origIdx) => ({it, origIdx})).filter(({it}) => {
     const tr = (it.rule_score || {}).track || "raw_watch";
-    if (TECH_TRACK_FILTER === "all") return true;
-    if (TECH_TRACK_FILTER === "cross") return (it.cross_signals || []).length > 0;
-    return tr === TECH_TRACK_FILTER;
+    const ch = it.radar_channel || (it.intel || {}).radar_channel || "internal_eff";
+    if (TECH_TRACK_FILTER === "active") return !isDiscard(it);
+    if (TECH_TRACK_FILTER === "cross") return (it.cross_signals || []).length > 0 && !isDiscard(it);
+    if (TECH_TRACK_FILTER === "capability_parts") return ch === "capability_parts" && !isDiscard(it);
+    if (TECH_TRACK_FILTER === "wrapper_biz") return ch === "wrapper_biz" && !isDiscard(it);
+    if (TECH_TRACK_FILTER === "internal_eff") return (ch === "internal_eff" || tr === "internal_dev") && !isDiscard(it);
+    if (TECH_TRACK_FILTER === "risk_watch") return tr === "risk_watch";
+    if (TECH_TRACK_FILTER === "discard_toy") return isDiscard(it);
+    return true;
   });
 
   const rows = filtered.map(({it, origIdx}, i) => {
@@ -1128,34 +1143,39 @@ function renderTechRadar() {
     const rs = it.rule_score || {};
     const cross = it.cross_signals || [];
     const blocked = Boolean(rs.blocked);
+    const forkPct = it.fork_rate != null ? it.fork_rate : (it.stars > 0 ? Math.round((it.forks || 0) / it.stars * 1000) / 10 : 0);
+    const ageLabel = (it.age_days != null && it.age_days >= 0) ? `建仓 ${it.age_days} 天` : "";
     const crossHtml = cross.length
-      ? cross.slice(0, 2).map(c => `<div style="font-size:11.5px;color:var(--accent);margin-top:3px;">命中 ${esc(c.display_id)} (${esc(c.channel)}): ${esc(c.title.slice(0, 24))}</div>`).join("")
-      : `<div style="font-size:11.5px;color:var(--text-muted);margin-top:3px;">暂无市场端需求信号印证${rs.capped ? "（规则封顶 65 分）" : ""}</div>`;
+      ? cross.slice(0, 2).map(c => `<div style="font-size:11.5px;color:var(--accent);margin-top:4px;">需求印证：命中 ${esc(c.display_id)} (${esc(c.channel)}) — ${esc(c.title.slice(0, 26))}</div>`).join("")
+      : `<div style="font-size:11.5px;color:var(--text-muted);margin-top:4px;">暂无需求端信号印证${rs.capped ? "（规则封顶 65 分）" : ""}</div>`;
 
     return `
       <tr>
-        <td width="44" class="mono" style="color:var(--text-muted);">${String(i+1).padStart(2,"0")}</td>
-        <td width="230">
+        <td width="42" class="mono" style="color:var(--text-muted);">${String(i+1).padStart(2,"0")}</td>
+        <td width="240">
           <div style="font-weight:600;color:var(--text);margin-bottom:3px;">${esc(intel.plain_title || it.name)}</div>
           <a href="${esc(sourceLink(it.url)?.url || "")}" target="_blank" rel="noopener noreferrer" style="color:var(--accent);font-size:12px;text-decoration:none;">${esc(it.name)} ↗</a>
-          <div style="margin-top:5px;display:flex;gap:4px;flex-wrap:wrap;">
-            <span class="pill ${blocked ? "" : "pill-s"}" style="${blocked ? "color:#fca5a5;border-color:rgba(239,68,68,0.4);" : ""}">${esc(rs.track_label || it.category)}</span>
-            <span class="pill">${esc(intel.target_audience || "待分类")}</span>
-            <span class="pill">${esc(intel.delivery_form || it.language)}</span>
+          <div style="margin-top:6px;display:flex;gap:4px;flex-wrap:wrap;">
+            <span class="pill ${blocked ? "" : "pill-s"}" style="${blocked ? "color:#fca5a5;border-color:rgba(239,68,68,0.4);" : ""}">${esc(intel.positioning || rs.track_label || it.category)}</span>
+            <span class="pill">${esc(it.radar_channel_label || intel.radar_channel_label || it.category || "技术原料")}</span>
+            ${ageLabel ? `<span class="pill">${esc(ageLabel)}</span>` : ""}
           </div>
         </td>
-        <td width="115" class="mono">
+        <td width="122" class="mono">
           <strong style="color:${blocked ? "#fca5a5" : "var(--accent)"};font-size:15px;">${rs.total ?? "—"} 分</strong>
           <div style="font-size:11px;color:var(--text-muted);margin-top:2px;">${esc(String(it.stars ?? "—"))} ★ · ${esc(String(it.forks ?? 0))} fork</div>
+          <div style="font-size:11px;color:var(--text-muted);margin-top:2px;">Fork 率 ${esc(String(forkPct))}%</div>
           <div style="font-size:11px;color:${blocked ? "#fca5a5" : "var(--text-muted)"};margin-top:2px;">风险：${esc(intel.compliance_risk || "无")}</div>
         </td>
         <td style="color:var(--text-secondary);">
           <div><strong style="color:var(--text);">在干嘛：</strong>${esc(intel.what_it_does || it.description)}</div>
-          <div style="margin-top:5px;font-size:12px;color:var(--text-muted);"><strong>为什么火：</strong>${esc(intel.why_hot || "")}</div>
+          ${intel.cost_reduction ? `<div style="margin-top:5px;font-size:12.5px;"><strong style="color:var(--text);">降了什么成本：</strong>${esc(intel.cost_reduction)}</div>` : ""}
+          ${intel.fork_issue_signal ? `<div style="margin-top:4px;font-size:12px;color:var(--text-muted);"><strong>Fork 与折腾信号：</strong>${esc(intel.fork_issue_signal)}</div>` : ""}
           ${crossHtml}
         </td>
-        <td width="250" style="color:var(--text-secondary);">
-          <div>${esc(intel.disposal_advice || it.commercial_idea)}</div>
+        <td width="265" style="color:var(--text-secondary);">
+          ${intel.landing_gap ? `<div style="font-size:12.5px;margin-bottom:6px;"><strong style="color:var(--text);">普通人差哪一步（溢价点）：</strong>${esc(intel.landing_gap)}</div>` : ""}
+          <div style="font-size:12.5px;"><strong style="color:var(--text);">处置建议：</strong>${esc(intel.disposal_advice || it.commercial_idea || "")}</div>
           ${rs.block_reason ? `<div style="margin-top:4px;font-size:11.5px;color:#fca5a5;">${esc(rs.block_reason)}</div>` : ""}
           <div style="margin-top:8px;">
             <button type="button" class="btn" onclick="promoteTechToMain(${origIdx})">晋级到主候选榜 →</button>
@@ -1166,20 +1186,21 @@ function renderTechRadar() {
   }).join("");
 
   const tabs = [
-    ["all", `全部原料 (${items.length})`],
-    ["cross", `需求×技术碰撞 (${items.filter(x => (x.cross_signals||[]).length > 0).length})`],
-    ["pet_mainline", `灵魂宠物主线轨 (${items.filter(x => (x.rule_score||{}).track === "pet_mainline").length})`],
-    ["cashflow_fast", `现金流快变现轨 (${items.filter(x => (x.rule_score||{}).track === "cashflow_fast").length})`],
-    ["internal_dev", `研发向内提效 (${items.filter(x => (x.rule_score||{}).track === "internal_dev").length})`],
+    ["active", `有效原料 (${activeCount})`],
+    ["cross", `需求×技术碰撞 (${items.filter(x => (x.cross_signals||[]).length > 0 && !isDiscard(x)).length})`],
+    ["capability_parts", `能力零件池 (${items.filter(x => (x.radar_channel || (x.intel||{}).radar_channel) === "capability_parts" && !isDiscard(x)).length})`],
+    ["wrapper_biz", `封装变现池 (${items.filter(x => (x.radar_channel || (x.intel||{}).radar_channel) === "wrapper_biz" && !isDiscard(x)).length})`],
+    ["internal_eff", `内部提效池 (${items.filter(x => ((x.radar_channel || (x.intel||{}).radar_channel) === "internal_eff" || (x.rule_score||{}).track === "internal_dev") && !isDiscard(x)).length})`],
     ["risk_watch", `高风险观察 (${items.filter(x => (x.rule_score||{}).track === "risk_watch").length})`],
+    ["discard_toy", `底层玩具·已折叠 (${items.filter(isDiscard).length})`],
   ];
 
   document.getElementById("tab-tech").innerHTML = `
     <div class="inspector" style="margin-bottom:14px;padding:16px 20px;">
       <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:10px;">
         <div>
-          <span class="sec-label" style="margin-bottom:4px;">技术原料池 · 规则算分与双轨分流（默认不自动挤占主候选榜）</span>
-          <div style="color:var(--text-secondary);font-size:13px;">采用「AI 抽客观标签与白话情报 + 固定公式算分」：无市场需求端信号印证的项目总分硬封顶 65 分，高风险项标红隔离，确认有价值的项目可点「晋级到主候选榜」。配置 <code>DEEPSEEK_API_KEY</code> 环境变量可自动启用大模型深读 README。</div>
+          <span class="sec-label" style="margin-bottom:4px;">技术原料池 · 3 频道定向追踪与 4 问硬分析（默认折叠底层玩具与老牌存量）</span>
+          <div style="color:var(--text-secondary);font-size:13px;">只盯近 90 天新锐开源项目与近 30 天 Show HN，按「降了什么成本 / Fork 与折腾门槛 / 四选一定位 / 普通人还差哪一步」拆解；无社媒需求印证封顶 65 分，确认值得测款的项目可点「晋级到主候选榜」。配置 <code>DEEPSEEK_API_KEY</code> 可自动深读 README 生成中文判断。</div>
         </div>
       </div>
       <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;">
@@ -1191,13 +1212,13 @@ function renderTechRadar() {
         <thead>
           <tr>
             <th>序号</th>
-            <th>人话标题与分流标签</th>
-            <th>规则分与风险</th>
-            <th>白话说明与需求×技术碰撞</th>
-            <th>针对性处置建议</th>
+            <th>人话标题与四选一定位</th>
+            <th>规则分与 Fork 率</th>
+            <th>4 问硬分析（降本 · Fork 信号 · 需求碰撞）</th>
+            <th>收费溢价点与处置建议</th>
           </tr>
         </thead>
-        <tbody>${rows || '<tr><td colspan="5" style="text-align:center;color:var(--text-muted);padding:24px;">该分流下暂无项目</td></tr>'}</tbody>
+        <tbody>${rows || '<tr><td colspan="5" style="text-align:center;color:var(--text-muted);padding:24px;">该频道下暂无项目</td></tr>'}</tbody>
       </table>
     </div>
   `;

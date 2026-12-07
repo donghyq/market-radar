@@ -36,6 +36,7 @@ jobs:
 
       - name: Run incremental collection, cleaning, archive and dashboard build
         env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           MARKET_RADAR_SEC_CONTACT: ${{ vars.MARKET_RADAR_SEC_CONTACT }}
           DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
           DEEPSEEK_API_BASE: ${{ secrets.DEEPSEEK_API_BASE }}

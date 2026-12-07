@@ -208,13 +208,17 @@ def domain_snapshot(root, domain, batches=(), *, imported=None, include_history=
         return result
 
 
-def technology_snapshot(root, incoming=None):
+def technology_snapshot(root, incoming=None, *, replace=False):
     archive = root / "data/tech_radar.json"
     with closing(sqlite3.connect(database_path(root, "technology"), timeout=30)) as conn, conn:
         conn.execute("BEGIN IMMEDIATE")
         conn.execute("CREATE TABLE IF NOT EXISTS technologies(source_url TEXT PRIMARY KEY, name TEXT NOT NULL, category TEXT, data TEXT NOT NULL)")
         baseline = json.loads(archive.read_text(encoding="utf-8")) if archive.exists() else {}
-        rows = baseline.get("items", []) + (incoming or [])
+        if replace and incoming:
+            conn.execute("DELETE FROM technologies")
+            rows = list(incoming)
+        else:
+            rows = baseline.get("items", []) + (incoming or [])
         for row in rows:
             conn.execute("INSERT INTO technologies VALUES(?,?,?,?) ON CONFLICT(source_url) DO UPDATE SET "
                          "name=excluded.name,category=excluded.category,data=excluded.data",

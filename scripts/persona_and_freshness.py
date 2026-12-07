@@ -184,10 +184,25 @@ def backfill_real_publish_dates(conn: sqlite3.Connection) -> int:
     return updated
 
 
+STATIC_CATALOG_CHANNELS = ("Steam", "Notion 模板", "Google Play", "TapTap")
+STATIC_CATALOG_PREFIXES = ("AppStore应用", "App Store 应用")
+STATIC_CATALOG_TIERS = ("公开目录", "登录态目录")
+
+
+def is_static_catalog(row: Dict[str, Any]) -> bool:
+    """区分静态上架目录（AppStore应用列表/Notion模板/Steam商店页等）与真实用户需求/交易信号。"""
+    if row.get("record_type") == "comment":
+        return False
+    ch = str(row.get("channel") or "")
+    tier = str(row.get("source_tier") or "")
+    return ch in STATIC_CATALOG_CHANNELS or ch.startswith(STATIC_CATALOG_PREFIXES) or tier in STATIC_CATALOG_TIERS
+
+
 def enrich_signal_rows(rows, ref_date: datetime.date) -> Dict[str, Any]:
-    """Annotate the supplied rows and summarize their valid signals."""
+    """Annotate the supplied rows and summarize their valid demand signals separately from static catalogs."""
     fresh_counts = {"7d_hot": 0, "30d_active": 0, "90d_recent": 0, "180d_halfyear": 0, "stale_archive": 0, "recent_unverified": 0}
     aud_stats: Dict[str, Dict[str, Any]] = {}
+    layer_counts = {"demand": 0, "catalog": 0}
 
     for r in rows:
         published = r["source_published_at"]
@@ -195,10 +210,20 @@ def enrich_signal_rows(rows, ref_date: datetime.date) -> Dict[str, Any]:
             published = r["published_at"]
         f_tier, _, is_stale = compute_freshness(source_day(published), ref_date)
         seg, p_note = classify_audience(r["channel"], r["category"], r["query_term"], r["title"], r["content"])
+        catalog = is_static_catalog(r)
 
-        r.update(freshness_tier=f_tier, audience_tag=seg, persona_note=p_note)
+        r.update(
+            freshness_tier=f_tier,
+            audience_tag=seg,
+            persona_note=p_note,
+            signal_layer="catalog" if catalog else "demand",
+        )
 
         if not r["is_noise"]:
+            if catalog:
+                layer_counts["catalog"] += 1
+                continue
+            layer_counts["demand"] += 1
             fresh_counts[f_tier] = fresh_counts.get(f_tier, 0) + 1
             if seg not in aud_stats:
                 prof = AUDIENCE_PROFILES.get(seg, {})
@@ -222,6 +247,7 @@ def enrich_signal_rows(rows, ref_date: datetime.date) -> Dict[str, Any]:
         "ref_date": ref_date.isoformat(),
         "freshness_breakdown": fresh_counts,
         "audience_personas": sorted_aud,
+        "signal_layer_breakdown": layer_counts,
     }
 
 

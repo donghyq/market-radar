@@ -38,7 +38,7 @@ REAL_DEMAND_CHANNELS = (
 
 HIGH_RISK_KEYWORDS = (
     "grand theft auto", "gta vi", "gta 6", "switch games", "xbox series", "recompilation",
-    "reimplement", "mobilegestalt", "jailbreak", "crack", "pirat", "凭据提取", "宽带密码",
+    "mobilegestalt", "jailbreak", "crack", "pirat", "凭据提取", "宽带密码",
     "uncensored", "nsfw", "undress",
 )
 MID_RISK_KEYWORDS = ("scrape", "crawler", "bypass", "anti-detect", "逆向", "爬虫")
@@ -83,6 +83,18 @@ CURATED_ZH_PROFILES: List[tuple] = [
     ("rust-anything", "用 AI 把旧代码逐步重写为 Rust 的迁移工具", "一边对照原程序行为做回归校验，一边让 AI 把 Python/Node 代码逐模块迁移成 Rust。", "纯程序员底层重构工具，对外变现面窄，归入研发向内提效参考。"),
     ("fast-anything", "自动定位并重写慢函数的性能加速工具", "先做性能剖析找出 Python/Node 里最慢的 5% 热点代码，再交给 AI 自动重写提速并验证结果一致。", "纯开发者性能优化工具，归入研发向内提效参考。"),
     ("agent_skills", "Jane Street 开源的 Agent 技能规范集", "量化名企开源的一组用于约束和增强 AI 编程 Agent 工程能力的 Skill 模板。", "直接学习其高质量 Skill 编写范式，反哺团队 `team-toolkit` 规范。"),
+    ("dsh-go", "手机端运行的 DeepSeek Harness 与远控助手", "把 DeepSeek Harness 装进手机本地运行，并支持直接遥控桌面电脑执行开发与自动化任务。", "与团队 Codex + DeepSeek Harness 工具栈高度契合，建议优先作为内部研发提效工具试用。"),
+    ("filmcraft", "开源非线性视频剪辑软件", "从零构建的开源专业非线性视频剪辑工具，社区 Fork 率近 40%，二开与插件定制非常活跃。", "高 Fork 率说明剪辑二开需求极强，可关注其中文模板/AI 粗剪插件生态或反套娃买断剪辑工具切口。"),
+    ("rea-video", "爆款视频逐镜头拆解分析工具", "把任意实拍或 AI 视频按镜头拆解脚本、节奏与分镜结构，方便创作者复刻爆款。", "非常契合国内短视频/带货博主痛点，建议查闲鱼/小红书“拉片拆解”需求验证中文一键客户端付费意愿。"),
+    ("openfilm", "开源 AI 视频制作 Agent", "把任意编码 Agent 变成自动化视频生产管线，直接从创意生成完整视频片段。", "可作为团队演示短片和知识动画自动生成管线的底层参考或封装候选。"),
+    ("claude-animated-shorts", "2D 角色动画短视频生成技能", "面向短视频爆款的 2D 角色动画故事自动生成工作流，直接产出成片。", "直接呼应国内知识动画与故事短视频需求，但需验证国内免 Claude 替换 DeepSeek 后的成片质量与定价。"),
+    ("opengame", "AI 游戏开发全流程 Agent", "面向独立游戏开发者的 AI 助手，打通 Unity 等引擎资产与代码生成流程。", "若团队尝试桌面挂机/小游戏验证，可直接引入试用，压缩美术与原型搭建耗时。"),
+    ("n8n-io/nod", "带独立运行环境的开源个人自动化 Agent", "能自主操作电脑处理催发票、表单与重复行政事务的开源个人代理。", "典型中小 B 与个体效率方向，观察其本地部署门槛，评估封装为中文办公自动化工具的可行性。"),
+    ("forma", "1.2 MB 极简无头 3D 建模引擎", "用纯 Rust 重写的轻量无头 Blender，专为 AI Agent 程序化生成 3D 资产设计。", "若后续涉及桌宠 3D 形象或机器鸭外观件生成，可作为轻量化底层能力零件储备。"),
+    ("pixelfx", "244 种代码驱动像素特效库", "内置 244 种可直接调用的像素艺术特效代码片段，轻量易集成。", "适合作为桌宠/像素风挂机游戏快速补齐视觉动效的免费零件，绕开重美术短板。"),
+    ("jev-chat-jarvis", "回复前自动分析上下文的聊天决策助手", "在用户发送回复前自动阅读对话历史给出策略建议的聊天辅助工具。", "可对照国内微信/客服/销售话术场景验证付费意愿，注意规避外挂式平台风控。"),
+    ("figcraft", "开源界面设计与原型工具", "面向产品设计的开源 Figma 轻量替代品，社区 Fork 率超 35%。", "偏设计师通用工具，国内已有即时设计等成熟免费竞品，不建议直接做通用版，仅作组件参考。"),
+    ("agent2api", "本地 AI 路由网关与客户端接管工具", "把本地多 Agent 客户端统一接管并转为标准 API 网关复用，Fork 率达 27.5%。", "适合作为团队内部多模型路由与自带 Key（BYOK）架构的技术参考零件。"),
 ]
 
 
@@ -107,6 +119,154 @@ def fetch_github_readme_excerpt(repo_full_name: str, max_chars: int = 2400) -> s
         return ""
 
 
+RADAR_CHANNEL_LABELS = {
+    "capability_parts": "能力零件池",
+    "wrapper_biz": "封装变现池",
+    "internal_eff": "内部提效池",
+    "risk_watch": "高风险观察",
+    "discard_toy": "底层玩具（已折叠）",
+}
+
+VALID_POSITIONINGS = {
+    "底层玩具（丢弃）",
+    "可复用零件（收进产品线）",
+    "适合封装变现（待测需求）",
+    "内部提效（团队试用）",
+}
+
+CAPABILITY_PART_KEYWORDS = (
+    "voice", "tts", "asr", "vad", "webrtc", "realtime", "speech", "audio", "whisper",
+    "desktop pet", "桌宠", "overlay", "tray", "godot", "live2d", "vrm", "avatar",
+    "microduck", "lerobot", "mujoco", "esp32", "servo", "robot", "vision", "screen",
+    "local model", "ollama", "llama", "edge", "memory", "linger",
+)
+
+WRAPPER_BIZ_KEYWORDS = (
+    "video", "remotion", "manim", "subtitle", "animation", "montage", "hyperframes",
+    "pdf", "ocr", "invoice", "document", "markdown", "excel", "crawl", "scrape",
+    "ecommerce", "shopify", "tiktok", "translate", "dubbing", "podcast", "clip",
+    "screen recorder", "teleprompter", "watermark", "compress",
+)
+
+TOY_OR_LEGACY_KEYWORDS = (
+    "kernel", "driver", "nvdriver", "xnulinux", "llm.asm", "assembly", "bootloader",
+    "shader", "dxil", "recompil", "compatibility layer", "portwatch", "remote-jobs",
+    "awesome-", "ansible", "rustdesk",
+)
+
+
+def infer_radar_channel(
+    name: str,
+    desc: str,
+    topics: Optional[List[str]] = None,
+    explicit_channel: str = "",
+    positioning: str = "",
+    compliance_risk: str = "无",
+) -> str:
+    if compliance_risk.startswith("高"):
+        return "risk_watch"
+    if positioning == "底层玩具（丢弃）":
+        return "discard_toy"
+    if explicit_channel in ("capability_parts", "wrapper_biz", "internal_eff"):
+        return explicit_channel
+    blob = f"{name} {desc} {' '.join(topics or [])}".lower()
+    if any(k in blob for k in CAPABILITY_PART_KEYWORDS):
+        return "capability_parts"
+    if any(k in blob for k in WRAPPER_BIZ_KEYWORDS):
+        return "wrapper_biz"
+    if any(k in blob for k in ("agent", "mcp", "codex", "claude", "harness", "cli", "skill", "workflow", "playwright", "test", "profiler")):
+        return "internal_eff"
+    if positioning == "可复用零件（收进产品线）":
+        return "capability_parts"
+    if positioning == "适合封装变现（待测需求）":
+        return "wrapper_biz"
+    return "internal_eff"
+
+
+def build_four_questions(
+    name: str,
+    desc: str,
+    audience: str,
+    form: str,
+    risk: str,
+    pet_fit: str,
+    stars: int = 0,
+    forks: int = 0,
+    open_issues: int = 0,
+    age_days: int = -1,
+    topics: Optional[List[str]] = None,
+    explicit_channel: str = "",
+) -> Dict[str, str]:
+    """对技术雷达项目执行 4 问硬分析：降本判断 / Fork与折腾信号 / 四选一定位 / 落地变现缺口。"""
+    blob = f"{name} {desc} {' '.join(topics or [])}".lower()
+    fork_pct = round(forks / stars * 100, 1) if stars > 0 else 0.0
+
+    # 1. 四选一定位
+    is_toy = (
+        form == "底层内核或开发库"
+        or any(k in blob for k in TOY_OR_LEGACY_KEYWORDS)
+        or (len((desc or "").strip()) < 10 and stars > 0)
+    )
+    if risk.startswith("高") or is_toy:
+        positioning = "底层玩具（丢弃）"
+    elif pet_fit == "直接可复用" or explicit_channel == "capability_parts" or any(k in blob for k in CAPABILITY_PART_KEYWORDS):
+        positioning = "可复用零件（收进产品线）"
+    elif audience in ("C端大众", "中小B行业") or explicit_channel == "wrapper_biz" or any(k in blob for k in WRAPPER_BIZ_KEYWORDS):
+        positioning = "适合封装变现（待测需求）"
+    else:
+        positioning = "内部提效（团队试用）"
+
+    # 2. 降了什么成本？
+    if any(k in blob for k in ("voice", "tts", "asr", "vad", "webrtc", "speech", "realtime")):
+        cost_reduction = "把原本昂贵或高延迟的云端语音链路压缩为低延迟/端侧可用方案，直接降低互动产品单用户算力成本。"
+    elif any(k in blob for k in ("video", "remotion", "manim", "montage", "hyperframes", "subtitle", "dubbing")):
+        cost_reduction = "把人工数小时剪辑/配字幕/做动画压到几分钟代码或批量出片，人力耗时降 5~10 倍。"
+    elif any(k in blob for k in ("pdf", "ocr", "document", "invoice", "excel", "crawl", "scrape")):
+        cost_reduction = "把手工整理文档/核对表格/抓数据的重复劳动自动化，显著压缩中小 B 人力耗时。"
+    elif any(k in blob for k in ("microduck", "lerobot", "mujoco", "esp32", "robot")):
+        cost_reduction = "把数万元科研级机器人方案打到千元开源可复刻级别，大幅拉低具身技术试错门槛。"
+    elif any(k in blob for k in ("agent", "mcp", "codex", "harness", "playwright", "autoloop", "skill")):
+        cost_reduction = "减少研发手工写胶水代码与重复调试耗时，属于内部工程效率放大器。"
+    elif positioning == "底层玩具（丢弃）":
+        cost_reduction = "偏底层内核、老牌存量或极客整活轮子，对团队当前业务没有直接降本或变现杠杆。"
+    else:
+        cost_reduction = "属于通用效率或小众工具探索，尚未体现 5 倍以上明显成本跃迁，需实测验证。"
+
+    # 3. Fork 率与折腾门槛信号
+    age_note = f"（建仓 {age_days} 天）" if age_days >= 0 else ""
+    issue_note = f"，当前 {open_issues} 个开放 Issue" if open_issues > 0 else ""
+    if stars > 0 and fork_pct >= 12:
+        fork_issue_signal = f"Fork 率 {fork_pct}%（{forks:,}/{stars:,}）偏高{age_note}{issue_note}——说明大量人在真动手复刻/二开，若安装麻烦就存在现成“一键打包”付费需求。"
+    elif stars > 0 and fork_pct >= 6:
+        fork_issue_signal = f"Fork 率 {fork_pct}%（{forks:,}/{stars:,}）属中等{age_note}{issue_note}——有一定二开尝试，建议翻看 Issue 确认是不是卡在环境配置或中文适配。"
+    elif stars > 0:
+        fork_issue_signal = f"Star {stars:,} 但 Fork 率仅 {fork_pct}%{age_note}{issue_note}——偏“点赞收藏吃灰”型关注，慎防极客自嗨，必须有社媒需求印证再动手。"
+    else:
+        fork_issue_signal = f"社区早期讨论项目{age_note}，尚无足够 Fork 与 Issue 样本，仅作风向观察。"
+
+    # 4. 普通人离用上还差哪一步？（收费溢价点）
+    if risk.startswith("高"):
+        landing_gap = "存在明显版权、模拟器或无审查合规风险，只标风险观察，不投入公域变现。"
+    elif positioning == "底层玩具（丢弃）":
+        landing_gap = "纯底层系统/极客玩具，普通人没有使用场景，不存在封装溢价空间。"
+    elif positioning == "可复用零件（收进产品线）":
+        landing_gap = "它本身是底层能力零件（缺开箱即用客户端、中文配置与稳定联调），直接嵌进团队产品或打包成免配置镜像才有溢价。"
+    elif positioning == "适合封装变现（待测需求）":
+        if form == "CLI脚本":
+            landing_gap = "目前停留在英文命令行/手动配环境阶段；普通人卡在安装、图形界面与国内模型/网络适配，做成双击可用的中文极简客户端就是溢价点。"
+        else:
+            landing_gap = "缺中文场景模板、国内付费闭环与低门槛新手引导；先去闲鱼/B站/小红书验证是否有真实求助帖再决定封装。"
+    else:
+        landing_gap = "面向程序员的内部效率工具，外部付费盘子窄，直接给团队接入提效即可，不花时间对外包装。"
+
+    return {
+        "cost_reduction": cost_reduction,
+        "fork_issue_signal": fork_issue_signal,
+        "positioning": positioning,
+        "landing_gap": landing_gap,
+    }
+
+
 def heuristic_extract_tags(
     name: str,
     desc: str,
@@ -114,6 +274,9 @@ def heuristic_extract_tags(
     topics: Optional[List[str]] = None,
     stars: int = 0,
     forks: int = 0,
+    open_issues: int = 0,
+    age_days: int = -1,
+    explicit_channel: str = "",
 ) -> Dict[str, str]:
     short = name.split("/")[-1]
     blob = f"{name} {desc} {readme[:800]} {' '.join(topics or [])}".lower()
@@ -147,7 +310,7 @@ def heuristic_extract_tags(
     else:
         audience = "中小B行业"
 
-    if any(k in blob for k in ("microduck", "桌宠", "desktop pet", "lerobot", "mujoco", "esp32", "voice", "tts", "godot", "linger")):
+    if any(k in blob for k in ("microduck", "桌宠", "desktop pet", "lerobot", "mujoco", "esp32", "voice", "tts", "vad", "webrtc", "godot", "linger")):
         pet_fit = "直接可复用"
     elif any(k in blob for k in ("agent", "harness", "memory", "mcp", "codex", "deepseek", "openmontage", "hyperframes")):
         pet_fit = "间接相关"
@@ -177,8 +340,8 @@ def heuristic_extract_tags(
             disposal = "存在明显版权、模拟器或无审查合规风险，已自动隔离出主商业候选榜，仅作技术观察。"
             prefix = "高风险观察"
         elif pet_fit == "直接可复用":
-            disposal = "与团队「AI 灵魂宠物 / 桌面常驻」主线直接相关，建议研发优先拉取代码实测可复用模块。"
-            prefix = "主线技术"
+            disposal = "与团队「能力零件 / 实时交互与桌宠」方向直接相关，建议研发优先评估可复用模块。"
+            prefix = "能力零件"
         elif audience == "纯开发者":
             disposal = "偏底层或开发者自用工具，直接对外卖钱受众窄，归入研发向内提效参考。"
             prefix = "研发提效"
@@ -187,6 +350,29 @@ def heuristic_extract_tags(
             prefix = "待验工具"
         title_snip = re.sub(r"\s+\S*$", "", short if len(short) <= 22 else short[:22])
         plain_title = f"{prefix} · {title_snip}"
+
+    fq = build_four_questions(
+        name=name,
+        desc=f"{desc} {what_it_does}",
+        audience=audience,
+        form=form,
+        risk=risk,
+        pet_fit=pet_fit,
+        stars=stars,
+        forks=forks,
+        open_issues=open_issues,
+        age_days=age_days,
+        topics=topics,
+        explicit_channel=explicit_channel,
+    )
+    radar_channel = infer_radar_channel(
+        name=name,
+        desc=desc,
+        topics=topics,
+        explicit_channel=explicit_channel,
+        positioning=fq["positioning"],
+        compliance_risk=risk,
+    )
 
     return {
         "target_audience": audience,
@@ -197,6 +383,12 @@ def heuristic_extract_tags(
         "what_it_does": what_it_does,
         "why_hot": why_hot,
         "disposal_advice": disposal,
+        "cost_reduction": fq["cost_reduction"],
+        "fork_issue_signal": fq["fork_issue_signal"],
+        "positioning": fq["positioning"],
+        "landing_gap": fq["landing_gap"],
+        "radar_channel": radar_channel,
+        "radar_channel_label": RADAR_CHANNEL_LABELS.get(radar_channel, "技术原料池"),
         "extract_mode": "rule_curated" if curated else "rule_fallback",
     }
 
@@ -208,62 +400,105 @@ def extract_intel_with_llm(
     topics: Optional[List[str]] = None,
     stars: int = 0,
     forks: int = 0,
+    open_issues: int = 0,
+    age_days: int = -1,
+    explicit_channel: str = "",
 ) -> Dict[str, str]:
-    """配置了环境变量 DEEPSEEK_API_KEY 时调用大模型生成精准中文情报；未配置时自动走本地中文规则回退。"""
+    """配置了环境变量 DEEPSEEK_API_KEY 时调用大模型生成精准中文情报与四问硬分析；未配置时自动走本地规则回退。"""
     api_key = os.getenv("DEEPSEEK_API_KEY", "").strip()
     if not api_key:
-        return heuristic_extract_tags(name, desc, readme, topics, stars=stars, forks=forks)
+        return heuristic_extract_tags(
+            name, desc, readme, topics,
+            stars=stars, forks=forks, open_issues=open_issues,
+            age_days=age_days, explicit_channel=explicit_channel,
+        )
 
-    api_base = os.getenv("DEEPSEEK_API_BASE", "https://api.deepseek.com/v1").strip()
-    model = os.getenv("DEEPSEEK_MODEL", "deepseek-chat").strip()
+    api_base = (os.getenv("DEEPSEEK_API_BASE") or "https://api.deepseek.com/v1").strip().rstrip("/")
+    model = (os.getenv("DEEPSEEK_MODEL") or "deepseek-chat").strip()
 
     prompt = (
-        "你是产品与技术情报分析员。请阅读以下开源项目信息，全部用自然中文输出严格 JSON 对象，禁止出现英文套话或万金油模板句。\n"
-        "JSON 必须且仅包含以下 8 个字符串键：\n"
+        "你是面向小型工程团队的技术商业分析员。请阅读以下开源项目信息，全部用平实中文输出严格 JSON 对象，禁止套话和空话。\n"
+        "JSON 必须包含以下 12 个字符串键：\n"
         '1. "target_audience": 只能从 ["C端大众", "中小B行业", "纯开发者"] 中选一个\n'
         '2. "delivery_form": 只能从 ["Web/SaaS", "桌面GUI", "CLI脚本", "底层内核或开发库"] 中选一个\n'
         '3. "compliance_risk": 只能从 ["无", "中（爬虫/平台风控）", "高（无审查/版权/模拟器风险）"] 中选一个\n'
-        '4. "pet_line_fit": 与「AI灵魂桌宠 / Microduck具身机器人 / 端侧语音记忆」主线的契合度，只能从 ["直接可复用", "间接相关", "无关"] 中选一个\n'
+        '4. "pet_line_fit": 与实时语音/端侧模型/桌宠/具身主线的契合度，只能从 ["直接可复用", "间接相关", "无关"] 中选一个\n'
         '5. "plain_title": 中文人话短标题，格式 "[场景或用途]（原仓库名）"，不超过 28 字\n'
         '6. "what_it_does": 30~60 字纯中文白话说明它解决什么问题、怎么用\n'
         '7. "why_hot": 20~40 字提炼近期受到关注的具体技术或业务卖点\n'
-        '8. "disposal_advice": 30~60 字明确建议（具体怎么测需求，或直言不适合对外卖钱仅作研发参考）\n\n'
-        f"项目名: {name}\nStars: {stars} / Forks: {forks}\nTopics: {', '.join(topics or [])}\n"
+        '8. "disposal_advice": 30~60 字明确建议（具体怎么测需求，或直言不适合对外卖钱仅作研发参考）\n'
+        '9. "cost_reduction": 25~55 字回答“它把什么旧成本或耗时打下来 5~10 倍？没有就直言是普通新轮子”\n'
+        '10. "fork_issue_signal": 25~55 字结合 Star/Fork 率/Issue 判断是“点赞吃灰”还是“高复刻、存在打包付费需求”\n'
+        '11. "positioning": 严格四选一：["底层玩具（丢弃）", "可复用零件（收进产品线）", "适合封装变现（待测需求）", "内部提效（团队试用）"]\n'
+        '12. "landing_gap": 25~55 字回答“非技术用户离用上还差哪一步（安装包/界面/中文适配）？那一步就是收费溢价点”\n\n'
+        f"项目名: {name}\nStars: {stars} / Forks: {forks} / Open Issues: {open_issues}\nTopics: {', '.join(topics or [])}\n"
         f"Description: {desc}\nREADME 节选: {readme[:2000]}"
     )
 
     try:
-        from openai import OpenAI
-
-        client = OpenAI(api_key=api_key, base_url=api_base, timeout=20.0)
-        resp = client.chat.completions.create(
-            model=model,
-            temperature=0,
-            response_format={"type": "json_object"},
-            messages=[
-                {"role": "system", "content": "只返回合法 JSON，必须全部使用简明自然的中文表达。"},
-                {"role": "user", "content": prompt},
-            ],
+        payload = json.dumps(
+            {
+                "model": model,
+                "temperature": 0,
+                "response_format": {"type": "json_object"},
+                "messages": [
+                    {"role": "system", "content": "只返回合法 JSON，必须全部使用简明平实的中文表达。"},
+                    {"role": "user", "content": prompt},
+                ],
+            },
+            ensure_ascii=False,
+        ).encode("utf-8")
+        req = urllib.request.Request(
+            f"{api_base}/chat/completions",
+            data=payload,
+            headers={
+                "Content-Type": "application/json",
+                "Authorization": f"Bearer {api_key}",
+                "User-Agent": UA,
+            },
+            method="POST",
         )
-        parsed = json.loads(resp.choices[0].message.content)
+        with urllib.request.urlopen(req, timeout=25, context=SSL_CTX) as resp:
+            body = json.loads(resp.read().decode("utf-8", errors="ignore"))
+        content = (((body.get("choices") or [{}])[0].get("message") or {}).get("content") or "").strip()
+        if content.startswith("```"):
+            content = re.sub(r"^```(?:json)?\s*|\s*```$", "", content, flags=re.S).strip()
+        parsed = json.loads(content)
         valid_aud = {"C端大众", "中小B行业", "纯开发者"}
         valid_form = {"Web/SaaS", "桌面GUI", "CLI脚本", "底层内核或开发库"}
         valid_risk = {"无", "中（爬虫/平台风控）", "高（无审查/版权/模拟器风险）"}
         valid_fit = {"直接可复用", "间接相关", "无关"}
-        fallback = heuristic_extract_tags(name, desc, readme, topics, stars=stars, forks=forks)
+        fallback = heuristic_extract_tags(
+            name, desc, readme, topics,
+            stars=stars, forks=forks, open_issues=open_issues,
+            age_days=age_days, explicit_channel=explicit_channel,
+        )
+        pos = parsed.get("positioning") if parsed.get("positioning") in VALID_POSITIONINGS else fallback["positioning"]
+        risk_val = parsed.get("compliance_risk") if parsed.get("compliance_risk") in valid_risk else fallback["compliance_risk"]
+        r_ch = infer_radar_channel(name, desc, topics, explicit_channel=explicit_channel, positioning=pos, compliance_risk=risk_val)
         return {
             "target_audience": parsed.get("target_audience") if parsed.get("target_audience") in valid_aud else fallback["target_audience"],
             "delivery_form": parsed.get("delivery_form") if parsed.get("delivery_form") in valid_form else fallback["delivery_form"],
-            "compliance_risk": parsed.get("compliance_risk") if parsed.get("compliance_risk") in valid_risk else fallback["compliance_risk"],
+            "compliance_risk": risk_val,
             "pet_line_fit": parsed.get("pet_line_fit") if parsed.get("pet_line_fit") in valid_fit else fallback["pet_line_fit"],
             "plain_title": str(parsed.get("plain_title") or fallback["plain_title"])[:50],
             "what_it_does": str(parsed.get("what_it_does") or fallback["what_it_does"])[:160],
             "why_hot": str(parsed.get("why_hot") or fallback["why_hot"])[:120],
             "disposal_advice": str(parsed.get("disposal_advice") or fallback["disposal_advice"])[:160],
+            "cost_reduction": str(parsed.get("cost_reduction") or fallback["cost_reduction"])[:140],
+            "fork_issue_signal": str(parsed.get("fork_issue_signal") or fallback["fork_issue_signal"])[:140],
+            "positioning": pos,
+            "landing_gap": str(parsed.get("landing_gap") or fallback["landing_gap"])[:140],
+            "radar_channel": r_ch,
+            "radar_channel_label": RADAR_CHANNEL_LABELS.get(r_ch, "技术原料池"),
             "extract_mode": f"llm:{model}",
         }
     except Exception:
-        return heuristic_extract_tags(name, desc, readme, topics, stars=stars, forks=forks)
+        return heuristic_extract_tags(
+            name, desc, readme, topics,
+            stars=stars, forks=forks, open_issues=open_issues,
+            age_days=age_days, explicit_channel=explicit_channel,
+        )
 
 
 def match_market_signals(
@@ -296,7 +531,7 @@ def match_market_signals(
         "microduck", "机器鸭", "remotion", "manim", "开智小曲", "知识动画", "godot",
         "桌宠", "桌面宠物", "playwright", "rustdesk", "远控", "远程桌面", "标书", "门窗报价",
         "提词器", "错题打印", "考研规划", "openmontage",
-        "hyperframes", "lerobot", "mujoco", "esp32",
+        "hyperframes", "lerobot", "mujoco", "esp32", "tts", "实时语音", "语音合成", "口播", "剪辑", "字幕",
     )
     anchor_hits = [a for a in domain_anchors if a in raw_text]
 
@@ -363,21 +598,25 @@ def compute_rule_score(
         track = "risk_watch"
         track_label = "高风险观察（不入主榜）"
         pool_stage = "raw_pool"
+    elif tags.get("positioning") == "底层玩具（丢弃）":
+        track = "discard_toy"
+        track_label = "底层玩具（已折叠）"
+        pool_stage = "raw_pool"
     elif tags.get("pet_line_fit") == "直接可复用":
         track = "pet_mainline"
-        track_label = "灵魂宠物主线技术轨"
+        track_label = "能力零件 / 主线复用"
         pool_stage = "raw_pool" if cross_signal_count == 0 else "eligible_main"
     elif tags.get("target_audience") == "纯开发者":
         track = "internal_dev"
-        track_label = "研发向内提效参考"
+        track_label = "内部提效（团队试用）"
         pool_stage = "raw_pool"
     elif total >= 72 and cross_signal_count >= 1:
         track = "cashflow_fast"
-        track_label = "现金流快变现轨"
+        track_label = "适合封装变现（有需求印证）"
         pool_stage = "eligible_main"
     else:
         track = "raw_watch"
-        track_label = "技术原料池观察"
+        track_label = "封装变现观察（待测需求）"
         pool_stage = "raw_pool"
 
     return {
@@ -409,15 +648,29 @@ def evaluate_raw_pool_item(
     desc = item.get("description") or item.get("content") or ""
     stars = int(item.get("stars") or 0)
     forks = int(item.get("forks") or 0)
+    open_issues = int(item.get("open_issues") or 0)
+    age_days = int(item.get("age_days") if item.get("age_days") is not None else -1)
     topics = item.get("topics") or []
+    explicit_channel = str(item.get("radar_channel") or "")
 
-    readme = fetch_github_readme_excerpt(name) if (fetch_readme and "/" in name and "github.com" in str(item.get("url", ""))) else ""
-    intel = extract_intel_with_llm(name, desc, readme=readme, topics=topics, stars=stars, forks=forks)
+    cached_llm = item.get("llm_intel")
+    if isinstance(cached_llm, dict) and cached_llm.get("positioning") in VALID_POSITIONINGS and cached_llm.get("cost_reduction"):
+        intel = dict(cached_llm)
+    else:
+        readme = fetch_github_readme_excerpt(name) if (fetch_readme and "/" in name and "github.com" in str(item.get("url", ""))) else ""
+        intel = extract_intel_with_llm(
+            name, desc, readme=readme, topics=topics,
+            stars=stars, forks=forks, open_issues=open_issues,
+            age_days=age_days, explicit_channel=explicit_channel,
+        )
     cross_hits = match_market_signals(name, desc, intel["what_it_does"], signals)
     scoring = compute_rule_score(intel, stars=stars, forks=forks, cross_signal_count=len(cross_hits))
 
     return {
         **item,
+        "radar_channel": intel.get("radar_channel") or explicit_channel or "internal_eff",
+        "radar_channel_label": intel.get("radar_channel_label") or "技术原料池",
+        "fork_rate": round(forks / stars * 100, 1) if stars > 0 else 0.0,
         "intel": intel,
         "cross_signals": cross_hits,
         "rule_score": scoring,

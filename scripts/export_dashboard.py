@@ -359,7 +359,14 @@ def export_all(conn=None, base_dir=BASE_DIR, *, with_comments=False):
             "updated_at": (src_sig or {}).get("published_at", ""),
         }, signals, fetch_readme=False))
 
-    evaluated_tech.sort(key=lambda x: ((x.get("rule_score") or {}).get("blocked", False), -(x.get("rule_score") or {}).get("total", 0), -(x.get("stars") or 0)))
+    evaluated_tech.sort(
+        key=lambda x: (
+            (x.get("rule_score") or {}).get("blocked", False),
+            (x.get("rule_score") or {}).get("track") == "discard_toy",
+            -(x.get("rule_score") or {}).get("total", 0),
+            -(x.get("stars") or 0),
+        )
+    )
     daily_brief = build_daily_top3_brief(projects, evaluated_tech, signals)
 
     bundle = {
