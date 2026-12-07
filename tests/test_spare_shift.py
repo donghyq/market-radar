@@ -16,6 +16,7 @@ class SpareShiftTest(unittest.TestCase):
         body = (
             "## 1. 目标\n修复解析边界\n\n"
             "## 3. 自动验收命令（Checks，必填）\n"
+            "> 只有跑通以下命令，Agent 才能提交 PR。\n"
             "```bash\n"
             "# 先跑单测\n"
             "python3 -m unittest discover -s tests\n"
