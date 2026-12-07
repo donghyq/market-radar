@@ -4,8 +4,7 @@ import pathlib
 import sys
 import tempfile
 import unittest
-from datetime import date, datetime, timedelta, timezone
-from functools import partial
+from datetime import datetime, timedelta, timezone
 from unittest.mock import patch
 from urllib.error import HTTPError
 
@@ -15,9 +14,9 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / "scripts"))
 import radar_cli
 import scale_collector
 from collectors.product_feedback import collect_feedback
-from discovery_scanner import scan_broad_appstore
+from discovery_scanner import collect_discovery
 from export_dashboard import export_all
-from evidence.user_comments import archive_comments, load_comments, restore_comments, sample_daily_reviews, sample_public_reviews
+from evidence.user_comments import archive_comments, load_comments, restore_comments, sample_public_reviews, save_comment
 
 
 class CollectedCommentsTest(unittest.TestCase):
@@ -126,12 +125,12 @@ class CollectedCommentsTest(unittest.TestCase):
         self.assertIn(records[0], selected)
         self.assertIn(records[-1], selected)
 
-    def test_daily_discovery_uses_one_page_and_caps_reviews_to_two_source_days(self):
-        today = date(2026, 11, 28)
+    def test_daily_discovery_backfills_at_beijing_midnight_and_deduplicates_before_sampling(self):
+        as_of = datetime.fromisoformat("2026-12-07T02:22:00+08:00")
         _, original_responses = self.appstore_responses()
-        dates = ["2026-11-26T15:59:00+00:00", "2026-11-28T16:00:00+00:00"] + [
-            "2026-11-26T16:00:00+00:00", "2026-11-28T15:59:00+00:00",
-        ] * 25
+        cutoff = "2026-12-03T18:22:00+00:00"
+        delayed = "2026-12-05T01:00:00+08:00"
+        dates = ["2026-12-03T18:21:59+00:00", "2026-12-06T18:22:01+00:00", ""] + [cutoff, delayed] * 24
         pages = []
 
         def responses(request, **kwargs):
@@ -145,16 +144,35 @@ class CollectedCommentsTest(unittest.TestCase):
                        for index, timestamp in enumerate(dates)]
             return io.BytesIO(json.dumps({"feed": {"entry": entries}}).encode())
 
+        known = {str(index) for index in range(3, 39, 2)}
+        with self.conn:
+            for ident in known:
+                save_comment(self.conn, dict(comment_id=ident, channel="App Store", commented_at=cutoff,
+                                             content=f"Distinct review sample {ident}",
+                                             parent_url="https://apps.apple.com/cn/app/id123"))
         with (
-            patch("discovery_scanner.consumer_queries", return_value={"appstore": [("测试", "测试")]}),
+            patch("discovery_scanner.market_now", return_value=as_of),
+            patch("discovery_scanner.BASE_DIR", self.root),
+            patch("discovery_scanner.consumer_queries", return_value=dict(appstore=[("测试", "测试")], steam=[], notion=[], jd=[])),
+            patch("discovery_scanner.scan_broad_wechat_and_web", return_value=0),
+            patch("discovery_scanner.collect_appinn", return_value=(0, 0)),
+            patch("discovery_scanner.scan_v2ex_pain_points", return_value=(0, 0)),
             patch("radar_cli.urllib.request.urlopen", side_effect=responses),
         ):
-            scan_broad_appstore(self.conn, review_sample=partial(sample_daily_reviews, as_of=today))
+            self.assertEqual(collect_discovery(self.conn)["App Store"], 1)
         self.assertEqual(len(pages), 1)
         self.assertIn("/page=1/", pages[0])
-        reviews = load_comments(self.conn)
+        reviews = [row for row in load_comments(self.conn) if row["comment_id"] not in known]
         self.assertEqual(len(reviews), 12)
-        self.assertTrue(all(int(row["comment_id"]) >= 2 for row in reviews))
+        self.assertEqual([row["commented_at"] for row in reviews].count(cutoff), 6)
+        self.assertEqual([row["commented_at"] for row in reviews].count(delayed), 6)
+        coverage = json.loads((self.root / "data/coverage/2026-12-07/market.json").read_text("utf-8"))
+        self.assertEqual(coverage["review_window_end"], as_of.isoformat())
+        self.assertEqual(coverage["review_window_hours"], 72)
+        self.assertEqual(coverage["sources"]["App Store"], dict(
+            review_feeds_read=1, review_feeds_with_rows=1, review_rows_seen=51, review_rows_in_window=48,
+            review_rows_after_dedup=30, review_rows_sampled=12, new_signals=1, review_rows_added=12,
+        ))
 
     def test_app_catalog_keeps_listings_after_review_rate_limit(self):
         apps = [dict(trackId=ident, trackName=f"样本 {ident}", userRatingCount=count)
@@ -172,8 +190,8 @@ class CollectedCommentsTest(unittest.TestCase):
         self.assertEqual(load_comments(self.conn), [])
 
     def test_daily_registered_reviews_keep_the_cohort_and_separate_missing_from_quiet(self):
-        today = date(2026, 11, 28)
-        products = [dict(id=f"app-{i}", app_id=i, name=f"样本 {i}", company="甲公司") for i in range(201, 206)]
+        as_of = datetime(2026, 11, 28, 18, 22, tzinfo=timezone.utc)
+        products = [dict(id=f"app-{i}", app_id=i, name=f"样本 {i}", company="甲公司") for i in range(201, 207)]
         rules = dict(products=products, review_window_pages=2, reviews_per_product=30)
 
         def catalog(product):
@@ -181,17 +199,22 @@ class CollectedCommentsTest(unittest.TestCase):
                 raise OSError("catalog unavailable")
             return dict(trackId=product["app_id"], trackName=product["name"])
 
-        def review(i, day):
+        def review(i, day, app_id=201):
             return dict(comment_id=str(i), commented_at=day, channel="App Store", content=f"不同的评价 {i}",
-                        parent_url="https://apps.apple.com/cn/app/id201")
+                        parent_url=f"https://apps.apple.com/cn/app/id{app_id}")
+
+        stored = dict(review(27, "2026-11-27", 206), source_updated_at="2026-11-27")
+        edited = dict(stored, content="源站更新后的评价", source_updated_at="2026-11-28")
+        with self.conn:
+            save_comment(self.conn, stored)
 
         def feed(app_id, *, page_limit, strict, review_sample):
             self.assertEqual(page_limit, 1)
             self.assertTrue(strict)
             if app_id == 204:
                 raise OSError("feed unavailable")
-            rows = {201: [review(i, "2026-11-27") for i in range(24)] + [review(25, "2026-11-28")],
-                    202: [], 203: [review(26, "2026-11-03")]}
+            rows = {201: [review(i, "2026-11-27") for i in range(24)] + [review(25, "2026-11-26")],
+                    202: [], 203: [review(26, "2026-11-03"), review(28, "2026-11-30")], 206: [edited]}
             return review_sample(rows[app_id])
 
         with (
@@ -199,15 +222,26 @@ class CollectedCommentsTest(unittest.TestCase):
             patch("collectors.product_feedback.enterprise_profiles", return_value={"甲公司": {"country": "CN"}}),
             patch("collectors.product_feedback.page_reviews") as featured,
         ):
-            _, totals = collect_feedback(self.conn, self.root, daily=today, read=catalog, reviews=feed)
+            _, totals = collect_feedback(self.conn, self.root, daily=as_of, read=catalog, reviews=feed)
             featured.assert_not_called()
-        self.assertEqual(totals["signals"], 4)
+        self.assertEqual(totals["signals"], 5)
         self.assertEqual(totals["comments"], 7)
-        self.assertEqual([row["commented_at"] for row in load_comments(self.conn)].count("2026-11-28"), 1)
-        targets = json.loads((self.root / "data/coverage/2026-11-28/product-feedback.json").read_text("utf-8"))["targets"]
+        comments = load_comments(self.conn)
+        self.assertEqual([row["commented_at"] for row in comments].count("2026-11-26"), 1)
+        self.assertEqual(next(row["content"] for row in comments if row["comment_id"] == "27"), edited["content"])
+        coverage = json.loads((self.root / "data/coverage/2026-11-29/product-feedback.json").read_text("utf-8"))
+        self.assertEqual(coverage["review_window_end"], "2026-11-29T02:22:00+08:00")
+        targets = coverage["targets"]
         self.assertEqual([row["review_status"] for row in targets],
-                         ["sampled", "empty_feed", "no_recent_reviews", "failed", "not_checked"])
-        self.assertEqual(targets[0]["visible_by_source_day"], {"2026-11-27": 24, "2026-11-28": 1})
+                         ["sampled", "empty_feed", "no_recent_reviews", "failed", "not_checked", "already_collected"])
+        self.assertEqual(targets[0]["visible_by_source_day"], {"2026-11-26": 1, "2026-11-27": 24})
+        self.assertEqual(targets[0]["reviews_in_window"], 25)
+        self.assertEqual(targets[0]["reviews_after_dedup"], 25)
+        self.assertEqual(targets[0]["sampled_reviews"], 7)
+        self.assertEqual(targets[0]["added_comments"], 7)
+        self.assertEqual(targets[-1]["reviews_in_window"], 1)
+        self.assertEqual(targets[-1]["reviews_after_dedup"], 0)
+        self.assertEqual(targets[-1]["added_comments"], 0)
 
     def test_bilibili_separates_video_and_reply_with_independent_time(self):
         gone = self.published - timedelta(days=2)

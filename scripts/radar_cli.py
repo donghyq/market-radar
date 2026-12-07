@@ -35,7 +35,7 @@ from evidence.evidence_cache import init_evidence_cache, update_signal_assessmen
 from database_paths import database_path
 from evidence.record_identity import appstore_id, duplicate_legacy_review, init_record_identity, normalized_text, signal_origin
 from evidence.user_comments import assess_comments, load_comments, sample_public_reviews, save_comment
-from signal_time import epoch_time, market_today, newest_results, observed_now, source_day, source_time
+from signal_time import epoch_time, market_now, market_today, newest_results, observed_now, source_day, source_time
 
 BASE_WORKSPACE = pathlib.Path(__file__).resolve().parent.parent
 DB_PATH = BASE_WORKSPACE / "db" / "market.db"
@@ -347,7 +347,7 @@ def appstore_candidates(apps):
 
 
 def collect_appstore(conn: sqlite3.Connection, custom_queries: Optional[List[Tuple[str, str]]] = None,
-                     *, fetch_reviews=fetch_appstore_reviews, exclude_reviews=()) -> int:
+                     *, fetch_reviews=fetch_appstore_reviews, exclude_reviews=(), include_comment_count=False):
     """Collect Chinese App Store listings and reviews from their public feeds."""
     queries = custom_queries or [
         ("教培与督学工具", "错题 试卷"),
@@ -355,7 +355,7 @@ def collect_appstore(conn: sqlite3.Connection, custom_queries: Optional[List[Tup
         ("知识视频与口播工具", "提词器 字幕 视频剪辑"),
         ("垂直B端与效率工具", "扫描 合同 报价 开单"),
     ]
-    added = 0
+    added = comments_added = 0
     seen = set()
     reviews_blocked = False
     for category, term in queries:
@@ -378,7 +378,9 @@ def collect_appstore(conn: sqlite3.Connection, custom_queries: Optional[List[Tup
                     except (OSError, ValueError) as exc:
                         print(f"[WARN] App Store 评价未获取 ({track_id}): {exc}")
                         reviews_blocked = isinstance(exc, HTTPError) and exc.code in (401, 403, 429)
-                added += save_appstore_feedback(conn, app, category, term, reviews)
+                signals, comments = save_appstore_feedback(conn, app, category, term, reviews, include_comment_count=True)
+                added += signals
+                comments_added += comments
         except HTTPError as exc:
             print(f"[WARN] App Store 采集异常 ({term}, HTTP {exc.code})")
             if exc.code in (401, 403, 429):
@@ -386,7 +388,7 @@ def collect_appstore(conn: sqlite3.Connection, custom_queries: Optional[List[Tup
         except Exception as exc:
             print(f"[WARN] AppStore采集异常 ({term}): {exc}")
     conn.commit()
-    return added
+    return (added, comments_added) if include_comment_count else added
 
 
 def collect_bilibili_replies(conn, opener, aid, parent_url, *, limit=1, page_size=5):
@@ -774,7 +776,7 @@ def main() -> None:
         from domain_libraries import domain_snapshot
         from signal_time import observed_now
 
-        releases, totals = collect_feedback(conn, BASE_WORKSPACE, daily=market_today() if args.daily_sample else None)
+        releases, totals = collect_feedback(conn, BASE_WORKSPACE, daily=market_now() if args.daily_sample else None)
         if totals["signals"]:
             clean_and_tag_signals(conn)
         dump_db_to_jsonl(conn, BASE_WORKSPACE)

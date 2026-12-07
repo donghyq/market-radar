@@ -11,8 +11,12 @@ def observed_now() -> str:
     return datetime.now(timezone.utc).isoformat(timespec="seconds")
 
 
+def market_now() -> datetime:
+    return datetime.now(MARKET_TIMEZONE)
+
+
 def market_today() -> date:
-    return datetime.now(MARKET_TIMEZONE).date()
+    return market_now().date()
 
 
 def epoch_time(value) -> str:

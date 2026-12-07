@@ -2,14 +2,15 @@
 
 import gzip
 import json
-from datetime import timedelta
+from collections import defaultdict
+from datetime import datetime, timedelta
 from pathlib import Path
 from tempfile import NamedTemporaryFile
 from urllib.parse import urlsplit
 
 from collab_utils import atomic_text
 from evidence_rules import platform_name
-from signal_time import observed_now, source_day, source_time
+from signal_time import MARKET_TIMEZONE, observed_now, source_day, source_time
 
 from .comment_profiles import profile_evidence
 from .evidence_cache import assess_records
@@ -20,6 +21,7 @@ COMMENT_ARCHIVE = Path(".market-radar/comments.jsonl")
 PUBLISHED_COMMENT_ARCHIVE = Path("data/market_comments.jsonl.gz")
 PUBLIC_REVIEW_LIMIT = 200
 DAILY_REVIEWS_PER_SOURCE_DAY = 6
+DAILY_REVIEW_WINDOW_HOURS = 72
 CONTEXT_FIELDS = ("thread_id", "reply_to_id", "author_id", "app_version", "source_updated_at")
 PUBLISHED_COMMENT_FIELDS = (
     "channel", "comment_id", "parent_url", "source_url", "content", "author_or_app",
@@ -41,14 +43,54 @@ def sample_public_reviews(reviews, limit=PUBLIC_REVIEW_LIMIT):
     return [ordered[index * (len(ordered) - 1) // (limit - 1)] for index in range(limit)]
 
 
-def sample_daily_reviews(reviews, *, as_of):
-    """Give each source day its own budget so a busy day cannot displace a quiet one."""
-    days = {(as_of - timedelta(days=1)).isoformat(): [], as_of.isoformat(): []}
-    for row in {review["comment_id"]: review for review in reviews}.values():
-        bucket = days.get(source_day(row.get("commented_at", "")))
-        if bucket is not None:
-            bucket.append(row)
-    return [row for bucket in days.values() for row in sample_public_reviews(bucket, DAILY_REVIEWS_PER_SOURCE_DAY)]
+def sample_daily_reviews(conn, reviews, *, as_of):
+    """Sample unseen reviews per Beijing source day and keep source edits eligible for refresh."""
+    end = as_of.astimezone(MARKET_TIMEZONE)
+    start = end - timedelta(hours=DAILY_REVIEW_WINDOW_HOURS)
+    first_day, last_day = start.date().isoformat(), end.date().isoformat()
+    counts = {"review_rows_seen": 0, "review_rows_in_window": 0,
+              "review_rows_after_dedup": 0, "review_rows_sampled": 0}
+    eligible = {}
+    for row in reviews:
+        counts["review_rows_seen"] += 1
+        value, precision = source_time(row.get("commented_at", ""))
+        if precision == "timestamp":
+            stamp = datetime.fromisoformat(value).astimezone(MARKET_TIMEZONE)
+            if not start <= stamp <= end:
+                continue
+            day = stamp.date().isoformat()
+        else:
+            # Date-only sources can only be checked against the days the window touches.
+            if precision != "date" or not first_day <= value <= last_day:
+                continue
+            day = value
+        counts["review_rows_in_window"] += 1
+        eligible[(platform_name(row), row["comment_id"])] = (day, row)
+
+    days = defaultdict(list)
+    refresh = []
+    for (platform, comment_id), (day, row) in eligible.items():
+        candidates = conn.execute("""SELECT channel, source_url, parent_url, thread_id, reply_to_id,
+                                     author_id, app_version, source_updated_at FROM raw_comments WHERE comment_id=?""",
+                                  (comment_id,))
+        stored = [item for item in map(dict, candidates) if platform_name(item) == platform]
+        if stored:
+            updated, _ = source_time(row.get("source_updated_at", ""))
+            for item in stored:
+                if item["channel"] != row["channel"] or item["parent_url"] != row["parent_url"]:
+                    continue
+                if ((updated and item["source_updated_at"] != updated)
+                        or any(row.get(field) and not item[field] for field in CONTEXT_FIELDS[:-1])
+                        or (item["source_url"] == item["parent_url"] and row.get("source_url") not in
+                            (None, "", item["parent_url"]))):
+                    refresh.append(row)
+                break
+            continue
+        days[day].append(row)
+        counts["review_rows_after_dedup"] += 1
+    selected = [row for day in sorted(days) for row in sample_public_reviews(days[day], DAILY_REVIEWS_PER_SOURCE_DAY)]
+    counts["review_rows_sampled"] = len(selected)
+    return selected + refresh, counts
 
 
 def init_comments(conn):
