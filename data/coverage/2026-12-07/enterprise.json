@@ -1,6 +1,6 @@
 {
   "day": "2026-12-07",
-  "observed_at": "2026-12-06T18:23:33+00:00",
+  "observed_at": "2026-12-07T08:44:04+00:00",
   "sources": [
     {
       "source": "tencent_releases",
@@ -39,19 +39,19 @@
       "rows": 8
     },
     {
-      "source": "美团 官网岗位采样 · 物流",
-      "table": "job_postings",
-      "status": "read",
-      "rows": 9
-    },
-    {
-      "source": "小米 官网岗位采样 · 影像",
+      "source": "美团 官网岗位采样 · 零售",
       "table": "job_postings",
       "status": "read",
       "rows": 10
     },
     {
-      "source": "京东 官网岗位采样 · 物流",
+      "source": "小米 官网岗位采样 · 操作系统",
+      "table": "job_postings",
+      "status": "read",
+      "rows": 10
+    },
+    {
+      "source": "京东 官网岗位采样 · 运营",
       "table": "job_postings",
       "status": "read",
       "rows": 10
@@ -95,8 +95,8 @@
       "source": "Cloudflare 招聘",
       "table": "job_postings",
       "status": "read",
-      "rows": 293,
-      "listed_jobs": 540
+      "rows": 292,
+      "listed_jobs": 539
     },
     {
       "source": "Instacart 招聘",
@@ -130,8 +130,8 @@
       "source": "Stack AV 招聘",
       "table": "job_postings",
       "status": "read",
-      "rows": 15,
-      "listed_jobs": 15
+      "rows": 14,
+      "listed_jobs": 14
     },
     {
       "source": "Figure 招聘",
@@ -159,7 +159,7 @@
       "table": "job_postings",
       "status": "read",
       "rows": 564,
-      "listed_jobs": 667
+      "listed_jobs": 665
     },
     {
       "source": "Scale AI 招聘",
@@ -193,15 +193,15 @@
       "source": "OpenAI 招聘",
       "table": "job_postings",
       "status": "read",
-      "rows": 777,
-      "listed_jobs": 884
+      "rows": 778,
+      "listed_jobs": 886
     },
     {
       "source": "Cohere 招聘",
       "table": "job_postings",
       "status": "read",
-      "rows": 92,
-      "listed_jobs": 113
+      "rows": 91,
+      "listed_jobs": 112
     },
     {
       "source": "Mistral AI 招聘",
