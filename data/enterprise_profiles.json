@@ -23807,6 +23807,97 @@
           "verified_on": "2026-12-02"
         }
       ]
+    },
+    "网易雷火": {
+      "aliases": [
+        "网易游戏雷火",
+        "网易雷火事业群"
+      ],
+      "country": "CN",
+      "industry": "platforms"
+    },
+    "吉利控股集团": {
+      "aliases": [
+        "吉利",
+        "浙江吉利控股集团有限公司"
+      ],
+      "country": "CN",
+      "industry": "vehicles"
+    },
+    "长鑫存储": {
+      "aliases": [
+        "长鑫科技集团股份有限公司",
+        "CXMT"
+      ],
+      "country": "CN",
+      "industry": "semiconductors"
+    },
+    "景嘉微": {
+      "aliases": [
+        "长沙景嘉微电子股份有限公司"
+      ],
+      "country": "CN",
+      "industry": "semiconductors"
+    },
+    "珠海杰理科技": {
+      "aliases": [
+        "杰理科技",
+        "珠海市杰理科技股份有限公司"
+      ],
+      "country": "CN",
+      "industry": "semiconductors"
+    },
+    "翱捷科技": {
+      "aliases": [
+        "翱捷科技股份有限公司",
+        "ASR Microelectronics"
+      ],
+      "country": "CN",
+      "industry": "semiconductors"
+    },
+    "诺瓦星云": {
+      "aliases": [
+        "西安诺瓦星云科技股份有限公司"
+      ],
+      "country": "CN",
+      "industry": "consumer-electronics"
+    },
+    "上汽乘用车": {
+      "aliases": [
+        "上海汽车集团股份有限公司乘用车分公司",
+        "上汽乘用车公司"
+      ],
+      "country": "CN",
+      "industry": "vehicles"
+    },
+    "大众安徽": {
+      "aliases": [
+        "大众汽车（安徽）有限公司"
+      ],
+      "country": "CN",
+      "industry": "vehicles"
+    },
+    "奇瑞汽车": {
+      "aliases": [
+        "奇瑞汽车股份有限公司"
+      ],
+      "country": "CN",
+      "industry": "vehicles"
+    },
+    "潍柴动力": {
+      "aliases": [
+        "潍柴动力股份有限公司"
+      ],
+      "country": "CN",
+      "industry": "vehicles"
+    },
+    "恒立液压": {
+      "aliases": [
+        "江苏恒立液压股份有限公司",
+        "江苏恒立液压科技有限公司"
+      ],
+      "country": "CN",
+      "industry": "instruments"
     }
   }
 }
