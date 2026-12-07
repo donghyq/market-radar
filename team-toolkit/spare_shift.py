@@ -106,10 +106,14 @@ def fetch_issue_detail(repo: str, number: int) -> Dict[str, Any]:
 
 
 def extract_check_command(body: str) -> str:
-    """从 Issue 正文的『自动验收命令』段落提取建议执行的校验命令。"""
+    """从 Issue 正文的『自动验收命令』段落提取建议执行的校验命令（兼容标题下方的引用提示行）。"""
     if not body:
         return ""
-    m = re.search(r"(?:自动验收|验收命令|Checks)[^\n]*\n+```(?:bash|sh|zsh)?\n(.*?)\n```", body, re.S | re.I)
+    m = re.search(
+        r"(?:自动验收|验收命令|Checks)[^\n]*\n(?:[ \t]*>[^\n]*\n|[ \t]*\n)*```(?:bash|sh|zsh)?\n(.*?)\n```",
+        body,
+        re.S | re.I,
+    )
     if m:
         lines = [ln.strip() for ln in m.group(1).splitlines() if ln.strip() and not ln.strip().startswith("#")]
         return " && ".join(lines)
