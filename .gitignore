@@ -6,4 +6,6 @@ __pycache__/
 /db/
 .browser_profile/
 .market-radar/
+.spare-shifts/
+.env
 inbox/comments_*.csv

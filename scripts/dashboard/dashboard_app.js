@@ -1260,6 +1260,25 @@ function renderToolkit() {
           <div class="cell-v">团队沉淀的通用能力统一封装为标准 Skill（含 <code>SKILL.md</code> 与无外部依赖的 <code>scripts/*.py</code>），通过 <code>init_team_env.sh</code> 一键分发至全员本地。</div>
         </div>
       </div>
+
+      <span class="sec-label" style="margin-top:22px;">03 / 闲时额度协作（Spare Shift：共享算力产出，不共享账号）</span>
+      <div class="summary-lead" style="margin-bottom:14px;">
+        个人订阅套餐（Codex / Claude Code 等）常有 5 小时或每周重置额度，用不完就清零。为避免共享账号封号，团队采用 <strong>GitHub <code>agent-ready</code> 任务池 + 本机独立 worktree 领单</strong>：账号永远留在各自电脑，只共享跑通测试后的 PR 产出（完整图文见仓库 <code>team-toolkit/SPARE_SHIFT.md</code>）。
+      </div>
+      <div class="grid-3">
+        <div class="card-cell">
+          <span class="cell-k">第一步 · 发可验收小任务</span>
+          <div class="cell-v">在 GitHub 点 New Issue 选 <code>agent-ready</code> 模板，写清修改范围与自动验收命令（Checks），不要放模糊主观需求。</div>
+        </div>
+        <div class="card-cell">
+          <span class="cell-k">第二步 · 额度快过期时领单开干</span>
+          <div class="cell-v">在本地运行 <code>python3 team-toolkit/spare_shift.py claim</code>（自动加锁防撞单、建独立隔离目录不弄乱当前分支，生成 <code>SHIFT_BRIEF.md</code>）。</div>
+        </div>
+        <div class="card-cell">
+          <span class="cell-k">第三步 · 验收提 PR 或留痕交棒</span>
+          <div class="cell-v">跑通测试后运行 <code>finish &lt;编号&gt;</code> 自动提 PR；若额度耗尽或卡住，运行 <code>handoff &lt;编号&gt; --push-wip --note "..."</code> 留路线笔记并解锁，下位队友接着跑。</div>
+        </div>
+      </div>
     </div>
   `;
 }

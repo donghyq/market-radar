@@ -26,4 +26,8 @@ GitHub Actions 每天北京时间 **18:00** 触发一次，增量更新市场、
 
 `v0.3.3` 的市场库基线快照共有 **36,377 条记录**，其中信号 5,245 条、评论 31,132 条。在线看板可以查看信号和公开评论，托管任务会恢复已有评论并归档新增。四库整包还包含 424 条历史就业记录。
 
-[开发计划](docs/DEV_PLAN_0.3.3.md) · [规则库维护](rules/README.md)
+## 团队闲时额度协作（Spare Shift）
+
+成员个人订阅套餐（Codex / Claude Code 等）在窗口重置前若有闲置额度，可通过 `agent-ready` Issue + 本机隔离 worktree 认领团队异步任务、过测试后自动提 PR，实现“共享算力产出，不共享账号凭证”。详见 [闲时额度协作指南](team-toolkit/SPARE_SHIFT.md)。
+
+[开发计划](docs/DEV_PLAN_0.3.3.md) · [规则库维护](rules/README.md) · [闲时协作指南](team-toolkit/SPARE_SHIFT.md)
