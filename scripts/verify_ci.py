@@ -64,6 +64,10 @@ def check_data_integrity(base_dir: pathlib.Path, max_docs_html_kb: int = 1500) -
     hosted = bundle.get("hosted_assets") or {}
     market_rel = urlsplit(hosted.get("market", "")).path
     inst_rel = urlsplit(hosted.get("institutions", "")).path
+    for chunk in hosted.get("comment_chunks") or []:
+        chunk_rel = urlsplit(chunk).path
+        if not (docs_html.parent / chunk_rel).is_file():
+            errors.append(f"缺少线上评论分片文件: {chunk_rel}")
 
     all_public_signals = list(bundle.get("signals") or [])
     market_kb = 0.0
@@ -116,6 +120,25 @@ def check_data_integrity(base_dir: pathlib.Path, max_docs_html_kb: int = 1500) -
         "signals": len(all_public_signals),
         "projects": len(bundle.get("projects") or []),
     }
+
+
+def check_docs_file_sizes(base_dir: pathlib.Path, max_mb: int = 24) -> dict:
+    """发布目录 docs/ 单文件体积守门：托管平台对单个文件有体积上限，超限会导致整站发布失败。"""
+    limit = max_mb * 1024 * 1024
+    docs = base_dir / "docs"
+    errors = []
+    largest = 0.0
+    if docs.is_dir():
+        for path in sorted(docs.rglob("*")):
+            if not path.is_file():
+                continue
+            size = path.stat().st_size
+            largest = max(largest, size)
+            if size > limit:
+                errors.append(
+                    f"发布目录文件 {path.relative_to(base_dir).as_posix()} 体积 {size / 1048576:.1f} MiB 超过上限 {max_mb} MiB"
+                )
+    return {"errors": errors, "largest_mb": round(largest / 1048576, 1)}
 
 
 def check_browser_smoke(base_dir: pathlib.Path, chrome_path: str = "") -> dict:
@@ -212,13 +235,16 @@ def check_browser_smoke(base_dir: pathlib.Path, chrome_path: str = "") -> dict:
 def main():
     parser = argparse.ArgumentParser(description="Market Radar CI 质量与性能门禁")
     parser.add_argument("--max-docs-kb", type=int, default=1500, help="docs/index.html 首屏最大允许体积(KB)")
+    parser.add_argument("--max-docs-file-mb", type=int, default=24, help="docs/ 下单个文件最大允许体积(MiB)")
     parser.add_argument("--browser", action="store_true", help="运行 Playwright 全模块冒烟测试")
     parser.add_argument("--chrome-path", default="", help="可选本机 Chrome 路径")
     args = parser.parse_args()
 
     res = check_data_integrity(BASE_DIR, max_docs_html_kb=args.max_docs_kb)
     print(f"[CI-DATA] docs/index.html={res.get('docs_html_kb')} KB, market={res.get('market_kb')} KB, inst={res.get('inst_kb')} KB, signals={res.get('signals')}, projects={res.get('projects')}")
-    all_errors = list(res["errors"])
+    size_res = check_docs_file_sizes(BASE_DIR, max_mb=args.max_docs_file_mb)
+    print(f"[CI-SIZE] docs/ 单文件最大体积={size_res['largest_mb']} MiB（上限 {args.max_docs_file_mb} MiB）")
+    all_errors = list(res["errors"]) + list(size_res["errors"])
 
     if args.browser:
         b_res = check_browser_smoke(BASE_DIR, chrome_path=args.chrome_path)

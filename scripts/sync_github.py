@@ -21,7 +21,10 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import radar_cli
 from collab_utils import dump_db_to_jsonl, restore_signal, sync_db_from_jsonl
 from evidence.user_comments import PUBLISHED_COMMENT_ARCHIVE
-from export_dashboard import HOSTED_INSTITUTIONS_ASSET, HOSTED_MARKET_ASSET, PUBLISHED_COMMENT_ASSET, build_hosted_split, export_all, render_page
+from export_dashboard import (
+    COMMENT_CHUNK_DIR, COMMENT_CHUNK_PREFIX, HOSTED_INSTITUTIONS_ASSET, HOSTED_MARKET_ASSET,
+    PUBLISHED_COMMENT_ASSET, build_hosted_split, export_all, render_page,
+)
 from enterprise_profiles import enterprise_directory
 from domain_libraries import TABLES, archive_rows, domain_snapshot, technology_snapshot
 from persona_and_freshness import ensure_columns, enrich_all_signals
@@ -31,7 +34,16 @@ REPO_SLUG = os.environ.get("MR_GITHUB_REPO", "donghyq/market-radar")
 REPO = f"repos/{REPO_SLUG}"
 
 PAGE_FILES = ("index.html", "docs/index.html", f"docs/{HOSTED_MARKET_ASSET}", f"docs/{HOSTED_INSTITUTIONS_ASSET}")
-COMMENT_ASSETS = (PUBLISHED_COMMENT_ASSET, f"docs/{PUBLISHED_COMMENT_ASSET}")
+
+
+def docs_comment_assets(root):
+    """docs/ 下的评论载荷：单文件，或超阈值时拆出的多个分片脚本（二者只存在其一）。"""
+    if (root / "docs" / PUBLISHED_COMMENT_ASSET).is_file():
+        return [f"docs/{PUBLISHED_COMMENT_ASSET}"]
+    chunk_dir = root / "docs" / COMMENT_CHUNK_DIR
+    if not chunk_dir.is_dir():
+        return []
+    return [p.relative_to(root).as_posix() for p in sorted(chunk_dir.glob(f"{COMMENT_CHUNK_PREFIX}*.js"))]
 RENDERER_FILES = (
     "scripts/export_dashboard.py",
     "scripts/opportunity_scoring.py",
@@ -198,7 +210,8 @@ def prepare_files(root, remote, include_code=False, *, check_only=False):
     bundle = json.loads(html.split("const DATA = ", 1)[1].split(";\n</script>", 1)[0])
     has_local_comments = "comment_coverage" in bundle or any(row.get("record_type") == "comment" for row in bundle["signals"])
     comment_archive_exists = (root / PUBLISHED_COMMENT_ARCHIVE).is_file()
-    missing_comments = comment_archive_exists and not all((root / path).is_file() for path in COMMENT_ASSETS)
+    missing_comments = comment_archive_exists and (
+        not (root / PUBLISHED_COMMENT_ASSET).is_file() or not docs_comment_assets(root))
     current_domains = bundle.get("institutions", {})
     private_jobs = any(r.get("cohort") for r in current_domains.get("job_postings", []))
     stale = False
@@ -221,7 +234,7 @@ def prepare_files(root, remote, include_code=False, *, check_only=False):
 
     files = list(DATA_FILES) + list(PAGE_FILES)
     if comment_archive_exists:
-        files.extend(COMMENT_ASSETS)
+        files.extend([PUBLISHED_COMMENT_ASSET, *docs_comment_assets(root)])
     if include_code:
         files.extend(RENDERER_FILES)
         files.extend([

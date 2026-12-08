@@ -30,6 +30,11 @@ WP_PATH = DASHBOARD_DIR / "whitepaper_config.json"
 TPL_PATH = DASHBOARD_DIR / "template.html"
 ASSESSMENT_FIELDS = ("rule_version", "evidence_status", "counts_as_demand", "matches", "is_noise", "noise_reason", "market")
 PUBLISHED_COMMENT_ASSET = "market-comments.js"
+# Cloudflare Pages 单文件上限 25 MiB：docs/ 下评论载荷超过 COMMENT_CHUNK_MAX_BYTES 就拆成多个分片脚本。
+COMMENT_CHUNK_DIR = "data"
+COMMENT_CHUNK_PREFIX = "market-comments-part-"
+COMMENT_CHUNK_MAX_BYTES = 14 * 1024 * 1024
+COMMENT_CHUNK_RESERVE_BYTES = 4096  # 留给分片脚本外层语句与评论统计行的余量
 
 
 
@@ -98,6 +103,7 @@ def build_hosted_split(bundle):
     m_ver = hashlib.sha256(market_json.encode("utf-8")).hexdigest()[:12]
     i_ver = hashlib.sha256(inst_json.encode("utf-8")).hexdigest()[:12]
 
+    chunk_assets = list(bundle.get("published_comment_chunks") or [])
     shell_bundle = {
         **bundle,
         "signals": initial_signals,
@@ -107,7 +113,10 @@ def build_hosted_split(bundle):
         "hosted_assets": {
             "market": f"{HOSTED_MARKET_ASSET}?v={m_ver}",
             "institutions": f"{HOSTED_INSTITUTIONS_ASSET}?v={i_ver}",
-            "comments": f"{PUBLISHED_COMMENT_ASSET}?v={bundle['published_comment_version']}" if bundle.get("published_comment_version") else "",
+            # 分片时 comments 置空，前端按 comment_chunks 顺序加载；单文件时保持原有字符串行为。
+            "comments": (f"{PUBLISHED_COMMENT_ASSET}?v={bundle['published_comment_version']}"
+                         if bundle.get("published_comment_version") and not chunk_assets else ""),
+            "comment_chunks": chunk_assets,
         },
         "signal_summary": {
             "total": len(non_comment),
@@ -214,16 +223,63 @@ def comment_coverage(comments):
 def write_published_comment_asset(base_dir, comments):
     # Loading this script before the dashboard makes the records available to its existing views.
     records = [{key: value for key, value in row.items() if value not in ("", None, [], {})} for row in comments]
-    payload = json.dumps(records, ensure_ascii=False, separators=(",", ":")).replace("<", r"\u003c")
+    items = [json.dumps(row, ensure_ascii=False, separators=(",", ":")).replace("<", r"\u003c") for row in records]
+    payload = "[" + ",".join(items) + "]"
     version = hashlib.sha256(payload.encode("utf-8")).hexdigest()[:16]
+    coverage = json.dumps(comment_coverage(comments))
     asset = base_dir / PUBLISHED_COMMENT_ASSET
     with atomic_text(asset) as stream:
         stream.write(f"DATA.signals = DATA.signals.concat({payload});\n")
-        stream.write(f"DATA.comment_coverage = {json.dumps(comment_coverage(comments))};\n")
+        stream.write(f"DATA.comment_coverage = {coverage};\n")
+    asset.chmod(0o644)
     docs = base_dir / "docs"
     docs.mkdir(parents=True, exist_ok=True)
-    shutil.copy2(asset, docs / PUBLISHED_COMMENT_ASSET)
-    return version
+    chunk_assets = write_docs_comment_assets(docs, asset, items, coverage, len(payload.encode("utf-8")))
+    return version, chunk_assets
+
+
+def split_comment_items(items, max_bytes):
+    """按字节预算切分已序列化的评论记录，保证每个分片脚本不超过单文件上限。"""
+    chunks, current, size = [], [], 0
+    for item in items:
+        item_bytes = len(item.encode("utf-8")) + 1  # 记录之间还有逗号
+        if current and size + item_bytes > max_bytes:
+            chunks.append(current)
+            current, size = [], 0
+        current.append(item)
+        size += item_bytes
+    if current:
+        chunks.append(current)
+    return chunks
+
+
+def write_docs_comment_assets(docs, asset, items, coverage, payload_bytes):
+    """docs/ 是发布目录：载荷超阈值时改写多个分片脚本，并清理旧分片与超大单文件。"""
+    single = docs / PUBLISHED_COMMENT_ASSET
+    chunk_dir = docs / COMMENT_CHUNK_DIR
+    parts = (split_comment_items(items, COMMENT_CHUNK_MAX_BYTES - COMMENT_CHUNK_RESERVE_BYTES)
+             if payload_bytes > COMMENT_CHUNK_MAX_BYTES else [])
+    if chunk_dir.is_dir():
+        for stale in sorted(chunk_dir.glob(f"{COMMENT_CHUNK_PREFIX}*.js")):
+            stale.unlink()
+    if not parts:
+        shutil.copy2(asset, single)
+        return []
+    if single.exists():
+        single.unlink()
+    chunk_dir.mkdir(parents=True, exist_ok=True)
+    assets = []
+    for index, part in enumerate(parts, 1):
+        text = "DATA.signals = DATA.signals.concat([" + ",".join(part) + "]);\n"
+        if index == len(parts):
+            text += f"DATA.comment_coverage = {coverage};\n"
+        rel = f"{COMMENT_CHUNK_DIR}/{COMMENT_CHUNK_PREFIX}{index}.js"
+        with atomic_text(docs / rel) as stream:
+            stream.write(text)
+        (docs / rel).chmod(0o644)
+        ver = hashlib.sha256(text.encode("utf-8")).hexdigest()[:12]
+        assets.append(f"{rel}?v={ver}")
+    return assets
 
 
 def write_local_csv(path, signals):
@@ -408,7 +464,9 @@ def export_all(conn=None, base_dir=BASE_DIR, *, with_comments=False):
         attach_market_heat(bundle)
         bundle["signals"] = signals
         bundle["published_comments"] = len(comments)
-        bundle["published_comment_version"] = write_published_comment_asset(base_dir, comments)
+        version, chunk_assets = write_published_comment_asset(base_dir, comments)
+        bundle["published_comment_version"] = version
+        bundle["published_comment_chunks"] = chunk_assets
     else:
         attach_market_heat(bundle)
     out = base_dir / "index.html"
