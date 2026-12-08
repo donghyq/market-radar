@@ -201,7 +201,11 @@ let commentsByPost = new Map();
 let postByComment = new Map();
 window.__MARKET_LOADED__ = !(DATA.hosted_assets && DATA.hosted_assets.market);
 window.__INST_LOADED__ = !(DATA.hosted_assets && DATA.hosted_assets.institutions);
-window.__COMMENTS_LOADED__ = !(DATA.hosted_assets && DATA.hosted_assets.comments);
+// 评论载荷可能是单个脚本，也可能是按顺序加载的多个分片（单个分片受托管平台文件体积上限约束）。
+const commentChunkAssets = (DATA.hosted_assets && DATA.hosted_assets.comment_chunks) || [];
+const commentAsset = (DATA.hosted_assets && DATA.hosted_assets.comments) || "";
+const commentSources = commentChunkAssets.length ? commentChunkAssets : (commentAsset ? [commentAsset] : []);
+window.__COMMENTS_LOADED__ = !commentSources.length;
 let marketPayloadPromise = null;
 let instPayloadPromise = null;
 let commentsPayloadPromise = null;
@@ -215,14 +219,24 @@ function rebuildSignalIndexes() {
 }
 rebuildSignalIndexes();
 
-function ensureCommentsLoaded() {
-  if (window.__COMMENTS_LOADED__ || !DATA.hosted_assets?.comments) return Promise.resolve();
-  if (commentsPayloadPromise) return commentsPayloadPromise;
-  commentsPayloadPromise = new Promise(resolve => {
+function loadCommentScript(src) {
+  return new Promise((resolve, reject) => {
     const script = document.createElement("script");
-    script.src = DATA.hosted_assets.comments;
+    script.src = src;
     script.async = true;
-    script.onload = () => {
+    script.onload = () => resolve();
+    script.onerror = () => reject(new Error("评论载荷加载失败: " + src));
+    document.body.appendChild(script);
+  });
+}
+
+function ensureCommentsLoaded() {
+  if (window.__COMMENTS_LOADED__ || !commentSources.length) return Promise.resolve();
+  if (commentsPayloadPromise) return commentsPayloadPromise;
+  // 分片必须按顺序加载：每个分片都向 DATA.signals 追加评论，最后一个分片写入 DATA.comment_coverage。
+  commentsPayloadPromise = commentSources
+    .reduce((chain, src) => chain.then(() => loadCommentScript(src)), Promise.resolve())
+    .then(() => {
       window.__COMMENTS_LOADED__ = true;
       rebuildSignalIndexes();
       if (typeof renderSignals === "function") renderSignals();
@@ -230,11 +244,8 @@ function ensureCommentsLoaded() {
       if (heatEl && !heatEl.hidden) { heatEl.innerHTML = ""; renderMarketHeat(); }
       const aggEl = document.getElementById("tab-product-aggregation");
       if (aggEl && !aggEl.hidden) { aggEl.innerHTML = ""; renderProductAggregation(); }
-      resolve();
-    };
-    script.onerror = () => { commentsPayloadPromise = null; resolve(); };
-    document.body.appendChild(script);
-  });
+    })
+    .catch(err => { commentsPayloadPromise = null; console.error("Failed to load comment payload:", err); });
   return commentsPayloadPromise;
 }
 
@@ -260,7 +271,7 @@ function ensureMarketLoaded() {
       renderProjects();
       if (!document.getElementById("tab-heat").hidden) renderMarketHeat();
       if (!document.getElementById("tab-product-aggregation").hidden) renderProductAggregation();
-      if (DATA.hosted_assets?.comments && !window.__COMMENTS_LOADED__) {
+      if (commentSources.length && !window.__COMMENTS_LOADED__) {
         setTimeout(() => { ensureCommentsLoaded(); }, 250);
       }
     })
