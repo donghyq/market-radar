@@ -1,11 +1,11 @@
 {
-  "ref_date": "2026-12-08",
+  "ref_date": "2026-12-09",
   "freshness_breakdown": {
-    "7d_hot": 73,
-    "30d_active": 922,
-    "90d_recent": 301,
-    "180d_halfyear": 281,
-    "stale_archive": 96,
+    "7d_hot": 55,
+    "30d_active": 939,
+    "90d_recent": 305,
+    "180d_halfyear": 287,
+    "stale_archive": 97,
     "recent_unverified": 0
   },
   "audience_personas": [
@@ -20,7 +20,7 @@
     },
     {
       "audience": "年轻玩家与桌宠受众",
-      "total": 225,
+      "total": 230,
       "fresh_30d": 151,
       "stale_cnt": 22,
       "pay_habit": "为情绪陪伴、摸鱼解压与捏 OC 外观冲动付费，适合全球买断+DLC",
@@ -29,8 +29,8 @@
     },
     {
       "audience": "极客与AI/硬件开发者",
-      "total": 179,
-      "fresh_30d": 136,
+      "total": 181,
+      "fresh_30d": 138,
       "stale_cnt": 0,
       "pay_habit": "愿为免配环境整合包、校准固件与节省折腾时间买单",
       "price_band": "99~399 元 镜像/买断包",
@@ -39,8 +39,8 @@
     {
       "audience": "B端企业与招投标专员",
       "total": 231,
-      "fresh_30d": 130,
-      "stale_cnt": 14,
+      "fresh_30d": 129,
+      "stale_cnt": 15,
       "pay_habit": "防损失驱动（防废标/防泄密），客单价高且年卡续费稳，重视本地隐私",
       "price_band": "49 元/次 或 699~1980 元/年",
       "channels": "招投标社群、工程造价论坛、闲鱼企业代查服务"
@@ -48,7 +48,7 @@
     {
       "audience": "视频博主与内容创作者",
       "total": 280,
-      "fresh_30d": 109,
+      "fresh_30d": 107,
       "stale_cnt": 15,
       "pay_habit": "高频生产刚需，极其反感流氓自动续费，偏好买断或按量计费",
       "price_band": "29.9~69 元 买断或月卡",
@@ -56,8 +56,8 @@
     },
     {
       "audience": "备考学生与K12家长",
-      "total": 248,
-      "fresh_30d": 98,
+      "total": 249,
+      "fresh_30d": 96,
       "stale_cnt": 22,
       "pay_habit": "焦虑驱动型即时付费，先款后货零账期，极重打印排版体验",
       "price_band": "9.9~49.9 元 单次定制/打印包",
@@ -74,8 +74,8 @@
     },
     {
       "audience": "大众效率与副业人群",
-      "total": 78,
-      "fresh_30d": 45,
+      "total": 80,
+      "fresh_30d": 47,
       "stale_cnt": 3,
       "pay_habit": "关注实用工具与性价比",
       "price_band": "19.9~99 元",
@@ -92,7 +92,7 @@
     }
   ],
   "signal_layer_breakdown": {
-    "demand": 1673,
-    "catalog": 3643
+    "demand": 1683,
+    "catalog": 3644
   }
 }
