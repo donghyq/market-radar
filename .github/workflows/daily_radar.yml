@@ -56,24 +56,32 @@ jobs:
       - name: Push incremental update to routine PR branch (compatible with protected main)
         env:
           GH_TOKEN: ${{ secrets.ROUTINE_PAT || secrets.GITHUB_TOKEN }}
+          HAS_ROUTINE_PAT: ${{ secrets.ROUTINE_PAT != '' }}
         run: |
           git config user.name "market-radar-bot"
           git config user.email "bot@market-radar.local"
-          git add data/ docs/ index.html market-comments.js exports/
+          git add -A data/ docs/ index.html market-comments.js exports/
           if git diff --staged --quiet; then
             echo "No incremental changes to publish."
             exit 0
           fi
           git checkout -B bot/daily-radar-update
           git commit -m "chore(routine): daily incremental market signals and dashboard update"
-          git push --force-with-lease origin bot/daily-radar-update
-          EXISTING=$(gh pr list --head bot/daily-radar-update --base main --state open --json number --jq '.[0].number // empty')
-          if [ -z "$EXISTING" ]; then
-            gh pr create \
+          git push --force origin bot/daily-radar-update
+          PR_NUM=$(gh pr list --head bot/daily-radar-update --base main --state open --json number --jq '.[0].number // empty')
+          if [ -z "$PR_NUM" ]; then
+            PR_URL=$(gh pr create \
               --base main \
               --head bot/daily-radar-update \
               --title "chore(routine): 每日增量市场信号与看板自动更新" \
-              --body "由每日定时采集工作流自动生成，已兼容 main 分支防直推保护规则，待 CI 通过后合入。"
+              --body "由每日定时采集工作流自动生成，已兼容 main 分支防直推保护规则，待 CI 通过后自动合入并触发 Cloudflare Pages 更新。")
+            PR_NUM=$(basename "$PR_URL")
+            echo "Created routine PR #$PR_NUM ($PR_URL)"
           else
-            echo "Updated existing routine PR #$EXISTING"
+            echo "Updated existing routine PR #$PR_NUM"
+          fi
+          if [ "$HAS_ROUTINE_PAT" = "true" ]; then
+            gh pr merge "$PR_NUM" --auto --merge --delete-branch || echo "[WARN] 开启 auto-merge 失败，请检查仓库 allow_auto_merge 与 ROUTINE_PAT 权限。"
+          else
+            echo "[WARN] 未配置 ROUTINE_PAT Secret，使用默认 GITHUB_TOKEN 创建的 PR 无法自动触发 Market Radar CI 与自动合入；请配置单仓 Fine-grained PAT 到 ROUTINE_PAT。"
           fi
