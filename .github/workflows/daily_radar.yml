@@ -8,6 +8,7 @@ on:
 
 permissions:
   contents: write
+  pull-requests: write
 
 concurrency:
   group: daily-market-radar-collection
@@ -20,6 +21,8 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.ROUTINE_PAT || secrets.GITHUB_TOKEN }}
 
       - name: Set up Python 3.11
         uses: actions/setup-python@v5
@@ -50,10 +53,27 @@ jobs:
           path: .market-radar/institution-http
           key: institution-http-v1-${{ github.ref_name }}-${{ github.run_id }}-${{ github.run_attempt }}
 
-      - name: Commit and push incremental JSONL, archive and updated dashboard
+      - name: Push incremental update to routine PR branch (compatible with protected main)
+        env:
+          GH_TOKEN: ${{ secrets.ROUTINE_PAT || secrets.GITHUB_TOKEN }}
         run: |
           git config user.name "market-radar-bot"
           git config user.email "bot@market-radar.local"
           git add data/ docs/ index.html market-comments.js exports/
-          git diff --staged --quiet || git commit -m "chore(routine): daily incremental market signals and dashboard update"
-          git push
+          if git diff --staged --quiet; then
+            echo "No incremental changes to publish."
+            exit 0
+          fi
+          git checkout -B bot/daily-radar-update
+          git commit -m "chore(routine): daily incremental market signals and dashboard update"
+          git push --force-with-lease origin bot/daily-radar-update
+          EXISTING=$(gh pr list --head bot/daily-radar-update --base main --state open --json number --jq '.[0].number // empty')
+          if [ -z "$EXISTING" ]; then
+            gh pr create \
+              --base main \
+              --head bot/daily-radar-update \
+              --title "chore(routine): 每日增量市场信号与看板自动更新" \
+              --body "由每日定时采集工作流自动生成，已兼容 main 分支防直推保护规则，待 CI 通过后合入。"
+          else
+            echo "Updated existing routine PR #$EXISTING"
+          fi
