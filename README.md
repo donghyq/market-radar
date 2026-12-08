@@ -30,4 +30,4 @@ GitHub Actions 每天北京时间 **18:00** 触发一次，增量更新市场、
 
 成员个人订阅套餐（Codex / Claude Code 等）在窗口重置前若有闲置额度，可通过 `agent-ready` Issue + 本机隔离 worktree 认领团队异步任务、过测试后自动提 PR，实现“共享算力产出，不共享账号凭证”。详见 [闲时额度协作指南](team-toolkit/SPARE_SHIFT.md)。
 
-[开发计划](docs/DEV_PLAN_0.3.3.md) · [规则库维护](rules/README.md) · [闲时协作指南](team-toolkit/SPARE_SHIFT.md)
+[版本记录与开发计划](docs/VERSION_HISTORY.md) · [规则库维护](rules/README.md) · [闲时协作指南](team-toolkit/SPARE_SHIFT.md)

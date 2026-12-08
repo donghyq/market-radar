@@ -1,0 +1,16 @@
+# Market Radar 0.3.2–0.3.5 版本记录
+
+Git 提交记录代码和数据归档，PR 记录评审和合入，GitHub Release 提供发布页和下载包。下表按版本列出对应的功能、提交和发布状态。
+
+| 版本 | 功能范围 | `main` 上的记录 | 标签与发布状态 |
+| --- | --- | --- | --- |
+| **0.3.2** | 新增政策与企业信息，建立市场、技术、政策、企业四库，并加入采集、看板与归档流程。[开发计划](DEV_PLAN_0.3.2.md) | 基线 [25ab892](https://github.com/donghyq/market-radar/commit/25ab892876f1c4dc3e0854180de2e7dc94ee622f)，[相对 0.3.1 的提交](https://github.com/donghyq/market-radar/compare/4e829faed0a137628c7c912ce39d4856d730899b...25ab892876f1c4dc3e0854180de2e7dc94ee622f)。 | 仅有本地标签 `v0.3.2`，GitHub Release 尚未发布。 |
+| **0.3.3** | 企业信息按产业和公司下钻，联动地图、研发与招聘。新增产品发布与评价关联、季度营收曲线。[开发计划](DEV_PLAN_0.3.3.md) | 发布快照 [ebd4dec](https://github.com/donghyq/market-radar/commit/ebd4decd90d35150c9d7bc45f68799395b488f11)，[相对 0.3.2 的提交](https://github.com/donghyq/market-radar/compare/25ab892876f1c4dc3e0854180de2e7dc94ee622f...ebd4decd90d35150c9d7bc45f68799395b488f11)。 | 已发布 [v0.3.3](https://github.com/donghyq/market-radar/releases/tag/v0.3.3)，提供市场库和四库整包。 |
+| **0.3.4** | 北京时间滚动补采近 72 小时评论，按平台和评论 ID 去重后采样，记录各阶段数量。[开发计划](DEV_PLAN_0.3.4.md) | 修复 [d085583](https://github.com/donghyq/market-radar/commit/d085583bb9136b9d5946551b6dc500a9025ff09a)，[首轮采集](https://github.com/donghyq/market-radar/actions/runs/47782878115)归档 [482f91f](https://github.com/donghyq/market-radar/commit/482f91fa0d10aa82aa277b5d75762d292db6c67e)。 | 仅有本地标签 `v0.3.4`，GitHub Release 尚未发布。 |
+| **0.3.5** | 归集维护者已合入的技术雷达升级、静态目录降噪及 Spare Shift 协作套件。[开发计划](DEV_PLAN_0.3.5.md) | 功能 PR [#10](https://github.com/donghyq/market-radar/pull/10)、[#11](https://github.com/donghyq/market-radar/pull/11)、[#13](https://github.com/donghyq/market-radar/pull/13)。定时采集归档 [7ad30ce](https://github.com/donghyq/market-radar/commit/7ad30ceb8ab69bd22dd4f78c37de68bc6b3f474b)。 | 功能已合入，版本尚未打标签或发布 GitHub Release。 |
+
+## 发布快照之间的主线更新
+
+- **0.3.3 修订**。远端标签 [v0.3.3-r1](https://github.com/donghyq/market-radar/tree/v0.3.3-r1) 简化项目指南，[v0.3.3-r2](https://github.com/donghyq/market-radar/tree/v0.3.3-r2) 调整市场导航计数。公开评论托管已进入 `r2` 的提交历史。[公开评论托管](https://github.com/donghyq/market-radar/commit/98cf431e8fa13b4ef2920c731c177ae141414101)
+- **0.3.3 后续企业补充**。新增企业名录和校招岗位的提交位于 0.3.3 正式发布之后，并随主线进入 0.3.4 快照。下载的 0.3.3 数据包对应原发布快照。[企业增量](https://github.com/donghyq/market-radar/commit/80bc26374c1beabb1896e8eda6caa4726ad1e258)
+- **0.3.4 前的共享工程改进**。首屏拆分与 PR CI、技术候选漏斗及评分修复均已在 0.3.4 快照中。0.3.5 的技术雷达升级沿用这套基础。[首屏与 CI（#9）](https://github.com/donghyq/market-radar/issues/9) · [实现提交](https://github.com/donghyq/market-radar/commit/c85df60e3ed8d4666aeed2636760b3f618f1b116) · [候选漏斗](https://github.com/donghyq/market-radar/commit/5eb689bcf6e3d1338ef3ea34837cc1de2cd76753) · [评分修复](https://github.com/donghyq/market-radar/commit/dcf3b2bcebb0d8e1a2efe748646905d581250ed8)
