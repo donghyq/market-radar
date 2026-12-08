@@ -1,0 +1,55 @@
+{
+  "code": "RADAR-D673",
+  "pool_stage": "raw_pool",
+  "source_repo": "mxhm11cr/WSM",
+  "source_url": "https://github.com/mxhm11cr/WSM",
+  "stars": 5706,
+  "forks": 365,
+  "category_tag": "高风险观察（不入主榜）",
+  "title": "在Windows上跑macOS应用（WSM）",
+  "score": 65,
+  "score_detail": "需求与热度 18/30 · 人群与变现 26/30 · 交付成本 16/20 · 主线契合度 10/20",
+  "plain_what_to_do": "在Windows后台跑一个虚拟macOS环境，把Mac应用单独开窗显示，像WSL那样装完就能用，还支持剪贴板共享和访问Windows磁盘。",
+  "why_hot": "用WSL式体验把macOS应用搬上Windows，还带iOS模拟器，0.2.6做到约60帧串流和30毫秒输入延迟。",
+  "ai_sharp_review": "先小范围测iOS模拟器和设计类Mac软件在Windows上的真实可用度，别急着对外卖；版权和苹果授权风险要提前评估。",
+  "intel": {
+    "target_audience": "中小B行业",
+    "delivery_form": "桌面GUI",
+    "compliance_risk": "高（无审查/版权/模拟器风险）",
+    "pet_line_fit": "间接相关",
+    "plain_title": "在Windows上跑macOS应用（WSM）",
+    "what_it_does": "在Windows后台跑一个虚拟macOS环境，把Mac应用单独开窗显示，像WSL那样装完就能用，还支持剪贴板共享和访问Windows磁盘。",
+    "why_hot": "用WSL式体验把macOS应用搬上Windows，还带iOS模拟器，0.2.6做到约60帧串流和30毫秒输入延迟。",
+    "disposal_advice": "先小范围测iOS模拟器和设计类Mac软件在Windows上的真实可用度，别急着对外卖；版权和苹果授权风险要提前评估。",
+    "cost_reduction": "省掉买Mac或双机的钱，让开发和测试在一台Windows上跑Mac应用与iOS模拟器，但性能仍受虚拟化限制。",
+    "fork_issue_signal": "5700多星、365次fork，Issue为0说明作者关了或还没开放反馈，属于高关注但复刻门槛高，打包付费需求待验证。",
+    "positioning": "适合封装变现（待测需求）",
+    "landing_gap": "非技术用户还差稳定安装包、中文界面和兼容性说明；把安装配置和兼容清单做成一键包就是收费点。",
+    "radar_channel": "risk_watch",
+    "radar_channel_label": "高风险观察",
+    "extract_mode": "llm:deepseek-chat"
+  },
+  "rule_score": {
+    "total": 65,
+    "raw_total": 70,
+    "capped": true,
+    "cap_reason": "无社媒/交易端需求印证，规则硬封顶 65 分",
+    "blocked": true,
+    "block_reason": "触发合规门控（高（无审查/版权/模拟器风险）），不进入主商业候选榜",
+    "track": "risk_watch",
+    "track_label": "高风险观察（不入主榜）",
+    "pool_stage": "raw_pool",
+    "breakdown": {
+      "需求与热度": "18/30",
+      "人群与变现": "26/30",
+      "交付成本": "16/20",
+      "主线契合度": "10/20"
+    },
+    "score_detail": "需求与热度 18/30 · 人群与变现 26/30 · 交付成本 16/20 · 主线契合度 10/20"
+  },
+  "cross_signals": [],
+  "evidence_ids": [
+    16832
+  ],
+  "plan_48h": "先小范围测iOS模拟器和设计类Mac软件在Windows上的真实可用度，别急着对外卖；版权和苹果授权风险要提前评估。"
+}
