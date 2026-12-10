@@ -1,0 +1,945 @@
+{
+  "version": 1,
+  "generated_at": "2026-12-10 15:01",
+  "directions": [
+    {
+      "project_code": "STRAT-02",
+      "slug": "desktop-companion",
+      "title": "桌面陪伴产品 · 独自工作时的低打扰桌面陪伴",
+      "conclusion": "不做又一个需要喂养和做任务的电子宠物，做一个只在屏幕边缘安静存在、能看懂 Agent 状态并自动留下工作记录的陪伴挂件。",
+      "updated_at": "2026-12-10 15:01",
+      "kpis": {
+        "benchmark_count": 6,
+        "paid_price_range": "¥22 ~ ¥40",
+        "paid_count": 4,
+        "free_count": 2,
+        "sampled_reviews": 53698,
+        "local_signal_count": 40,
+        "github_ref_count": 8
+      },
+      "benchmarks": [
+        {
+          "appid": 2113850,
+          "note": "Spirit City: Lofi Sessions — 氛围专注+白噪音+番茄钟+手帐",
+          "business_model": "买断 + 场景与宠物 DLC",
+          "takeaway": "把番茄钟、待办、白噪音和房间装修打包成桌面挂件，功能浅但组合完整，付费点放在列车等场景 DLC。",
+          "url": "https://store.steampowered.com/app/2113850/",
+          "stale": false,
+          "name": "Spirit City: Lofi Sessions",
+          "is_free": false,
+          "price_text": "¥ 40.00",
+          "price_cny": 40.0,
+          "dlc_count": 6,
+          "release_date": "2024 年 4 月 8 日",
+          "developers": [
+            "Mooncube Games"
+          ],
+          "store_recommendations": 15771,
+          "total_reviews": 9362,
+          "positive_rate": 97.9,
+          "review_scope": "steam_purchase",
+          "score_desc": "Overwhelmingly Positive",
+          "review_counts": {
+            "steam_purchase": 9362,
+            "non_steam_purchase": 1141
+          },
+          "quotes": {
+            "negative": [
+              {
+                "text": "非常不推荐中国人买,抛开经典欧美政治,在差评里也能看到对中国文化的傲慢和歧视 此游戏是用来当作一种学习赛博陪伴自习室,有着高自由度的房屋环境自定义和有趣宠物玩法,但是过去这么久人物的自定义选项依旧少得可怜,虽然没有性别选项只有身材程度这个很好,但是美术风格融的非常割裂,宠物图标乱七八糟的（欧美人别老想着伱那二次元风格了行不,伱这游戏本来就不是二次元",
+                "votes": 5,
+                "hours": 47.1,
+                "voted_up": false,
+                "source": "offline_reference"
+              },
+              {
+                "text": "日记系统及其不友好！用过多打一个月就会发现很差劲包括中文无法识别……抛开这个其他的都还不错",
+                "votes": 1,
+                "hours": 8.2,
+                "voted_up": false,
+                "source": "offline_reference"
+              },
+              {
+                "text": "女主肤色不能自选，没什么内容，搞尼玛的zzzq，猫也没什么互动，挂机游戏一个免费桌宠都比你家玩法丰富，垃圾，垃圾，垃圾，垃圾，垃圾，垃圾，垃圾，垃圾，垃圾，垃圾，垃圾，垃圾，垃圾，垃圾，垃圾，垃圾，垃圾，垃圾，垃圾，垃圾，垃圾，垃圾，垃圾，垃圾，垃圾，垃圾，垃圾，垃圾，垃圾，垃圾，垃圾，垃圾，垃圾，垃圾，垃圾，垃圾，垃圾，垃圾，垃圾，垃圾，垃圾，垃",
+                "votes": 1,
+                "hours": 0.4,
+                "voted_up": false,
+                "source": "offline_reference"
+              }
+            ],
+            "positive": [
+              {
+                "text": "从游戏的角度上说本作除了照着指南拿完宠物（一堆偷懒的通用动作）和暖暖之外不剩什么。 当然本作主要主打的是陪伴软件或者说Lofi音乐+桌面小组件合集，包括番茄钟待办任务之类的，作为范本让后续的模仿者受益良多。 帮我度过了前半段备考时光，当然如果真想全身心投入复习争取进入心流而不是每几分钟过来看一下顺带摸半个钟的鱼那还是传",
+                "votes": 2,
+                "hours": 36.5,
+                "voted_up": true,
+                "source": "offline_reference"
+              },
+              {
+                "text": "赶due的时候来上这么几个小时的纯音乐真是享受啊，，，，，感谢送我这个游戏的朋友！",
+                "votes": 2,
+                "hours": 12.8,
+                "voted_up": true,
+                "source": "offline_reference"
+              }
+            ]
+          },
+          "quote_source": "offline_reference"
+        },
+        {
+          "appid": 2666510,
+          "note": "Rusty's Retirement — 底部超窄条低打扰挂机",
+          "business_model": "买断 + 单个 DLC",
+          "takeaway": "只占屏幕底部一条、不抢焦点，靠“自动化之后仍有收获感”留人；内容消耗快是主要差评。",
+          "url": "https://store.steampowered.com/app/2666510/",
+          "stale": false,
+          "name": "Rusty's Retirement",
+          "is_free": false,
+          "price_text": "¥ 29.00",
+          "price_cny": 29.0,
+          "dlc_count": 1,
+          "release_date": "2024 年 4 月 26 日",
+          "developers": [
+            "Mister Morris Games"
+          ],
+          "store_recommendations": 14013,
+          "total_reviews": 6644,
+          "positive_rate": 97.1,
+          "review_scope": "steam_purchase",
+          "score_desc": "Overwhelmingly Positive",
+          "review_counts": {
+            "steam_purchase": 6644,
+            "non_steam_purchase": 621
+          },
+          "quotes": {
+            "negative": [
+              {
+                "text": "游戏挺好的，不过作为挂机游戏有两个问题很在意，一是内容相对来说很少，二是这游戏明明是小型挂机游戏我一打开怎么风扇就库库响，疑似有点过分占用资源了",
+                "votes": 6,
+                "hours": 51.5,
+                "voted_up": false,
+                "source": "offline_reference"
+              },
+              {
+                "text": "通关一次就会立马放弃的游戏，后期非常无趣，游戏非常之不耐玩，你对它的热情宛如出锅的土豆丝迅速消耗殆尽，变成软趴趴的无趣的剩菜，再也不想吃一口，实现自动化并且开完地图后，整个游戏体验从此立刻到达终点，后面都是同质化的操作，食之无味，弃之也不可惜，更别提那些充斥在游戏中大大小小的根本无用的装饰品了，游戏本来都讲究短小精悍，我看来游戏短小尚且有余，精悍更",
+                "votes": 1,
+                "hours": 14.8,
+                "voted_up": false,
+                "source": "offline_reference"
+              },
+              {
+                "text": "作为一个挂机游戏，内容比较匮乏",
+                "votes": 1,
+                "hours": 13.1,
+                "voted_up": false,
+                "source": "offline_reference"
+              }
+            ],
+            "positive": [
+              {
+                "text": "朋友送的礼物，种田挂机太上头了。解锁自动播种之后似乎成为董事长了，只要对农场进行宏观规划，浇水收菜这些小事交给npc完成就好。自己不用做什么就有收获感，这就是挂机的快乐吧～ 我们机器人就是最强的！（疑似鸡煲发言） 就是有点小肝，适合没事喜欢挂机的人。",
+                "votes": 13,
+                "hours": 24.5,
+                "voted_up": true,
+                "source": "offline_reference"
+              },
+              {
+                "text": "放在双屏最远的一边，放着bgm很安心 用来替代其他更加容易上瘾的小游戏，尽管还是有些上瘾，但至少不用清体力被迫工作了 一天内就能点出自动播种，相当于全自动 蜜蜂类和动物类感觉没什么用，不如种地。被我用来最后填缝用的。",
+                "votes": 2,
+                "hours": 94.1,
+                "voted_up": true,
+                "source": "offline_reference"
+              }
+            ]
+          },
+          "quote_source": "offline_reference"
+        },
+        {
+          "appid": 3167550,
+          "note": "动物栏：桌面牧场 — 国产底部透明陪伴+DLC",
+          "business_model": "买断 + 抽卡 + DLC",
+          "takeaway": "国产低价买断能跑量，但后期只剩数值成长，卖宠物与陪伴定位互相打架。",
+          "url": "https://store.steampowered.com/app/3167550/",
+          "stale": false,
+          "name": "动物栏：桌面牧场",
+          "is_free": false,
+          "price_text": "¥ 22.00",
+          "price_cny": 22.0,
+          "dlc_count": 4,
+          "release_date": "2025 年 2 月 17 日",
+          "developers": [
+            "CaveLiquid"
+          ],
+          "store_recommendations": 7169,
+          "total_reviews": 1219,
+          "positive_rate": 93.9,
+          "review_scope": "steam_purchase",
+          "score_desc": "Very Positive",
+          "review_counts": {
+            "steam_purchase": 1219,
+            "non_steam_purchase": 136
+          },
+          "quotes": {
+            "negative": [
+              {
+                "text": "纯垃圾圈钱产物，评论区提的那么多优化意见不采纳，着急忙慌的非法集资众筹出周边圈钱",
+                "votes": 65,
+                "hours": 69.2,
+                "voted_up": false,
+                "source": "offline_reference"
+              },
+              {
+                "text": "正儿八经玩过的第一款挂机游戏，起因是因为在《球比伦战记》中，用极端分子挂爽了，还顺带看了《罪与罚》。 总之就是给我挂爽了，于是想找个正宗点的挂机游戏玩一玩，就选中了这个《动物栏》这个热度和评分双高的游戏。 结果，这游戏给我带来的体验相当糟糕： 1、游戏全成就很大一部分内容就是硬挂数值，来满足他那个逐渐膨胀的栏位解锁费用。（最后一个栏位解锁都来到了7",
+                "votes": 28,
+                "hours": 129.5,
+                "voted_up": false,
+                "source": "offline_reference"
+              },
+              {
+                "text": "经常崩溃闪退。 我个人而言，实在无法理解把小动物养大、给它们起名、然后根据不同品级卖钱换新动物这件事。",
+                "votes": 26,
+                "hours": 2.9,
+                "voted_up": false,
+                "source": "offline_reference"
+              }
+            ],
+            "positive": [
+              {
+                "text": "你们不觉得这个游戏需要一个一键收菜吗。。？同时我还需要鼠标悬停在动物上的时候动物停下来，以及如果没有一键收菜也需要一个能够让我明确知道哪只动物可以收菜了的常驻提示，形式不限，但至少不是当前一闪而逝的一个钱袋图标。 另外我想知道如果不同的牧场不是同时运行而是在切换后时停的话那我要多个牧场的意义是什么？不能同时玩的两份游戏",
+                "votes": 21,
+                "hours": 84.0,
+                "voted_up": true,
+                "source": "offline_reference"
+              },
+              {
+                "text": "在缓慢生长中，重新把时间拿回自己手里—— 我是在写论文的间隙开始挂桌面牧场的。 只是因为在一段很长、很缓慢、几乎看不到即时反馈的劳动里， 我需要一种不打断思路、却能持续发生的节奏。 它的节奏很轻，安静地待在角落。 我不需要“投入”，它会在我专注的时候， 悄悄替我完成一小段时间的生长。 这种存在方式对我来说，刚刚好。 因",
+                "votes": 12,
+                "hours": 92.7,
+                "voted_up": true,
+                "source": "offline_reference"
+              }
+            ]
+          },
+          "quote_source": "offline_reference"
+        },
+        {
+          "appid": 2366060,
+          "note": "Weyrdlets 2.0 — 反面教材：由免转付费+重度任务弹窗",
+          "business_model": "免费转买断 + 日常任务与解锁 + DLC",
+          "takeaway": "由免费转付费并叠加引导、每日任务和 DLC 推销，好评率明显低于同类，是首版必须避开的路径。",
+          "url": "https://store.steampowered.com/app/2366060/",
+          "stale": false,
+          "name": "Weyrdlets 2.0 : Desktop Pets",
+          "is_free": false,
+          "price_text": "¥ 29.00",
+          "price_cny": 29.0,
+          "dlc_count": 5,
+          "release_date": "2024 年 7 月 23 日",
+          "developers": [
+            "Weyrdworks"
+          ],
+          "store_recommendations": null,
+          "total_reviews": 248,
+          "positive_rate": 76.2,
+          "review_scope": "non_steam_purchase",
+          "score_desc": "Mostly Positive",
+          "review_counts": {
+            "steam_purchase": 1,
+            "non_steam_purchase": 248
+          },
+          "quotes": {
+            "negative": [
+              {
+                "text": "[EN] When Weyrdlets first came out, it was a decently good productivity idler game. There were decent dailies, shop rotations, and the main point of an idler: a desktop b",
+                "votes": 66,
+                "hours": 218.8,
+                "voted_up": false,
+                "source": "offline_reference"
+              },
+              {
+                "text": "[EN] I got this for free before this became a paid game, but I am reviewing this more for people who are looking to buy it as it is now paid. I understand that the game i",
+                "votes": 17,
+                "hours": 0.3,
+                "voted_up": false,
+                "source": "offline_reference"
+              },
+              {
+                "text": "[EN] lmao I have no idea what this game is doing, but it keeps opening itself. I've only played a couple hours, but it says like a 100+, and I found the game running days",
+                "votes": 16,
+                "hours": 25.5,
+                "voted_up": false,
+                "source": "offline_reference"
+              }
+            ],
+            "positive": [
+              {
+                "text": "~限时免费+1的电子宠物游戏，没中文玩不懂~ ~里面的宠物还是挺可爱的~",
+                "votes": 9,
+                "hours": 0.1,
+                "voted_up": true,
+                "source": "offline_reference"
+              },
+              {
+                "text": "簡單可愛的電子寵物，主要就布置小屋，但蒐集感不強。空間較小，對於購買各類佈置、更換佈置的期待就也比較低。但是是真的很佛心，寵物蛋碎片和星星都是任務、升級或掛機就有，且不少。比較想要有老一派養電子寵物那種感覺的話，算是可以試試吧。",
+                "votes": 0,
+                "hours": 410.8,
+                "voted_up": true,
+                "source": "offline_reference"
+              }
+            ]
+          },
+          "quote_source": "offline_reference"
+        },
+        {
+          "appid": 3419430,
+          "note": "Bongo Cat Steam — 免费敲键盘+饰品DLC",
+          "business_model": "免费本体 + 饰品 DLC 与通行证",
+          "takeaway": "免费本体靠饰品变现，体量最大；差评集中在文化表述争议和后加的爆肝成就。",
+          "url": "https://store.steampowered.com/app/3419430/",
+          "stale": false,
+          "name": "Bongo Cat",
+          "is_free": true,
+          "price_text": "免费",
+          "price_cny": 0.0,
+          "dlc_count": 5,
+          "release_date": "2025 年 3 月 5 日",
+          "developers": [
+            "Irox Games"
+          ],
+          "store_recommendations": null,
+          "total_reviews": 32454,
+          "positive_rate": 96.5,
+          "review_scope": "non_steam_purchase",
+          "score_desc": "Overwhelmingly Positive",
+          "review_counts": {
+            "steam_purchase": 2,
+            "non_steam_purchase": 32454
+          },
+          "quotes": {
+            "negative": [
+              {
+                "text": "开发组你们好，我注意到贵游在农历新年通行证中，统一使用了「Lunar New Year」，而非更准确、更尊重本源的「Chinese New Year」。这样，我从历法科学与文化事实两个角度，来跟你们说明下问题在哪里—— 从历法科学上讲： 中国农历并非单纯的「Lunar calendar（纯阴历）」，而是Lunisolar calendar（阴阳合历",
+                "votes": 206,
+                "hours": 509.9,
+                "voted_up": false,
+                "source": "offline_reference"
+              },
+              {
+                "text": "Lunar New Year？Chinese New Year！ 又想讨好老中，又偷摸摸把其他文化加上，端水？不存在的，差评吃好吧！ 二编： 没关允许留言竟然炸出那么多奇型慕洋犬，吓煞我也，还请各位路过点进来看看，真是不可多得的乐子。",
+                "votes": 186,
+                "hours": 2444.7,
+                "voted_up": false,
+                "source": "offline_reference"
+              },
+              {
+                "text": "一边用着马、红包、红色等等的中国新年元素，一边不愿承认这就是中国新年。 这不是包容，是文化挪用，是文化抹除。 中国新年没有必要因为其他国家同样庆祝而改名。因为他们庆祝的实际上也都是中国新年。",
+                "votes": 105,
+                "hours": 643.0,
+                "voted_up": false,
+                "source": "offline_reference"
+              }
+            ],
+            "positive": [
+              {
+                "text": "百万点击 达成！！！但希望拥有敲击键盘和移动鼠标的功能，我在打啥键它也在打啥键",
+                "votes": 220,
+                "hours": 2765.0,
+                "voted_up": true,
+                "source": "offline_reference"
+              },
+              {
+                "text": "为了让小猫咪获得更多可爱的小衣服，我宣布正式回归文学创作界，文坛即将迎来大变。",
+                "votes": 203,
+                "hours": 3849.1,
+                "voted_up": true,
+                "source": "offline_reference"
+              }
+            ]
+          },
+          "quote_source": "offline_reference"
+        },
+        {
+          "appid": 1920960,
+          "note": "虚拟桌宠模拟器 VPet — 免费开源+创意工坊",
+          "business_model": "免费开源 + 创意工坊 + DLC",
+          "takeaway": "开源加创意工坊能长期维持内容供给，但资源占用、卸载不干净和开机自启是差评集中区。",
+          "url": "https://store.steampowered.com/app/1920960/",
+          "stale": false,
+          "name": "虚拟桌宠模拟器",
+          "is_free": true,
+          "price_text": "免费",
+          "price_cny": 0.0,
+          "dlc_count": 3,
+          "release_date": "2023 年 8 月 13 日",
+          "developers": [
+            "LB Game"
+          ],
+          "store_recommendations": null,
+          "total_reviews": 3771,
+          "positive_rate": 95.1,
+          "review_scope": "non_steam_purchase",
+          "score_desc": "Overwhelmingly Positive",
+          "review_counts": {
+            "steam_purchase": 0,
+            "non_steam_purchase": 3771
+          },
+          "quotes": {
+            "negative": [
+              {
+                "text": "我只能说千万别再玩游戏的时候去开这sb",
+                "votes": 4,
+                "hours": 268.2,
+                "voted_up": false,
+                "source": "offline_reference"
+              },
+              {
+                "text": "每日礼包送的道具使用后为什么会扣钱？钱都扣成负数了",
+                "votes": 2,
+                "hours": 420.9,
+                "voted_up": false,
+                "source": "offline_reference"
+              },
+              {
+                "text": "垃圾流氓软件，都已经卸载并移除了，每次还是开机自启，自动重新出现在游戏库里，恶心的要死，就没有人有同样困扰吗，没有解决办法，或者处罚办法吗",
+                "votes": 1,
+                "hours": 106.5,
+                "voted_up": false,
+                "source": "offline_reference"
+              }
+            ],
+            "positive": [
+              {
+                "text": "搞不懂到底是什么人天天无聊，这种游戏都能上千小时",
+                "votes": 141,
+                "hours": 8784.1,
+                "voted_up": true,
+                "source": "offline_reference"
+              },
+              {
+                "text": "完全搞不懂有什么好玩的，小东西在屏幕上乱动，烦死了",
+                "votes": 93,
+                "hours": 8701.5,
+                "voted_up": true,
+                "source": "offline_reference"
+              }
+            ]
+          },
+          "quote_source": "offline_reference"
+        }
+      ],
+      "github_refs": [
+        {
+          "full_name": "rullerzhou-afk/clawd-on-desk",
+          "url": "https://github.com/rullerzhou-afk/clawd-on-desk",
+          "stars": 6900,
+          "forks": 733,
+          "fork_rate": 10.6,
+          "language": "JavaScript",
+          "description": "A pixel desktop pet that watches Claude Code, Codex, Cursor & other AI coding agents — so you don't have to.",
+          "purpose": "像素桌宠实时跟随 Claude Code、Codex、Cursor 等 Agent 状态（思考、敲键盘、子任务堆积、等待授权）。",
+          "takeaway": "12 种状态动画由 Agent hook 与日志驱动，并提供授权气泡、会话面板和离开工位时的远程批准；状态映射与授权入口可直接参考。",
+          "intent": "陪等 Agent 状态挂件",
+          "query": "claude code pet stars:>20",
+          "pushed_at": "2026-12-02"
+        },
+        {
+          "full_name": "crafter-station/petdex",
+          "url": "https://github.com/crafter-station/petdex",
+          "stars": 4412,
+          "forks": 223,
+          "fork_rate": 5.1,
+          "language": "TypeScript",
+          "description": "A public gallery of animated pets for Codex, Claude Code, DeepSeek Harness, Hermes, OpenCode, Gemini CLI, and more.",
+          "purpose": "Codex 动画宠物公共图库：网页画廊、一条命令安装的 CLI，以及悬浮在屏幕上的桌面端。",
+          "takeaway": "每只宠物是一个文件夹（pet.json 加精灵图表），社区提交审核后一条命令安装；对应自推 PNG 序列帧导入的格式与分发方式。",
+          "intent": "陪等 Agent 状态挂件",
+          "query": "claude code pet stars:>20",
+          "pushed_at": "2026-12-08"
+        },
+        {
+          "full_name": "ai-maker-lab/HachimoDock",
+          "url": "https://github.com/ai-maker-lab/HachimoDock",
+          "stars": 1148,
+          "forks": 146,
+          "fork_rate": 12.7,
+          "language": "C",
+          "description": "A desktop pet that reacts to your Claude Code sessions in real-time — thinking, typing, juggling, sleeping, and more.",
+          "purpose": "实时响应 Claude Code 会话的桌宠，状态包括思考、敲键盘、杂耍和睡眠。",
+          "takeaway": "用 C 实现常驻挂件，状态数量少而清晰；可参考其会话状态到动作的最小映射。",
+          "intent": "陪等 Agent 状态挂件",
+          "query": "claude code pet stars:>20",
+          "pushed_at": "2026-12-04"
+        },
+        {
+          "full_name": "breakstring/agent-deck",
+          "url": "https://github.com/breakstring/agent-deck",
+          "stars": 39,
+          "forks": 2,
+          "fork_rate": 5.1,
+          "language": "Python",
+          "description": "A local-first hardware control surface for Codex — live task status, quota, pets, and safe actions on MiraBox N4 Pro.",
+          "purpose": "把本机 Agent 的运行状态、订阅额度、任务宠物和可控操作映射到硬件控制面板。",
+          "takeaway": "状态、额度和宠物可以共用同一套事件源；当前只支持 macOS 加指定硬件，跨平台不承诺。",
+          "intent": "Agent 状态可视化小挂件",
+          "query": "agent status pet stars:>20",
+          "pushed_at": "2026-11-22"
+        },
+        {
+          "full_name": "Wlaeg/antigravity-pet",
+          "url": "https://github.com/Wlaeg/antigravity-pet",
+          "stars": 29,
+          "forks": 2,
+          "fork_rate": 6.9,
+          "language": "HTML",
+          "description": "Antigravity Pet — a free, open-source pixel desktop pet for Google Antigravity (Windows & macOS). 8 pets, live agent status bubbles, 1-image…",
+          "purpose": "面向 Antigravity 的开源像素桌宠插件，内置 8 只宠物并实时跟随会话。",
+          "takeaway": "以插件形式接入宿主工具，安装成本低；可参考其与宿主会话事件的连接方式。",
+          "intent": "Agent 状态可视化小挂件",
+          "query": "agent status pet stars:>20",
+          "pushed_at": "2026-12-09"
+        },
+        {
+          "full_name": "ayangweb/BongoCat",
+          "url": "https://github.com/ayangweb/BongoCat",
+          "stars": 25148,
+          "forks": 1269,
+          "fork_rate": 5.0,
+          "language": "Rust",
+          "description": "🐱 BongoCat — A cross-platform interactive desktop pet that brings fun to your desktop!",
+          "purpose": "跨平台桌宠：Live2D 猫跟随鼠标与按键动作，支持自带模型，离线可用。",
+          "takeaway": "Rust 加 Tauri 实现，不采集用户数据、可离线运行；自带模型的目录约定是自推素材导入的现成参考。",
+          "intent": "轻量桌宠实现与模型生态",
+          "query": "bongo cat stars:>50",
+          "pushed_at": "2026-10-28"
+        },
+        {
+          "full_name": "qianyiai/KuroCat",
+          "url": "https://github.com/qianyiai/KuroCat",
+          "stars": 3218,
+          "forks": 414,
+          "fork_rate": 12.9,
+          "language": "TypeScript",
+          "description": "KuroCat (唯一官网 kurocat.org) — Free open-source 3D/2D desktop typing cat & AI companion (Bongo Cat alternative · MCP · Win/Mac/Linux/Android)",
+          "purpose": "开源 3D/2D 透明置顶打字猫兼 AI 编程伴侣，可实时显示 AI Agent 任务进度。",
+          "takeaway": "Rust 加 Tauri v2 实现，带皮肤广场与 MCP 接入；可参考其“状态进度 + 素材社区”的组合方式。",
+          "intent": "轻量桌宠实现与模型生态",
+          "query": "bongo cat stars:>50",
+          "pushed_at": "2026-12-10"
+        },
+        {
+          "full_name": "ayangweb/Awesome-BongoCat",
+          "url": "https://github.com/ayangweb/Awesome-BongoCat",
+          "stars": 2286,
+          "forks": 269,
+          "fork_rate": 11.8,
+          "language": "未标注",
+          "description": "🚀 汇聚优质的第三方 BongoCat 模型！",
+          "purpose": "第三方 BongoCat 模型清单，汇总社区制作的模型资源。",
+          "takeaway": "社区模型生态是免费产品的主要内容来源，说明素材格式开放比官方内容更省成本。",
+          "intent": "轻量桌宠实现与模型生态",
+          "query": "bongo cat stars:>50",
+          "pushed_at": "2026-11-27"
+        }
+      ],
+      "local_signals": {
+        "total": 40,
+        "channels": [
+          {
+            "key": "bilibili",
+            "label": "B 站",
+            "count": 19
+          },
+          {
+            "key": "appstore_review",
+            "label": "App Store 差评",
+            "count": 1
+          },
+          {
+            "key": "xianyu",
+            "label": "闲鱼",
+            "count": 11
+          },
+          {
+            "key": "xiaohongshu",
+            "label": "小红书",
+            "count": 6
+          },
+          {
+            "key": "other",
+            "label": "其他渠道",
+            "count": 3
+          }
+        ],
+        "samples": [
+          {
+            "id": 16847,
+            "channel": "B 站",
+            "title": "分享一个学术挂机桌面宠物～",
+            "metric": "11 播放 / 0 收藏",
+            "price": "独游实操",
+            "published_at": "2026-12-09",
+            "url": "https://www.bilibili.com/video/BV1qPCezSEf2"
+          },
+          {
+            "id": 16758,
+            "channel": "B 站",
+            "title": "Github 又出爆款3D桌宠了！超 27 万人下载，号称体验最好的开源轻量化 AI 桌宠，小黑猫KuroCat 来了",
+            "metric": "6800 播放 / 173 收藏",
+            "price": "独游实操",
+            "published_at": "2026-11-29",
+            "url": "https://www.bilibili.com/video/BV1Ui1uzBELM"
+          },
+          {
+            "id": 338,
+            "channel": "App Store 差评",
+            "title": "[3星差评] 为什么我vip账号无法跨平台同步番茄钟了？",
+            "metric": "App总评 16013 条",
+            "price": "3星 / 付费内购痛点",
+            "published_at": "2026-08-14",
+            "url": "https://apps.apple.com/cn/app/%E4%B8%93%E6%B3%A8%E6%B8%85%E5%8D%95-%E7%95%AA%E8%8C%84%E9%92%9F-%E4%BB%BB%E5%8A%A1%E6%B8%85%E5%8D%95/id966057213?uo=4"
+          },
+          {
+            "id": 1089,
+            "channel": "闲鱼",
+            "title": "[闲鱼在售 ¥1.99] 迷你舒适房间 Lo-Fi|豪华中文|解压即撸|约847.4M B|v1.0.0 电脑离线单机游戏，免steam平台…",
+            "metric": "全新",
+            "price": "¥1.99",
+            "published_at": "2026-11-24",
+            "url": "https://www.goofish.com/item?id=912028000853"
+          },
+          {
+            "id": 1088,
+            "channel": "闲鱼",
+            "title": "[闲鱼在售 ¥328] 成品出货！小智AI仿全息仓宠物仓，支持自定义宠物照片，一张照 片就能复活，桌面陪伴、情感互动、教育娱乐都合适，送礼自…",
+            "metric": "¥399",
+            "price": "¥328",
+            "published_at": "2026-11-24",
+            "url": "https://www.goofish.com/item?id=1045328351223"
+          },
+          {
+            "id": 1151,
+            "channel": "小红书",
+            "title": "[小红书笔记] EMO桌面宠物，会自己走路",
+            "metric": "4 点赞",
+            "price": "高互动种草/求助",
+            "published_at": "2026-11-11",
+            "url": "https://www.xiaohongshu.com/explore/6af43456000000002b012f2c?xsec_token=ABwGSs-FkVHClMcqGKaHYO0kUR7NkXO8xaNixIsp6R0ss=&xsec_source=pc_search"
+          },
+          {
+            "id": 1147,
+            "channel": "小红书",
+            "title": "[小红书笔记] 跨AI桌宠1.3.9更新 所有桌宠集合！",
+            "metric": "168 点赞",
+            "price": "高互动种草/求助",
+            "published_at": "2026-11-04",
+            "url": "https://www.xiaohongshu.com/explore/6aeb43150000000002035683?xsec_token=ABnVog-a6ejOmPxUQv9yppJoU0Ta_4YhPd-8o6yQUuMpY=&xsec_source=pc_search"
+          },
+          {
+            "id": 150,
+            "channel": "其他渠道",
+            "title": "[近期飙升] NanmiCoder/cc-haha — 本地优先的跨平台 Claude Code / AI Agent 桌面工作台：多 Ag…",
+            "metric": "15788 Stars / 8618 Forks",
+            "price": "开源新趋势",
+            "published_at": "2026-11-23",
+            "url": "https://github.com/NanmiCoder/cc-haha"
+          },
+          {
+            "id": 162,
+            "channel": "其他渠道",
+            "title": "游戏情报日报 2026-11-11(68篇)",
+            "metric": "公众号深度拆解",
+            "price": "行业一线案例",
+            "published_at": "2026-11-11",
+            "url": "https://weixin.sogou.com/link?url=dn9a_-gY295K0Rci_xozVXfdMkSQTLW6cwJThYulHEtVjXrGTiVgS5y89MFGL-sKr4Z6k1CGeR1LGQAq7q-x2VqXa8Fplpd9tvMVY_5JKDX-0ECZ7vBvusNUwfDsacmQgjJXcNiclo2y3nfvTbS5TWitcBoq6BseK_yKAHWVAQe940jMY41O5u7YzIBbtX3lhWhetPPC4PbEe9yBOe0H_94PRZ2Endpdru9ISR4NgHRKKlAYL4A2WH24OfKvy7VN0aZYxH2x2blf_71bqkOtiw..&amp;type=2&amp;query=Steam %E6%A1%8C%E9%9D%A2%E6%8C%82%E6%9C%BA %E6%A1%8C%E5%AE%A0 %E9%94%80%E9%87%8F %E7%8B%AC%E7%AB%8B%E5%BC%80%E5%8F%91&amp;token=AE30C7FFCA598991F5F0963FB1523365F6CF"
+          }
+        ]
+      },
+      "death_redlines": [
+        {
+          "id": "resource",
+          "title": "常驻资源占用必须压到几乎看不见",
+          "detail": "挂机类产品的差评里，CPU 跑满、风扇狂转、关掉还在后台是最直接的劝退理由。首版按空闲 CPU 低于 1%、内存低于 50 MB 验收。",
+          "evidence": {
+            "text": "游戏挺好的，不过作为挂机游戏有两个问题很在意，一是内容相对来说很少，二是这游戏明明是小型挂机游戏我一打开怎么风扇就库库响，疑似有点过分占用资源了",
+            "app": "Rusty's Retirement",
+            "hours": 51.5,
+            "votes": 6,
+            "source": "offline_reference"
+          }
+        },
+        {
+          "id": "clean_exit",
+          "title": "退出与卸载必须彻底干净",
+          "detail": "玩家对“关了还在跑、卸载后仍开机自启”的容忍度是零，这类评价会直接毁掉口碑和自然推荐。",
+          "evidence": {
+            "text": "垃圾流氓软件，都已经卸载并移除了，每次还是开机自启，自动重新出现在游戏库里，恶心的要死，就没有人有同样困扰吗，没有解决办法，或者处罚办法吗",
+            "app": "虚拟桌宠模拟器",
+            "hours": 106.5,
+            "votes": 1,
+            "source": "offline_reference"
+          }
+        },
+        {
+          "id": "no_negative_feedback",
+          "title": "不用负反馈养成逼用户回来",
+          "detail": "卖宠物换资源、后加爆肝成就这类设计，和陪伴定位互相打架；用户要的是低频操作加低游戏性。",
+          "evidence": {
+            "text": "正儿八经玩过的第一款挂机游戏，起因是因为在《球比伦战记》中，用极端分子挂爽了，还顺带看了《罪与罚》。 总之就是给我挂爽了，于是想找个正宗点的挂机游戏玩一玩，就选中了这个《动物栏》这个热度和评分双高的游戏。 结果，这游戏给我带来的体验相当糟糕： 1、游戏全成就很大一部分内容就是硬挂数值，来满足他那个逐渐膨胀的栏位解锁费用。（最后一个栏位解锁都来到了7",
+            "app": "动物栏：桌面牧场",
+            "hours": 129.5,
+            "votes": 28,
+            "source": "offline_reference"
+          }
+        },
+        {
+          "id": "no_free_to_paid",
+          "title": "不做先免费后付费，也不做任务弹窗轰炸",
+          "detail": "由免费转付费叠加引导、每日任务、锁定与 DLC 推销，是同类里好评率最低的路径；首版从第一天就明确定价。",
+          "evidence": {
+            "text": "[EN] I got this for free before this became a paid game, but I am reviewing this more for people who are looking to buy it as it is now paid. I understand that the game i",
+            "app": "Weyrdlets 2.0 : Desktop Pets",
+            "hours": 0.3,
+            "votes": 17,
+            "source": "offline_reference"
+          }
+        },
+        {
+          "id": "localization",
+          "title": "中文与文化表述必须一次做对",
+          "detail": "缺中文、翻译识别不了、把中国新年写成 Lunar New Year 这类问题，在国区会变成高赞差评，代价远高于提前做本地化。",
+          "evidence": {
+            "text": "开发组你们好，我注意到贵游在农历新年通行证中，统一使用了「Lunar New Year」，而非更准确、更尊重本源的「Chinese New Year」。这样，我从历法科学与文化事实两个角度，来跟你们说明下问题在哪里—— 从历法科学上讲： 中国农历并非单纯的「Lunar calendar（纯阴历）」，而是Lunisolar calendar（阴阳合历",
+            "app": "Bongo Cat",
+            "hours": 509.9,
+            "votes": 206,
+            "source": "offline_reference"
+          }
+        }
+      ],
+      "willingness_to_pay": [
+        {
+          "id": "buyout_low_price",
+          "title": "低单价买断是这类产品的默认成交方式",
+          "detail": "付费标杆集中在低价买断加外观 DLC，免费产品靠饰品和通行证变现；用户买的是“能安静陪着我工作”的功能性陪伴。",
+          "price_anchor": "国区买断价区间 ¥22 ~ ¥40（6 款标杆中 4 款付费、2 款免费）",
+          "evidence": {
+            "text": "从游戏的角度上说本作除了照着指南拿完宠物（一堆偷懒的通用动作）和暖暖之外不剩什么。 当然本作主要主打的是陪伴软件或者说Lofi音乐+桌面小组件合集，包括番茄钟待办任务之类的，作为范本让后续的模仿者受益良多。 帮我度过了前半段备考时光，当然如果真想全身心投入复习争取进入心流而不是每几分钟过来看一下顺带摸半个钟的鱼那还是传",
+            "app": "Spirit City: Lofi Sessions",
+            "hours": 36.5,
+            "votes": 2,
+            "source": "offline_reference"
+          }
+        },
+        {
+          "id": "cosmetic_pay",
+          "title": "付费点放在外观与素材，不放在数值",
+          "detail": "高赞好评里出现最多的是衣服、饰品和可爱形象；社区模型生态说明素材开放比官方堆内容更省成本。",
+          "price_anchor": "",
+          "evidence": {
+            "text": "为了让小猫咪获得更多可爱的小衣服，我宣布正式回归文学创作界，文坛即将迎来大变。",
+            "app": "Bongo Cat",
+            "hours": 3849.1,
+            "votes": 203,
+            "source": "offline_reference"
+          }
+        },
+        {
+          "id": "quiet_companion",
+          "title": "用户为“不打断”付钱，一旦逼操作就反噬",
+          "detail": "好评集中在放在屏幕角落、不用投入、专注时它自己生长；差评集中在频繁操作和只剩数值。首版把低打扰当核心卖点而不是附加项。",
+          "price_anchor": "",
+          "evidence": {
+            "text": "在缓慢生长中，重新把时间拿回自己手里—— 我是在写论文的间隙开始挂桌面牧场的。 只是因为在一段很长、很缓慢、几乎看不到即时反馈的劳动里， 我需要一种不打断思路、却能持续发生的节奏。 它的节奏很轻，安静地待在角落。 我不需要“投入”，它会在我专注的时候， 悄悄替我完成一小段时间的生长。 这种存在方式对我来说，刚刚好。 因",
+            "app": "动物栏：桌面牧场",
+            "hours": 92.7,
+            "votes": 12,
+            "source": "offline_reference"
+          }
+        }
+      ],
+      "product_decisions": {
+        "target_user": "独自长时间用电脑工作的人（写代码、写论文、备考），机器上常驻 Claude Code、Codex 等 Agent，需要一个不打断思路的陪伴与状态提示。",
+        "pricing_anchor": "买断定价对标国区同类付费标杆的实时价格区间，首版取区间下沿附近的整数价；本体买断，外观包单独售卖，不做先免费后收费。",
+        "core_wedge": [
+          "陪用户等 Agent：把 Agent 的思考、运行、等待授权、完成等状态变成屏幕边缘的安静动作",
+          "自动工作手帐卡片：按会话自动生成今天做了什么、卡在哪里、完成了什么",
+          "开放自推 PNG 序列帧导入：用户自带形象，格式公开，可一键替换"
+        ],
+        "do_list": [
+          "首版只做三件事：Agent 状态可视化、自动工作手帐卡片、自推 PNG 序列帧导入",
+          "常驻形态放在屏幕边缘一条或一个小角，默认不弹窗、不主动打断",
+          "所有状态由本机事件驱动，默认离线可用，不上传屏幕内容",
+          "退出与卸载必须干净：不留后台进程、不开机自启、不写注册表常驻项"
+        ],
+        "dont_list": [
+          "不做饿死、生病、掉心情这类负反馈养成，不用惩罚逼用户回来",
+          "不做重型高占用的常驻 Electron 正式版",
+          "不做先免费后付费，也不做把老用户当免费测试员的版本切换",
+          "不做纯闲聊套壳，不把陪伴做成需要一直说话的聊天窗口"
+        ],
+        "perf_redlines": [
+          "空闲时 CPU 占用低于 1%",
+          "常驻内存低于 50 MB",
+          "点击退出后彻底结束进程，任务管理器与活动监视器中查不到残留",
+          "不遮挡主工作窗口，鼠标可穿透到下层应用"
+        ],
+        "validation_ledger": [
+          {
+            "stage": "素材",
+            "target": "2 条 20 秒实机短片，发 B 站、V2EX、小红书",
+            "metric": "三条渠道全部发布并留下可访问链接",
+            "status": "待回填",
+            "current": ""
+          },
+          {
+            "stage": "传播",
+            "target": "播放量与收藏率",
+            "metric": "单条播放不低于 5000，收藏率不低于 5%",
+            "status": "待回填",
+            "current": ""
+          },
+          {
+            "stage": "意向",
+            "target": "预约与早鸟咨询数",
+            "metric": "不少于 30 条留下联系方式的真实咨询",
+            "status": "待回填",
+            "current": ""
+          },
+          {
+            "stage": "付费",
+            "target": "首批付费笔数",
+            "metric": "不少于 10 笔真实付款",
+            "status": "待回填",
+            "current": ""
+          },
+          {
+            "stage": "性能",
+            "target": "常驻资源实测",
+            "metric": "空闲 CPU 低于 1%，内存低于 50 MB，退出后无残留进程",
+            "status": "待回填",
+            "current": ""
+          }
+        ]
+      },
+      "llm_enhanced": false,
+      "sources": {
+        "steam": "Steam 商店详情接口与 IUserReviewsService 评价接口（国区）",
+        "github": "GitHub Search API",
+        "signals": "data/signals/signals_master.jsonl（已排除噪声与静态上架目录）",
+        "offline_reference": "config/project_deep_dives/reference/steam_pet_benchmarks.json"
+      },
+      "fetch_log": [
+        {
+          "section": "steam_details:2113850",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "section": "steam_reviews:2113850:pt0",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "section": "steam_reviews:2113850:pt2",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "section": "steam_details:2666510",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "section": "steam_reviews:2666510:pt0",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "section": "steam_reviews:2666510:pt2",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "section": "steam_details:3167550",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "section": "steam_reviews:3167550:pt0",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "section": "steam_reviews:3167550:pt2",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "section": "steam_details:2366060",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "section": "steam_reviews:2366060:pt0",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "section": "steam_reviews:2366060:pt2",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "section": "steam_details:3419430",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "section": "steam_reviews:3419430:pt0",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "section": "steam_reviews:3419430:pt2",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "section": "steam_details:1920960",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "section": "steam_reviews:1920960:pt0",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "section": "steam_reviews:1920960:pt2",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "section": "github:claude code pet stars:>20",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "section": "github:agent status pet stars:>20",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "section": "github:bongo cat stars:>50",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "section": "local_signals",
+          "ok": true,
+          "detail": "40 条真实信号"
+        }
+      ]
+    }
+  ]
+}

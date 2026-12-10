@@ -40,7 +40,23 @@ COMMENT_CHUNK_RESERVE_BYTES = 4096  # 留给分片脚本外层语句与评论统
 
 HOSTED_MARKET_ASSET = "data/hosted-market.json"
 HOSTED_INSTITUTIONS_ASSET = "data/hosted-institutions.json"
+PROJECT_DEEP_DIVES_ASSET = "data/project_deep_dives.json"
 PUBLIC_REDUNDANT_FIELDS = ("persona_note", "first_seen", "last_seen", "query_term", "origin_key")
+
+
+def load_project_deep_dives(base_dir=BASE_DIR):
+    """读取立项深挖快照；抓取诊断日志只留在数据文件里，不进首屏包。"""
+    path = pathlib.Path(base_dir) / PROJECT_DEEP_DIVES_ASSET
+    if not path.is_file():
+        return {"directions": []}
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except json.JSONDecodeError:
+        return {"directions": []}
+    directions = []
+    for item in data.get("directions") or []:
+        directions.append({key: value for key, value in item.items() if key != "fetch_log"})
+    return {"version": data.get("version"), "generated_at": data.get("generated_at"), "directions": directions}
 
 
 def compact_signal_row(row):
@@ -429,6 +445,7 @@ def export_all(conn=None, base_dir=BASE_DIR, *, with_comments=False):
         "persona_stats": persona_stats,
         "tech_radar": evaluated_tech,
         "daily_brief": daily_brief,
+        "project_deep_dives": load_project_deep_dives(base_dir),
         "institutions": {**domain_snapshot(base_dir, "policy"),
                          **domain_snapshot(base_dir, "enterprise")},
         "enterprise_directory": enterprise_directory(base_dir),

@@ -1,0 +1,332 @@
+{
+  "slug": "desktop-companion",
+  "project_code": "STRAT-02",
+  "title": "桌面陪伴产品 · 独自工作时的低打扰桌面陪伴",
+  "conclusion": "不做又一个需要喂养和做任务的电子宠物，做一个只在屏幕边缘安静存在、能看懂 Agent 状态并自动留下工作记录的陪伴挂件。",
+  "steam_benchmarks": [
+    {
+      "appid": 2113850,
+      "note": "Spirit City: Lofi Sessions — 氛围专注+白噪音+番茄钟+手帐",
+      "business_model": "买断 + 场景与宠物 DLC",
+      "takeaway": "把番茄钟、待办、白噪音和房间装修打包成桌面挂件，功能浅但组合完整，付费点放在列车等场景 DLC。"
+    },
+    {
+      "appid": 2666510,
+      "note": "Rusty's Retirement — 底部超窄条低打扰挂机",
+      "business_model": "买断 + 单个 DLC",
+      "takeaway": "只占屏幕底部一条、不抢焦点，靠“自动化之后仍有收获感”留人；内容消耗快是主要差评。"
+    },
+    {
+      "appid": 3167550,
+      "note": "动物栏：桌面牧场 — 国产底部透明陪伴+DLC",
+      "business_model": "买断 + 抽卡 + DLC",
+      "takeaway": "国产低价买断能跑量，但后期只剩数值成长，卖宠物与陪伴定位互相打架。"
+    },
+    {
+      "appid": 2366060,
+      "note": "Weyrdlets 2.0 — 反面教材：由免转付费+重度任务弹窗",
+      "business_model": "免费转买断 + 日常任务与解锁 + DLC",
+      "takeaway": "由免费转付费并叠加引导、每日任务和 DLC 推销，好评率明显低于同类，是首版必须避开的路径。"
+    },
+    {
+      "appid": 3419430,
+      "note": "Bongo Cat Steam — 免费敲键盘+饰品DLC",
+      "business_model": "免费本体 + 饰品 DLC 与通行证",
+      "takeaway": "免费本体靠饰品变现，体量最大；差评集中在文化表述争议和后加的爆肝成就。"
+    },
+    {
+      "appid": 1920960,
+      "note": "虚拟桌宠模拟器 VPet — 免费开源+创意工坊",
+      "business_model": "免费开源 + 创意工坊 + DLC",
+      "takeaway": "开源加创意工坊能长期维持内容供给，但资源占用、卸载不干净和开机自启是差评集中区。"
+    }
+  ],
+  "github_queries": [
+    {
+      "query": "claude code pet stars:>20",
+      "intent": "陪等 Agent 状态挂件",
+      "take": 3,
+      "exclude": [
+        "NanmiCoder/cc-haha",
+        "edison7009/EchoBird"
+      ]
+    },
+    {
+      "query": "agent status pet stars:>20",
+      "intent": "Agent 状态可视化小挂件",
+      "take": 2
+    },
+    {
+      "query": "bongo cat stars:>50",
+      "intent": "轻量桌宠实现与模型生态",
+      "take": 3,
+      "exclude": [
+        "vladelaina/BongoCat",
+        "Externalizable/bongo.cat",
+        "kuroni/bongocat-osu"
+      ]
+    }
+  ],
+  "github_max": 8,
+  "repo_notes": {
+    "rullerzhou-afk/clawd-on-desk": {
+      "purpose": "像素桌宠实时跟随 Claude Code、Codex、Cursor 等 Agent 状态（思考、敲键盘、子任务堆积、等待授权）。",
+      "takeaway": "12 种状态动画由 Agent hook 与日志驱动，并提供授权气泡、会话面板和离开工位时的远程批准；状态映射与授权入口可直接参考。"
+    },
+    "crafter-station/petdex": {
+      "purpose": "Codex 动画宠物公共图库：网页画廊、一条命令安装的 CLI，以及悬浮在屏幕上的桌面端。",
+      "takeaway": "每只宠物是一个文件夹（pet.json 加精灵图表），社区提交审核后一条命令安装；对应自推 PNG 序列帧导入的格式与分发方式。"
+    },
+    "ai-maker-lab/HachimoDock": {
+      "purpose": "实时响应 Claude Code 会话的桌宠，状态包括思考、敲键盘、杂耍和睡眠。",
+      "takeaway": "用 C 实现常驻挂件，状态数量少而清晰；可参考其会话状态到动作的最小映射。"
+    },
+    "Ido-Levi/claude-code-tamagotchi": {
+      "purpose": "伪装成虚拟宠物的 Claude Code 状态栏插件，带实时行为约束。",
+      "takeaway": "把宠物放进状态栏而不是独立窗口，侵入性最低；其行为约束功能仍在开发，说明误报风险要提前设计。"
+    },
+    "breakstring/agent-deck": {
+      "purpose": "把本机 Agent 的运行状态、订阅额度、任务宠物和可控操作映射到硬件控制面板。",
+      "takeaway": "状态、额度和宠物可以共用同一套事件源；当前只支持 macOS 加指定硬件，跨平台不承诺。"
+    },
+    "Wlaeg/antigravity-pet": {
+      "purpose": "面向 Antigravity 的开源像素桌宠插件，内置 8 只宠物并实时跟随会话。",
+      "takeaway": "以插件形式接入宿主工具，安装成本低；可参考其与宿主会话事件的连接方式。"
+    },
+    "ayangweb/BongoCat": {
+      "purpose": "跨平台桌宠：Live2D 猫跟随鼠标与按键动作，支持自带模型，离线可用。",
+      "takeaway": "Rust 加 Tauri 实现，不采集用户数据、可离线运行；自带模型的目录约定是自推素材导入的现成参考。"
+    },
+    "ayangweb/Awesome-BongoCat": {
+      "purpose": "第三方 BongoCat 模型清单，汇总社区制作的模型资源。",
+      "takeaway": "社区模型生态是免费产品的主要内容来源，说明素材格式开放比官方内容更省成本。"
+    },
+    "qianyiai/KuroCat": {
+      "purpose": "开源 3D/2D 透明置顶打字猫兼 AI 编程伴侣，可实时显示 AI Agent 任务进度。",
+      "takeaway": "Rust 加 Tauri v2 实现，带皮肤广场与 MCP 接入；可参考其“状态进度 + 素材社区”的组合方式。"
+    }
+  },
+  "local_signal_keywords": [
+    "桌宠",
+    "桌面宠物",
+    "桌面陪伴",
+    "桌面挂机",
+    "虚拟桌宠",
+    "电子宠物",
+    "挂机游戏",
+    "白噪音",
+    "番茄钟",
+    "lofi",
+    "Lofi"
+  ],
+  "local_signal_exclude_keywords": [
+    "机器人",
+    "机器狗",
+    "具身",
+    "硬件",
+    "玩具",
+    "课程",
+    "训练营",
+    "招聘",
+    "股票",
+    "融资",
+    "股权"
+  ],
+  "quote_reject_patterns": [
+    "奖励这条评论",
+    "牛子",
+    "增长2cm",
+    "点赞.*增长"
+  ],
+  "product_decisions": {
+    "target_user": "独自长时间用电脑工作的人（写代码、写论文、备考），机器上常驻 Claude Code、Codex 等 Agent，需要一个不打断思路的陪伴与状态提示。",
+    "pricing_anchor": "买断定价对标国区同类付费标杆的实时价格区间，首版取区间下沿附近的整数价；本体买断，外观包单独售卖，不做先免费后收费。",
+    "core_wedge": [
+      "陪用户等 Agent：把 Agent 的思考、运行、等待授权、完成等状态变成屏幕边缘的安静动作",
+      "自动工作手帐卡片：按会话自动生成今天做了什么、卡在哪里、完成了什么",
+      "开放自推 PNG 序列帧导入：用户自带形象，格式公开，可一键替换"
+    ],
+    "do_list": [
+      "首版只做三件事：Agent 状态可视化、自动工作手帐卡片、自推 PNG 序列帧导入",
+      "常驻形态放在屏幕边缘一条或一个小角，默认不弹窗、不主动打断",
+      "所有状态由本机事件驱动，默认离线可用，不上传屏幕内容",
+      "退出与卸载必须干净：不留后台进程、不开机自启、不写注册表常驻项"
+    ],
+    "dont_list": [
+      "不做饿死、生病、掉心情这类负反馈养成，不用惩罚逼用户回来",
+      "不做重型高占用的常驻 Electron 正式版",
+      "不做先免费后付费，也不做把老用户当免费测试员的版本切换",
+      "不做纯闲聊套壳，不把陪伴做成需要一直说话的聊天窗口"
+    ],
+    "perf_redlines": [
+      "空闲时 CPU 占用低于 1%",
+      "常驻内存低于 50 MB",
+      "点击退出后彻底结束进程，任务管理器与活动监视器中查不到残留",
+      "不遮挡主工作窗口，鼠标可穿透到下层应用"
+    ],
+    "validation_ledger": [
+      {
+        "stage": "素材",
+        "target": "2 条 20 秒实机短片，发 B 站、V2EX、小红书",
+        "metric": "三条渠道全部发布并留下可访问链接",
+        "status": "待回填",
+        "current": ""
+      },
+      {
+        "stage": "传播",
+        "target": "播放量与收藏率",
+        "metric": "单条播放不低于 5000，收藏率不低于 5%",
+        "status": "待回填",
+        "current": ""
+      },
+      {
+        "stage": "意向",
+        "target": "预约与早鸟咨询数",
+        "metric": "不少于 30 条留下联系方式的真实咨询",
+        "status": "待回填",
+        "current": ""
+      },
+      {
+        "stage": "付费",
+        "target": "首批付费笔数",
+        "metric": "不少于 10 笔真实付款",
+        "status": "待回填",
+        "current": ""
+      },
+      {
+        "stage": "性能",
+        "target": "常驻资源实测",
+        "metric": "空闲 CPU 低于 1%，内存低于 50 MB，退出后无残留进程",
+        "status": "待回填",
+        "current": ""
+      }
+    ]
+  },
+  "redline_rules": [
+    {
+      "id": "resource",
+      "title": "常驻资源占用必须压到几乎看不见",
+      "detail": "挂机类产品的差评里，CPU 跑满、风扇狂转、关掉还在后台是最直接的劝退理由。首版按空闲 CPU 低于 1%、内存低于 50 MB 验收。",
+      "match": [
+        "CPU",
+        "风扇",
+        "占用",
+        "资源",
+        "卡",
+        "内存"
+      ]
+    },
+    {
+      "id": "clean_exit",
+      "title": "退出与卸载必须彻底干净",
+      "detail": "玩家对“关了还在跑、卸载后仍开机自启”的容忍度是零，这类评价会直接毁掉口碑和自然推荐。",
+      "match": [
+        "进程",
+        "自启",
+        "卸载",
+        "任务管理器",
+        "重启",
+        "开机",
+        "杀不掉"
+      ]
+    },
+    {
+      "id": "no_negative_feedback",
+      "title": "不用负反馈养成逼用户回来",
+      "detail": "卖宠物换资源、后加爆肝成就这类设计，和陪伴定位互相打架；用户要的是低频操作加低游戏性。",
+      "match": [
+        "卖宠物",
+        "放弃",
+        "逼",
+        "爆肝",
+        "成就",
+        "肝",
+        "抉择",
+        "割裂",
+        "数值"
+      ]
+    },
+    {
+      "id": "no_free_to_paid",
+      "title": "不做先免费后付费，也不做任务弹窗轰炸",
+      "detail": "由免费转付费叠加引导、每日任务、锁定与 DLC 推销，是同类里好评率最低的路径；首版从第一天就明确定价。",
+      "match": [
+        "free",
+        "paid",
+        "免费",
+        "onboarding",
+        "locked",
+        "opening itself",
+        "DLC",
+        "弹"
+      ]
+    },
+    {
+      "id": "localization",
+      "title": "中文与文化表述必须一次做对",
+      "detail": "缺中文、翻译识别不了、把中国新年写成 Lunar New Year 这类问题，在国区会变成高赞差评，代价远高于提前做本地化。",
+      "match": [
+        "中文",
+        "Chinese",
+        "Lunar",
+        "歧视",
+        "文化",
+        "尊重",
+        "傲慢",
+        "翻译"
+      ]
+    }
+  ],
+  "pay_rules": [
+    {
+      "id": "buyout_low_price",
+      "title": "低单价买断是这类产品的默认成交方式",
+      "detail": "付费标杆集中在低价买断加外观 DLC，免费产品靠饰品和通行证变现；用户买的是“能安静陪着我工作”的功能性陪伴。",
+      "match": [
+        "番茄钟",
+        "待办",
+        "纯音乐",
+        "享受",
+        "Lofi",
+        "专注",
+        "功能"
+      ],
+      "price_anchor_from": "steam_paid_range"
+    },
+    {
+      "id": "cosmetic_pay",
+      "title": "付费点放在外观与素材，不放在数值",
+      "detail": "高赞好评里出现最多的是衣服、饰品和可爱形象；社区模型生态说明素材开放比官方堆内容更省成本。",
+      "match": [
+        "衣服",
+        "饰品",
+        "皮肤",
+        "可爱",
+        "模型",
+        "形象",
+        "小衣服"
+      ]
+    },
+    {
+      "id": "quiet_companion",
+      "title": "用户为“不打断”付钱，一旦逼操作就反噬",
+      "detail": "好评集中在放在屏幕角落、不用投入、专注时它自己生长；差评集中在频繁操作和只剩数值。首版把低打扰当核心卖点而不是附加项。",
+      "match": [
+        "安心",
+        "不打断",
+        "角落",
+        "双屏",
+        "替代",
+        "专注",
+        "悄悄",
+        "生长"
+      ]
+    }
+  ],
+  "offline_reference": "config/project_deep_dives/reference/steam_pet_benchmarks.json",
+  "quote_max_chars": 400,
+  "local_signal_fields": [
+    "title",
+    "content"
+  ]
+}
