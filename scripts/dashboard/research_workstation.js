@@ -174,7 +174,9 @@ function updateSelection(list) {
         <div class="brief-grid">
           <div>
             <div class="brief-eyebrow"><span class="asset-code">${esc(p.code)}</span><span>${esc(sourceLabel(p))}</span><span class="asset-code" style="color:var(--gold);border-color:#5c4d26;background:#262013;">${esc((p.compounding && p.compounding.tier) || "重点方向")}</span></div>
-            ${hasDeepDive(p.code) ? `<button type="button" class="btn dd-jump" onclick="openDeepDive('${esc(p.code)}')">查看立项深挖 →</button>` : ''}
+            ${hasDeepDive(p.code)
+              ? `<button type="button" class="btn dd-jump" onclick="openDeepDive('${esc(p.code)}')">查看立项深挖 →</button>`
+              : `<button type="button" class="btn dd-jump" onclick="openDeepDiveModal('${esc(p.code)}')">发起立项深挖</button>`}
             <h3 id="activeProject">${esc(heroTitle(p))}</h3>
             <p class="brief-lead">${esc(p.plain_what_to_do || BRIEFS[p.code])}</p>
           </div>
@@ -648,12 +650,385 @@ function ddLedgerRows(list) {
     </tr>`).join('');
 }
 
+const DD_JOB_KEY = 'mr_deep_dive_job_v1';
+let ddPollTimer = null;
+
+function readDeepDiveJob() {
+  try {
+    const raw = JSON.parse(localStorage.getItem(DD_JOB_KEY) || 'null');
+    if (!raw || typeof raw !== 'object') return null;
+    if (Date.now() - Number(raw.startedAt || 0) > 15 * 60 * 1000) return null;
+    return raw;
+  } catch { return null; }
+}
+
+function saveDeepDiveJob(job) {
+  try {
+    if (!job) localStorage.removeItem(DD_JOB_KEY);
+    else localStorage.setItem(DD_JOB_KEY, JSON.stringify(job));
+  } catch {}
+}
+
+function clearDeepDiveJob() {
+  if (ddPollTimer) { clearTimeout(ddPollTimer); ddPollTimer = null; }
+  saveDeepDiveJob(null);
+  renderDeepDiveJobBanner();
+}
+
+function isLocalFileMode() {
+  return typeof location !== 'undefined' && location.protocol === 'file:';
+}
+
+function renderDeepDiveJobBanner() {
+  const host = document.getElementById('ddJobStatus');
+  if (!host) return;
+  const job = readDeepDiveJob();
+  if (!job) {
+    host.hidden = true;
+    host.innerHTML = '';
+    return;
+  }
+  host.hidden = false;
+  const linkUrl = job.runUrl || job.workflowUrl || '';
+  const prLink = job.prUrl ? `<a class="dd-link" href="${esc(job.prUrl)}" target="_blank" rel="noopener noreferrer">PR #${esc(String(job.prNumber || ''))}</a>` : '';
+  const runLink = linkUrl ? `<a class="dd-link" href="${esc(linkUrl)}" target="_blank" rel="noopener noreferrer">查看云端日志 ↗</a>` : '';
+  const reloadBtn = job.done ? `<button type="button" class="btn btn-sm" onclick="location.reload()">刷新页面查看</button>` : '';
+  host.innerHTML = `
+    <div class="dd-job-banner ${job.error ? 'is-err' : job.done ? 'is-done' : ''}">
+      <div class="dd-job-text">
+        <span class="pill ${job.done ? 'pill-s' : ''}">${esc(job.badge || '处理中')}</span>
+        <strong>${esc(job.label || '立项深挖任务')}</strong>
+        <span>${esc(job.statusText || '已派发，等待云端启动…')}</span>
+      </div>
+      <div class="dd-job-links">
+        ${prLink}
+        ${runLink}
+        ${reloadBtn}
+        <button type="button" class="btn btn-sm" onclick="clearDeepDiveJob()">收起</button>
+      </div>
+    </div>`;
+}
+
+function scheduleDeepDivePoll(delayMs) {
+  if (ddPollTimer) clearTimeout(ddPollTimer);
+  if (isLocalFileMode()) return;
+  ddPollTimer = setTimeout(() => { pollDeepDiveStatus(); }, delayMs);
+}
+
+async function pollDeepDiveStatus() {
+  const job = readDeepDiveJob();
+  if (!job || job.done || job.error || isLocalFileMode()) return;
+  try {
+    const res = await fetch('/api/deep-dive', { headers: { Accept: 'application/json' } });
+    if (!res.ok) {
+      scheduleDeepDivePoll(20000);
+      return;
+    }
+    const data = await res.json();
+    const run = data.latest_run;
+    const pr = data.open_pr;
+    if (data.workflow_url) job.workflowUrl = data.workflow_url;
+    if (pr) {
+      job.prNumber = pr.number;
+      job.prUrl = pr.html_url;
+    }
+    const runCreated = run && run.created_at ? Date.parse(run.created_at) : 0;
+    const matchedRun = run && (!runCreated || runCreated >= (job.startedAt - 60000));
+    if (matchedRun) {
+      job.runUrl = run.html_url || job.workflowUrl;
+      if (run.status === 'queued' || run.status === 'waiting') {
+        job.badge = '排队中';
+        job.statusText = '云端流水线已接单，正在等待启动…';
+      } else if (run.status === 'in_progress') {
+        job.badge = '采集中';
+        job.statusText = '正在抓取 Steam / GitHub / 站内信号并生成规则…';
+      } else if (run.status === 'completed') {
+        if (run.conclusion === 'success') {
+          if (pr) {
+            job.badge = '合并中';
+            job.statusText = '采集与导出已完成，正在等待 CI 绿灯自动合入 main…';
+          } else {
+            job.badge = '已上线';
+            job.statusText = '云端已合入 main，Cloudflare Pages 约 30 秒后生效，可刷新查看。';
+            job.done = true;
+          }
+        } else {
+          job.badge = '失败';
+          job.statusText = `云端任务结束（${run.conclusion || '异常'}），请打开云端日志排查。`;
+          job.error = true;
+        }
+      }
+    }
+    saveDeepDiveJob(job);
+    renderDeepDiveJobBanner();
+    if (!job.done && !job.error) scheduleDeepDivePoll(15000);
+  } catch {
+    scheduleDeepDivePoll(20000);
+  }
+}
+
+function projectOptionsHtml(selectedProjectCode) {
+  const projects = typeof getAllProjects === 'function' ? getAllProjects() : [];
+  const options = ['<option value="">新建独立立项方向（不绑定已有卡片）</option>'];
+  for (const p of projects) {
+    const label = `${p.code} · ${shortTitle(p)}`;
+    const sel = p.code === selectedProjectCode ? ' selected' : '';
+    options.push(`<option value="${esc(p.code)}"${sel}>${esc(label)}</option>`);
+  }
+  return options.join('');
+}
+
+function prefillDeepDiveForm(projectCode) {
+  const titleEl = document.getElementById('ddFormTitle');
+  const concEl = document.getElementById('ddFormConclusion');
+  const kwEl = document.getElementById('ddFormKeywords');
+  if (!titleEl || !concEl) return;
+  if (!projectCode) {
+    titleEl.value = '';
+    concEl.value = '';
+    if (kwEl) kwEl.value = '';
+    return;
+  }
+  const projects = typeof getAllProjects === 'function' ? getAllProjects() : [];
+  const p = projects.find(item => item.code === projectCode);
+  if (!p) return;
+  titleEl.value = shortTitle(p);
+  concEl.value = p.plain_what_to_do || BRIEFS[p.code] || RESEARCH_QUESTIONS[p.code] || '';
+  if (kwEl && !kwEl.value.trim()) {
+    const fallbackKw = cleanText(shortTitle(p)).replace(/[「」·]/g, ' ').trim();
+    kwEl.value = fallbackKw;
+  }
+}
+
+function ensureDeepDiveModal() {
+  let modal = document.getElementById('deepDiveModal');
+  if (modal) return modal;
+  modal = document.createElement('div');
+  modal.id = 'deepDiveModal';
+  modal.className = 'dd-modal-backdrop';
+  modal.hidden = true;
+  modal.setAttribute('role', 'dialog');
+  modal.setAttribute('aria-modal', 'true');
+  modal.setAttribute('aria-labelledby', 'ddModalTitle');
+  modal.addEventListener('click', ev => {
+    if (ev.target === modal) closeDeepDiveModal();
+  });
+  modal.innerHTML = `
+    <div class="dd-modal desk-panel">
+      <div class="panel-head">
+        <h3 id="ddModalTitle">新建立项深挖</h3>
+        <button type="button" class="btn btn-sm" onclick="closeDeepDiveModal()">关闭</button>
+      </div>
+      <form id="ddCreateForm" class="dd-form" onsubmit="submitDeepDiveForm(event)">
+        <p class="dd-form-hint">只需填写方向名称和关注关键词；提交后云端自动补全红线/买单规则、抓取竞品与站内信号并合入看板（约 2~3 分钟）。</p>
+        <label class="dd-field">
+          <span>关联机会工作台项目（选填）</span>
+          <select id="ddFormProject" onchange="prefillDeepDiveForm(this.value)"></select>
+        </label>
+        <label class="dd-field">
+          <span>方向名称 *</span>
+          <input id="ddFormTitle" type="text" maxlength="120" required placeholder="例如：桌面陪伴产品 · 独自工作时的低打扰桌面陪伴" />
+        </label>
+        <label class="dd-field">
+          <span>一句话定位 / 想验证的问题</span>
+          <textarea id="ddFormConclusion" rows="2" maxlength="400" placeholder="例如：不做重度电子宠物，专注屏幕边缘 Agent 状态提示与自动工作手帐"></textarea>
+        </label>
+        <label class="dd-field">
+          <span>关注关键词 *（逗号分隔，用于捞 GitHub 参考与站内信号）</span>
+          <input id="ddFormKeywords" type="text" required placeholder="例如：桌宠, Agent 状态, 番茄钟, 白噪音" />
+        </label>
+        <label class="dd-field">
+          <span>对标 Steam 商店链接或 AppID（选填，非 Steam 方向可留空）</span>
+          <textarea id="ddFormSteam" rows="2" placeholder="直接粘贴 Steam 链接或数字 AppID，逗号或换行分隔，如：https://store.steampowered.com/app/2113850/"></textarea>
+        </label>
+        <div id="ddFormError" class="dd-form-error" hidden></div>
+        <div class="dd-form-actions">
+          <button type="button" class="btn" onclick="closeDeepDiveModal()">取消</button>
+          <button type="submit" id="ddSubmitBtn" class="btn btn-primary">提交并开始深挖</button>
+        </div>
+      </form>
+    </div>`;
+  document.body.appendChild(modal);
+  return modal;
+}
+
+function openDeepDiveModal(projectCode = '') {
+  const modal = ensureDeepDiveModal();
+  const select = document.getElementById('ddFormProject');
+  const errBox = document.getElementById('ddFormError');
+  const steamEl = document.getElementById('ddFormSteam');
+  const kwEl = document.getElementById('ddFormKeywords');
+  if (select) {
+    select.innerHTML = projectOptionsHtml(projectCode);
+    select.value = projectCode || '';
+  }
+  if (kwEl) kwEl.value = '';
+  if (steamEl) steamEl.value = '';
+  prefillDeepDiveForm(projectCode || '');
+  if (errBox) {
+    if (isLocalFileMode()) {
+      errBox.textContent = '当前为本地离线文件模式，请打开线上看板（Cloudflare Pages）后再一键发起云端深挖。';
+      errBox.hidden = false;
+    } else {
+      errBox.textContent = '';
+      errBox.hidden = true;
+    }
+  }
+  modal.hidden = false;
+  document.getElementById('ddFormTitle')?.focus();
+}
+
+function closeDeepDiveModal() {
+  const modal = document.getElementById('deepDiveModal');
+  if (modal) modal.hidden = true;
+}
+
+async function submitDeepDiveForm(event) {
+  event.preventDefault();
+  const errBox = document.getElementById('ddFormError');
+  const btn = document.getElementById('ddSubmitBtn');
+  if (isLocalFileMode()) {
+    if (errBox) {
+      errBox.textContent = '当前为本地离线文件模式，无法调用云端接口，请在线上看板操作。';
+      errBox.hidden = false;
+    }
+    return;
+  }
+  const payload = {
+    action: 'create',
+    project_code: (document.getElementById('ddFormProject')?.value || '').trim(),
+    title: (document.getElementById('ddFormTitle')?.value || '').trim(),
+    conclusion: (document.getElementById('ddFormConclusion')?.value || '').trim(),
+    keywords: (document.getElementById('ddFormKeywords')?.value || '').trim(),
+    steam_apps: (document.getElementById('ddFormSteam')?.value || '').trim(),
+  };
+  if (errBox) { errBox.textContent = ''; errBox.hidden = true; }
+  if (btn) { btn.disabled = true; btn.textContent = '正在派发…'; }
+  try {
+    const res = await fetch('/api/deep-dive', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify(payload),
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok || !data.ok) {
+      if (errBox) {
+        errBox.textContent = data.error || `派发失败（HTTP ${res.status}）`;
+        errBox.hidden = false;
+      }
+      return;
+    }
+    saveDeepDiveJob({
+      requestId: data.request_id || '',
+      action: 'create',
+      label: `新建深挖：${payload.title}`,
+      badge: '已派发',
+      statusText: data.message || '已派发云端深挖任务，预计 2~3 分钟后生效。',
+      workflowUrl: data.workflow_url || '',
+      startedAt: Date.now(),
+      done: false,
+      error: false,
+    });
+    closeDeepDiveModal();
+    switchTab('tab-deep-dive');
+    renderDeepDiveJobBanner();
+    scheduleDeepDivePoll(12000);
+  } catch {
+    if (errBox) {
+      errBox.textContent = '网络请求失败，请检查网络连接后重试。';
+      errBox.hidden = false;
+    }
+  } finally {
+    if (btn) { btn.disabled = false; btn.textContent = '提交并开始深挖'; }
+  }
+}
+
+async function triggerDeepDiveRefresh(projectCode) {
+  if (isLocalFileMode()) {
+    saveDeepDiveJob({
+      action: 'refresh',
+      label: '刷新立项深挖数据',
+      badge: '本地模式',
+      statusText: '当前为本地离线文件模式，请在线上看板点击刷新数据。',
+      startedAt: Date.now(),
+      done: false,
+      error: true,
+    });
+    renderDeepDiveJobBanner();
+    return;
+  }
+  const btn = document.getElementById('ddRefreshBtn');
+  if (btn) { btn.disabled = true; btn.textContent = '正在派发…'; }
+  try {
+    const res = await fetch('/api/deep-dive', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify({ action: 'refresh', project_code: projectCode || '' }),
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok || !data.ok) {
+      saveDeepDiveJob({
+        action: 'refresh',
+        label: '刷新立项深挖数据',
+        badge: '派发失败',
+        statusText: data.error || `接口返回 HTTP ${res.status}`,
+        startedAt: Date.now(),
+        done: false,
+        error: true,
+      });
+      renderDeepDiveJobBanner();
+      return;
+    }
+    saveDeepDiveJob({
+      requestId: data.request_id || '',
+      action: 'refresh',
+      label: projectCode ? `刷新深挖数据（${projectCode}）` : '刷新全部立项深挖数据',
+      badge: '已派发',
+      statusText: data.message || '已触发最新数据刷新，预计 2~3 分钟后生效。',
+      workflowUrl: data.workflow_url || '',
+      startedAt: Date.now(),
+      done: false,
+      error: false,
+    });
+    renderDeepDiveJobBanner();
+    scheduleDeepDivePoll(12000);
+  } catch {
+    saveDeepDiveJob({
+      action: 'refresh',
+      label: '刷新立项深挖数据',
+      badge: '网络异常',
+      statusText: '无法连接到 /api/deep-dive，请稍后重试。',
+      startedAt: Date.now(),
+      done: false,
+      error: true,
+    });
+    renderDeepDiveJobBanner();
+  } finally {
+    if (btn) { btn.disabled = false; btn.textContent = '刷新数据'; }
+  }
+}
+
+document.addEventListener('keydown', ev => {
+  if (ev.key === 'Escape') closeDeepDiveModal();
+});
+
 function renderDeepDive() {
   const host = document.getElementById('tab-deep-dive');
   if (!host) return;
   const list = deepDiveDirections();
   if (!list.length) {
-    host.innerHTML = '<div class="inspector">尚未生成立项深挖档案。运行 <code>python3 scripts/project_deep_dive.py</code> 采集后重新导出看板。</div>';
+    host.innerHTML = `
+      <div class="dd-page">
+        <div class="dd-bar">
+          <div class="dd-pills"></div>
+          <div class="dd-actions">
+            <button type="button" class="btn btn-primary" onclick="openDeepDiveModal('')">+ 新建立项深挖</button>
+          </div>
+        </div>
+        <div id="ddJobStatus" hidden></div>
+        <div class="inspector">尚未生成立项深挖档案。点击右上角「+ 新建立项深挖」即可由云端自动采集并生成。</div>
+      </div>`;
+    renderDeepDiveJobBanner();
     return;
   }
   if (!list.some(item => item.project_code === deepDiveCode)) deepDiveCode = list[0].project_code;
@@ -663,11 +1038,18 @@ function renderDeepDive() {
   host.innerHTML = `
     <div class="dd-page">
       <div class="dd-top">
-        <div class="dd-pills" role="group" aria-label="立项方向切换">
-          ${list.map(item => `
-            <button type="button" class="btn dd-pill" aria-pressed="${item.project_code === deepDiveCode}" onclick="selectDeepDive('${esc(item.project_code)}')">${esc(item.title)}</button>
-          `).join('')}
+        <div class="dd-bar">
+          <div class="dd-pills" role="group" aria-label="立项方向切换">
+            ${list.map(item => `
+              <button type="button" class="btn dd-pill" aria-pressed="${item.project_code === deepDiveCode}" onclick="selectDeepDive('${esc(item.project_code)}')">${esc(item.title)}</button>
+            `).join('')}
+          </div>
+          <div class="dd-actions">
+            <button type="button" id="ddRefreshBtn" class="btn" onclick="triggerDeepDiveRefresh('${esc(d.project_code)}')">刷新数据</button>
+            <button type="button" id="ddNewBtn" class="btn btn-primary" onclick="openDeepDiveModal('')">+ 新建立项深挖</button>
+          </div>
         </div>
+        <div id="ddJobStatus" hidden></div>
         <div class="research-stats dd-kpis" aria-label="关键数字">
           <div><span>标杆竞品</span><strong>${ddNumber(kpis.benchmark_count)}</strong><small>款 Steam 在售产品</small></div>
           <div><span>买断定价区间</span><strong>${esc(kpis.paid_price_range || '—')}</strong><small>${ddNumber(kpis.paid_count)} 款付费 · ${ddNumber(kpis.free_count)} 款免费</small></div>
@@ -742,4 +1124,9 @@ function renderDeepDive() {
 
       <p class="dd-foot">数据来源：${esc((d.sources || {}).steam || '')}；${esc((d.sources || {}).github || '')}；${esc((d.sources || {}).signals || '')}。玩家原话标注为“调研快照”的部分来自立项调研时留存的公开评价快照。</p>
     </div>`;
+  renderDeepDiveJobBanner();
+  const activeJob = readDeepDiveJob();
+  if (activeJob && !activeJob.done && !activeJob.error && !ddPollTimer) {
+    scheduleDeepDivePoll(5000);
+  }
 }

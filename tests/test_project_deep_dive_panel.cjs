@@ -145,20 +145,25 @@ test('立项深挖面板渲染四个模块并展示真实证据', () => {
   assert.ok(html.includes('我一打开怎么风扇就库库响'));
   assert.ok(html.includes('国区买断价区间 ¥22 ~ ¥40'));
   assert.ok(html.includes('待回填'));
+  assert.ok(html.includes('+ 新建立项深挖'));
+  assert.ok(html.includes('刷新数据'));
   assert.ok(!html.includes('undefined'));
   assert.ok(!html.includes('[object Object]'));
 });
 
-test('没有深挖档案时给出采集提示而不是空白页', () => {
+test('没有深挖档案时给出网页新建按钮而不是空白页', () => {
   const context = loadDashboard({});
   const host = {innerHTML: '', hidden: false};
   context.document.getElementById = id => (id === 'tab-deep-dive' ? host : stubElement());
   context.renderDeepDive();
-  assert.ok(host.innerHTML.includes('python3 scripts/project_deep_dive.py'));
+  assert.ok(host.innerHTML.includes('+ 新建立项深挖'));
+  assert.ok(host.innerHTML.includes('openDeepDiveModal'));
 });
 
-test('机会工作台只在有档案时给出深挖入口', () => {
+test('机会工作台区分已有深挖与未深挖项目的入口按钮', () => {
   const context = loadDashboard({project_deep_dives: {directions: [direction]}});
   assert.equal(context.hasDeepDive('STRAT-02'), true);
   assert.equal(context.hasDeepDive('PROJ-01'), false);
+  const optionsHtml = context.projectOptionsHtml('STRAT-02');
+  assert.ok(optionsHtml.includes('新建独立立项方向'));
 });

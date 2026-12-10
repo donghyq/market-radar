@@ -1,0 +1,104 @@
+name: Project Deep Dive Trigger
+
+on:
+  workflow_dispatch:
+    inputs:
+      action:
+        description: '操作类型（create=新建或更新立项方向，refresh=刷新全部立项深挖数据）'
+        required: true
+        default: 'refresh'
+        type: choice
+        options:
+          - create
+          - refresh
+      payload:
+        description: '表单参数 JSON（action=create 时生效）'
+        required: false
+        default: '{}'
+        type: string
+      request_id:
+        description: '前端派发追踪 ID（可选）'
+        required: false
+        default: ''
+        type: string
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: project-deep-dive-update
+  cancel-in-progress: false
+
+jobs:
+  deep-dive-and-publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.ROUTINE_PAT || secrets.GITHUB_TOKEN }}
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Restore published comments archive
+        run: python3 scripts/radar_cli.py restore-published-comments
+
+      - name: Scaffold or update deep-dive direction config
+        env:
+          DEEP_DIVE_ACTION: ${{ inputs.action }}
+          DEEP_DIVE_PAYLOAD: ${{ inputs.payload }}
+          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+          DEEPSEEK_API_BASE: ${{ secrets.DEEPSEEK_API_BASE }}
+          DEEPSEEK_MODEL: ${{ secrets.DEEPSEEK_MODEL }}
+        run: python3 scripts/deep_dive_scaffold.py --action "$DEEP_DIVE_ACTION" --payload-json "$DEEP_DIVE_PAYLOAD"
+
+      - name: Run project deep-dive collection
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+          DEEPSEEK_API_BASE: ${{ secrets.DEEPSEEK_API_BASE }}
+          DEEPSEEK_MODEL: ${{ secrets.DEEPSEEK_MODEL }}
+        run: python3 scripts/project_deep_dive.py
+
+      - name: Rebuild dashboard assets
+        run: python3 scripts/radar_cli.py export --publish-comments
+
+      - name: Push update to deep-dive PR branch and enable auto-merge
+        env:
+          GH_TOKEN: ${{ secrets.ROUTINE_PAT || secrets.GITHUB_TOKEN }}
+          HAS_ROUTINE_PAT: ${{ secrets.ROUTINE_PAT != '' }}
+          DEEP_DIVE_ACTION: ${{ inputs.action }}
+          DEEP_DIVE_REQ_ID: ${{ inputs.request_id }}
+        run: |
+          git config user.name "market-radar-bot"
+          git config user.email "bot@market-radar.local"
+          git add -A config/project_deep_dives/ data/ docs/ index.html market-comments.js
+          if git diff --staged --quiet; then
+            echo "No deep-dive changes to publish."
+            exit 0
+          fi
+          git checkout -B bot/deep-dive-update
+          git commit -m "chore(deep-dive): web-triggered ${DEEP_DIVE_ACTION} update ${DEEP_DIVE_REQ_ID}"
+          git push --force origin bot/deep-dive-update
+          PR_NUM=$(gh pr list --head bot/deep-dive-update --base main --state open --json number --jq '.[0].number // empty')
+          if [ -z "$PR_NUM" ]; then
+            PR_URL=$(gh pr create \
+              --base main \
+              --head bot/deep-dive-update \
+              --title "chore(deep-dive): 网页端触发立项深挖数据更新" \
+              --body "由平台网页端一键触发（action=${DEEP_DIVE_ACTION}，request_id=${DEEP_DIVE_REQ_ID:-manual}），待 CI 校验通过后自动合入 main 并触发 Cloudflare Pages 发布。")
+            PR_NUM=$(basename "$PR_URL")
+            echo "Created deep-dive PR #$PR_NUM ($PR_URL)"
+          else
+            echo "Updated existing deep-dive PR #$PR_NUM"
+          fi
+          if [ "$HAS_ROUTINE_PAT" = "true" ]; then
+            gh pr merge "$PR_NUM" --auto --merge --delete-branch || echo "[WARN] 开启 auto-merge 失败，请检查 ROUTINE_PAT 权限。"
+          else
+            echo "[WARN] 未配置 ROUTINE_PAT Secret，请人工合并 PR #$PR_NUM。"
+          fi

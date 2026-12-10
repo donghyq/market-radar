@@ -56,3 +56,11 @@ curl -u alice:pass1 https://<你的域名>/data/hosted-market.json -o hosted-mar
 ## 发布目录体积约束
 
 Cloudflare Pages 限制单个文件不超过 25 MiB。评论载荷超过 14 MiB 时，`scripts/export_dashboard.py` 会把它拆成 `docs/data/market-comments-part-*.js` 多个分片，并删除超大的 `docs/market-comments.js`。`scripts/verify_ci.py` 会检查 `docs/` 下没有任何单个文件超过 24 MiB（`--max-docs-file-mb`）。
+
+## 启用网页端一键立项深挖（`/api/deep-dive`）
+
+看板的「立项深挖」页支持在网页端直接点 **「+ 新建立项深挖」** 和 **「刷新数据」**，无需本地敲命令。边缘接口 `functions/api/deep-dive.js` 已自动受 `TEAM_PASSCODE` 鉴权保护，只需再补配一个环境变量：
+
+1. 在 Cloudflare Pages 项目的 **Settings → Environment variables**（Production）新增 `GITHUB_DISPATCH_TOKEN`（勾选 Secret）。
+2. 值填入对 `donghyq/market-radar` 具备 **Actions: Read and write** 权限的单仓 Fine-grained PAT（可直接复用仓库 Secrets 中的 `ROUTINE_PAT`）。
+3. 保存后触发一次重新部署，网页端即可直接派发 `.github/workflows/deep_dive.yml` 并原地查看云端采集与自动合并进度。
