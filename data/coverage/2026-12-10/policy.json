@@ -1,0 +1,84 @@
+{
+  "day": "2026-12-10",
+  "observed_at": "2026-12-10T00:27:26+00:00",
+  "sources": [
+    {
+      "source": "ndrc",
+      "table": "economic_policies",
+      "status": "read",
+      "rows": 14
+    },
+    {
+      "source": "fed",
+      "table": "economic_policies",
+      "status": "read",
+      "rows": 4
+    },
+    {
+      "source": "beijing_policies",
+      "table": "economic_policies",
+      "status": "read",
+      "rows": 6
+    },
+    {
+      "source": "us_energy",
+      "table": "economic_policies",
+      "status": "read",
+      "rows": 7
+    },
+    {
+      "source": "beijing",
+      "table": "political_events",
+      "status": "read",
+      "rows": 2
+    },
+    {
+      "source": "us_orders",
+      "table": "political_events",
+      "status": "read",
+      "rows": 12
+    },
+    {
+      "source": "personnel",
+      "table": "political_events",
+      "status": "read",
+      "rows": 25
+    },
+    {
+      "source": "discipline",
+      "table": "political_events",
+      "status": "read",
+      "rows": 11
+    },
+    {
+      "source": "nominations",
+      "table": "political_events",
+      "status": "read",
+      "rows": 10
+    },
+    {
+      "source": "integrity_cases",
+      "table": "political_events",
+      "status": "read",
+      "rows": 5
+    },
+    {
+      "source": "apec_leaders",
+      "table": "political_events",
+      "status": "read",
+      "rows": 3
+    },
+    {
+      "source": "工信部产业政策",
+      "table": "economic_policies",
+      "status": "read",
+      "rows": 4
+    },
+    {
+      "source": "美国 FCC 最终规则",
+      "table": "economic_policies",
+      "status": "read",
+      "rows": 10
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "code": "RADAR-FC41",
+  "pool_stage": "raw_pool",
+  "source_repo": "HKUDS/Game-Anything",
+  "source_url": "https://github.com/HKUDS/Game-Anything",
+  "stars": 4682,
+  "forks": 452,
+  "category_tag": "封装变现观察（待测需求）",
+  "title": "把知识做成互动游戏（Game-Anything）",
+  "score": 65,
+  "score_detail": "需求与热度 15/30 · 人群与变现 26/30 · 交付成本 18/20 · 主线契合度 10/20",
+  "plain_what_to_do": "把要学的知识点自动生成可玩的互动小游戏，玩家在决策和即时反馈中掌握概念，而不是背题。",
+  "why_hot": "用AI把任意知识转成游戏关卡，覆盖算法、音乐、法律等多学科，还带GameHub分享社区。",
+  "ai_sharp_review": "先找教培或企业培训方做小范围试用，看是否愿意为定制学科游戏付费；纯自用可先跑通生成流程。",
+  "intel": {
+    "target_audience": "中小B行业",
+    "delivery_form": "Web/SaaS",
+    "compliance_risk": "无",
+    "pet_line_fit": "间接相关",
+    "plain_title": "把知识做成互动游戏（Game-Anything）",
+    "what_it_does": "把要学的知识点自动生成可玩的互动小游戏，玩家在决策和即时反馈中掌握概念，而不是背题。",
+    "why_hot": "用AI把任意知识转成游戏关卡，覆盖算法、音乐、法律等多学科，还带GameHub分享社区。",
+    "disposal_advice": "先找教培或企业培训方做小范围试用，看是否愿意为定制学科游戏付费；纯自用可先跑通生成流程。",
+    "cost_reduction": "把过去请人设计教学游戏脚本和关卡的时间压到一次生成，省下外包策划与美术沟通成本。",
+    "fork_issue_signal": "Star近四千七、Fork四百五，Issue为零，说明围观多但复刻少，暂未见打包付费的强信号。",
+    "positioning": "适合封装变现（待测需求）",
+    "landing_gap": "非技术用户还差一键安装包、中文界面和学科模板，这层封装就是向教培机构收费的溢价点。",
+    "radar_channel": "wrapper_biz",
+    "radar_channel_label": "封装变现池",
+    "extract_mode": "llm:deepseek-chat"
+  },
+  "rule_score": {
+    "total": 65,
+    "raw_total": 69,
+    "capped": true,
+    "cap_reason": "无社媒/交易端需求印证，规则硬封顶 65 分",
+    "blocked": false,
+    "block_reason": "",
+    "track": "raw_watch",
+    "track_label": "封装变现观察（待测需求）",
+    "pool_stage": "raw_pool",
+    "breakdown": {
+      "需求与热度": "15/30",
+      "人群与变现": "26/30",
+      "交付成本": "18/20",
+      "主线契合度": "10/20"
+    },
+    "score_detail": "需求与热度 15/30 · 人群与变现 26/30 · 交付成本 18/20 · 主线契合度 10/20"
+  },
+  "cross_signals": [],
+  "evidence_ids": [
+    16843
+  ],
+  "plan_48h": "先找教培或企业培训方做小范围试用，看是否愿意为定制学科游戏付费；纯自用可先跑通生成流程。"
+}
