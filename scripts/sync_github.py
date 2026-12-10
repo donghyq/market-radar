@@ -87,7 +87,17 @@ DATA_FILES = (
     "config/consumer_queries.json",
     "inbox/chanmama_xianyu_xhs_signals.csv", "exports/signals_full.csv",
     "data/signals/signals_master.jsonl", "data/signals/retired_ids.json", "data/tech_radar.json", "data/persona_stats.json",
+    "data/project_deep_dives.json",
 )
+
+
+def deep_dive_config_files(root):
+    """立项深挖配置与离线调研快照：新增方向只要往目录里加 JSON 即可同步。"""
+    folder = root / "config" / "project_deep_dives"
+    if not folder.is_dir():
+        return []
+    return [p.relative_to(root).as_posix() for p in sorted(folder.rglob("*"))
+            if p.is_file() and p.suffix in (".json", ".md")]
 
 
 def ensure_gh_account():
@@ -233,6 +243,7 @@ def prepare_files(root, remote, include_code=False, *, check_only=False):
         export_all(None, root)
 
     files = list(DATA_FILES) + list(PAGE_FILES)
+    files.extend(deep_dive_config_files(root))
     if comment_archive_exists:
         files.extend([PUBLISHED_COMMENT_ASSET, *docs_comment_assets(root)])
     if include_code:

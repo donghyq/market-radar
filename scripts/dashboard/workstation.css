@@ -841,3 +841,55 @@ body { background: radial-gradient(ellipse at 52% -25%, #1c304a 0%, var(--bg) 46
 .rubric-list { margin: 8px 0 0; padding-left: 16px; line-height: 1.6; color: var(--text-muted); }
 .quick-digest-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
 @media (max-width: 860px) { .quick-digest-grid { grid-template-columns: 1fr; } }
+
+/* 立项深挖：四段式研究简报 */
+.dd-jump { margin-left: auto; padding: 3px 10px; font-size: 12px; }
+.dd-page { display: grid; gap: 12px; }
+.dd-top { display: grid; gap: 10px; }
+.dd-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+.dd-pill { padding: 5px 12px; font-size: 12.5px; }
+.dd-kpis { margin-bottom: 0; }
+.dd-kpis strong { font-size: 18px; }
+.dd-conclusion {
+  margin: 0; padding: 10px 14px; background: var(--panel); border: 1px solid var(--border);
+  border-left: 3px solid var(--gold); border-radius: 6px; color: var(--text); font-size: 13.5px;
+}
+.dd-module { overflow: hidden; }
+.dd-scroll { overflow-x: auto; }
+.dd-table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+.dd-table th, .dd-table td { padding: 9px 12px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+.dd-table th { background: #0e141c; color: var(--text-muted); font-weight: 500; font-size: 11.5px; white-space: nowrap; }
+.dd-table td small { display: block; color: var(--text-muted); font-size: 11.5px; margin-top: 2px; }
+.dd-table td.mono { white-space: nowrap; }
+.dd-link { color: var(--accent); text-decoration: none; }
+.dd-link:hover { text-decoration: underline; }
+.dd-stale { color: var(--gold); }
+.dd-signals { border-top: 1px solid var(--border); padding: 10px 13px 12px; }
+.dd-signals-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin-bottom: 6px; }
+.dd-signal-list { margin: 0; padding: 0; list-style: none; display: grid; gap: 5px; font-size: 12.5px; color: var(--text-secondary); }
+.dd-signal-list small { color: var(--text-muted); margin-left: 6px; }
+.dd-tag { display: inline-block; min-width: 76px; color: var(--text-muted); font-size: 11.5px; }
+.dd-split { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; padding: 12px 13px 14px; }
+.dd-split > div { min-width: 0; }
+.dd-list { margin: 0; padding: 0; list-style: none; display: grid; gap: 12px; }
+.dd-list > li { background: var(--panel); border: 1px solid var(--border); border-radius: 6px; padding: 11px 13px; }
+.dd-item-head { display: flex; align-items: baseline; gap: 8px; margin-bottom: 4px; }
+.dd-item-head span { color: var(--text-muted); font-size: 11.5px; }
+.dd-item-head strong { color: var(--text); font-size: 13.5px; font-weight: 600; }
+.dd-list p { margin: 0 0 8px; color: var(--text-secondary); font-size: 12.5px; line-height: 1.6; }
+.dd-quote { margin: 0; padding: 8px 10px; background: #0e141c; border: 1px solid var(--border); border-left: 2px solid var(--accent); border-radius: 4px; }
+.dd-quote blockquote { margin: 0 0 4px; color: var(--text); font-size: 12.5px; line-height: 1.6; }
+.dd-quote figcaption { color: var(--text-muted); font-size: 11.5px; }
+.dd-quote-empty { color: var(--text-muted); font-size: 12px; }
+.dd-anchor { display: flex; gap: 8px; align-items: baseline; margin-bottom: 8px; font-size: 12.5px; color: var(--text); }
+.dd-anchor span { color: var(--gold); font-size: 11.5px; white-space: nowrap; }
+.dd-decisions { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; padding: 12px 13px 0; }
+.dd-bullets { margin: 0; padding-left: 16px; display: grid; gap: 5px; color: var(--text-secondary); font-size: 12.5px; line-height: 1.6; }
+.dd-bullets + .sec-label { display: block; margin-top: 12px; }
+.dd-dont li::marker { color: var(--gold); }
+.dd-module > .sec-label { display: block; padding: 12px 13px 0; }
+.dd-module > .dd-scroll { margin-top: 8px; }
+.dd-foot { margin: 0; color: var(--text-muted); font-size: 11.5px; line-height: 1.6; }
+@media (max-width: 1080px) {
+  .dd-split, .dd-decisions { grid-template-columns: 1fr; }
+}

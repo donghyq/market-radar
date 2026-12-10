@@ -6,7 +6,7 @@ Market Radar CI 核心门禁校验脚本：
 2. 线上公开首屏 docs/index.html 体积预算（默认 <= 1,500 KB）与拆分载荷（hosted-market.json / hosted-institutions.json）完整性校验；
 3. 公开产物隐私边界守门（禁止出现本地 author_profile_url 或私密招聘 cohort 字段）；
 4. 核心立项卡 evidence_ids 有效性校验；
-5. Playwright 无头浏览器全主/子标签页冒烟测试（市场 / 企业 / 政策 / 团队 / 技术雷达），断言零 JS pageerror。
+5. Playwright 无头浏览器全主/子标签页冒烟测试（市场 / 立项深挖 / 企业 / 政策 / 团队 / 技术雷达），断言零 JS pageerror。
 """
 
 import argparse
@@ -181,6 +181,12 @@ def check_browser_smoke(base_dir: pathlib.Path, chrome_path: str = "") -> dict:
                     errors.append(f"企业数据加载前的导航计数为 {initial_count}，预期为 {expected_count}")
 
                 # 1. 市场信息全部子页（验证懒加载市场信号、热力双图与桑基图）
+                page.locator('button[data-panel="tab-deep-dive"]').click()
+                page.wait_for_selector("#tab-deep-dive:not([hidden]) .dd-module", timeout=10000)
+                module_count = page.locator("#tab-deep-dive .dd-module").count()
+                if module_count != 4:
+                    errors.append(f"立项深挖页面渲染出 {module_count} 个模块，预期 4 个")
+
                 page.locator('button[data-panel="tab-heat"]').click()
                 page.wait_for_selector("#heatChart", timeout=15000)
                 page.wait_for_selector("#heatIndexChart", timeout=15000)

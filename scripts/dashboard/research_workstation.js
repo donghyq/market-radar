@@ -174,6 +174,7 @@ function updateSelection(list) {
         <div class="brief-grid">
           <div>
             <div class="brief-eyebrow"><span class="asset-code">${esc(p.code)}</span><span>${esc(sourceLabel(p))}</span><span class="asset-code" style="color:var(--gold);border-color:#5c4d26;background:#262013;">${esc((p.compounding && p.compounding.tier) || "重点方向")}</span></div>
+            ${hasDeepDive(p.code) ? `<button type="button" class="btn dd-jump" onclick="openDeepDive('${esc(p.code)}')">查看立项深挖 →</button>` : ''}
             <h3 id="activeProject">${esc(heroTitle(p))}</h3>
             <p class="brief-lead">${esc(p.plain_what_to_do || BRIEFS[p.code])}</p>
           </div>
@@ -517,4 +518,228 @@ function renderTestingView(list) {
     `;
   }).join("");
   return `<section class="desk-panel" style="padding:16px 18px;"><div style="margin-bottom:12px;font-size:12.5px;color:var(--text-secondary);">${hint}</div>${rows}</section>`;
+}
+
+/* ---------------------------------------------------------------- 立项深挖 */
+let deepDiveCode = '';
+
+const DD_QUOTE_SOURCE = {
+  steam_live: '实时抓取',
+  offline_reference: '调研快照',
+  cache: '上次缓存',
+  mixed: '实时 + 快照',
+  none: '暂无原话',
+};
+const DD_REVIEW_SCOPE = {
+  steam_purchase: 'Steam 购买评价',
+  non_steam_purchase: '非 Steam 购买评价',
+};
+
+function deepDiveDirections() {
+  return (DATA.project_deep_dives && DATA.project_deep_dives.directions) || [];
+}
+
+function hasDeepDive(code) {
+  return deepDiveDirections().some(item => item.project_code === code);
+}
+
+function openDeepDive(code) {
+  deepDiveCode = code;
+  switchTab('tab-deep-dive');
+  document.getElementById('tab-deep-dive')?.scrollIntoView({block: 'start'});
+}
+
+function selectDeepDive(code) {
+  deepDiveCode = code;
+  renderDeepDive();
+}
+
+function ddNumber(value) {
+  return Number(value || 0).toLocaleString('zh-CN');
+}
+
+function ddQuote(item) {
+  if (!item) return '<div class="dd-quote dd-quote-empty">本轮没有抓到对应原话。</div>';
+  const source = DD_QUOTE_SOURCE[item.source] || '来源未标注';
+  return `
+    <figure class="dd-quote">
+      <blockquote>${esc(item.text)}</blockquote>
+      <figcaption>${esc(item.app || '')} · 游玩 ${ddNumber(item.hours)} 小时 · ${ddNumber(item.votes)} 人赞同 · ${esc(source)}</figcaption>
+    </figure>`;
+}
+
+function ddBenchmarkRows(list) {
+  return list.map(item => `
+    <tr>
+      <td>
+        <a class="dd-link" href="${esc(item.url)}" target="_blank" rel="noopener noreferrer">${esc(item.name || String(item.appid))}</a>
+        <small>${esc(item.note || '')}</small>
+        ${item.stale ? '<small class="dd-stale">本轮接口失败，沿用上次数据</small>' : ''}
+      </td>
+      <td class="mono">${esc(item.price_text || '—')}</td>
+      <td class="mono">${ddNumber(item.dlc_count)}</td>
+      <td class="mono">${ddNumber(item.total_reviews)}<small>${esc(DD_REVIEW_SCOPE[item.review_scope] || '')}</small></td>
+      <td class="mono">${Number(item.positive_rate || 0).toFixed(1)}%</td>
+      <td>${esc(item.business_model || '')}</td>
+      <td>${esc(item.takeaway || '')}</td>
+    </tr>`).join('');
+}
+
+function ddSignalStrip(signals) {
+  const channels = (signals.channels || []).map(row => `${esc(row.label)} ${ddNumber(row.count)}`).join(' · ');
+  const samples = (signals.samples || []).slice(0, 4).map(row => `
+    <li>
+      <span class="dd-tag">${esc(row.channel)}</span>
+      ${row.url ? `<a class="dd-link" href="${esc(row.url)}" target="_blank" rel="noopener noreferrer">${esc(row.title)}</a>` : esc(row.title)}
+      <small>${esc(row.metric || '')}${row.price ? ' · ' + esc(row.price) : ''}</small>
+    </li>`).join('');
+  return `
+    <div class="dd-signals">
+      <div class="dd-signals-head">
+        <span class="sec-label">站内真实信号</span>
+        <span class="panel-count">${ddNumber(signals.total)} 条 · ${channels || '暂无'}</span>
+      </div>
+      <ul class="dd-signal-list">${samples || '<li>暂无匹配信号</li>'}</ul>
+    </div>`;
+}
+
+function ddRedlineList(list) {
+  return list.map((item, index) => `
+    <li>
+      <div class="dd-item-head"><span class="mono">${String(index + 1).padStart(2, '0')}</span><strong>${esc(item.title)}</strong></div>
+      <p>${esc(item.detail)}</p>
+      ${ddQuote(item.evidence)}
+    </li>`).join('');
+}
+
+function ddPayList(list) {
+  return list.map((item, index) => `
+    <li>
+      <div class="dd-item-head"><span class="mono">${String(index + 1).padStart(2, '0')}</span><strong>${esc(item.title)}</strong></div>
+      <p>${esc(item.detail)}</p>
+      ${item.price_anchor ? `<div class="dd-anchor"><span>定价锚点</span>${esc(item.price_anchor)}</div>` : ''}
+      ${ddQuote(item.evidence)}
+    </li>`).join('');
+}
+
+function ddRepoRows(list) {
+  return list.map(item => `
+    <tr>
+      <td>
+        <a class="dd-link" href="${esc(item.url)}" target="_blank" rel="noopener noreferrer">${esc(item.full_name)}</a>
+        <small>${esc(item.intent || '')}</small>
+      </td>
+      <td class="mono">${ddNumber(item.stars)}</td>
+      <td class="mono">${Number(item.fork_rate || 0).toFixed(1)}%</td>
+      <td>${esc(item.language || '未标注')}</td>
+      <td>${esc(item.purpose || item.description || '')}</td>
+      <td>${esc(item.takeaway || '—')}</td>
+    </tr>`).join('');
+}
+
+function ddLedgerRows(list) {
+  return list.map(item => `
+    <tr>
+      <td><span class="pill">${esc(item.stage || '')}</span></td>
+      <td>${esc(item.target || '')}</td>
+      <td>${esc(item.metric || '')}</td>
+      <td><span class="pill ${item.status && item.status !== '待回填' ? 'pill-s' : ''}">${esc(item.status || '待回填')}</span></td>
+      <td>${esc(item.current || '—')}</td>
+    </tr>`).join('');
+}
+
+function renderDeepDive() {
+  const host = document.getElementById('tab-deep-dive');
+  if (!host) return;
+  const list = deepDiveDirections();
+  if (!list.length) {
+    host.innerHTML = '<div class="inspector">尚未生成立项深挖档案。运行 <code>python3 scripts/project_deep_dive.py</code> 采集后重新导出看板。</div>';
+    return;
+  }
+  if (!list.some(item => item.project_code === deepDiveCode)) deepDiveCode = list[0].project_code;
+  const d = list.find(item => item.project_code === deepDiveCode);
+  const decisions = d.product_decisions || {};
+  const kpis = d.kpis || {};
+  host.innerHTML = `
+    <div class="dd-page">
+      <div class="dd-top">
+        <div class="dd-pills" role="group" aria-label="立项方向切换">
+          ${list.map(item => `
+            <button type="button" class="btn dd-pill" aria-pressed="${item.project_code === deepDiveCode}" onclick="selectDeepDive('${esc(item.project_code)}')">${esc(item.title)}</button>
+          `).join('')}
+        </div>
+        <div class="research-stats dd-kpis" aria-label="关键数字">
+          <div><span>标杆竞品</span><strong>${ddNumber(kpis.benchmark_count)}</strong><small>款 Steam 在售产品</small></div>
+          <div><span>买断定价区间</span><strong>${esc(kpis.paid_price_range || '—')}</strong><small>${ddNumber(kpis.paid_count)} 款付费 · ${ddNumber(kpis.free_count)} 款免费</small></div>
+          <div><span>采样评价总量</span><strong>${ddNumber(kpis.sampled_reviews)}</strong><small>条公开评价</small></div>
+          <div><span>站内真实信号</span><strong>${ddNumber(kpis.local_signal_count)}</strong><small>条已排除目录噪声</small></div>
+        </div>
+        <p class="dd-conclusion">${esc(d.conclusion || '')}</p>
+      </div>
+
+      <section class="desk-panel dd-module" aria-labelledby="ddModule1">
+        <div class="panel-head"><h3 id="ddModule1">模块 01 / 标杆竞品与付费矩阵</h3><span class="panel-count">国区实时价格与评价 · 更新于 ${esc(d.updated_at || '')}</span></div>
+        <div class="dd-scroll">
+          <table class="dd-table">
+            <thead><tr><th>产品</th><th>国区定价</th><th>DLC</th><th>评价体量</th><th>好评率</th><th>商业模式</th><th>一句话启发</th></tr></thead>
+            <tbody>${ddBenchmarkRows(d.benchmarks || [])}</tbody>
+          </table>
+        </div>
+        ${ddSignalStrip(d.local_signals || {})}
+      </section>
+
+      <section class="desk-panel dd-module" aria-labelledby="ddModule2">
+        <div class="panel-head"><h3 id="ddModule2">模块 02 / 用户声音拆解</h3><span class="panel-count">左：生死红线 · 右：掏钱买单规律</span></div>
+        <div class="dd-split">
+          <div>
+            <span class="sec-label">5 条生死红线</span>
+            <ol class="dd-list">${ddRedlineList(d.death_redlines || [])}</ol>
+          </div>
+          <div>
+            <span class="sec-label">3 条掏钱买单规律</span>
+            <ol class="dd-list">${ddPayList(d.willingness_to_pay || [])}</ol>
+          </div>
+        </div>
+      </section>
+
+      <section class="desk-panel dd-module" aria-labelledby="ddModule3">
+        <div class="panel-head"><h3 id="ddModule3">模块 03 / 细分技术参考</h3><span class="panel-count">${ddNumber((d.github_refs || []).length)} 个开源仓 · 定向检索自 GitHub</span></div>
+        <div class="dd-scroll">
+          <table class="dd-table">
+            <thead><tr><th>仓库</th><th>Stars</th><th>Fork 率</th><th>语言</th><th>用途</th><th>借鉴点</th></tr></thead>
+            <tbody>${ddRepoRows(d.github_refs || [])}</tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="desk-panel dd-module" aria-labelledby="ddModule4">
+        <div class="panel-head"><h3 id="ddModule4">模块 04 / 首版产品取舍与外部测款台账</h3><span class="panel-count">${esc(d.project_code || '')}</span></div>
+        <div class="dd-decisions">
+          <div class="card-cell"><span class="cell-k">目标用户</span><div class="cell-v">${esc(decisions.target_user || '')}</div></div>
+          <div class="card-cell"><span class="cell-k">定价锚点</span><div class="cell-v">${esc(decisions.pricing_anchor || '')}</div></div>
+          <div class="card-cell"><span class="cell-k">首版核心组合</span><div class="cell-v"><ul class="dd-bullets">${(decisions.core_wedge || []).map(row => `<li>${esc(row)}</li>`).join('')}</ul></div></div>
+        </div>
+        <div class="dd-split">
+          <div>
+            <span class="sec-label">首版聚焦做</span>
+            <ul class="dd-bullets">${(decisions.do_list || []).map(row => `<li>${esc(row)}</li>`).join('')}</ul>
+          </div>
+          <div>
+            <span class="sec-label">坚决不做</span>
+            <ul class="dd-bullets dd-dont">${(decisions.dont_list || []).map(row => `<li>${esc(row)}</li>`).join('')}</ul>
+            <span class="sec-label">性能硬红线</span>
+            <ul class="dd-bullets">${(decisions.perf_redlines || []).map(row => `<li>${esc(row)}</li>`).join('')}</ul>
+          </div>
+        </div>
+        <span class="sec-label">外部测款验证台账</span>
+        <div class="dd-scroll">
+          <table class="dd-table">
+            <thead><tr><th>阶段</th><th>目标</th><th>目标指标</th><th>状态</th><th>当前数据</th></tr></thead>
+            <tbody>${ddLedgerRows(decisions.validation_ledger || [])}</tbody>
+          </table>
+        </div>
+      </section>
+
+      <p class="dd-foot">数据来源：${esc((d.sources || {}).steam || '')}；${esc((d.sources || {}).github || '')}；${esc((d.sources || {}).signals || '')}。玩家原话标注为“调研快照”的部分来自立项调研时留存的公开评价快照。</p>
+    </div>`;
 }

@@ -1345,6 +1345,7 @@ function switchTab(id) {
   }
   if (id === 'tab-heat') renderMarketHeat();
   if (id === 'tab-product-aggregation') renderProductAggregation();
+  if (id === 'tab-deep-dive' && typeof renderDeepDive === 'function') renderDeepDive();
   if (id === 'tab-directions') renderEnterpriseDirectory();
   if (id === 'tab-finance') renderEnterpriseFinance();
   if (id === 'tab-products') renderEnterpriseProducts();
