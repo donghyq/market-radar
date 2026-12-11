@@ -1,0 +1,91 @@
+{
+  "day": "2026-12-11",
+  "observed_at": "2026-12-11T03:00:39+00:00",
+  "review_window_hours": 72,
+  "review_window_end": "2026-12-11T10:59:10+08:00",
+  "reviews_per_source_day": 6,
+  "registered_app_reviews_collected_separately": 8,
+  "sources": {
+    "App Store": {
+      "review_feeds_read": 86,
+      "review_feeds_with_rows": 75,
+      "review_rows_seen": 2860,
+      "review_rows_in_window": 57,
+      "review_rows_after_dedup": 38,
+      "review_rows_sampled": 34,
+      "new_signals": 1,
+      "review_rows_added": 34
+    },
+    "微信公众号检索": {
+      "new_signals": 0,
+      "review_rows_added": 0
+    },
+    "Google Play": {
+      "review_feeds_read": 21,
+      "review_feeds_with_rows": 18,
+      "review_rows_seen": 86,
+      "review_rows_in_window": 2,
+      "review_rows_after_dedup": 1,
+      "review_rows_sampled": 1,
+      "configured_targets": 21,
+      "new_signals": 0,
+      "review_rows_added": 1
+    },
+    "TapTap": {
+      "review_feeds_read": 8,
+      "review_feeds_with_rows": 8,
+      "review_rows_seen": 80,
+      "review_rows_in_window": 2,
+      "review_rows_after_dedup": 1,
+      "review_rows_sampled": 1,
+      "configured_targets": 8,
+      "new_signals": 0,
+      "review_rows_added": 1
+    },
+    "Steam": {
+      "review_feeds_read": 6,
+      "review_feeds_with_rows": 6,
+      "review_rows_seen": 64,
+      "review_rows_in_window": 0,
+      "review_rows_after_dedup": 0,
+      "review_rows_sampled": 0,
+      "new_signals": 0,
+      "review_rows_added": 0
+    },
+    "Notion 模板": {
+      "review_feeds_read": 8,
+      "review_feeds_with_rows": 3,
+      "review_rows_seen": 3,
+      "review_rows_in_window": 0,
+      "review_rows_after_dedup": 0,
+      "review_rows_sampled": 0,
+      "configured_targets": 8,
+      "new_signals": 0,
+      "review_rows_added": 0
+    },
+    "京东服务": {
+      "new_signals": 0,
+      "review_rows_added": 0
+    },
+    "小众软件论坛": {
+      "review_feeds_read": 4,
+      "review_feeds_with_rows": 4,
+      "review_rows_seen": 34,
+      "review_rows_in_window": 34,
+      "review_rows_after_dedup": 17,
+      "review_rows_sampled": 15,
+      "new_signals": 1,
+      "review_rows_added": 14
+    },
+    "V2EX": {
+      "review_feeds_read": 2,
+      "review_feeds_with_rows": 2,
+      "review_rows_seen": 8,
+      "review_rows_in_window": 8,
+      "review_rows_after_dedup": 8,
+      "review_rows_sampled": 8,
+      "new_signals": 3,
+      "review_rows_added": 7
+    }
+  }
+}
