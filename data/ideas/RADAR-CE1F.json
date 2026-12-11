@@ -1,0 +1,55 @@
+{
+  "code": "RADAR-CE1F",
+  "pool_stage": "raw_pool",
+  "source_repo": "gary23w/f-ck_data_brokers",
+  "source_url": "https://github.com/gary23w/f-ck_data_brokers",
+  "stars": 4660,
+  "forks": 433,
+  "category_tag": "封装变现观察（待测需求）",
+  "title": "个人数据删除请求（f-ck_data_brokers）",
+  "score": 57,
+  "score_detail": "需求与热度 15/30 · 人群与变现 28/30 · 交付成本 14/20 · 主线契合度 0/20",
+  "plain_what_to_do": "一个无依赖的Python脚本，在本机运行，自动向近900家数据经纪商发送退出和删除请求，个人资料不出本地。",
+  "why_hot": "AI时代数据经纪商批量生产个人档案，用户隐私焦虑上升，单文件零依赖、本地运行降低信任门槛。",
+  "ai_sharp_review": "先小范围测国内用户对自动发信删数据的付费意愿，注意发信合规与平台风控；不建议直接对外卖，可作隐私工具研发参考。",
+  "intel": {
+    "target_audience": "C端大众",
+    "delivery_form": "CLI脚本",
+    "compliance_risk": "中（爬虫/平台风控）",
+    "pet_line_fit": "无关",
+    "plain_title": "个人数据删除请求（f-ck_data_brokers）",
+    "what_it_does": "一个无依赖的Python脚本，在本机运行，自动向近900家数据经纪商发送退出和删除请求，个人资料不出本地。",
+    "why_hot": "AI时代数据经纪商批量生产个人档案，用户隐私焦虑上升，单文件零依赖、本地运行降低信任门槛。",
+    "disposal_advice": "先小范围测国内用户对自动发信删数据的付费意愿，注意发信合规与平台风控；不建议直接对外卖，可作隐私工具研发参考。",
+    "cost_reduction": "把逐家手动填表发信的数百小时压缩成一次脚本运行，省去人工整理经纪商名单和表单的重复劳动。",
+    "fork_issue_signal": "Star高但Fork率约9%、Issue为0，说明点赞围观多、实际复刻少，作者另有付费代做服务，存在打包付费需求信号。",
+    "positioning": "适合封装变现（待测需求）",
+    "landing_gap": "非技术用户还差安装运行环境、中文界面和表单适配，做成一键桌面工具或代发服务就是收费溢价点。",
+    "radar_channel": "wrapper_biz",
+    "radar_channel_label": "封装变现池",
+    "extract_mode": "llm:deepseek-chat"
+  },
+  "rule_score": {
+    "total": 57,
+    "raw_total": 57,
+    "capped": false,
+    "cap_reason": "",
+    "blocked": false,
+    "block_reason": "",
+    "track": "raw_watch",
+    "track_label": "封装变现观察（待测需求）",
+    "pool_stage": "raw_pool",
+    "breakdown": {
+      "需求与热度": "15/30",
+      "人群与变现": "28/30",
+      "交付成本": "14/20",
+      "主线契合度": "0/20"
+    },
+    "score_detail": "需求与热度 15/30 · 人群与变现 28/30 · 交付成本 14/20 · 主线契合度 0/20"
+  },
+  "cross_signals": [],
+  "evidence_ids": [
+    16796
+  ],
+  "plan_48h": "先小范围测国内用户对自动发信删数据的付费意愿，注意发信合规与平台风控；不建议直接对外卖，可作隐私工具研发参考。"
+}
