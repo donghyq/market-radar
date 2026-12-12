@@ -1,18 +1,18 @@
 {
-  "ref_date": "2026-12-11",
+  "ref_date": "2026-12-12",
   "freshness_breakdown": {
-    "7d_hot": 57,
-    "30d_active": 936,
-    "90d_recent": 321,
+    "7d_hot": 54,
+    "30d_active": 930,
+    "90d_recent": 335,
     "180d_halfyear": 290,
-    "stale_archive": 101,
+    "stale_archive": 102,
     "recent_unverified": 0
   },
   "audience_personas": [
     {
       "audience": "电商与跨境卖家",
       "total": 295,
-      "fresh_30d": 228,
+      "fresh_30d": 227,
       "stale_cnt": 11,
       "pay_habit": "按 ROI 算账，凡能防违规封店、提效测款均爽快付费",
       "price_band": "39~299 元/月 订阅制",
@@ -20,8 +20,8 @@
     },
     {
       "audience": "年轻玩家与桌宠受众",
-      "total": 243,
-      "fresh_30d": 159,
+      "total": 247,
+      "fresh_30d": 158,
       "stale_cnt": 23,
       "pay_habit": "为情绪陪伴、摸鱼解压与捏 OC 外观冲动付费，适合全球买断+DLC",
       "price_band": "18~29 元 Steam 本体 + 6~12 元 DLC",
@@ -29,8 +29,8 @@
     },
     {
       "audience": "极客与AI/硬件开发者",
-      "total": 188,
-      "fresh_30d": 145,
+      "total": 190,
+      "fresh_30d": 146,
       "stale_cnt": 0,
       "pay_habit": "愿为免配环境整合包、校准固件与节省折腾时间买单",
       "price_band": "99~399 元 镜像/买断包",
@@ -39,8 +39,8 @@
     {
       "audience": "B端企业与招投标专员",
       "total": 232,
-      "fresh_30d": 129,
-      "stale_cnt": 16,
+      "fresh_30d": 128,
+      "stale_cnt": 17,
       "pay_habit": "防损失驱动（防废标/防泄密），客单价高且年卡续费稳，重视本地隐私",
       "price_band": "49 元/次 或 699~1980 元/年",
       "channels": "招投标社群、工程造价论坛、闲鱼企业代查服务"
@@ -48,7 +48,7 @@
     {
       "audience": "视频博主与内容创作者",
       "total": 280,
-      "fresh_30d": 100,
+      "fresh_30d": 96,
       "stale_cnt": 16,
       "pay_habit": "高频生产刚需，极其反感流氓自动续费，偏好买断或按量计费",
       "price_band": "29.9~69 元 买断或月卡",
@@ -57,7 +57,7 @@
     {
       "audience": "备考学生与K12家长",
       "total": 249,
-      "fresh_30d": 90,
+      "fresh_30d": 89,
       "stale_cnt": 22,
       "pay_habit": "焦虑驱动型即时付费，先款后货零账期，极重打印排版体验",
       "price_band": "9.9~49.9 元 单次定制/打印包",
@@ -66,7 +66,7 @@
     {
       "audience": "线下门店与个体商户",
       "total": 79,
-      "fresh_30d": 51,
+      "fresh_30d": 50,
       "stale_cnt": 8,
       "pay_habit": "不懂电脑 Excel，只认手机点选 30 秒出图，偏好百元内一次买断",
       "price_band": "99~199 元/年 或买断",
@@ -75,7 +75,7 @@
     {
       "audience": "大众效率与副业人群",
       "total": 81,
-      "fresh_30d": 47,
+      "fresh_30d": 46,
       "stale_cnt": 3,
       "pay_habit": "关注实用工具与性价比",
       "price_band": "19.9~99 元",
@@ -92,7 +92,7 @@
     }
   ],
   "signal_layer_breakdown": {
-    "demand": 1705,
-    "catalog": 3646
+    "demand": 1711,
+    "catalog": 3648
   }
 }
