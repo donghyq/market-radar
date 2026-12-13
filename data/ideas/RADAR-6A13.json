@@ -1,0 +1,55 @@
+{
+  "code": "RADAR-6A13",
+  "pool_stage": "raw_pool",
+  "source_repo": "wrong-nebula/forma",
+  "source_url": "https://github.com/wrong-nebula/forma",
+  "stars": 11825,
+  "forks": 965,
+  "category_tag": "内部提效（团队试用）",
+  "title": "AI代理用3D建模引擎（forma）",
+  "score": 52,
+  "score_detail": "需求与热度 18/30 · 人群与变现 10/30 · 交付成本 14/20 · 主线契合度 10/20",
+  "plain_what_to_do": "给AI代理用的纯Rust无头3D建模引擎，用声明式管道语言替代Blender的bpy脚本，一条命令完成建模和导出GLB。",
+  "why_hot": "体积从953MB降到1.7MB，冷启动快约80倍，token消耗少3.5倍，还自带MCP服务，方便接大模型。",
+  "ai_sharp_review": "先拿几个真实建模任务测AI代理的通过率和token成本，验证稳定后再考虑封装；目前只适合研发参考。",
+  "intel": {
+    "target_audience": "纯开发者",
+    "delivery_form": "CLI脚本",
+    "compliance_risk": "无",
+    "pet_line_fit": "间接相关",
+    "plain_title": "AI代理用3D建模引擎（forma）",
+    "what_it_does": "给AI代理用的纯Rust无头3D建模引擎，用声明式管道语言替代Blender的bpy脚本，一条命令完成建模和导出GLB。",
+    "why_hot": "体积从953MB降到1.7MB，冷启动快约80倍，token消耗少3.5倍，还自带MCP服务，方便接大模型。",
+    "disposal_advice": "先拿几个真实建模任务测AI代理的通过率和token成本，验证稳定后再考虑封装；目前只适合研发参考。",
+    "cost_reduction": "把无头Blender的安装体积、冷启动时间和模型token消耗各降低一到两个数量级，省去搭bpy环境。",
+    "fork_issue_signal": "1.1万星、965次fork，fork率约8%，Issue为0，说明关注度高但复刻少，需求还没被验证。",
+    "positioning": "可复用零件（收进产品线）",
+    "landing_gap": "非技术用户还差图形界面、中文文档和一键安装包；把CLI包装成可视化建模工具就是收费点。",
+    "radar_channel": "internal_eff",
+    "radar_channel_label": "内部提效池",
+    "extract_mode": "llm:deepseek-chat"
+  },
+  "rule_score": {
+    "total": 52,
+    "raw_total": 52,
+    "capped": false,
+    "cap_reason": "",
+    "blocked": false,
+    "block_reason": "",
+    "track": "internal_dev",
+    "track_label": "内部提效（团队试用）",
+    "pool_stage": "raw_pool",
+    "breakdown": {
+      "需求与热度": "18/30",
+      "人群与变现": "10/30",
+      "交付成本": "14/20",
+      "主线契合度": "10/20"
+    },
+    "score_detail": "需求与热度 18/30 · 人群与变现 10/30 · 交付成本 14/20 · 主线契合度 10/20"
+  },
+  "cross_signals": [],
+  "evidence_ids": [
+    16783
+  ],
+  "plan_48h": "先拿几个真实建模任务测AI代理的通过率和token成本，验证稳定后再考虑封装；目前只适合研发参考。"
+}
