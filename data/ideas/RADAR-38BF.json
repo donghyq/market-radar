@@ -1,0 +1,55 @@
+{
+  "code": "RADAR-38BF",
+  "pool_stage": "raw_pool",
+  "source_repo": "EL4CTEO/fast-anything",
+  "source_url": "https://github.com/EL4CTEO/fast-anything",
+  "stars": 6396,
+  "forks": 497,
+  "category_tag": "内部提效（团队试用）",
+  "title": "性能热点定位与局部重写（fast-anything）",
+  "score": 42,
+  "score_detail": "需求与热度 18/30 · 人群与变现 10/30 · 交付成本 14/20 · 主线契合度 0/20",
+  "plain_what_to_do": "给慢命令做性能剖析，找出最耗时的少数函数，用编码代理改写或移植，并对比行为、耗时和内存。",
+  "why_hot": "反“全量重写”思路：只改5%慢代码，自动验证等价性并给出时间与内存账单，契合AI代理改代码的潮流。",
+  "ai_sharp_review": "先拿团队真实慢脚本跑scan和diff，看省时是否稳定；面向个人开发者做CLI工具可试，别指望非技术用户买单。",
+  "intel": {
+    "target_audience": "纯开发者",
+    "delivery_form": "CLI脚本",
+    "compliance_risk": "无",
+    "pet_line_fit": "无关",
+    "plain_title": "性能热点定位与局部重写（fast-anything）",
+    "what_it_does": "给慢命令做性能剖析，找出最耗时的少数函数，用编码代理改写或移植，并对比行为、耗时和内存。",
+    "why_hot": "反“全量重写”思路：只改5%慢代码，自动验证等价性并给出时间与内存账单，契合AI代理改代码的潮流。",
+    "disposal_advice": "先拿团队真实慢脚本跑scan和diff，看省时是否稳定；面向个人开发者做CLI工具可试，别指望非技术用户买单。",
+    "cost_reduction": "把“全量重写+人工回归对比”压成自动剖析、隔离测试和差异报告，省掉大量手工基准与验证时间。",
+    "fork_issue_signal": "Star高但Fork率约8%、Issue为0，更像围观点赞；复刻和二次封装需求不明显，打包付费信号弱。",
+    "positioning": "内部提效（团队试用）",
+    "landing_gap": "非技术用户还差安装包、图形界面和中文报告；把剖析结果翻译成“改哪行、省多少”的可视化界面才是溢价点。",
+    "radar_channel": "internal_eff",
+    "radar_channel_label": "内部提效池",
+    "extract_mode": "llm:deepseek-chat"
+  },
+  "rule_score": {
+    "total": 42,
+    "raw_total": 42,
+    "capped": false,
+    "cap_reason": "",
+    "blocked": false,
+    "block_reason": "",
+    "track": "internal_dev",
+    "track_label": "内部提效（团队试用）",
+    "pool_stage": "raw_pool",
+    "breakdown": {
+      "需求与热度": "18/30",
+      "人群与变现": "10/30",
+      "交付成本": "14/20",
+      "主线契合度": "0/20"
+    },
+    "score_detail": "需求与热度 18/30 · 人群与变现 10/30 · 交付成本 14/20 · 主线契合度 0/20"
+  },
+  "cross_signals": [],
+  "evidence_ids": [
+    1324
+  ],
+  "plan_48h": "先拿团队真实慢脚本跑scan和diff，看省时是否稳定；面向个人开发者做CLI工具可试，别指望非技术用户买单。"
+}
