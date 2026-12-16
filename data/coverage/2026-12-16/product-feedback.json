@@ -1,0 +1,128 @@
+{
+  "day": "2026-12-16",
+  "observed_at": "2026-12-16T04:39:19+00:00",
+  "source": "App Store",
+  "review_pages": 1,
+  "review_window_hours": 72,
+  "review_window_end": "2026-12-16T12:38:58+08:00",
+  "reviews_per_source_day": 6,
+  "targets": [
+    {
+      "product": "wechat-ios",
+      "catalog_status": "read",
+      "review_status": "sampled",
+      "added_comments": 12,
+      "visible_reviews": 50,
+      "reviews_in_window": 50,
+      "reviews_after_dedup": 38,
+      "sampled_reviews": 12,
+      "visible_by_source_day": {
+        "2026-12-14": 12,
+        "2026-12-13": 38
+      }
+    },
+    {
+      "product": "doubao-ios",
+      "catalog_status": "read",
+      "review_status": "sampled",
+      "added_comments": 12,
+      "visible_reviews": 50,
+      "reviews_in_window": 50,
+      "reviews_after_dedup": 38,
+      "sampled_reviews": 12,
+      "visible_by_source_day": {
+        "2026-12-14": 24,
+        "2026-12-13": 26
+      }
+    },
+    {
+      "product": "doubao-study-ios",
+      "catalog_status": "read",
+      "review_status": "sampled",
+      "added_comments": 6,
+      "visible_reviews": 50,
+      "reviews_in_window": 17,
+      "reviews_after_dedup": 13,
+      "sampled_reviews": 6,
+      "visible_by_source_day": {
+        "2026-12-13": 26,
+        "2026-12-12": 18,
+        "2026-12-11": 4,
+        "2026-12-10": 2
+      }
+    },
+    {
+      "product": "qwen-ios",
+      "catalog_status": "read",
+      "review_status": "sampled",
+      "added_comments": 9,
+      "visible_reviews": 50,
+      "reviews_in_window": 50,
+      "reviews_after_dedup": 38,
+      "sampled_reviews": 9,
+      "visible_by_source_day": {
+        "2026-12-14": 9,
+        "2026-12-13": 41
+      }
+    },
+    {
+      "product": "deepseek-ios",
+      "catalog_status": "read",
+      "review_status": "sampled",
+      "added_comments": 6,
+      "visible_reviews": 50,
+      "reviews_in_window": 25,
+      "reviews_after_dedup": 19,
+      "sampled_reviews": 6,
+      "visible_by_source_day": {
+        "2026-12-14": 2,
+        "2026-12-13": 35,
+        "2026-12-12": 13
+      }
+    },
+    {
+      "product": "duolingo-ios",
+      "catalog_status": "read",
+      "review_status": "sampled",
+      "added_comments": 6,
+      "visible_reviews": 50,
+      "reviews_in_window": 50,
+      "reviews_after_dedup": 39,
+      "sampled_reviews": 6,
+      "visible_by_source_day": {
+        "2026-12-14": 5,
+        "2026-12-13": 45
+      }
+    },
+    {
+      "product": "bilibili-ios",
+      "catalog_status": "read",
+      "review_status": "sampled",
+      "added_comments": 6,
+      "visible_reviews": 50,
+      "reviews_in_window": 28,
+      "reviews_after_dedup": 20,
+      "sampled_reviews": 6,
+      "visible_by_source_day": {
+        "2026-12-14": 3,
+        "2026-12-13": 45,
+        "2026-12-12": 2
+      }
+    },
+    {
+      "product": "netease-cloudmusic-ios",
+      "catalog_status": "read",
+      "review_status": "sampled",
+      "added_comments": 6,
+      "visible_reviews": 50,
+      "reviews_in_window": 18,
+      "reviews_after_dedup": 12,
+      "sampled_reviews": 6,
+      "visible_by_source_day": {
+        "2026-12-14": 4,
+        "2026-12-13": 31,
+        "2026-12-12": 15
+      }
+    }
+  ]
+}
