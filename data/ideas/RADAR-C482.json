@@ -1,0 +1,55 @@
+{
+  "code": "RADAR-C482",
+  "pool_stage": "raw_pool",
+  "source_repo": "skuza-oss/vodka",
+  "source_url": "https://github.com/skuza-oss/vodka",
+  "stars": 12295,
+  "forks": 1377,
+  "category_tag": "高风险观察（不入主榜）",
+  "title": "Xbox游戏PC兼容层（VODKA）",
+  "score": 62,
+  "score_detail": "需求与热度 18/30 · 人群与变现 28/30 · 交付成本 16/20 · 主线契合度 0/20",
+  "plain_what_to_do": "在Windows上运行用户自备的Xbox Series游戏，通过D3D12兼容层提升帧率和显存稳定性，并简化PC设置。",
+  "why_hot": "高性能兼容层，支持NVIDIA/AMD显卡，社区活跃，提供独立启动器，降低PC运行Xbox游戏门槛。",
+  "ai_sharp_review": "仅适合技术玩家自用，不建议对外商业化；可小范围测试用户对一键安装和性能调优的需求。",
+  "intel": {
+    "target_audience": "C端大众",
+    "delivery_form": "桌面GUI",
+    "compliance_risk": "高（无审查/版权/模拟器风险）",
+    "pet_line_fit": "无关",
+    "plain_title": "Xbox游戏PC兼容层（VODKA）",
+    "what_it_does": "在Windows上运行用户自备的Xbox Series游戏，通过D3D12兼容层提升帧率和显存稳定性，并简化PC设置。",
+    "why_hot": "高性能兼容层，支持NVIDIA/AMD显卡，社区活跃，提供独立启动器，降低PC运行Xbox游戏门槛。",
+    "disposal_advice": "仅适合技术玩家自用，不建议对外商业化；可小范围测试用户对一键安装和性能调优的需求。",
+    "cost_reduction": "把原本需要复杂配置和调试的Xbox游戏PC运行流程简化，但并非通用降本工具，属于专用新轮子。",
+    "fork_issue_signal": "Star/Fork比约9:1，Issue为0，说明关注度高但问题反馈少，可能用户自行解决或社区分流，存在打包付费需求。",
+    "positioning": "内部提效（团队试用）",
+    "landing_gap": "非技术用户需要一键安装包、中文界面和自动显卡适配，这步封装是收费溢价点。",
+    "radar_channel": "risk_watch",
+    "radar_channel_label": "高风险观察",
+    "extract_mode": "llm:deepseek-chat"
+  },
+  "rule_score": {
+    "total": 62,
+    "raw_total": 62,
+    "capped": false,
+    "cap_reason": "",
+    "blocked": true,
+    "block_reason": "触发合规门控（高（无审查/版权/模拟器风险）），不进入主商业候选榜",
+    "track": "risk_watch",
+    "track_label": "高风险观察（不入主榜）",
+    "pool_stage": "raw_pool",
+    "breakdown": {
+      "需求与热度": "18/30",
+      "人群与变现": "28/30",
+      "交付成本": "16/20",
+      "主线契合度": "0/20"
+    },
+    "score_detail": "需求与热度 18/30 · 人群与变现 28/30 · 交付成本 16/20 · 主线契合度 0/20"
+  },
+  "cross_signals": [],
+  "evidence_ids": [
+    16875
+  ],
+  "plan_48h": "仅适合技术玩家自用，不建议对外商业化；可小范围测试用户对一键安装和性能调优的需求。"
+}
