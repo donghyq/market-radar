@@ -1,0 +1,55 @@
+{
+  "code": "RADAR-1385",
+  "pool_stage": "raw_pool",
+  "source_repo": "walidboulanouar/freefall",
+  "source_url": "https://github.com/walidboulanouar/freefall",
+  "stars": 8988,
+  "forks": 1573,
+  "category_tag": "内部提效（团队试用）",
+  "title": "语音操控电脑（freefall）",
+  "score": 56,
+  "score_detail": "需求与热度 20/30 · 人群与变现 10/30 · 交付成本 16/20 · 主线契合度 10/20",
+  "plain_what_to_do": "macOS 上的语音加屏幕操作代理，边说话边看屏幕并自动点击，可接任意大模型或本地模型。",
+  "why_hot": "对标 OpenAI Skydive 的开源替代，支持任意模型和本地推理，边听边执行，快慢模型分工。",
+  "ai_sharp_review": "先让团队在 macOS 上试装，验证语音加屏幕操作是否真省事；Windows 和 Linux 仍是预览版，暂不建议对外卖钱。",
+  "intel": {
+    "target_audience": "纯开发者",
+    "delivery_form": "桌面GUI",
+    "compliance_risk": "中（爬虫/平台风控）",
+    "pet_line_fit": "间接相关",
+    "plain_title": "语音操控电脑（freefall）",
+    "what_it_does": "macOS 上的语音加屏幕操作代理，边说话边看屏幕并自动点击，可接任意大模型或本地模型。",
+    "why_hot": "对标 OpenAI Skydive 的开源替代，支持任意模型和本地推理，边听边执行，快慢模型分工。",
+    "disposal_advice": "先让团队在 macOS 上试装，验证语音加屏幕操作是否真省事；Windows 和 Linux 仍是预览版，暂不建议对外卖钱。",
+    "cost_reduction": "把“手动点界面”变成“说一句就执行”，省掉重复操作和写脚本的时间；但仍是新轮子，没有 5~10 倍旧成本可打。",
+    "fork_issue_signal": "近九千星、一千五百多 fork，Issue 为零，说明复刻和二次打包意愿强，但缺少公开问题反馈，需求待验证。",
+    "positioning": "内部提效（团队试用）",
+    "landing_gap": "非技术用户还差签名安装包、中文界面和权限引导；免去“打开方式”绕路和英文配置，就是收费溢价点。",
+    "radar_channel": "capability_parts",
+    "radar_channel_label": "能力零件池",
+    "extract_mode": "llm:deepseek-chat"
+  },
+  "rule_score": {
+    "total": 56,
+    "raw_total": 56,
+    "capped": false,
+    "cap_reason": "",
+    "blocked": false,
+    "block_reason": "",
+    "track": "internal_dev",
+    "track_label": "内部提效（团队试用）",
+    "pool_stage": "raw_pool",
+    "breakdown": {
+      "需求与热度": "20/30",
+      "人群与变现": "10/30",
+      "交付成本": "16/20",
+      "主线契合度": "10/20"
+    },
+    "score_detail": "需求与热度 20/30 · 人群与变现 10/30 · 交付成本 16/20 · 主线契合度 10/20"
+  },
+  "cross_signals": [],
+  "evidence_ids": [
+    16902
+  ],
+  "plan_48h": "先让团队在 macOS 上试装，验证语音加屏幕操作是否真省事；Windows 和 Linux 仍是预览版，暂不建议对外卖钱。"
+}
