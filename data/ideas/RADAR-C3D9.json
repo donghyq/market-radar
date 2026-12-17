@@ -1,0 +1,55 @@
+{
+  "code": "RADAR-C3D9",
+  "pool_stage": "raw_pool",
+  "source_repo": "trustno1-coder/VIctory-NVIDIA",
+  "source_url": "https://github.com/trustno1-coder/VIctory-NVIDIA",
+  "stars": 7514,
+  "forks": 2442,
+  "category_tag": "高风险观察（不入主榜）",
+  "title": "Xbox游戏兼容层（VIctory-NVIDIA）",
+  "score": 64,
+  "score_detail": "需求与热度 20/30 · 人群与变现 28/30 · 交付成本 16/20 · 主线契合度 0/20",
+  "plain_what_to_do": "在NVIDIA显卡上运行Xbox Series游戏，提供DLSS、帧生成和画质设置，用户装好后直接启动游戏。",
+  "why_hot": "把Xbox Series兼容层针对RTX优化，加入DLSS和2-6倍帧生成，RTX 5070能跑2K约30帧。",
+  "ai_sharp_review": "先小范围测玩家是否愿为打包好的兼容层付费，注意版权和模拟器风险，不建议公开售卖。",
+  "intel": {
+    "target_audience": "C端大众",
+    "delivery_form": "桌面GUI",
+    "compliance_risk": "高（无审查/版权/模拟器风险）",
+    "pet_line_fit": "无关",
+    "plain_title": "Xbox游戏兼容层（VIctory-NVIDIA）",
+    "what_it_does": "在NVIDIA显卡上运行Xbox Series游戏，提供DLSS、帧生成和画质设置，用户装好后直接启动游戏。",
+    "why_hot": "把Xbox Series兼容层针对RTX优化，加入DLSS和2-6倍帧生成，RTX 5070能跑2K约30帧。",
+    "disposal_advice": "先小范围测玩家是否愿为打包好的兼容层付费，注意版权和模拟器风险，不建议公开售卖。",
+    "cost_reduction": "把多仓库拼装和调参的耗时压到开箱即用，但属于整合轮子，不是底层突破。",
+    "fork_issue_signal": "Star/Fork比约3:1，Fork很高但Issue为0，说明复刻和打包需求强，问题反馈渠道缺失。",
+    "positioning": "适合封装变现（待测需求）",
+    "landing_gap": "非技术用户还差一键安装包、中文界面和显卡自动适配，这层封装就是收费溢价点。",
+    "radar_channel": "risk_watch",
+    "radar_channel_label": "高风险观察",
+    "extract_mode": "llm:deepseek-chat"
+  },
+  "rule_score": {
+    "total": 64,
+    "raw_total": 64,
+    "capped": false,
+    "cap_reason": "",
+    "blocked": true,
+    "block_reason": "触发合规门控（高（无审查/版权/模拟器风险）），不进入主商业候选榜",
+    "track": "risk_watch",
+    "track_label": "高风险观察（不入主榜）",
+    "pool_stage": "raw_pool",
+    "breakdown": {
+      "需求与热度": "20/30",
+      "人群与变现": "28/30",
+      "交付成本": "16/20",
+      "主线契合度": "0/20"
+    },
+    "score_detail": "需求与热度 20/30 · 人群与变现 28/30 · 交付成本 16/20 · 主线契合度 0/20"
+  },
+  "cross_signals": [],
+  "evidence_ids": [
+    11878
+  ],
+  "plan_48h": "先小范围测玩家是否愿为打包好的兼容层付费，注意版权和模拟器风险，不建议公开售卖。"
+}
