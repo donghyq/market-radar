@@ -1,0 +1,55 @@
+{
+  "code": "RADAR-3D50",
+  "pool_stage": "raw_pool",
+  "source_repo": "saadkamal/opensky",
+  "source_url": "https://github.com/saadkamal/opensky",
+  "stars": 5471,
+  "forks": 773,
+  "category_tag": "能力零件 / 主线复用",
+  "title": "语音操控电脑桌面（opensky）",
+  "score": 65,
+  "score_detail": "需求与热度 20/30 · 人群与变现 28/30 · 交付成本 16/20 · 主线契合度 20/20",
+  "plain_what_to_do": "用语音或文字指挥电脑，自动打开应用、点击按钮、滚动和输入，支持在线模型或本地离线运行。",
+  "why_hot": "对标OpenAI Skydive的开源替代，跨平台且支持本地Ollama和Whisper，隐私可控。",
+  "ai_sharp_review": "先找非技术用户测语音操控的准确率和误操作率，再决定是否封装成付费安装包。",
+  "intel": {
+    "target_audience": "C端大众",
+    "delivery_form": "桌面GUI",
+    "compliance_risk": "中（爬虫/平台风控）",
+    "pet_line_fit": "直接可复用",
+    "plain_title": "语音操控电脑桌面（opensky）",
+    "what_it_does": "用语音或文字指挥电脑，自动打开应用、点击按钮、滚动和输入，支持在线模型或本地离线运行。",
+    "why_hot": "对标OpenAI Skydive的开源替代，跨平台且支持本地Ollama和Whisper，隐私可控。",
+    "disposal_advice": "先找非技术用户测语音操控的准确率和误操作率，再决定是否封装成付费安装包。",
+    "cost_reduction": "把手动找按钮、切窗口的重复操作变成一句话指令，省去学习复杂自动化脚本的时间。",
+    "fork_issue_signal": "Star/Fork比约7:1，Issue为0，说明关注高但反馈少，更像点赞吃灰，复刻需求待验证。",
+    "positioning": "适合封装变现（待测需求）",
+    "landing_gap": "非技术用户还差一键安装包、中文界面和权限引导，做好这些就是收费溢价点。",
+    "radar_channel": "capability_parts",
+    "radar_channel_label": "能力零件池",
+    "extract_mode": "llm:deepseek-chat"
+  },
+  "rule_score": {
+    "total": 65,
+    "raw_total": 84,
+    "capped": true,
+    "cap_reason": "无社媒/交易端需求印证，规则硬封顶 65 分",
+    "blocked": false,
+    "block_reason": "",
+    "track": "pet_mainline",
+    "track_label": "能力零件 / 主线复用",
+    "pool_stage": "raw_pool",
+    "breakdown": {
+      "需求与热度": "20/30",
+      "人群与变现": "28/30",
+      "交付成本": "16/20",
+      "主线契合度": "20/20"
+    },
+    "score_detail": "需求与热度 20/30 · 人群与变现 28/30 · 交付成本 16/20 · 主线契合度 20/20"
+  },
+  "cross_signals": [],
+  "evidence_ids": [
+    16929
+  ],
+  "plan_48h": "先找非技术用户测语音操控的准确率和误操作率，再决定是否封装成付费安装包。"
+}

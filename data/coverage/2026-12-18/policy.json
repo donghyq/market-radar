@@ -1,6 +1,6 @@
 {
   "day": "2026-12-18",
-  "observed_at": "2026-12-17T16:09:59+00:00",
+  "observed_at": "2026-12-18T15:59:42+00:00",
   "sources": [
     {
       "source": "ndrc",
@@ -72,13 +72,13 @@
       "source": "工信部产业政策",
       "table": "economic_policies",
       "status": "read",
-      "rows": 1
+      "rows": 4
     },
     {
       "source": "美国 FCC 最终规则",
       "table": "economic_policies",
       "status": "read",
-      "rows": 10
+      "rows": 11
     }
   ]
 }
