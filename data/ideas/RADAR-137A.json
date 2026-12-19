@@ -1,0 +1,55 @@
+{
+  "code": "RADAR-137A",
+  "pool_stage": "raw_pool",
+  "source_repo": "Hut-hzf/ung220z-tool",
+  "source_url": "https://github.com/Hut-hzf/ung220z-tool",
+  "stars": 4012,
+  "forks": 856,
+  "category_tag": "高风险观察（不入主榜）",
+  "title": "光猫管理密码找回（ung220z-tool）",
+  "score": 41,
+  "score_detail": "需求与热度 17/30 · 人群与变现 10/30 · 交付成本 14/20 · 主线契合度 0/20",
+  "plain_what_to_do": "通过Telnet读取光猫配置库，提取当前有效的管理凭据，支持中兴、烽火、华为、九联等固件家族自动识别。",
+  "why_hot": "一键自动识别固件家族并提取凭据，覆盖多厂商光猫，解决TR-069轮换导致密码失效的痛点。",
+  "ai_sharp_review": "仅适合内部研发参考，不建议对外售卖；可先小范围测试多型号兼容性，确认合法使用场景后再评估。",
+  "intel": {
+    "target_audience": "纯开发者",
+    "delivery_form": "CLI脚本",
+    "compliance_risk": "高（无审查/版权/模拟器风险）",
+    "pet_line_fit": "无关",
+    "plain_title": "光猫管理密码找回（ung220z-tool）",
+    "what_it_does": "通过Telnet读取光猫配置库，提取当前有效的管理凭据，支持中兴、烽火、华为、九联等固件家族自动识别。",
+    "why_hot": "一键自动识别固件家族并提取凭据，覆盖多厂商光猫，解决TR-069轮换导致密码失效的痛点。",
+    "disposal_advice": "仅适合内部研发参考，不建议对外售卖；可先小范围测试多型号兼容性，确认合法使用场景后再评估。",
+    "cost_reduction": "把逐台登录光猫、手工解密配置找密码的耗时降到一条命令，但属于细分场景工具，不是通用轮子。",
+    "fork_issue_signal": "Star/Fork率约21%，Issue为0，说明复刻和二次打包意愿高，但缺少公开问题反馈，存在打包付费需求。",
+    "positioning": "内部提效（团队试用）",
+    "landing_gap": "非技术用户还差Windows一键exe、图形界面和中文引导；做成免配置安装包就是收费溢价点。",
+    "radar_channel": "risk_watch",
+    "radar_channel_label": "高风险观察",
+    "extract_mode": "llm:deepseek-chat"
+  },
+  "rule_score": {
+    "total": 41,
+    "raw_total": 41,
+    "capped": false,
+    "cap_reason": "",
+    "blocked": true,
+    "block_reason": "触发合规门控（高（无审查/版权/模拟器风险）），不进入主商业候选榜",
+    "track": "risk_watch",
+    "track_label": "高风险观察（不入主榜）",
+    "pool_stage": "raw_pool",
+    "breakdown": {
+      "需求与热度": "17/30",
+      "人群与变现": "10/30",
+      "交付成本": "14/20",
+      "主线契合度": "0/20"
+    },
+    "score_detail": "需求与热度 17/30 · 人群与变现 10/30 · 交付成本 14/20 · 主线契合度 0/20"
+  },
+  "cross_signals": [],
+  "evidence_ids": [
+    1323
+  ],
+  "plan_48h": "仅适合内部研发参考，不建议对外售卖；可先小范围测试多型号兼容性，确认合法使用场景后再评估。"
+}
