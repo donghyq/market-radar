@@ -1,7 +1,7 @@
 {
   "ref_date": "2026-12-19",
   "freshness_breakdown": {
-    "7d_hot": 43,
+    "7d_hot": 47,
     "30d_active": 867,
     "90d_recent": 417,
     "180d_halfyear": 312,
@@ -20,8 +20,8 @@
     },
     {
       "audience": "年轻玩家与桌宠受众",
-      "total": 274,
-      "fresh_30d": 156,
+      "total": 276,
+      "fresh_30d": 158,
       "stale_cnt": 28,
       "pay_habit": "为情绪陪伴、摸鱼解压与捏 OC 外观冲动付费，适合全球买断+DLC",
       "price_band": "18~29 元 Steam 本体 + 6~12 元 DLC",
@@ -29,8 +29,8 @@
     },
     {
       "audience": "极客与AI/硬件开发者",
-      "total": 204,
-      "fresh_30d": 150,
+      "total": 206,
+      "fresh_30d": 152,
       "stale_cnt": 0,
       "pay_habit": "愿为免配环境整合包、校准固件与节省折腾时间买单",
       "price_band": "99~399 元 镜像/买断包",
@@ -92,7 +92,7 @@
     }
   ],
   "signal_layer_breakdown": {
-    "demand": 1761,
-    "catalog": 3662
+    "demand": 1765,
+    "catalog": 3666
   }
 }

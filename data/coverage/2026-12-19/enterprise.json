@@ -1,12 +1,11 @@
 {
   "day": "2026-12-19",
-  "observed_at": "2026-12-18T16:00:06+00:00",
+  "observed_at": "2026-12-19T15:16:43+00:00",
   "sources": [
     {
       "source": "tencent_releases",
       "table": "research_directions",
-      "status": "read",
-      "rows": 10
+      "status": "failed"
     },
     {
       "source": "qwen_announcements",
@@ -39,19 +38,19 @@
       "rows": 8
     },
     {
-      "source": "美团 官网岗位采样 · 物流",
+      "source": "美团 官网岗位采样 · 零售",
       "table": "job_postings",
       "status": "read",
       "rows": 10
     },
     {
-      "source": "小米 官网岗位采样 · 端侧",
+      "source": "小米 官网岗位采样 · 物联网",
       "table": "job_postings",
       "status": "read",
       "rows": 10
     },
     {
-      "source": "京东 官网岗位采样 · 物流",
+      "source": "京东 官网岗位采样 · 运营",
       "table": "job_postings",
       "status": "read",
       "rows": 10
@@ -60,8 +59,8 @@
       "source": "Duolingo 招聘",
       "table": "job_postings",
       "status": "read",
-      "rows": 57,
-      "listed_jobs": 60
+      "rows": 58,
+      "listed_jobs": 61
     },
     {
       "source": "Brave 招聘",
@@ -74,57 +73,57 @@
       "source": "Komodo Health 招聘",
       "table": "job_postings",
       "status": "read",
-      "rows": 10,
-      "listed_jobs": 17
+      "rows": 11,
+      "listed_jobs": 18
     },
     {
       "source": "Nuro 招聘",
       "table": "job_postings",
       "status": "read",
-      "rows": 77,
-      "listed_jobs": 89
+      "rows": 80,
+      "listed_jobs": 92
     },
     {
       "source": "Rocket Lab 招聘",
       "table": "job_postings",
       "status": "read",
-      "rows": 477,
-      "listed_jobs": 561
+      "rows": 476,
+      "listed_jobs": 560
     },
     {
       "source": "Cloudflare 招聘",
       "table": "job_postings",
       "status": "read",
-      "rows": 290,
-      "listed_jobs": 560
+      "rows": 289,
+      "listed_jobs": 561
     },
     {
       "source": "Instacart 招聘",
       "table": "job_postings",
       "status": "read",
-      "rows": 88,
-      "listed_jobs": 89
+      "rows": 81,
+      "listed_jobs": 82
     },
     {
       "source": "Planet Labs 招聘",
       "table": "job_postings",
       "status": "read",
-      "rows": 98,
-      "listed_jobs": 132
+      "rows": 95,
+      "listed_jobs": 128
     },
     {
       "source": "CoreWeave 招聘",
       "table": "job_postings",
       "status": "read",
-      "rows": 322,
-      "listed_jobs": 326
+      "rows": 325,
+      "listed_jobs": 329
     },
     {
       "source": "Waymo 招聘",
       "table": "job_postings",
       "status": "read",
-      "rows": 293,
-      "listed_jobs": 321
+      "rows": 285,
+      "listed_jobs": 313
     },
     {
       "source": "Stack AV 招聘",
@@ -158,29 +157,29 @@
       "source": "Anthropic 招聘",
       "table": "job_postings",
       "status": "read",
-      "rows": 614,
-      "listed_jobs": 720
+      "rows": 621,
+      "listed_jobs": 726
     },
     {
       "source": "Scale AI 招聘",
       "table": "job_postings",
       "status": "read",
-      "rows": 111,
-      "listed_jobs": 153
+      "rows": 110,
+      "listed_jobs": 152
     },
     {
       "source": "Apptronik 招聘",
       "table": "job_postings",
       "status": "read",
-      "rows": 81,
-      "listed_jobs": 81
+      "rows": 82,
+      "listed_jobs": 82
     },
     {
       "source": "Together AI 招聘",
       "table": "job_postings",
       "status": "read",
       "rows": 64,
-      "listed_jobs": 82
+      "listed_jobs": 81
     },
     {
       "source": "SambaNova Systems 招聘",
@@ -193,22 +192,22 @@
       "source": "OpenAI 招聘",
       "table": "job_postings",
       "status": "read",
-      "rows": 773,
-      "listed_jobs": 900
+      "rows": 776,
+      "listed_jobs": 907
     },
     {
       "source": "Cohere 招聘",
       "table": "job_postings",
       "status": "read",
-      "rows": 103,
-      "listed_jobs": 131
+      "rows": 107,
+      "listed_jobs": 135
     },
     {
       "source": "Mistral AI 招聘",
       "table": "job_postings",
       "status": "read",
-      "rows": 113,
-      "listed_jobs": 292
+      "rows": 114,
+      "listed_jobs": 294
     },
     {
       "source": "Physical Intelligence 招聘",
@@ -221,8 +220,8 @@
       "source": "1X Technologies 招聘",
       "table": "job_postings",
       "status": "read",
-      "rows": 139,
-      "listed_jobs": 139
+      "rows": 140,
+      "listed_jobs": 140
     },
     {
       "source": "Applied Intuition 招聘",
@@ -242,8 +241,8 @@
       "source": "Zoox 招聘",
       "table": "job_postings",
       "status": "read",
-      "rows": 272,
-      "listed_jobs": 274
+      "rows": 270,
+      "listed_jobs": 272
     },
     {
       "source": "深度求索 招聘",
