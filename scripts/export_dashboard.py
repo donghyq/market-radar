@@ -41,7 +41,26 @@ COMMENT_CHUNK_RESERVE_BYTES = 4096  # 留给分片脚本外层语句与评论统
 HOSTED_MARKET_ASSET = "data/hosted-market.json"
 HOSTED_INSTITUTIONS_ASSET = "data/hosted-institutions.json"
 PROJECT_DEEP_DIVES_ASSET = "data/project_deep_dives.json"
+FRONTIER_EVENTS_ASSET = "data/frontier_events.json"
 PUBLIC_REDUNDANT_FIELDS = ("persona_note", "first_seen", "last_seen", "query_term", "origin_key")
+
+
+def load_frontier_events(base_dir=BASE_DIR):
+    """读取 AI 前沿大事件预警快照（闭源发布 RSS + HN 高赞主贴）。"""
+    path = pathlib.Path(base_dir) / FRONTIER_EVENTS_ASSET
+    if not path.is_file():
+        return {"items": []}
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except json.JSONDecodeError:
+        return {"items": []}
+    items = data.get("items") if isinstance(data.get("items"), list) else []
+    return {
+        "version": data.get("version"),
+        "generated_at": data.get("generated_at"),
+        "sources": data.get("sources") or [],
+        "items": items,
+    }
 
 
 def load_project_deep_dives(base_dir=BASE_DIR):
@@ -444,6 +463,7 @@ def export_all(conn=None, base_dir=BASE_DIR, *, with_comments=False):
     bundle = {
         "persona_stats": persona_stats,
         "tech_radar": evaluated_tech,
+        "frontier_events": load_frontier_events(base_dir),
         "daily_brief": daily_brief,
         "project_deep_dives": load_project_deep_dives(base_dir),
         "institutions": {**domain_snapshot(base_dir, "policy"),

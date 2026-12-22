@@ -1129,6 +1129,55 @@ function setTechTrackFilter(track) {
   renderTechRadar();
 }
 
+function renderFrontierEventsPanel() {
+  const box = DATA.frontier_events || {};
+  const items = Array.isArray(box.items) ? box.items : [];
+  if (!items.length) {
+    return `
+      <div class="inspector frontier-panel">
+        <div class="panel-head" style="padding:0 0 8px;border-bottom:1px solid var(--border);margin-bottom:8px;">
+          <h3>AI 前沿大事件预警（闭源发布 &amp; HN 高赞）</h3>
+          <span class="panel-count">待首次采集</span>
+        </div>
+        <div style="color:var(--text-secondary);font-size:12.5px;">尚未拉取官方博客 RSS 与 HN 高赞主贴；每日定时任务运行时会自动更新。</div>
+      </div>`;
+  }
+  const tagClass = (tag) => {
+    if (tag === "卖水机会") return "fe-tag fe-water";
+    if (tag === "利好主线") return "fe-tag fe-tailwind";
+    if (tag === "正面冲击") return "fe-tag fe-shock";
+    return "fe-tag";
+  };
+  const renderCard = (ev) => {
+    const an = ev.analysis || {};
+    const title = an.zh_title || ev.title || "";
+    const tag = an.impact_tag || "行业风向";
+    const metaParts = [ev.source || "", ev.published_at || ""];
+    if (ev.points > 0) metaParts.push(`HN ${ev.points} 赞 / ${ev.comments || 0} 评`);
+    return `
+      <article class="fe-card">
+        <div class="fe-head">
+          <span class="${tagClass(tag)}">${esc(tag)}</span>
+          <a class="dd-link fe-title" href="${esc(ev.url || "#")}" target="_blank" rel="noopener noreferrer">${esc(title)}</a>
+        </div>
+        <div class="fe-meta">${esc(metaParts.filter(Boolean).join(" · "))}${ev.hn_url ? ` · <a class="dd-link" href="${esc(ev.hn_url)}" target="_blank" rel="noopener noreferrer">讨论</a>` : ""}</div>
+        <div class="fe-summary">${esc(an.summary || ev.summary_raw || "")}</div>
+        ${an.team_note ? `<div class="fe-note"><strong>对团队：</strong>${esc(an.team_note)}</div>` : ""}
+      </article>`;
+  };
+  const topCards = items.slice(0, 6).map(renderCard).join("");
+  const moreCards = items.slice(6).map(renderCard).join("");
+  return `
+    <div class="inspector frontier-panel">
+      <div class="panel-head" style="padding:0 0 8px;border-bottom:1px solid var(--border);margin-bottom:10px;">
+        <h3>AI 前沿大事件预警（闭源发布 &amp; HN 高赞）</h3>
+        <span class="panel-count">${items.length} 条 · 更新于 ${esc(box.generated_at || "最近")}</span>
+      </div>
+      <div class="fe-grid">${topCards}</div>
+      ${moreCards ? `<details class="fe-more"><summary>展开其余 ${items.length - 6} 条动态</summary><div class="fe-grid" style="margin-top:8px;">${moreCards}</div></details>` : ""}
+    </div>`;
+}
+
 function renderTechRadar() {
   const items = DATA.tech_radar || [];
   const isDiscard = (it) => ((it.rule_score || {}).track === "discard_toy") || ((it.intel || {}).positioning === "底层玩具（丢弃）");
@@ -1207,6 +1256,7 @@ function renderTechRadar() {
   ];
 
   document.getElementById("tab-tech").innerHTML = `
+    ${renderFrontierEventsPanel()}
     <div class="inspector" style="margin-bottom:14px;padding:16px 20px;">
       <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:10px;">
         <div>

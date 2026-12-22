@@ -54,7 +54,11 @@ def collect_domains(*, daily=False, history=False, allow_partial=False, publish_
     with ThreadPoolExecutor(max_workers=4) as pool:
         tasks = [pool.submit(run_script, "collect_institutions.py", [domain] + (["--history"] if history else [])) for domain in ("policy", "enterprise")]
         if daily:
-            tasks.extend((pool.submit(run_script, "tech_radar.py"), pool.submit(collect_market)))
+            tasks.extend((
+                pool.submit(run_script, "tech_radar.py"),
+                pool.submit(run_script, "frontier_events.py"),
+                pool.submit(collect_market),
+            ))
         statuses = [task.result() for task in tasks]
     if not history:
         product_args = ["collect-product-feedback"] + (["--daily-sample"] if daily else [])
