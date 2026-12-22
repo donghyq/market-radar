@@ -30,7 +30,7 @@ class RadarMenuTest(unittest.TestCase):
             return 7 if name == "auto_discover_ideas.py" else 0
         with patch("run_radar.run_script", side_effect=script) as runner:
             self.assertEqual(run_radar.main(["run-all"]), 7)
-        self.assertCountEqual(runner.call_args_list[:-2], [call("tech_radar.py"), call("auto_discover_ideas.py"),
+        self.assertCountEqual(runner.call_args_list[:-2], [call("tech_radar.py"), call("frontier_events.py"), call("auto_discover_ideas.py"),
                               call("radar_cli.py", ["update-market", "--daily-sample"]),
                               call("collect_institutions.py", ["policy"]), call("collect_institutions.py", ["enterprise"])])
         self.assertEqual(runner.call_args_list[-2], call("radar_cli.py", ["collect-product-feedback", "--daily-sample"]))
@@ -93,6 +93,7 @@ class RadarMenuTest(unittest.TestCase):
 
             self.assertCountEqual(runner.call_args_list[:-2], [
                 call("tech_radar.py"),
+                call("frontier_events.py"),
                 call("collect_institutions.py", ["policy"]), call("collect_institutions.py", ["enterprise"]),
                 call("auto_discover_ideas.py"),
                 call("radar_cli.py", ["update-market", "--daily-sample"]),

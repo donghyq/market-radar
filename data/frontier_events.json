@@ -1,0 +1,316 @@
+{
+  "version": 1,
+  "generated_at": "2026-12-22 21:59",
+  "sources": [
+    "OpenAI",
+    "Google DeepMind",
+    "Hugging Face",
+    "Hacker News 高赞主贴 (points>180)"
+  ],
+  "items": [
+    {
+      "id": "6c6bf9729b70",
+      "source": "OpenAI 官方博客",
+      "source_type": "official_rss",
+      "title": "Introducing OpenAI Voyager",
+      "summary_raw": "OpenAI Voyager is a new program giving companies and researchers access to the next major leaps in AI capabilities to solve longstanding problems and achieve previously impossible results.",
+      "url": "https://openai.com/index/voyager",
+      "published_at": "2026-12-21",
+      "age_days": 1,
+      "points": 0,
+      "comments": 0,
+      "analysis": {
+        "zh_title": "Introducing OpenAI Voyager",
+        "summary": "OpenAI Voyager is a new program giving companies and researchers access to the next major leaps in AI capabilities to solve longstanding pro",
+        "impact_tag": "正面冲击",
+        "team_note": "头部厂商重磅模型或产品发布，先判断是否存在地区/价格/隐私门槛，避免与其核心能力正面撞车。",
+        "mode": "rule"
+      }
+    },
+    {
+      "id": "161319e6b534",
+      "source": "OpenAI 官方博客",
+      "source_type": "official_rss",
+      "title": "GPT-Ada helps physicists make progress on decades-old problems",
+      "summary_raw": "In two preprints, physicists describe how GPT-Ada helped them model an accelerating universe and move closer to simulating the Standard Model in real time.",
+      "url": "https://openai.com/index/gpt-ada-physics",
+      "published_at": "2026-12-21",
+      "age_days": 1,
+      "points": 0,
+      "comments": 0,
+      "analysis": {
+        "zh_title": "GPT-Ada helps physicists make progress on decades-old problems",
+        "summary": "In two preprints, physicists describe how GPT-Ada helped them model an accelerating universe and move closer to simulating the Standard Mode",
+        "impact_tag": "正面冲击",
+        "team_note": "头部厂商重磅模型或产品发布，先判断是否存在地区/价格/隐私门槛，避免与其核心能力正面撞车。",
+        "mode": "rule"
+      }
+    },
+    {
+      "id": "f63c4d8b71c5",
+      "source": "OpenAI 官方博客",
+      "source_type": "official_rss",
+      "title": "The next generation of game development",
+      "summary_raw": "OpenAI used GPT-Ada to build two games in two weeks. We adapted CRITTERZ with the filmmakers and built Bite Size Town from scratch.",
+      "url": "https://openai.com/index/next-generation-game-development",
+      "published_at": "2026-12-21",
+      "age_days": 1,
+      "points": 0,
+      "comments": 0,
+      "analysis": {
+        "zh_title": "The next generation of game development",
+        "summary": "OpenAI used GPT-Ada to build two games in two weeks. We adapted CRITTERZ with the filmmakers and built Bite Size Town from scratch.",
+        "impact_tag": "正面冲击",
+        "team_note": "头部厂商重磅模型或产品发布，先判断是否存在地区/价格/隐私门槛，避免与其核心能力正面撞车。",
+        "mode": "rule"
+      }
+    },
+    {
+      "id": "1c9692f31592",
+      "source": "OpenAI 官方博客",
+      "source_type": "official_rss",
+      "title": "Hebbia gets the right answer in 40% fewer steps with GPT-6.3",
+      "summary_raw": "With GPT-6.3 Astra, Hebbia helps deal teams spend less time piecing together numbers and more time weighing what they mean.",
+      "url": "https://openai.com/business/customer-stories/hebbia-gpt-6-3-astra",
+      "published_at": "2026-12-21",
+      "age_days": 1,
+      "points": 0,
+      "comments": 0,
+      "analysis": {
+        "zh_title": "Hebbia gets the right answer in 40% fewer steps with GPT-6.3",
+        "summary": "With GPT-6.3 Astra, Hebbia helps deal teams spend less time piecing together numbers and more time weighing what they mean.",
+        "impact_tag": "正面冲击",
+        "team_note": "头部厂商重磅模型或产品发布，先判断是否存在地区/价格/隐私门槛，避免与其核心能力正面撞车。",
+        "mode": "rule"
+      }
+    },
+    {
+      "id": "996a2b0ffaad",
+      "source": "OpenAI 官方博客",
+      "source_type": "official_rss",
+      "title": "Introducing GPT‑6.2 Cyber and cyber-critical models in Daybreak",
+      "summary_raw": "Meet GPT-6.2 Cyber, OpenAI’s newest cybersecurity model for vulnerability research and binary reverse engineering, with early access through Daybreak Red.",
+      "url": "https://openai.com/index/introducing-gpt-6-2-cyber",
+      "published_at": "2026-12-21",
+      "age_days": 1,
+      "points": 0,
+      "comments": 0,
+      "analysis": {
+        "zh_title": "Introducing GPT‑6.2 Cyber and cyber-critical models in Daybreak",
+        "summary": "Meet GPT-6.2 Cyber, OpenAI’s newest cybersecurity model for vulnerability research and binary reverse engineering, with early access through",
+        "impact_tag": "卖水机会",
+        "team_note": "涉及桌面录屏、多模态交互或权限接管，重点观察本地隐私遮罩、高危动作拦截及国产平替缝隙。",
+        "mode": "rule"
+      }
+    },
+    {
+      "id": "6576477da317",
+      "source": "Hugging Face 官方博客",
+      "source_type": "official_rss",
+      "title": "Up to 4.5x faster LFM3 on laptops and phones with DFlash2 drafters",
+      "summary_raw": "",
+      "url": "https://huggingface.co/blog/LiquidAI/lfm3-dflash2",
+      "published_at": "2026-12-21",
+      "age_days": 1,
+      "points": 0,
+      "comments": 0,
+      "analysis": {
+        "zh_title": "Up to 4.5x faster LFM3 on laptops and phones with DFlash2 drafters",
+        "summary": "Up to 4.5x faster LFM3 on laptops and phones with DFlash2 drafters",
+        "impact_tag": "行业风向",
+        "team_note": "关注后续开源复刻与社区痛点，看是否会拉低某类应用的研发或算力成本。",
+        "mode": "rule"
+      }
+    },
+    {
+      "id": "d7185ea5b9e1",
+      "source": "Hugging Face 官方博客",
+      "source_type": "official_rss",
+      "title": "From Prompt to Action: Agentic Control of Microduck in Isaac Sim and Jetson Orin Nano",
+      "summary_raw": "",
+      "url": "https://huggingface.co/blog/nvidia/from-prompt-to-action-agentic-control-of-microduck",
+      "published_at": "2026-12-21",
+      "age_days": 1,
+      "points": 0,
+      "comments": 0,
+      "analysis": {
+        "zh_title": "From Prompt to Action: Agentic Control of Microduck in Isaac Sim and Jetson Orin Nano",
+        "summary": "From Prompt to Action: Agentic Control of Microduck in Isaac Sim and Jetson Orin Nano",
+        "impact_tag": "利好主线",
+        "team_note": "验证了 Agent 协作、状态感知或端侧陪伴趋势，可直接反哺团队桌面陪伴与工作流方向。",
+        "mode": "rule"
+      }
+    },
+    {
+      "id": "7937d54a3be5",
+      "source": "OpenAI 官方博客",
+      "source_type": "official_rss",
+      "title": "Staying in the loop: Measuring human oversight of agent-mediated AI research",
+      "summary_raw": "OpenAI measures human oversight in AI research, tracking the decisions Codex makes when designing experiments and how often researchers can identify them.",
+      "url": "https://openai.com/index/human-oversight-of-ai-research",
+      "published_at": "2026-12-18",
+      "age_days": 4,
+      "points": 0,
+      "comments": 0,
+      "analysis": {
+        "zh_title": "Staying in the loop: Measuring human oversight of agent-mediated AI research",
+        "summary": "OpenAI measures human oversight in AI research, tracking the decisions Codex makes when designing experiments and how often researchers can ",
+        "impact_tag": "利好主线",
+        "team_note": "验证了 Agent 协作、状态感知或端侧陪伴趋势，可直接反哺团队桌面陪伴与工作流方向。",
+        "mode": "rule"
+      }
+    },
+    {
+      "id": "2bce7c1a0227",
+      "source": "Hugging Face 官方博客",
+      "source_type": "official_rss",
+      "title": "The finest Qwen4 harness adapters: a single LoRA adapter for efficient agentic coding at every reasoning level",
+      "summary_raw": "",
+      "url": "https://huggingface.co/blog/qwen4-harness-adapters",
+      "published_at": "2026-12-18",
+      "age_days": 4,
+      "points": 0,
+      "comments": 0,
+      "analysis": {
+        "zh_title": "The finest Qwen4 harness adapters: a single LoRA adapter for efficient agentic coding at every reasoning level",
+        "summary": "The finest Qwen4 harness adapters: a single LoRA adapter for efficient agentic coding at every reasoning level",
+        "impact_tag": "利好主线",
+        "team_note": "验证了 Agent 协作、状态感知或端侧陪伴趋势，可直接反哺团队桌面陪伴与工作流方向。",
+        "mode": "rule"
+      }
+    },
+    {
+      "id": "826ff95d406e",
+      "source": "Hugging Face 官方博客",
+      "source_type": "official_rss",
+      "title": "Adding segmentation and text-free pointing to vLLM for Molmo 3",
+      "summary_raw": "",
+      "url": "https://huggingface.co/blog/allenai/molmo3-vllm",
+      "published_at": "2026-12-17",
+      "age_days": 5,
+      "points": 0,
+      "comments": 0,
+      "analysis": {
+        "zh_title": "Adding segmentation and text-free pointing to vLLM for Molmo 3",
+        "summary": "Adding segmentation and text-free pointing to vLLM for Molmo 3",
+        "impact_tag": "正面冲击",
+        "team_note": "头部厂商重磅模型或产品发布，先判断是否存在地区/价格/隐私门槛，避免与其核心能力正面撞车。",
+        "mode": "rule"
+      }
+    },
+    {
+      "id": "f4110be563fa",
+      "source": "Hugging Face 官方博客",
+      "source_type": "official_rss",
+      "title": "Granite Switch 4.1.2: Augmenting Frontier Models with Granite Switch",
+      "summary_raw": "",
+      "url": "https://huggingface.co/blog/ibm-granite/granite-switch-4-1-2",
+      "published_at": "2026-12-17",
+      "age_days": 5,
+      "points": 0,
+      "comments": 0,
+      "analysis": {
+        "zh_title": "Granite Switch 4.1.2: Augmenting Frontier Models with Granite Switch",
+        "summary": "Granite Switch 4.1.2: Augmenting Frontier Models with Granite Switch",
+        "impact_tag": "正面冲击",
+        "team_note": "头部厂商重磅模型或产品发布，先判断是否存在地区/价格/隐私门槛，避免与其核心能力正面撞车。",
+        "mode": "rule"
+      }
+    },
+    {
+      "id": "2521eacaea28",
+      "source": "Hugging Face 官方博客",
+      "source_type": "official_rss",
+      "title": "Mapping the AI Evaluation Ecosystem: Expertise, Access and Openness",
+      "summary_raw": "",
+      "url": "https://huggingface.co/blog/mapping-evaluation-ecosystem",
+      "published_at": "2026-12-17",
+      "age_days": 5,
+      "points": 0,
+      "comments": 0,
+      "analysis": {
+        "zh_title": "Mapping the AI Evaluation Ecosystem: Expertise, Access and Openness",
+        "summary": "Mapping the AI Evaluation Ecosystem: Expertise, Access and Openness",
+        "impact_tag": "行业风向",
+        "team_note": "关注后续开源复刻与社区痛点，看是否会拉低某类应用的研发或算力成本。",
+        "mode": "rule"
+      }
+    },
+    {
+      "id": "1b0d3f6ab7d7",
+      "source": "Google DeepMind 官方博客",
+      "source_type": "official_rss",
+      "title": "Pushing the frontier of natural conversations with Gemini Live 1 and Gemini Live Duplex 1",
+      "summary_raw": "",
+      "url": "https://deepmind.google/blog/introducing-gemini-live-duplex-1-and-gemini-live-1/",
+      "published_at": "2026-12-16",
+      "age_days": 6,
+      "points": 0,
+      "comments": 0,
+      "analysis": {
+        "zh_title": "Pushing the frontier of natural conversations with Gemini Live 1 and Gemini Live Duplex 1",
+        "summary": "Pushing the frontier of natural conversations with Gemini Live 1 and Gemini Live Duplex 1",
+        "impact_tag": "正面冲击",
+        "team_note": "头部厂商重磅模型或产品发布，先判断是否存在地区/价格/隐私门槛，避免与其核心能力正面撞车。",
+        "mode": "rule"
+      }
+    },
+    {
+      "id": "486cd75f8f63",
+      "source": "Google DeepMind 官方博客",
+      "source_type": "official_rss",
+      "title": "Advancing frontier cyber defense with Gemini Titanium",
+      "summary_raw": "",
+      "url": "https://deepmind.google/blog/advancing-frontier-cyber-defense-with-gemini-titanium/",
+      "published_at": "2026-12-16",
+      "age_days": 6,
+      "points": 0,
+      "comments": 0,
+      "analysis": {
+        "zh_title": "Advancing frontier cyber defense with Gemini Titanium",
+        "summary": "Advancing frontier cyber defense with Gemini Titanium",
+        "impact_tag": "正面冲击",
+        "team_note": "头部厂商重磅模型或产品发布，先判断是否存在地区/价格/隐私门槛，避免与其核心能力正面撞车。",
+        "mode": "rule"
+      }
+    },
+    {
+      "id": "c89a305ded37",
+      "source": "Google DeepMind 官方博客",
+      "source_type": "official_rss",
+      "title": "Lyria 4: Evolving music generation into co-production",
+      "summary_raw": "",
+      "url": "https://deepmind.google/blog/lyria-4-evolving-music-generation-into-co-production/",
+      "published_at": "2026-12-15",
+      "age_days": 7,
+      "points": 0,
+      "comments": 0,
+      "analysis": {
+        "zh_title": "Lyria 4: Evolving music generation into co-production",
+        "summary": "Lyria 4: Evolving music generation into co-production",
+        "impact_tag": "行业风向",
+        "team_note": "关注后续开源复刻与社区痛点，看是否会拉低某类应用的研发或算力成本。",
+        "mode": "rule"
+      }
+    },
+    {
+      "id": "c082269cff0e",
+      "source": "Google DeepMind 官方博客",
+      "source_type": "official_rss",
+      "title": "How Gemini 4 is helping scientists accelerate their research",
+      "summary_raw": "",
+      "url": "https://deepmind.google/blog/how-gemini-4-is-helping-scientists-accelerate-their-research/",
+      "published_at": "2026-12-15",
+      "age_days": 7,
+      "points": 0,
+      "comments": 0,
+      "analysis": {
+        "zh_title": "How Gemini 4 is helping scientists accelerate their research",
+        "summary": "How Gemini 4 is helping scientists accelerate their research",
+        "impact_tag": "行业风向",
+        "team_note": "关注后续开源复刻与社区痛点，看是否会拉低某类应用的研发或算力成本。",
+        "mode": "rule"
+      }
+    }
+  ]
+}
