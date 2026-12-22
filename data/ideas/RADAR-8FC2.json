@@ -1,0 +1,55 @@
+{
+  "code": "RADAR-8FC2",
+  "pool_stage": "raw_pool",
+  "source_repo": "krisgfx9/Wireless-Device-Battery-Monitor",
+  "source_url": "https://github.com/krisgfx9/Wireless-Device-Battery-Monitor",
+  "stars": 5613,
+  "forks": 469,
+  "category_tag": "封装变现观察（待测需求）",
+  "title": "任务栏看无线设备电量（BatteryHub）",
+  "score": 65,
+  "score_detail": "需求与热度 18/30 · 人群与变现 28/30 · 交付成本 16/20 · 主线契合度 10/20",
+  "plain_what_to_do": "在Windows任务栏显示无线鼠标、耳机、键盘和手柄的电量，无需安装厂商软件，轻量托盘应用。",
+  "why_hot": "支持罗技、雷蛇、PS5手柄等主流品牌，体积仅350KB，内存占用2MB，免管理员权限安装。",
+  "ai_sharp_review": "适合直接封装成付费桌面工具，先测用户是否愿为免装厂商软件的小工具付费，再决定是否加中文界面。",
+  "intel": {
+    "target_audience": "C端大众",
+    "delivery_form": "桌面GUI",
+    "compliance_risk": "无",
+    "pet_line_fit": "间接相关",
+    "plain_title": "任务栏看无线设备电量（BatteryHub）",
+    "what_it_does": "在Windows任务栏显示无线鼠标、耳机、键盘和手柄的电量，无需安装厂商软件，轻量托盘应用。",
+    "why_hot": "支持罗技、雷蛇、PS5手柄等主流品牌，体积仅350KB，内存占用2MB，免管理员权限安装。",
+    "disposal_advice": "适合直接封装成付费桌面工具，先测用户是否愿为免装厂商软件的小工具付费，再决定是否加中文界面。",
+    "cost_reduction": "把逐个打开厂商软件查电量的耗时降到任务栏一眼可见，省去安装多个臃肿驱动，属于实用小工具。",
+    "fork_issue_signal": "Star/Fork比约12:1，Issue为0，说明用户多但复刻少，存在打包付费和定制需求。",
+    "positioning": "适合封装变现（待测需求）",
+    "landing_gap": "非技术用户需要安装包、中文界面和免警告签名，这一步是收费溢价点。",
+    "radar_channel": "capability_parts",
+    "radar_channel_label": "能力零件池",
+    "extract_mode": "llm:deepseek-chat"
+  },
+  "rule_score": {
+    "total": 65,
+    "raw_total": 72,
+    "capped": true,
+    "cap_reason": "无社媒/交易端需求印证，规则硬封顶 65 分",
+    "blocked": false,
+    "block_reason": "",
+    "track": "raw_watch",
+    "track_label": "封装变现观察（待测需求）",
+    "pool_stage": "raw_pool",
+    "breakdown": {
+      "需求与热度": "18/30",
+      "人群与变现": "28/30",
+      "交付成本": "16/20",
+      "主线契合度": "10/20"
+    },
+    "score_detail": "需求与热度 18/30 · 人群与变现 28/30 · 交付成本 16/20 · 主线契合度 10/20"
+  },
+  "cross_signals": [],
+  "evidence_ids": [
+    144
+  ],
+  "plan_48h": "适合直接封装成付费桌面工具，先测用户是否愿为免装厂商软件的小工具付费，再决定是否加中文界面。"
+}
