@@ -1,0 +1,55 @@
+{
+  "code": "RADAR-0991",
+  "pool_stage": "raw_pool",
+  "source_repo": "ACE-Music/ACE-Music-V1-Flash",
+  "source_url": "https://github.com/ACE-Music/ACE-Music-V1-Flash",
+  "stars": 7891,
+  "forks": 377,
+  "category_tag": "封装变现观察（待测需求）",
+  "title": "本地整曲生成（ACE-Music-V1-Flash）",
+  "score": 65,
+  "score_detail": "需求与热度 16/30 · 人群与变现 26/30 · 交付成本 16/20 · 主线契合度 10/20",
+  "plain_what_to_do": "在个人电脑上输入文字描述或歌词，直接生成完整歌曲，支持边生成边播放，可编辑旋律和弦。",
+  "why_hot": "2B小模型本地流式生成整曲，速度快于播放，支持多硬件和30种语言。",
+  "ai_sharp_review": "先找音乐工作室或短视频团队测本地生成整曲的接受度，再决定是否封装成付费桌面工具。",
+  "intel": {
+    "target_audience": "中小B行业",
+    "delivery_form": "桌面GUI",
+    "compliance_risk": "中（爬虫/平台风控）",
+    "pet_line_fit": "间接相关",
+    "plain_title": "本地整曲生成（ACE-Music-V1-Flash）",
+    "what_it_does": "在个人电脑上输入文字描述或歌词，直接生成完整歌曲，支持边生成边播放，可编辑旋律和弦。",
+    "why_hot": "2B小模型本地流式生成整曲，速度快于播放，支持多硬件和30种语言。",
+    "disposal_advice": "先找音乐工作室或短视频团队测本地生成整曲的接受度，再决定是否封装成付费桌面工具。",
+    "cost_reduction": "把云端音乐生成和人工编曲的等待与订阅成本打下来，本地流式出歌快5到10倍。",
+    "fork_issue_signal": "Star高但Fork率低、Issue为零，更像点赞吃灰，复刻和打包付费需求待验证。",
+    "positioning": "适合封装变现（待测需求）",
+    "landing_gap": "非技术用户还差一键安装包、中文界面和模型下载引导，这步可做收费溢价点。",
+    "radar_channel": "capability_parts",
+    "radar_channel_label": "能力零件池",
+    "extract_mode": "llm:deepseek-chat"
+  },
+  "rule_score": {
+    "total": 65,
+    "raw_total": 68,
+    "capped": true,
+    "cap_reason": "无社媒/交易端需求印证，规则硬封顶 65 分",
+    "blocked": false,
+    "block_reason": "",
+    "track": "raw_watch",
+    "track_label": "封装变现观察（待测需求）",
+    "pool_stage": "raw_pool",
+    "breakdown": {
+      "需求与热度": "16/30",
+      "人群与变现": "26/30",
+      "交付成本": "16/20",
+      "主线契合度": "10/20"
+    },
+    "score_detail": "需求与热度 16/30 · 人群与变现 26/30 · 交付成本 16/20 · 主线契合度 10/20"
+  },
+  "cross_signals": [],
+  "evidence_ids": [
+    16969
+  ],
+  "plan_48h": "先找音乐工作室或短视频团队测本地生成整曲的接受度，再决定是否封装成付费桌面工具。"
+}
