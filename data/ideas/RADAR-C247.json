@@ -1,0 +1,55 @@
+{
+  "code": "RADAR-C247",
+  "pool_stage": "raw_pool",
+  "source_repo": "the-shop/mitnc",
+  "source_url": "https://github.com/the-shop/mitnc",
+  "stars": 23989,
+  "forks": 674,
+  "category_tag": "内部提效（团队试用）",
+  "title": "反AI封锁的开源许可协议（mitnc）",
+  "score": 32,
+  "score_detail": "需求与热度 16/30 · 人群与变现 10/30 · 交付成本 6/20 · 主线契合度 0/20",
+  "plain_what_to_do": "一份改自MIT的许可协议，允许任何人商用、修改、转售，但禁止训练公开数据后又封锁公众研究的AI实验室使用。",
+  "why_hot": "把“禁止Claude”改成按行为判定的通用条款，直指大厂数据抓取与VIP封锁，引发开源圈讨论。",
+  "ai_sharp_review": "只适合作为团队自用项目的许可模板或法务参考，不建议包装成付费产品；可先找律师审条款再决定是否采用。",
+  "intel": {
+    "target_audience": "纯开发者",
+    "delivery_form": "底层内核或开发库",
+    "compliance_risk": "无",
+    "pet_line_fit": "无关",
+    "plain_title": "反AI封锁的开源许可协议（mitnc）",
+    "what_it_does": "一份改自MIT的许可协议，允许任何人商用、修改、转售，但禁止训练公开数据后又封锁公众研究的AI实验室使用。",
+    "why_hot": "把“禁止Claude”改成按行为判定的通用条款，直指大厂数据抓取与VIP封锁，引发开源圈讨论。",
+    "disposal_advice": "只适合作为团队自用项目的许可模板或法务参考，不建议包装成付费产品；可先找律师审条款再决定是否采用。",
+    "cost_reduction": "它没有把任何旧成本降低5到10倍，只是给开源作者多一个反制AI抓取的许可选项，属于普通新轮子。",
+    "fork_issue_signal": "Star近2.4万但Fork仅674、Issue为0，典型点赞吃灰；高关注低复刻，暂无打包付费需求信号。",
+    "positioning": "内部提效（团队试用）",
+    "landing_gap": "非技术用户离用上还差律师审核和中文条款说明；把协议做成可勾选的合规检查工具，才是收费溢价点。",
+    "radar_channel": "internal_eff",
+    "radar_channel_label": "内部提效池",
+    "extract_mode": "llm:deepseek-chat"
+  },
+  "rule_score": {
+    "total": 32,
+    "raw_total": 32,
+    "capped": false,
+    "cap_reason": "",
+    "blocked": false,
+    "block_reason": "",
+    "track": "internal_dev",
+    "track_label": "内部提效（团队试用）",
+    "pool_stage": "raw_pool",
+    "breakdown": {
+      "需求与热度": "16/30",
+      "人群与变现": "10/30",
+      "交付成本": "6/20",
+      "主线契合度": "0/20"
+    },
+    "score_detail": "需求与热度 16/30 · 人群与变现 10/30 · 交付成本 6/20 · 主线契合度 0/20"
+  },
+  "cross_signals": [],
+  "evidence_ids": [
+    16948
+  ],
+  "plan_48h": "只适合作为团队自用项目的许可模板或法务参考，不建议包装成付费产品；可先找律师审条款再决定是否采用。"
+}
