@@ -1,0 +1,55 @@
+{
+  "code": "RADAR-A76E",
+  "pool_stage": "raw_pool",
+  "source_repo": "azakhary/humanoit",
+  "source_url": "https://github.com/azakhary/humanoit",
+  "stars": 7991,
+  "forks": 1167,
+  "category_tag": "封装变现观察（待测需求）",
+  "title": "浏览器3D角色建模（humanoit）",
+  "score": 65,
+  "score_detail": "需求与热度 20/30 · 人群与变现 26/30 · 交付成本 18/20 · 主线契合度 10/20",
+  "plain_what_to_do": "在浏览器里捏脸捏身体、梳理发丝、画版型做衣服并做动画，一个项目里完成角色全流程，可本地运行和导出。",
+  "why_hot": "把MetaHuman、Ornatrix、Marvelous Designer三套工作流合进一个开源网页编辑器，单人开发且带中文文档。",
+  "ai_sharp_review": "先找游戏美术或虚拟主播团队试用，验证导出格式能否进现有管线；不建议直接对外卖钱，先做内部工具评估。",
+  "intel": {
+    "target_audience": "中小B行业",
+    "delivery_form": "Web/SaaS",
+    "compliance_risk": "无",
+    "pet_line_fit": "间接相关",
+    "plain_title": "浏览器3D角色建模（humanoit）",
+    "what_it_does": "在浏览器里捏脸捏身体、梳理发丝、画版型做衣服并做动画，一个项目里完成角色全流程，可本地运行和导出。",
+    "why_hot": "把MetaHuman、Ornatrix、Marvelous Designer三套工作流合进一个开源网页编辑器，单人开发且带中文文档。",
+    "disposal_advice": "先找游戏美术或虚拟主播团队试用，验证导出格式能否进现有管线；不建议直接对外卖钱，先做内部工具评估。",
+    "cost_reduction": "省掉在多个付费软件间来回导文件、反复调比例的时间，但属于新轮子，没有明确5到10倍量化。",
+    "fork_issue_signal": "近八千星、一千多分叉但零Issue，说明关注度高、复刻意愿强，问题反馈渠道缺失，存在打包付费需求。",
+    "positioning": "适合封装变现（待测需求）",
+    "landing_gap": "非技术用户还差一键安装包、中文界面和素材库；本地要Node和私有资产目录，这层封装就是收费点。",
+    "radar_channel": "wrapper_biz",
+    "radar_channel_label": "封装变现池",
+    "extract_mode": "llm:deepseek-chat"
+  },
+  "rule_score": {
+    "total": 65,
+    "raw_total": 74,
+    "capped": true,
+    "cap_reason": "无社媒/交易端需求印证，规则硬封顶 65 分",
+    "blocked": false,
+    "block_reason": "",
+    "track": "raw_watch",
+    "track_label": "封装变现观察（待测需求）",
+    "pool_stage": "raw_pool",
+    "breakdown": {
+      "需求与热度": "20/30",
+      "人群与变现": "26/30",
+      "交付成本": "18/20",
+      "主线契合度": "10/20"
+    },
+    "score_detail": "需求与热度 20/30 · 人群与变现 26/30 · 交付成本 18/20 · 主线契合度 10/20"
+  },
+  "cross_signals": [],
+  "evidence_ids": [
+    17004
+  ],
+  "plan_48h": "先找游戏美术或虚拟主播团队试用，验证导出格式能否进现有管线；不建议直接对外卖钱，先做内部工具评估。"
+}

@@ -1,6 +1,6 @@
 {
   "day": "2026-12-26",
-  "observed_at": "2026-12-25T16:57:31+00:00",
+  "observed_at": "2026-12-26T15:59:07+00:00",
   "sources": [
     {
       "source": "tencent_releases",
@@ -23,8 +23,7 @@
     {
       "source": "deepseek_announcements",
       "table": "research_directions",
-      "status": "read",
-      "rows": 10
+      "status": "failed"
     },
     {
       "source": "nio_earnings",
@@ -39,22 +38,22 @@
       "rows": 8
     },
     {
-      "source": "美团 官网岗位采样 · 零售",
+      "source": "美团 官网岗位采样 · 商家",
+      "table": "job_postings",
+      "status": "read",
+      "rows": 9
+    },
+    {
+      "source": "小米 官网岗位采样 · 影像",
       "table": "job_postings",
       "status": "read",
       "rows": 10
     },
     {
-      "source": "小米 官网岗位采样 · 芯片",
+      "source": "京东 官网岗位采样 · 采购",
       "table": "job_postings",
       "status": "read",
-      "rows": 10
-    },
-    {
-      "source": "京东 官网岗位采样 · 运营",
-      "table": "job_postings",
-      "status": "read",
-      "rows": 10
+      "rows": 1
     },
     {
       "source": "Duolingo 招聘",
@@ -109,8 +108,8 @@
       "source": "Planet Labs 招聘",
       "table": "job_postings",
       "status": "read",
-      "rows": 91,
-      "listed_jobs": 123
+      "rows": 90,
+      "listed_jobs": 122
     },
     {
       "source": "CoreWeave 招聘",
@@ -123,8 +122,8 @@
       "source": "Waymo 招聘",
       "table": "job_postings",
       "status": "read",
-      "rows": 277,
-      "listed_jobs": 304
+      "rows": 276,
+      "listed_jobs": 303
     },
     {
       "source": "Stack AV 招聘",
