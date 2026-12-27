@@ -99,11 +99,8 @@ def evaluate(days):
     return dict(signals=signals, comments=comments, failures=failures)
 
 
-def allocation(root, today, kind="signals", *, slot=None):
-    """Reserve the same number of new, distinct records for each eligible platform.
-
-    Reassign *effort* to under-represented sources. Never remove existing evidence.
-    """
+def coverage_gaps(root, today, kind="signals"):
+    """Soft daily targets only prioritize follow-up work. They never gate an insert."""
     totals = daily_totals(read_runs(root, today), today)
     counts = Counter()
     current = totals.pop(today.isoformat())[kind]
@@ -111,42 +108,9 @@ def allocation(root, today, kind="signals", *, slot=None):
         counts.update(day[kind])
     sources, base = (SIGNAL_SOURCES, 8) if kind == "signals" else (COMMENT_SOURCES, 12)
     mean = sum(counts[s] for s in sources) / len(sources)
-    # Catch up gradually. A missing source must not zero another platform's budget.
+    # Increase the monitoring target for under-represented sources.
     goals = {s: base + max(0, min(base // 2, round((mean - counts[s]) / 6))) for s in sources}
-    # Keep some room for afternoon and evening stories. App Store runs only in the full job.
-    fraction = {"20 1 * * *": 0.5, "20 6 * * *": 0.75}.get(slot, 1)
-    return {s: max(0, round(goals[s]*fraction) - current[s]) for s in sources}
-
-
-def remaining_budget(conn, root, kind):
-    budget = allocation(root, market_now().date(), kind, slot=os.getenv("RADAR_SLOT"))
-    if conn.execute("SELECT 1 FROM sqlite_master WHERE name='collection_additions'").fetchone():
-        for label, count in conn.execute(
-                "SELECT channel,count(*) FROM collection_additions WHERE batch=? AND kind=? GROUP BY channel",
-                (batch_id(), "comment" if kind == "comments" else "signal")):
-            key = platform({"channel": label})
-            if key in budget:
-                budget[key] = max(0, budget[key] - count)
-    return budget
-
-
-def sample_budget(conn, selected, budget, counts, *, per_object=3):
-    """Apply the platform budget to new comments only. Preserve edits and parent IDs."""
-    keep = []
-    accepted = 0
-    for row in selected:
-        label = platform(row)
-        if label not in budget or conn.execute(
-                "SELECT 1 FROM raw_comments WHERE channel=? AND comment_id=?",
-                (row["channel"], row["comment_id"])).fetchone():
-            keep.append(row)
-        elif budget[label] and accepted < per_object:
-            keep.append(row)
-            budget[label] -= 1
-            accepted += 1
-    counts["deferred_by_budget"] = len(selected) - len(keep)
-    counts["review_rows_sampled"] = len(keep)
-    return keep
+    return {s: max(0, goals[s] - current[s]) for s in sources}
 
 
 def item_key(channel, item, comment=False):
@@ -197,6 +161,9 @@ def finish_batch(conn, root, *, public):
     success = any(v.get("review_feeds_read") or v.get("new_signals") or v.get("successful_requests")
                   for v in coverage.values())
     alerts = []
+    for path in (folder / "paused").glob("*.json"):
+        pause = json.loads(path.read_text(encoding="utf-8"))
+        alerts.append(f"{pause['source']} · {pause['status']}")
     for name, detail in coverage.items():
         failures = {target["status"] for target in detail.get("targets", [])
                     if target["status"] not in ("empty", "read", "skipped")}
@@ -241,7 +208,7 @@ def finish_batch(conn, root, *, public):
             write_json(root / "data/coverage" / day / "totals.json", bucket)
     latest = totals[today.isoformat()]
     status.update(day=today.isoformat(), signals=latest["signals"], comments=latest["comments"],
-                  remaining={kind: allocation(root, today, kind) for kind in ("signals", "comments")})
+                  remaining={kind: coverage_gaps(root, today, kind) for kind in ("signals", "comments")})
     write_json(root / "data/collection_status.json", status)
     print(f"[批次 {batch_id()}] 新动态 {valid}，公开评论 {comments}，部分完成 {status['partial']}")
 

@@ -2,14 +2,13 @@
 import json
 import re
 from collections import Counter
-from concurrent.futures import ThreadPoolExecutor
 from urllib.parse import urlencode
 
-from collection_audit import write_collection_coverage, batch_id
-from collection_metrics import remaining_budget, sample_budget
+from collection_audit import write_collection_coverage, pause_source, source_paused
+from collection_schedule import window_targets
 from collectors.public_institutions import fetch
 from evidence.user_comments import (
-    DAILY_REVIEW_WINDOW_HOURS, DAILY_REVIEWS_PER_SOURCE_DAY, sample_daily_reviews, sample_public_reviews,
+    DAILY_REVIEW_WINDOW_HOURS, sample_daily_reviews, sample_public_reviews,
 )
 from enterprise_profiles import enterprise_profiles
 from institution_rules import default_rules
@@ -28,8 +27,8 @@ def product_manifest(root):
     apps = [row for row in products if "app_id" in row]
     if len({row["app_id"] for row in apps}) != len(apps):
         raise ValueError("App Store ID 重复")
-    if not (1 <= rules["review_window_pages"] <= 10 and 1 <= rules["reviews_per_product"] <= 200):
-        raise ValueError("应用评价采样超出范围")
+    if not 1 <= rules["review_window_pages"] <= 10:
+        raise ValueError("应用评价分页范围无效")
     for product in products:
         if product["company"] not in companies or not re.fullmatch(r"[a-z0-9-]+", product["id"]):
             raise ValueError(f"无效的产品主体或 ID {product['id']}")
@@ -113,7 +112,8 @@ def collect_feedback(conn, root, *, daily=None, read=read_app, reviews=None):
     products = [p for p in rules["products"] if p.get("app_id")]
     country_names = default_rules().country_names
     totals = {"products": 0, "signals": 0, "comments": 0, "failures": []}
-    budget = remaining_budget(conn, root, "comments") if daily and batch_id() else {}
+    if daily:
+        products = window_targets(products, "registered-products", daily)
     releases, coverage = [], []
     pages = APPSTORE_DAILY_REVIEW_PAGES if daily else rules.get("review_window_pages", 1)
 
@@ -127,64 +127,64 @@ def collect_feedback(conn, root, *, daily=None, read=read_app, reviews=None):
         except (OSError, ValueError, KeyError, TypeError) as exc:
             return app, [], exc
 
-    with ThreadPoolExecutor(max_workers=4) as pool:
-        work = [(p, pool.submit(read_product, p)) for p in products]
-        for product, task in work:
-            try:
-                app, visible, review_error = task.result()
-            except (OSError, ValueError, KeyError, TypeError) as exc:
-                totals["failures"].append(product["id"])
-                print(f"[产品反响] {product['name']} 应用目录未获取：{exc}", flush=True)
-                coverage.append(dict(product=product["id"], catalog_status="failed", review_status="not_checked"))
-                continue
-            if review_error:
-                totals["failures"].append(product["id"])
-                print(f"[产品反响] {product['name']} 评价未获取：{review_error}", flush=True)
-            region = country_names[profiles[product["company"]]["country"]]
-            release = store_release({**product, "region": region}, app)
-            if release:
-                releases.append(release)
-            details = {}
-            with conn:
-                if daily and review_error is None:
-                    sample, counts = sample_daily_reviews(conn, visible, as_of=daily)
-                    if budget:
-                        sample = sample_budget(conn, sample, budget, counts, per_object=1)
-                    in_window = counts["review_rows_in_window"]
-                    after_dedup = counts["review_rows_after_dedup"]
-                    if after_dedup and not sample:
-                        status = "deferred_by_budget"
-                    elif after_dedup:
-                        status = "sampled"
-                    elif in_window:
-                        status = "already_collected"
-                    else:
-                        status = "no_recent_reviews" if visible else "empty_feed"
-                    details = dict(visible_reviews=counts["review_rows_seen"], reviews_in_window=in_window,
-                                   deferred_by_budget=counts.get("deferred_by_budget", 0),
-                                   reviews_after_dedup=after_dedup, sampled_reviews=counts["review_rows_sampled"],
-                                   visible_by_source_day=Counter(source_day(row.get("commented_at", "")) or "unknown"
-                                                                 for row in visible))
-                elif review_error is not None:
-                    sample, status = [], "failed"
-                    details = dict(visible_reviews=None, reviews_in_window=None, reviews_after_dedup=None,
-                                   sampled_reviews=0, visible_by_source_day=None)
+    for product in products:
+        if source_paused(root, "App Store"):
+            coverage.append(dict(product=product["id"], catalog_status="cooldown", review_status="not_checked"))
+            continue
+        try:
+            app, visible, review_error = read_product(product)
+        except (OSError, ValueError, KeyError, TypeError) as exc:
+            if getattr(exc, "code", None) in (401, 403, 429):
+                pause_source(root, "App Store", "http_" + str(exc.code))
+            totals["failures"].append(product["id"])
+            print(f"[产品反响] {product['name']} 应用目录未获取：{exc}", flush=True)
+            coverage.append(dict(product=product["id"], catalog_status="failed", review_status="not_checked"))
+            continue
+        if review_error:
+            if getattr(review_error, "code", None) in (401, 403, 429):
+                pause_source(root, "App Store", "http_" + str(review_error.code))
+            totals["failures"].append(product["id"])
+            print(f"[产品反响] {product['name']} 评价未获取：{review_error}", flush=True)
+        region = country_names[profiles[product["company"]]["country"]]
+        release = store_release({**product, "region": region}, app)
+        if release:
+            releases.append(release)
+        details = {}
+        with conn:
+            if daily and review_error is None:
+                sample, counts = sample_daily_reviews(conn, visible, as_of=daily)
+                in_window = counts["review_rows_in_window"]
+                after_dedup = counts["review_rows_after_dedup"]
+                if after_dedup:
+                    status = "sampled"
+                elif in_window:
+                    status = "already_collected"
                 else:
-                    sample = sample_public_reviews(visible, rules["reviews_per_product"])
-                    status = "sampled" if sample else "empty_feed"
-                added, comments_added = save_appstore_feedback(conn, app, "消费级软件", product["name"], sample,
-                                                              include_comment_count=True)
-                totals["signals"] += added
-                totals["comments"] += comments_added
-                totals["products"] += 1
-            coverage.append(dict(product=product["id"], catalog_status="read", review_status=status,
-                                 added_comments=comments_added, **details))
+                    status = "no_recent_reviews" if visible else "empty_feed"
+                details = dict(visible_reviews=counts["review_rows_seen"], reviews_in_window=in_window,
+                               reviews_after_dedup=after_dedup, sampled_reviews=counts["review_rows_sampled"],
+                               visible_by_source_day=Counter(source_day(row.get("commented_at", "")) or "unknown"
+                                                             for row in visible))
+            elif review_error is not None:
+                sample, status = [], "failed"
+                details = dict(visible_reviews=None, reviews_in_window=None, reviews_after_dedup=None,
+                               sampled_reviews=0, visible_by_source_day=None)
+            else:
+                sample = sample_public_reviews(visible)
+                status = "sampled" if sample else "empty_feed"
+            added, comments_added = save_appstore_feedback(conn, app, "消费级软件", product["name"], sample,
+                                                          include_comment_count=True)
+            totals["signals"] += added
+            totals["comments"] += comments_added
+            totals["products"] += 1
+        coverage.append(dict(product=product["id"], catalog_status="read", review_status=status,
+                             added_comments=comments_added, **details))
     if daily:
         as_of = daily.astimezone(MARKET_TIMEZONE)
         write_collection_coverage(root, "product-feedback", {
-            "source": "App Store", "review_pages": pages,
+            "source": "App Store", "review_pages": pages, "assigned_targets": len(products),
             "review_window_hours": DAILY_REVIEW_WINDOW_HOURS,
             "review_window_end": as_of.isoformat(timespec="seconds"),
-            "reviews_per_source_day": DAILY_REVIEWS_PER_SOURCE_DAY, "targets": coverage,
+            "reviews_per_source_day": None, "targets": coverage,
         }, day=as_of.date())
     return releases, totals

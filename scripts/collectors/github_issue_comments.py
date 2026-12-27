@@ -37,6 +37,8 @@ def collect_issue_comments(conn, issue_url, *, user_agent, review_sample=None):
                 break
             page += 1
     except (OSError, ValueError) as exc:
+        if review_sample and getattr(exc, "code", None) in (401, 403, 429):
+            raise
         print(f"[WARN] GitHub Issue 评论采集跳过 ({repo} #{number}): {exc}")
         return 0
 

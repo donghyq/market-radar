@@ -24,8 +24,8 @@ import radar_cli
 from collab_utils import dump_db_to_jsonl, sync_db_from_jsonl
 from opportunity_scoring import compute_rule_score, extract_intel_with_llm, fetch_github_readme_excerpt, match_market_signals
 from signal_time import epoch_time, market_now
-from collection_audit import write_collection_coverage, error_code
-from collection_metrics import allocation, sample_budget
+from collection_audit import write_collection_coverage, error_code, pause_source, source_paused
+from collection_schedule import window_targets
 from evidence.user_comments import sample_daily_reviews
 
 BASE_DIR = pathlib.Path(__file__).resolve().parent.parent
@@ -38,12 +38,9 @@ def collect_dynamic_breakouts(conn: sqlite3.Connection) -> int:
     added = 0
     now = market_now()
     since_14d = (now.date() - datetime.timedelta(days=14)).isoformat()
-    remaining = allocation(BASE_DIR, now.date(), slot=os.getenv("RADAR_SLOT"))
-    reviews = allocation(BASE_DIR, now.date(), "comments", slot=os.getenv("RADAR_SLOT"))
-
     def choose_replies(rows):
-        selected, counts = sample_daily_reviews(conn, rows, as_of=now)
-        return sample_budget(conn, selected, reviews, counts)
+        return sample_daily_reviews(conn, rows, as_of=now)[0]
+
     audit = {"GitHub": [], "B站": []}
     headers = {"User-Agent": UA, "Accept": "application/vnd.github.v3+json"}
 
@@ -53,8 +50,6 @@ def collect_dynamic_breakouts(conn: sqlite3.Connection) -> int:
         ("独立游戏与桌面宠物", "godot OR desktop-pet OR idle-game stars:>300 pushed:>" + since_14d),
     ]
     for cat, q in gh_queries:
-        if remaining["GitHub"] < 2:
-            break
         check = {}
         audit["GitHub"].append(check)
         before = added
@@ -69,8 +64,6 @@ def collect_dynamic_breakouts(conn: sqlite3.Connection) -> int:
                 data = json.loads(resp.read().decode("utf-8", errors="ignore"))
             check.update(status="read", parsed=len(data["items"]))
             for it in data["items"]:
-                if added - before >= min(2, remaining["GitHub"] // 2):
-                    break
                 created = datetime.datetime.fromisoformat(it["created_at"].replace("Z", "+00:00"))
                 if not datetime.timedelta() <= now - created <= datetime.timedelta(hours=72):
                     continue
@@ -98,12 +91,11 @@ def collect_dynamic_breakouts(conn: sqlite3.Connection) -> int:
                 if ok:
                     added += 1
             check["new_signals"] = added - before
-            remaining["GitHub"] -= added - before
-            check["remaining"] = remaining["GitHub"]
         except Exception as exc:
             check.update(status=error_code(exc))
             print(f"[WARN] GitHub 新开源项目扫描跳过 ({cat}): {exc}")
             if getattr(exc, "code", None) in (401, 403, 429):
+                pause_source(BASE_DIR, "GitHub", check["status"])
                 break
 
     # 2. 抓取独立游戏 / Steam 桌面挂机桌宠 / 微信小游戏变现与版号痛点
@@ -114,12 +106,11 @@ def collect_dynamic_breakouts(conn: sqlite3.Connection) -> int:
     )
     opener.addheaders = [("User-Agent", UA), ("Referer", "https://www.bilibili.com/")]
     try:
-        if remaining["B站"]:
-            opener.open("https://www.bilibili.com/", timeout=8).read()
+        reply_requests = 0
+        opener.open("https://www.bilibili.com/", timeout=8).read()
         terms = ["桌面宠物 挂机游戏 Steam", "独立游戏 个人开发者 收入 复盘", "独立开发 效率工具", "工作流 自动化 工具"]
-        offset = (now.date().toordinal() + now.hour) % len(terms)
-        for kw in (terms[offset:] + terms[:offset])[:2]:
-            if not remaining["B站"]:
+        for kw in window_targets(terms, "bilibili", now):
+            if source_paused(BASE_DIR, "B站"):
                 break
             before = added
             b_url = "https://api.bilibili.com/x/web-interface/search/type?" + urllib.parse.urlencode(
@@ -133,8 +124,6 @@ def collect_dynamic_breakouts(conn: sqlite3.Connection) -> int:
             check = dict(status="read" if rows else "empty", parsed=len(rows), comments=0)
             audit["B站"].append(check)
             for item in rows:
-                if added - before >= min(3, remaining["B站"]):
-                    break
                 title = radar_cli.strip_html(item.get("title", ""))
                 desc = radar_cli.strip_html(item.get("description", ""))
                 if not re.search(r"桌宠|桌面宠物|独立游戏|独立开发|挂机游戏|效率工具|工作流|自动化工具", title + " " + desc):
@@ -165,16 +154,16 @@ def collect_dynamic_breakouts(conn: sqlite3.Connection) -> int:
                 )
                 if ok:
                     added += 1
-                    if reviews["B站"] and item.get("aid") and item.get("review"):
-                        count = radar_cli.collect_bilibili_replies(
-                            conn, opener, item["aid"], f"https://www.bilibili.com/video/{bvid}",
-                            limit=12, page_size=12, review_sample=choose_replies)
-                        if count is None:
-                            reviews["B站"] = 0
-                        else:
-                            check["comments"] += count
+                if item.get("aid") and item.get("review") and reply_requests < 8:
+                    reply_requests += 1
+                    count = radar_cli.collect_bilibili_replies(
+                        conn, opener, item["aid"], f"https://www.bilibili.com/video/{bvid}",
+                        page_size=20, review_sample=choose_replies)
+                    if count is None:
+                        reply_requests = 8
+                    else:
+                        check["comments"] += count
             check["new_signals"] = added - before
-            remaining["B站"] -= added - before
     except Exception as exc:
         audit["B站"].append(dict(status=error_code(exc)))
         print(f"[WARN] B站游戏赛道扫描跳过: {exc}")
@@ -183,7 +172,6 @@ def collect_dynamic_breakouts(conn: sqlite3.Connection) -> int:
     added += radar_cli.collect_wechat_sogou(
         conn,
         audit=audit["微信公众号检索"],
-        limit=remaining["微信公众号"],
         custom_queries=[
             ("独立游戏与桌面宠物", "Steam 桌面挂机 桌宠 销量 独立开发"),
             ("独立游戏与桌面宠物", "微信小游戏 个人开发者 流量主 收入 版号"),

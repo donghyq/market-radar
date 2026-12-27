@@ -84,7 +84,8 @@ def _collect(daily, history, allow_partial, publish_comments, market_only):
                 pool.submit(collect_market),
             ))
         statuses = [task.result() for task in tasks]
-    if not history and not market_only:
+    scheduled_feedback = daily and os.getenv("RADAR_SLOT") in ("20 1 * * *", "20 6 * * *")
+    if not history and (not market_only or scheduled_feedback):
         product_args = ["collect-product-feedback"] + (["--daily-sample"] if daily else [])
         statuses.append(run_script("radar_cli.py", product_args))
     export_args = ["export", "--publish-comments"] if publish_comments else ["export"]
@@ -193,7 +194,8 @@ def menu():
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description="Market Radar 采集向导。省略命令打开交互菜单。")
-    parser.add_argument("action", nargs="?", choices=("run-all", "run-market", "collect-consumer-reviews", "export-local", "xianyu-once",
+    parser.add_argument("action", nargs="?", choices=("run-all", "run-market", "run-login-schedule", "login-plan",
+                                                      "collect-consumer-reviews", "export-local", "xianyu-once",
                                                       "collect-institutions", "backfill-institutions", "import-employment", "collect-product-feedback"),
                         help="日常采集、免登录补采消费评价、导出本地看板或闲鱼单轮采样")
     parser.add_argument("--allow-partial", action="store_true", help="来源失败时仍导出已入库资料，导出失败仍返回错误")
@@ -206,6 +208,8 @@ def main(argv=None):
         return 0
     if args.action == "xianyu-once":
         return run_xianyu_once()
+    if args.action in ("login-plan", "run-login-schedule"):
+        return run_script("login_schedule.py", ["--run"] if args.action == "run-login-schedule" else [])
     if args.action in ("run-all", "run-market", "collect-institutions"):
         return collect_domains(daily=args.action != "collect-institutions", market_only=args.action == "run-market", allow_partial=args.allow_partial,
                                publish_comments=args.publish_comments)

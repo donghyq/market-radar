@@ -34,7 +34,8 @@ from typing import Any, Dict, List, Optional, Tuple
 from evidence.evidence_cache import init_evidence_cache, update_signal_assessments
 from database_paths import database_path
 from evidence.record_identity import appstore_id, duplicate_legacy_review, init_record_identity, normalized_text, signal_origin
-from evidence.user_comments import assess_comments, load_comments, sample_public_reviews, save_comment
+from evidence.user_comments import DAILY_REVIEW_WINDOW_HOURS, assess_comments, load_comments, sample_public_reviews, save_comment
+from collection_audit import pause_source, source_paused
 from signal_time import epoch_time, market_now, market_today, newest_results, observed_now, source_day, source_time
 
 BASE_WORKSPACE = pathlib.Path(__file__).resolve().parent.parent
@@ -42,7 +43,7 @@ DB_PATH = BASE_WORKSPACE / "db" / "market.db"
 INBOX_DIR = BASE_WORKSPACE / "inbox"
 EXPORT_DIR = BASE_WORKSPACE / "exports"
 HTML_PATH = BASE_WORKSPACE / "index.html"
-APPSTORE_DAILY_REVIEW_PAGES = 1
+APPSTORE_DAILY_REVIEW_PAGES = 6
 
 SSL_CTX = ssl._create_unverified_context()
 USER_AGENT = (
@@ -311,13 +312,18 @@ def save_appstore_feedback(conn, app, category, term, reviews, *, include_commen
 def fetch_appstore_reviews(app_id, *, page_limit=6, review_sample=sample_public_reviews, strict=False):
     """Read a bounded window from the latest public review feed."""
     reviews = {}
+    cutoff = market_now() - datetime.timedelta(hours=DAILY_REVIEW_WINDOW_HOURS)
     for page in range(1, page_limit + 1):
+        if source_paused(BASE_WORKSPACE, "App Store"):
+            break
         rss_url = f"https://itunes.apple.com/cn/rss/customerreviews/page={page}/id={app_id}/sortby=mostrecent/json"
         request = urllib.request.Request(rss_url, headers={"User-Agent": USER_AGENT})
         try:
             with urllib.request.urlopen(request, timeout=8) as response:
                 entries = (json.load(response).get("feed") or {}).get("entry") or []
         except HTTPError as exc:
+            if exc.code in (401, 403, 429):
+                pause_source(BASE_WORKSPACE, "App Store", f"http_{exc.code}")
             if not reviews and (strict or exc.code in (401, 403, 429)):
                 raise
             print(f"[WARN] App Store 评价分页结束 ({app_id}, HTTP {exc.code})")
@@ -336,6 +342,14 @@ def fetch_appstore_reviews(app_id, *, page_limit=6, review_sample=sample_public_
                 reviews.setdefault(comment["comment_id"], comment)
         if len(reviews) == previous_count or len(entries) < 50:
             break
+        # The public feed is newest first. Keep paging while the current page
+        # still contains recent records, subject to the existing request ceiling.
+        if strict and page_limit == APPSTORE_DAILY_REVIEW_PAGES:
+            page_rows = list(reviews.values())[previous_count:]
+            stamps = [source_time(row.get("commented_at", "")) for row in page_rows]
+            if all(precision == "timestamp" and datetime.datetime.fromisoformat(ts) < cutoff
+                   for ts, precision in stamps):
+                break
     return review_sample(reviews.values())
 
 
@@ -347,7 +361,7 @@ def appstore_candidates(apps):
         count = int(app.get("userRatingCount") or 0)
         tiers.setdefault(0 if count < 100 else 1 if count < 5000 else 2, app)
     priority = {app["trackId"]: app for app in (*tiers.values(), *valid)}
-    return list(priority.values())[:3]
+    return list(priority.values())
 
 
 def collect_appstore(conn: sqlite3.Connection, custom_queries: Optional[List[Tuple[str, str]]] = None,
@@ -363,6 +377,8 @@ def collect_appstore(conn: sqlite3.Connection, custom_queries: Optional[List[Tup
     seen = set()
     reviews_blocked = False
     for category, term in queries:
+        if source_paused(BASE_WORKSPACE, "App Store"):
+            break
         try:
             search_url = "https://itunes.apple.com/search?" + urllib.parse.urlencode(
                 {"term": term, "country": "cn", "entity": "software", "limit": 6}
@@ -376,7 +392,7 @@ def collect_appstore(conn: sqlite3.Connection, custom_queries: Optional[List[Tup
                     continue
                 seen.add(track_id)
                 reviews = []
-                if track_id not in exclude_reviews and not reviews_blocked:
+                if track_id not in exclude_reviews and not reviews_blocked and not source_paused(BASE_WORKSPACE, "App Store"):
                     try:
                         reviews = fetch_reviews(track_id)
                     except (OSError, ValueError) as exc:
@@ -388,6 +404,7 @@ def collect_appstore(conn: sqlite3.Connection, custom_queries: Optional[List[Tup
         except HTTPError as exc:
             print(f"[WARN] App Store 采集异常 ({term}, HTTP {exc.code})")
             if exc.code in (401, 403, 429):
+                pause_source(BASE_WORKSPACE, "App Store", f"http_{exc.code}")
                 break
         except Exception as exc:
             print(f"[WARN] AppStore采集异常 ({term}): {exc}")
@@ -395,14 +412,20 @@ def collect_appstore(conn: sqlite3.Connection, custom_queries: Optional[List[Tup
     return (added, comments_added) if include_comment_count else added
 
 
-def collect_bilibili_replies(conn, opener, aid, parent_url, *, limit=1, page_size=5, review_sample=None):
-    if not aid:
+def collect_bilibili_replies(conn, opener, aid, parent_url, *, limit=None, page_size=5, review_sample=None):
+    if not aid or source_paused(BASE_WORKSPACE, "B站"):
         return
     rep_url = f"https://api.bilibili.com/x/v2/reply?type=1&oid={aid}&sort=1&ps={page_size}"
     try:
         response = opener.open(rep_url, timeout=6).read().decode("utf-8", errors="ignore")
-        replies = (json.loads(response).get("data") or {}).get("replies") or []
+        payload = json.loads(response)
+        if payload.get("code") in (-101, -111, -352, -412, -509):
+            pause_source(BASE_WORKSPACE, "B站", "restricted")
+            return
+        replies = (payload.get("data") or {}).get("replies") or []
     except Exception as exc:
+        if getattr(exc, "code", None) in (401, 403, 429):
+            pause_source(BASE_WORKSPACE, "B站", f"http_{exc.code}")
         print(f"[WARN] B站评论采集跳过 ({aid}): {exc}")
         return
     rows = []
@@ -461,7 +484,7 @@ def collect_bilibili(conn: sqlite3.Connection, custom_queries: Optional[List[Tup
             res = json.loads(raw)
             items = res.get("data", {}).get("result", []) or []
             candidates = ((item, epoch_time(item.get("pubdate"))) for item in items)
-            for item, published in newest_results(candidates, 4):
+            for item, published in newest_results(candidates, len(items)):
                 title = strip_html(item.get("title", ""))
                 desc = strip_html(item.get("description", ""))
                 play = int(item.get("play") or 0)
@@ -503,9 +526,9 @@ def collect_bilibili(conn: sqlite3.Connection, custom_queries: Optional[List[Tup
     return added
 
 
-def collect_wechat_sogou(conn: sqlite3.Connection, custom_queries: Optional[List[Tuple[str, str]]] = None, *, audit=None, limit=None) -> int:
+def collect_wechat_sogou(conn: sqlite3.Connection, custom_queries: Optional[List[Tuple[str, str]]] = None, *, audit=None) -> int:
     """通过搜狗微信搜索实时抓取微信公众号实战拆解与行业痛点文章"""
-    queries = custom_queries or [
+    queries = custom_queries if custom_queries is not None else [
         ("闲鱼与虚拟变现闭环", "闲鱼 虚拟 痛点 自动发货 变现"),
         ("教培与督学工具", "教培机构 续费 招生 学情 工具 痛点"),
         ("知识可视化与Vibe视频", "知识可视化 动画 视频 变现 AI"),
@@ -514,7 +537,9 @@ def collect_wechat_sogou(conn: sqlite3.Connection, custom_queries: Optional[List
     added = 0
     from collection_audit import decode_response, error_code
     for category, term in queries:
-        if limit is not None and added >= limit:
+        if source_paused(BASE_WORKSPACE, "微信公众号检索"):
+            if audit is not None:
+                audit.append({"status": "cooldown"})
             break
         check = {"status": "empty"}
         if audit is not None:
@@ -526,6 +551,7 @@ def collect_wechat_sogou(conn: sqlite3.Connection, custom_queries: Optional[List
                 page = decode_response(resp.read())
             if not page.strip() or "请输入验证码" in page or "访问过于频繁" in page:
                 check["status"] = "empty_response" if not page.strip() else "restricted"
+                pause_source(BASE_WORKSPACE, "微信公众号检索", check["status"])
                 break
             blocks = re.split(r'<div\b[^>]*class=["\x27][^"\x27]*\btxt-box\b[^"\x27]*["\x27][^>]*>', page, flags=re.I)[1:]
             check.update(parsed=len(blocks), status="read" if blocks else "empty" if "没有找到" in page else "parse_error")
@@ -533,10 +559,7 @@ def collect_wechat_sogou(conn: sqlite3.Connection, custom_queries: Optional[List
             for blk in blocks:
                 ts_match = re.search(r"""(?:timeConvert\(\s*['"]?|data-time=['"])(\d{10})""", blk)
                 candidates.append((blk, epoch_time(ts_match.group(1)) if ts_match else ""))
-            before = added
             for blk, published in newest_results(candidates, len(candidates)):
-                if added - before >= 3 or (limit is not None and added >= limit):
-                    break
                 t_match = re.search(r"""<h3[^>]*>\s*<a[^>]*href=['"]([^'"]+)['"][^>]*>(.*?)</a>\s*</h3>""", blk, re.S)
                 p_match = re.search(r'<p class="txt-info"[^>]*>(.*?)</p>', blk, re.S)
                 a_match = re.search(r'<span class="all-time-y2">(.*?)</span>', blk, re.S)
@@ -576,6 +599,7 @@ def collect_wechat_sogou(conn: sqlite3.Connection, custom_queries: Optional[List
             check["status"] = error_code(exc)
             print(f"[WARN] 微信公众号采集异常 ({term}): {exc}")
             if getattr(exc, "code", None) in (401, 403, 429):
+                pause_source(BASE_WORKSPACE, "微信公众号检索", check["status"])
                 break
     conn.commit()
     return added

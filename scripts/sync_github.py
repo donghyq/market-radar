@@ -47,7 +47,7 @@ def docs_comment_assets(root):
     return [p.relative_to(root).as_posix() for p in sorted(chunk_dir.glob(f"{COMMENT_CHUNK_PREFIX}*.js"))]
 RENDERER_FILES = (
     "scripts/export_dashboard.py",
-    "scripts/hosted_payloads.py", "scripts/collection_metrics.py", "scripts/collection_audit.py",
+    "scripts/hosted_payloads.py", "scripts/collection_schedule.py", "scripts/collection_metrics.py", "scripts/collection_audit.py",
     "scripts/opportunity_scoring.py",
     "scripts/domain_libraries.py",
     "scripts/enterprise_profiles.py",
@@ -86,7 +86,7 @@ RENDERER_FILES = (
 DATA_FILES = (
     "config/watch_keywords.json",
     "data/policy.json", "data/enterprise.json",
-    "config/consumer_queries.json",
+    "config/consumer_queries.json", "config/login_limits.json",
     "inbox/chanmama_xianyu_xhs_signals.csv", "exports/signals_full.csv",
     "data/signals/signals_master.jsonl", "data/signals/retired_ids.json", "data/tech_radar.json", "data/frontier_events.json", "data/persona_stats.json",
     "data/project_deep_dives.json",

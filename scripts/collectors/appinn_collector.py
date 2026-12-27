@@ -64,7 +64,7 @@ def post_text(html):
     return parser.text()
 
 
-def normalize_topic(payload, *, reply_limit=12):
+def normalize_topic(payload, *, reply_limit=None):
     topic_id = str(payload.get("id") or "")
     posts = (payload.get("post_stream") or {}).get("posts") or []
     root = next((post for post in posts if post.get("post_number") == 1), None)
@@ -110,7 +110,7 @@ def fetch_json(path):
         return json.load(response)
 
 
-def collect_appinn(conn, *, limit=4, review_sample=None, new_limit=None, audit=None):
+def collect_appinn(conn, *, limit=4, review_sample=None, daily=False, audit=None):
     try:
         payload = fetch_json(ASK_PATH)
         topics = payload["topic_list"]["topics"]
@@ -130,7 +130,7 @@ def collect_appinn(conn, *, limit=4, review_sample=None, new_limit=None, audit=N
     added_topics = added_replies = 0
     ranked = newest_results(candidates(topics), len(topics))
     known = {r[0] for r in conn.execute("SELECT source_url FROM raw_signals WHERE channel=?", (CHANNEL,))}
-    if new_limit is not None:
+    if daily:
         # The latest list also includes very old bumped topics. Keep new posts and
         # already known threads with recent replies ahead of historical backfill.
         now = market_now()
@@ -142,7 +142,7 @@ def collect_appinn(conn, *, limit=4, review_sample=None, new_limit=None, audit=N
                 return 0
             return 1 if saved else 2
 
-        if sum(priority(pair) == 0 for pair in ranked) < min(limit, new_limit):
+        if sum(priority(pair) == 0 for pair in ranked) < limit:
             try:
                 time.sleep(1)
                 recent = fetch_json("/latest.json")["topic_list"]["topics"]
@@ -160,16 +160,14 @@ def collect_appinn(conn, *, limit=4, review_sample=None, new_limit=None, audit=N
                 if getattr(exc, "code", None) in (401, 403, 429):
                     return 0, 0
         ranked.sort(key=priority)
-        ranked = [pair for pair in ranked if priority(pair) < 2 and (new_limit or priority(pair) == 1)]
+        ranked = [pair for pair in ranked if priority(pair) < 2]
     # Bound the detail pages across both lists to avoid exhausting the shared host limit.
     for item, _ in ranked[:min(limit, 4)]:
         topic_id = str(item.get("id") or "")
-        if new_limit is not None and added_topics >= new_limit and f"{BASE_URL}/t/topic/{topic_id}" not in known:
-            continue
         if not topic_id.isdigit():
             continue
         try:
-            if new_limit is not None:
+            if daily:
                 time.sleep(1)
             payload = fetch_json(f"/t/topic/{topic_id}.json")
             if review_sample is None:

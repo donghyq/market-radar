@@ -20,7 +20,6 @@ from .record_identity import comment_duplicate_rows, comment_number, discard_com
 COMMENT_ARCHIVE = Path(".market-radar/comments.jsonl")
 PUBLISHED_COMMENT_ARCHIVE = Path("data/market_comments.jsonl.gz")
 PUBLIC_REVIEW_LIMIT = 200
-DAILY_REVIEWS_PER_SOURCE_DAY = 6
 DAILY_REVIEW_WINDOW_HOURS = 72
 CONTEXT_FIELDS = ("thread_id", "reply_to_id", "author_id", "app_version", "source_updated_at")
 PUBLISHED_COMMENT_FIELDS = (
@@ -30,10 +29,10 @@ PUBLISHED_COMMENT_FIELDS = (
 )
 
 
-def sample_public_reviews(reviews, limit=PUBLIC_REVIEW_LIMIT):
+def sample_public_reviews(reviews, limit=None):
     """Take a reproducible sample across the visible rating and publication-date ranges."""
     unique = {row["comment_id"]: row for row in reviews}
-    if len(unique) <= limit:
+    if limit is None or len(unique) <= limit:
         return list(unique.values())
     ordered = sorted(unique.values(), key=lambda row: (
         row.get("source_metric", ""), source_day(row.get("commented_at", "")), row["comment_id"],
@@ -44,7 +43,7 @@ def sample_public_reviews(reviews, limit=PUBLIC_REVIEW_LIMIT):
 
 
 def sample_daily_reviews(conn, reviews, *, as_of):
-    """Sample unseen reviews per Beijing source day and keep source edits eligible for refresh."""
+    """Keep every unseen review in the rolling window and keep source edits eligible for refresh."""
     end = as_of.astimezone(MARKET_TIMEZONE)
     start = end - timedelta(hours=DAILY_REVIEW_WINDOW_HOURS)
     first_day, last_day = start.date().isoformat(), end.date().isoformat()
@@ -88,7 +87,7 @@ def sample_daily_reviews(conn, reviews, *, as_of):
             continue
         days[day].append(row)
         counts["review_rows_after_dedup"] += 1
-    selected = [row for day in sorted(days) for row in sample_public_reviews(days[day], DAILY_REVIEWS_PER_SOURCE_DAY)]
+    selected = [row for day in sorted(days) for row in days[day]]
     counts["review_rows_sampled"] = len(selected)
     return selected + refresh, counts
 

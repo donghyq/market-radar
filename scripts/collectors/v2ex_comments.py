@@ -6,7 +6,7 @@ import urllib.request
 from urllib.parse import urlsplit
 
 from signal_time import epoch_time
-from evidence.user_comments import PUBLIC_REVIEW_LIMIT, save_comment
+from evidence.user_comments import save_comment
 
 
 CHANNEL = "V2EX开发者与需求社区(实时API)"
@@ -14,10 +14,10 @@ TOPIC_URL = re.compile(r"https?://(?:[\w-]+\.)*v2ex\.com/t/([0-9]+)/?(?:[?#].*)?
 FLOOR_LINK = re.compile(r'@<a\s+href="/member/([^"/]+)"[^>]*>[^<]+</a>\s*#(\d{1,5})(?!\d)')
 
 
-def normalize_replies(replies, topic_id, parent_url, *, limit=PUBLIC_REVIEW_LIMIT):
+def normalize_replies(replies, topic_id, parent_url, *, limit=None):
     """Keep source IDs and times. Resolve a quoted floor when the author agrees."""
     parent_url = urlsplit(parent_url)._replace(query="", fragment="").geturl()
-    first = max(0, len(replies) - limit)
+    first = 0 if limit is None else max(0, len(replies) - limit)
     for index in range(first, len(replies)):
         reply = replies[index]
         reply_id = str(reply.get("id") or "")
@@ -61,5 +61,7 @@ def collect_replies(conn, topic_id, parent_url, *, user_agent, review_sample=Non
         with conn:
             return sum(save_comment(conn, comment, refresh=True) for comment in comments)
     except (OSError, ValueError, TypeError, AttributeError) as exc:
+        if review_sample and getattr(exc, "code", None) in (401, 403, 429):
+            raise
         print(f"[WARN] V2EX 回帖采集跳过 ({topic_id}): {exc}")
         return 0

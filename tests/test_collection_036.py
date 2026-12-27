@@ -76,10 +76,10 @@ class CollectionTest(unittest.TestCase):
         self.assertEqual(totals["2026-12-27"]["signals"], {"V2EX": 1})
         self.assertEqual(totals["2026-12-27"]["comments"], {"V2EX": 1})
         self.assertEqual(metrics.report(self.root, day, set())["days"]["2026-12-27"]["signals"], {})
-        self.assertEqual(metrics.allocation(self.root, day)["V2EX"], 7)
+        self.assertEqual(metrics.coverage_gaps(self.root, day)["V2EX"], 7)
         self.assertEqual(metrics.dashboard_status(self.root)["changed"], stamp)
         self.assertEqual(metrics.dashboard_status(self.root)["new_signals"], 0)
-        self.assertEqual(metrics.allocation(self.root, day, "comments")["App Store"], 12)
+        self.assertEqual(metrics.coverage_gaps(self.root, day, "comments")["App Store"], 12)
 
     def test_recency_boundaries_and_static_catalog(self):
         now = market_now()
@@ -101,26 +101,6 @@ class CollectionTest(unittest.TestCase):
             day.update(signals={s: 6 for s in metrics.SIGNAL_SOURCES}, comments={s: 10 for s in metrics.COMMENT_SOURCES})
         self.assertEqual(metrics.evaluate(days)["failures"], [])
         self.assertEqual(metrics.platform(dict(channel="GitHub Issues")), "GitHub")
-
-    def test_comment_budget_caps_new_samples_not_source_updates(self):
-        rows = [dict(channel="App Store", comment_id=str(i), parent_url="https://apps.apple.com/cn/app/id1",
-                     content=f"new {i}") for i in range(4)]
-        save_comment(self.conn, rows[3])
-        counts = {}
-        selected = metrics.sample_budget(self.conn, rows, {"App Store": 1}, counts)
-        self.assertEqual(selected, [rows[0], rows[3]])
-        self.assertEqual(counts["deferred_by_budget"], 2)
-
-    def test_same_allowance_per_source_with_room_for_later_windows(self):
-        today = market_now().date()
-        for slot, amount in (("20 1 * * *",4), ("20 6 * * *",6), ("0 10 * * *",8)):
-            self.assertEqual(set(metrics.allocation(self.root, today, slot=slot).values()), {amount})
-        self.assertEqual(set(metrics.allocation(self.root, today, "comments").values()), {12})
-        budget = {"Hacker News": 5}
-        selected = [dict(channel="Hacker News", comment_id=str(i)) for i in range(10)]
-        self.assertEqual(len(metrics.sample_budget(self.conn, selected, budget, {})), 3)
-        self.assertEqual(len(metrics.sample_budget(self.conn, selected[3:], budget, {})), 2)
-        self.assertEqual(len(metrics.sample_budget(self.conn, selected[5:], budget, {})), 0)
 
     def test_frontier_balances_publishers_and_never_refreshes_offline(self):
         events = [dict(source=source, source_type="hn_story" if source=="HN" else "official_rss",
@@ -157,7 +137,7 @@ class CollectionTest(unittest.TestCase):
             return {"hits": [dict(objectID="123", title="Ask HN: Which tool?", created_at=stamp),
                              dict(objectID="124", title="Ask HN: Which tool?", created_at="2025-01-01T00:00:00Z")]}
         for expected in (1, 0):
-            result = public_discussions.collect_discussions(self.conn, metrics.allocation(self.root, market_now().date()),
+            result = public_discussions.collect_discussions(self.conn, metrics.coverage_gaps(self.root, market_now().date()),
                                                             lambda _: list, fetch=fetch)
             self.assertEqual([r["new_signals"] for r in result.values()], [expected]*3)
 
@@ -170,9 +150,10 @@ class CollectionTest(unittest.TestCase):
             rows = [dict(channel="Hacker News",comment_id=str(i),commented_at="2026-12-26T13:00:00Z")
                     for i in range(9)]
             for _ in range(2):
-                self.assertEqual(len(sampler("Hacker News")(rows)), 3)
+                self.assertEqual(len(sampler("Hacker News")(rows)), 9)
             return {"Hacker News": {"new_signals":0, "review_rows_added":0}}
-        with (patch.object(discovery_scanner, "BASE_DIR", self.root),
+        with (patch.dict(os.environ, RADAR_SLOT="manual"),
+              patch.object(discovery_scanner, "BASE_DIR", self.root),
               patch.object(discovery_scanner, "consumer_queries", return_value=config),
               patch.object(discovery_scanner, "collect_taptap", side_effect=fake_tap),
               patch.object(discovery_scanner, "scan_broad_wechat_and_web", return_value=0),
@@ -184,7 +165,7 @@ class CollectionTest(unittest.TestCase):
             app.assert_not_called()
         result = json.loads((audit.run_folder(self.root) / "market.json").read_text("utf-8"))
         self.assertEqual(result["sources"]["TapTap"]["targets"][0]["status"], "parse_error")
-        self.assertEqual(result["sources"]["Hacker News"]["review_rows_sampled"], 6)
+        self.assertEqual(result["sources"]["Hacker News"]["review_rows_sampled"], 18)
         self.assertEqual(result["review_window_end"], os.environ["MR_WINDOW_END"])
 
     def test_appinn_fills_gaps_with_recent_software_topics_only(self):
@@ -200,7 +181,7 @@ class CollectionTest(unittest.TestCase):
             return dict(id=topic_id, title=f"软件工具 {topic_id}", post_stream={"posts": [
                 dict(post_number=1, created_at=stamp, cooked="<p>工具</p>")]})
         with patch.object(appinn_collector, "fetch_json", side_effect=fetch) as get, patch("time.sleep"):
-            self.assertEqual(appinn_collector.collect_appinn(self.conn, new_limit=2), (2, 0))
+            self.assertEqual(appinn_collector.collect_appinn(self.conn, daily=True), (2, 0))
         self.assertEqual([c.args[0] for c in get.call_args_list[2:]], ["/t/topic/5.json", "/t/topic/7.json"])
 
     def test_rate_limit_stops_remaining_appinn_requests(self):

@@ -10,10 +10,10 @@ from html.parser import HTMLParser
 from urllib.error import HTTPError
 
 import radar_cli
-from collection_audit import error_code
+from collection_audit import error_code, pause_source, source_paused
 from evidence.record_identity import normalized_text
-from evidence.user_comments import sample_public_reviews, save_comment
-from signal_time import epoch_time
+from evidence.user_comments import DAILY_REVIEW_WINDOW_HOURS, sample_public_reviews, save_comment
+from signal_time import epoch_time, market_now
 
 
 CONFIG = pathlib.Path(__file__).resolve().parents[2] / "config" / "consumer_queries.json"
@@ -110,6 +110,7 @@ def fetch_steam_reviews(conn, app_id, *, fetch=read_steam_review_page, page_limi
     params = {"appid": int(app_id), "filter": 1, "languages": ["schinese", "tchinese"],
               "review_type": 0, "purchase_type": 1, "num_per_page": 100, "cursor": "*"}
     reviews = {}
+    cutoff = market_now().timestamp() - DAILY_REVIEW_WINDOW_HOURS * 3600
     for _ in range(page_limit):
         try:
             response = fetch(params)
@@ -117,6 +118,8 @@ def fetch_steam_reviews(conn, app_id, *, fetch=read_steam_review_page, page_limi
             if not isinstance(entries, list):
                 raise ValueError("unexpected Steam review list")
         except (OSError, ValueError, KeyError, TypeError) as exc:
+            if isinstance(exc, HTTPError) and exc.code in (401, 403, 429):
+                pause_source(radar_cli.BASE_WORKSPACE, "Steam", error_code(exc))
             if not reviews and (page_limit == 1 or isinstance(exc, HTTPError) and exc.code in (401, 403, 429)):
                 raise
             print(f"[WARN] Steam 公开评测分页结束 ({app_id}): {type(exc).__name__}")
@@ -137,6 +140,9 @@ def fetch_steam_reviews(conn, app_id, *, fetch=read_steam_review_page, page_limi
         cursor = response.get("cursor")
         if not entries or not cursor or cursor == params["cursor"]:
             break
+        if review_sample is not sample_public_reviews and all(
+                0 < int(row.get("timestamp_created") or 0) < cutoff for row in entries):
+            break
         params["cursor"] = cursor
     return review_sample(reviews.values())
 
@@ -146,6 +152,8 @@ def collect_steam(conn, terms, *, fetch=read_public_page, review_pages=3, review
     seen = set()
     focus = focus or {}
     for term in dict.fromkeys([*focus, *terms]):
+        if source_paused(radar_cli.BASE_WORKSPACE, "Steam"):
+            break
         check = dict(term=term, status="empty")
         if audit is not None:
             audit.append(check)

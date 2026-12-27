@@ -1,4 +1,4 @@
-"""Bounded, public, recent software needs from Ask HN and GitHub Issues."""
+"""Public, recent software needs from Ask HN, Stack Overflow and GitHub Issues."""
 import datetime as dt
 import json
 import os
@@ -7,7 +7,7 @@ from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 
 import radar_cli
-from collection_audit import error_code, decode_response
+from collection_audit import error_code, decode_response, source_paused
 from evidence.user_comments import save_comment
 from collectors.github_issue_comments import collect_issue_comments
 from signal_time import market_now, source_time, epoch_time
@@ -60,14 +60,17 @@ def hn_replies(conn, parent, sample, fetch):
         return sum(save_comment(conn, row) for row in sample(rows))
 
 
-def collect_discussions(conn, remaining, sample, *, fetch=fetch_json):
+def collect_discussions(conn, gaps, sample, *, fetch=fetch_json):
     now = market_now()
     start = now - dt.timedelta(hours=72)
     slot = now.date().toordinal()*3 + (0 if now.hour < 13 else 1 if now.hour < 17 else 2)
     result = {}
-    for platform in sorted(("Hacker News", "GitHub", "Stack Overflow"), key=lambda s: -remaining[s]):
-        limit = remaining[platform]
+    for platform in sorted(("Hacker News", "GitHub", "Stack Overflow"), key=lambda s: -gaps[s]):
         github = platform == "GitHub"
+        if github and source_paused(radar_cli.BASE_WORKSPACE, "GitHub"):
+            result[platform] = dict(requests=0, successful_requests=0, new_signals=0, review_rows_added=0,
+                                    status="cooldown")
+            continue
         stack = platform == "Stack Overflow"
         term = TOPICS[slot % len(TOPICS)]
         if github:
@@ -119,10 +122,6 @@ def collect_discussions(conn, remaining, sample, *, fetch=fetch_json):
                 author = row.get("author") or ""
                 comments = row.get("num_comments") or 0
             report["eligible"] += 1
-            if report["new_signals"] >= limit:
-                if comments and conn.execute("SELECT 1 FROM raw_signals WHERE source_url=?", (link,)).fetchone():
-                    threads.append((True, link))
-                continue
             added = radar_cli.insert_signal(
                 conn, "GitHub Issues" if github else platform, "公开讨论", "公开求助",
                 term if github else "办公自动化" if stack else "Ask HN", title, body or title, author,
@@ -134,8 +133,8 @@ def collect_discussions(conn, remaining, sample, *, fetch=fetch_json):
             if comments:
                 threads.append((not added, link))
         conn.commit()
-        report["status"] = ("budget" if not limit else "read" if report["new_signals"] else "duplicate" if report["eligible"] else "empty")
-        for _, link in sorted(threads)[:4]:
+        report["status"] = ("read" if report["new_signals"] else "duplicate" if report["eligible"] else "empty")
+        for _, link in sorted(threads, key=lambda row: row[0])[:8]:
             try:
                 if github:
                     report["review_rows_added"] += collect_issue_comments(

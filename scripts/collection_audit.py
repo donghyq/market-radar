@@ -32,6 +32,16 @@ def run_folder(root):
     return root / "data" / "coverage" / market_today().isoformat() / "runs" / batch_id()
 
 
+def pause_source(root, name, status):
+    """Carry a refusal across collectors in the same batch without storing response bodies."""
+    if batch_id():
+        write_json(run_folder(root) / "paused" / f"{name}.json", {"source": name, "status": status})
+
+
+def source_paused(root, name):
+    return bool(batch_id()) and (run_folder(root) / "paused" / f"{name}.json").is_file()
+
+
 def write_json(path, payload):
     path.parent.mkdir(parents=True, exist_ok=True)
     with atomic_text(path) as out:
