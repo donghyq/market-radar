@@ -73,7 +73,7 @@ class InstitutionHttp:
         if host in self.limits["disabled_hosts"] or (allowed_paths is not None and url.path not in allowed_paths):
             raise AccessPaused(f"{host} 已停用自动访问")
         if host == "data.sec.gov" and (contact := os.environ.get("MARKET_RADAR_SEC_CONTACT", "").strip()):
-            request.add_unredirected_header("User-Agent", f"{USER_AGENT} {contact}")
+            request.add_unredirected_header("User-Agent", f"MarketRadar/0.3.6 {contact}")
         limit = self.limits["hosts"].get(host, self.limits["default"])
         self.state_dir.mkdir(parents=True, exist_ok=True)
         # One database per site allows other sites to proceed while a request is in flight.

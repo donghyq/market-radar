@@ -1,17 +1,21 @@
 """Collect public software-help discussions from the Appinn forum."""
 
 import json
+import time
+from datetime import datetime, timedelta
+from collection_audit import error_code
 import urllib.request
 from html.parser import HTMLParser
 
 import radar_cli
-from signal_time import newest_results, source_time
+from signal_time import market_now, newest_results, source_time
 from evidence.user_comments import save_comment
 
 
 BASE_URL = "https://meta.appinn.net"
 CHANNEL = "小众软件论坛"
 ASK_PATH = "/c/wen-ti-qiu-zhu/7/l/latest.json"
+SECTIONS = {7: ("公开求助", "问题求助"), 10: ("新工具发现", "发现频道"), 6: ("公开讨论", "讨论分享")}
 
 
 class PostText(HTMLParser):
@@ -106,33 +110,77 @@ def fetch_json(path):
         return json.load(response)
 
 
-def collect_appinn(conn, *, limit=4, review_sample=None):
+def collect_appinn(conn, *, limit=4, review_sample=None, new_limit=None, audit=None):
     try:
         payload = fetch_json(ASK_PATH)
         topics = payload["topic_list"]["topics"]
         if not isinstance(topics, list):
             raise ValueError("expected a public topic list")
     except (OSError, KeyError, TypeError, ValueError) as exc:
+        if audit is not None:
+            audit.append(dict(status=error_code(exc)))
         print(f"[WARN] 小众软件论坛列表采集跳过: {exc}")
         return 0, 0
 
-    candidates = ((topic, source_time(topic.get("created_at") or "")[0]) for topic in topics
-                  if isinstance(topic, dict) and not topic.get("pinned"))
+    def candidates(rows):
+        return [(topic, source_time(topic.get("created_at") or "")[0]) for topic in rows
+                if isinstance(topic, dict) and not topic.get("pinned")]
+    if audit is not None:
+        audit.append(dict(status="read" if topics else "empty", parsed=len(topics)))
     added_topics = added_replies = 0
-    for item, _ in newest_results(candidates, limit):
+    ranked = newest_results(candidates(topics), len(topics))
+    known = {r[0] for r in conn.execute("SELECT source_url FROM raw_signals WHERE channel=?", (CHANNEL,))}
+    if new_limit is not None:
+        # The latest list also includes very old bumped topics. Keep new posts and
+        # already known threads with recent replies ahead of historical backfill.
+        now = market_now()
+        lower = now - timedelta(hours=72)
+        def priority(pair):
+            item, created = pair
+            saved = f"{BASE_URL}/t/topic/{item.get('id')}" in known
+            if not saved and source_time(created)[1] == "timestamp" and lower <= datetime.fromisoformat(created) <= now:
+                return 0
+            return 1 if saved else 2
+
+        if sum(priority(pair) == 0 for pair in ranked) < min(limit, new_limit):
+            try:
+                time.sleep(1)
+                recent = fetch_json("/latest.json")["topic_list"]["topics"]
+                if not isinstance(recent, list):
+                    raise ValueError("expected a public topic list")
+                seen = {item.get("id") for item, _ in ranked}
+                extra = [pair for pair in candidates(recent) if pair[0].get("id") not in seen
+                         and pair[0].get("category_id") in SECTIONS]
+                ranked.extend(newest_results(extra, len(extra)))
+                if audit is not None:
+                    audit.append(dict(status="read" if recent else "empty", target="latest", parsed=len(extra)))
+            except (OSError, KeyError, TypeError, ValueError) as exc:
+                if audit is not None:
+                    audit.append(dict(status=error_code(exc), target="latest"))
+                if getattr(exc, "code", None) in (401, 403, 429):
+                    return 0, 0
+        ranked.sort(key=priority)
+        ranked = [pair for pair in ranked if priority(pair) < 2 and (new_limit or priority(pair) == 1)]
+    # Bound the detail pages across both lists to avoid exhausting the shared host limit.
+    for item, _ in ranked[:min(limit, 4)]:
         topic_id = str(item.get("id") or "")
+        if new_limit is not None and added_topics >= new_limit and f"{BASE_URL}/t/topic/{topic_id}" not in known:
+            continue
         if not topic_id.isdigit():
             continue
         try:
+            if new_limit is not None:
+                time.sleep(1)
             payload = fetch_json(f"/t/topic/{topic_id}.json")
             if review_sample is None:
                 topic, replies = normalize_topic(payload)
             else:
                 topic, replies = normalize_topic(payload, reply_limit=None)
                 replies = review_sample(replies)
+            category, query = SECTIONS.get(item.get("category_id"), SECTIONS[7])
             with conn:
                 added = radar_cli.insert_signal(
-                    conn, CHANNEL, "公开论坛", "公开求助", "问题求助", topic["title"], topic["content"],
+                    conn, CHANNEL, "公开论坛", category, query, topic["title"], topic["content"],
                     topic["author_or_app"], f"{max(0, (item.get('posts_count') or 1) - 1)} 条回复", "", "",
                     topic["source_url"], source_published_at=topic["source_published_at"],
                     published_time_source="appinn_topic_created",
@@ -140,6 +188,12 @@ def collect_appinn(conn, *, limit=4, review_sample=None):
                 saved = sum(save_comment(conn, reply, refresh=True) for reply in replies)
             added_topics += int(added)
             added_replies += saved
+            if audit is not None:
+                audit.append(dict(status="read", target=topic_id, new_signals=int(added), comments=saved))
         except (OSError, TypeError, ValueError, AttributeError) as exc:
+            if audit is not None:
+                audit.append(dict(status=error_code(exc), target=topic_id))
             print(f"[WARN] 小众软件论坛主题采集跳过 ({topic_id}): {exc}")
+            if getattr(exc, "code", None) in (401, 403, 429):
+                break
     return added_topics, added_replies

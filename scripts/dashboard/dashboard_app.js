@@ -249,14 +249,22 @@ function ensureCommentsLoaded() {
   return commentsPayloadPromise;
 }
 
+async function loadHostedPayload(path) {
+  async function read(src) {
+    const response = await fetch(src);
+    if (!response.ok) throw new Error("HTTP " + response.status);
+    return response.json();
+  }
+  const manifest = await read(path);
+  if (!Array.isArray(manifest.parts)) return manifest;
+  const parts = await Promise.all(manifest.parts.map(read));
+  return JSON.parse(parts.join(""));
+}
+
 function ensureMarketLoaded() {
   if (window.__MARKET_LOADED__ || !DATA.hosted_assets?.market) return Promise.resolve();
   if (marketPayloadPromise) return marketPayloadPromise;
-  marketPayloadPromise = fetch(DATA.hosted_assets.market)
-    .then(resp => {
-      if (!resp.ok) throw new Error("HTTP " + resp.status);
-      return resp.json();
-    })
+  marketPayloadPromise = loadHostedPayload(DATA.hosted_assets.market)
     .then(payload => {
       const existingComments = (DATA.signals || []).filter(r => r.record_type === "comment");
       if (Array.isArray(payload.signals)) DATA.signals = payload.signals.concat(existingComments);
@@ -285,11 +293,7 @@ function ensureMarketLoaded() {
 function ensureInstitutionsLoaded() {
   if (window.__INST_LOADED__ || !DATA.hosted_assets?.institutions) return Promise.resolve();
   if (instPayloadPromise) return instPayloadPromise;
-  instPayloadPromise = fetch(DATA.hosted_assets.institutions)
-    .then(resp => {
-      if (!resp.ok) throw new Error("HTTP " + resp.status);
-      return resp.json();
-    })
+  instPayloadPromise = loadHostedPayload(DATA.hosted_assets.institutions)
     .then(payload => {
       if (payload.institutions) DATA.institutions = payload.institutions;
       if (payload.enterprise_directory) DATA.enterprise_directory = payload.enterprise_directory;
@@ -440,6 +444,60 @@ let SIG_PAGE = 1;
 const SIG_PAGE_SIZE = 50;
 let FILTERED_SIGS = [];
 
+function channelGroup(raw) {
+  const channel = String(raw || '').trim();
+  if (/^App\s?Store/.test(channel)) return 'App Store';
+  if (/^Hacker\s?News/.test(channel)) return 'Hacker News';
+  for (const prefix of ['V2EX', 'GitHub', '小众软件论坛', '微信公众号', 'B站', '小红书', '闲鱼', '蝉妈妈']) {
+    if (channel.startsWith(prefix)) return prefix;
+  }
+  return channelLabel(channel);
+}
+
+function rotatePlatforms(sorted) {
+  // Keep recency within each platform. Exhausted groups simply drop out.
+  const groups = new Map();
+  for (const row of sorted) {
+    const key = channelGroup(row.signal.channel);
+    if (!groups.has(key)) groups.set(key, []);
+    groups.get(key).push(row);
+  }
+  const result = [];
+  for (let i = 0; groups.size; i++) {
+    for (const [key, rows] of groups) {
+      result.push(rows[i]);
+      if (i + 1 === rows.length) groups.delete(key);
+    }
+  }
+  return result;
+}
+
+function collectionPanel() {
+  const run = DATA.collection;
+  if (!run?.checked) return '';
+  const time = stamp => stamp ? new Date(stamp).toLocaleString('zh-CN', { timeZone: 'Asia/Shanghai', hour12: false }) : '暂无';
+  const delayed = !run.success || Date.now() > Date.parse(run.next_due);
+  const state = delayed ? '采集延迟' : run.partial ? '部分来源未完成' :
+    (run.new_signals || run.new_comments) ? '已更新' : '本轮无新增';
+  const block = (kind, title) => {
+    const counts = run[kind] || {};
+    const remaining = run.remaining?.[kind] || {};
+    const total = Object.values(counts).reduce((sum, n) => sum + n, 0);
+    const keys = [...new Set([...Object.keys(remaining), ...Object.keys(counts)])];
+    return `<div><strong>${title} · ${total} 条</strong><div class="source-summary">${keys.map(key => {
+      const n = counts[key] || 0;
+      const gap = remaining[key] || 0;
+      const pct = total ? (100*n/total).toFixed(1) : 0;
+      return `<span>${esc(key)} <b>${n}</b> · ${pct}%${gap ? ' · 还差 ' + gap : ''}</span>`;
+    }).join('')}</div></div>`;
+  };
+  return `<details class="source-coverage"><summary>${esc(run.day)} · 北京时间 · ${state} · 本轮新增 ${run.new_signals} 条动态、${run.new_comments} 条评论 · 查看各平台占比</summary>
+    <p>最近检查 ${time(run.checked)}　市场采集成功 ${time(run.success)}　最近新增 ${time(run.changed)}</p>
+    ${run.alerts?.length ? '<p>' + run.alerts.map(esc).join('　') + '</p>' : ''}
+    ${block('signals','当日有效新动态')}${block('comments','当日新增评论')}
+    <small>按首次入库时间统计。缺口按各平台当日采集目标计算，独立于下方筛选和排序。</small></details>`;
+}
+
 function renderSignals() {
   const sigs = DATA.signals || [];
   const allAuds = [...new Set(sigs.map(s => cleanText(s.audience_tag)).filter(Boolean))];
@@ -453,6 +511,7 @@ function renderSignals() {
   const classificationOptions = [...classifications].sort((a, b) => a[1].localeCompare(b[1], 'zh-CN'));
 
   document.getElementById('tab-signals').innerHTML = `
+    ${collectionPanel()}
     ${coverage ? `
       <div class="record-views" id="recordViews" role="group" aria-label="按记录类型查看">
         <span>库内总量</span>
@@ -479,7 +538,7 @@ function renderSignals() {
         <option value="all" selected>全部品类</option>
       </select>` : ''}
       ${coverage || DATA.consumer_market ? `<select id="sortSelect" aria-label="排序方式" onchange="SIG_PAGE=1;filterRows()">
-        ${DATA.consumer_market ? '<option value="market" selected>有付费依据优先</option>' : ''}
+        ${DATA.consumer_market ? '<option value="balanced" selected>平台均衡 · 各平台最新优先</option><option value="market">有付费依据优先</option>' : ''}
         <option value="post">发帖时间优先</option>
         ${coverage ? '<option value="comment"' + (DATA.consumer_market ? '' : ' selected') + '>新评时间优先</option>' : ''}
       </select>` : ''}
@@ -579,7 +638,7 @@ function renderSigPage() {
           <b>${escapeHtml(recordIdLabel(s))}</b><br>
           ${freshBadge(timing.tier, signalPublishedText(s), timing.hour24)}<br>
           ${commentTime}
-          <small>入库 ${esc(colDate)}</small>
+          <small>观测 ${esc(colDate)}</small>
         </td>
         <td>
           <span class="pill" title="${esc(s.channel)}">${esc(channelLabel(s.channel))}</span><br>
@@ -1500,7 +1559,8 @@ function filterRows() {
   const sorted = [...rows.values()].sort((a, b) => (sortMode === 'market' ? b.priority - a.priority : 0)
     || sortTime(b) - sortTime(a)
     || recordIdOrder.compare(a.signal.id, b.signal.id));
-  FILTERED_SIGS = marketFilter === 'consumer' ? capGeekRows(sorted) : sorted;
+  const ordered = sortMode === 'balanced' ? rotatePlatforms(sorted) : sorted;
+  FILTERED_SIGS = marketFilter === 'consumer' ? capGeekRows(ordered) : ordered;
   renderSigPage();
 }
 

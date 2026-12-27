@@ -17,6 +17,7 @@ import socketserver
 import threading
 import time
 from urllib.parse import urlsplit
+from hosted_payloads import read_payload
 
 BASE_DIR = pathlib.Path(__file__).resolve().parent.parent
 
@@ -79,8 +80,10 @@ def check_data_integrity(base_dir: pathlib.Path, max_docs_html_kb: int = 1500) -
             errors.append(f"缺少线上市场载荷文件: {mp}")
         else:
             market_kb = mp.stat().st_size / 1024
-            m_data = json.loads(mp.read_text(encoding="utf-8"))
+            m_data = json.loads(read_payload(mp))
             all_public_signals = list(m_data.get("signals") or [])
+            if jsonl_path.is_file() and {r["id"] for r in all_public_signals} != seen_ids:
+                errors.append("市场归档与看板信号 ID 不一致，停止发布")
             if not m_data.get("market_heat"):
                 errors.append("hosted-market.json 缺少 market_heat 数据")
 
@@ -90,7 +93,7 @@ def check_data_integrity(base_dir: pathlib.Path, max_docs_html_kb: int = 1500) -
             errors.append(f"缺少线上企业政策载荷文件: {ip}")
         else:
             inst_kb = ip.stat().st_size / 1024
-            i_data = json.loads(ip.read_text(encoding="utf-8"))
+            i_data = json.loads(read_payload(ip))
             inst_obj = i_data.get("institutions") or {}
             if any(r.get("cohort") for r in inst_obj.get("job_postings", [])):
                 errors.append("公开企业载荷混入了内部 cohort 字段")
@@ -133,6 +136,8 @@ def check_docs_file_sizes(base_dir: pathlib.Path, max_mb: int = 24) -> dict:
             if not path.is_file():
                 continue
             size = path.stat().st_size
+            if size > limit * 0.85:
+                print(f"[CI-WARN] {path.name} 占单文件预算 {size/limit:.0%}")
             largest = max(largest, size)
             if size > limit:
                 errors.append(

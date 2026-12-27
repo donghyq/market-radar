@@ -134,7 +134,7 @@ def http_url(value):
     return ""
 
 
-def save_comment(conn, record, *, refresh=False):
+def save_comment(conn, record, *, refresh=False, imported=False):
     channel = (record.get("channel") or "").strip()
     comment_id = (record.get("comment_id") or "").strip()
     content = record.get("content") or ""
@@ -178,6 +178,9 @@ def save_comment(conn, record, *, refresh=False):
         ),
     )
     if cursor.rowcount:
+        if not imported:
+            from collection_audit import record_insert
+            record_insert(conn, "comment", comment_id, channel, record.get("observed_at") or observed_now())
         discard_comments(conn, duplicates)
         return True
 
@@ -250,7 +253,7 @@ def restore_comments(conn, base_dir):
             with archive.open(encoding="utf-8") as stream:
                 for line in stream:
                     if line.strip():
-                        save_comment(conn, json.loads(line))
+                        save_comment(conn, json.loads(line), imported=True)
         _, duplicates = comment_duplicate_rows(conn)
         discard_comments(conn, (row for row, _ in duplicates))
 

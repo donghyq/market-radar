@@ -2,6 +2,7 @@
 
 import json
 import re
+from collection_audit import error_code
 from datetime import datetime
 from urllib.parse import parse_qs, urlsplit
 
@@ -21,8 +22,15 @@ def catalog_metadata(page, kind):
             item = json.loads(payload)
         except ValueError:
             continue
-        if isinstance(item, dict) and item.get("@type") == kind and item.get("name"):
-            return item
+        nodes = item if isinstance(item, list) else [item]
+        if isinstance(item, dict) and isinstance(item.get("@graph"), list):
+            nodes = [item, *item["@graph"]]
+        for node in nodes:
+            if not isinstance(node, dict) or not node.get("name"):
+                continue
+            types = node.get("@type")
+            if types == kind or (isinstance(types, list) and kind in types):
+                return node
     raise ValueError("公开商店页没有商品资料")
 
 
@@ -93,8 +101,11 @@ def save_store_app(conn, channel, category, term, url, item, reviews, *, release
     )
 
 
-def collect_google_play(conn, targets, *, fetch=read_public_page, review_sample=sample_public_reviews):
+def collect_google_play(conn, targets, *, fetch=read_public_page, review_sample=sample_public_reviews, audit=None):
     for category, package in targets:
+        check = dict(target=package, status="skipped")
+        if audit is not None:
+            audit.append(check)
         if not re.fullmatch(r"[A-Za-z0-9_]+(?:\.[A-Za-z0-9_]+)+", package):
             continue
         url = f"{GOOGLE_PLAY}?id={package}"
@@ -113,25 +124,48 @@ def collect_google_play(conn, targets, *, fetch=read_public_page, review_sample=
                         row["source_url"] += "&hl=en_US&gl=US"
                         reviews.setdefault(row["comment_id"], row)
                 except (OSError, ValueError) as exc:
+                    check["status"] = error_code(exc)
                     print(f"[WARN] Google Play 英文页未获取 ({package}): {exc}")
-            yield save_store_app(conn, "Google Play", category, package, url, item, reviews.values(), review_sample=review_sample)
+            counts = save_store_app(conn, "Google Play", category, package, url, item, reviews.values(), review_sample=review_sample)
+            if check["status"] == "skipped":
+                check["status"] = "read" if reviews else "empty"
+            check.update(parsed=len(reviews), added=counts[1])
+            yield counts
+            if check["status"] in ("http_401", "http_403", "http_429"):
+                break
         except (OSError, ValueError, TypeError) as exc:
+            check["status"] = error_code(exc)
             print(f"[WARN] Google Play 公开页未获取 ({package}): {exc}")
+            if getattr(exc, "code", None) in (401, 403, 429):
+                break
 
 
-def collect_taptap(conn, targets, *, fetch=read_public_page, review_sample=sample_public_reviews):
+def collect_taptap(conn, targets, *, fetch=read_public_page, review_sample=sample_public_reviews, audit=None):
+    paused = False
     for category, app_id in targets:
+        result = {"target": app_id, "status": "skipped"}
+        if audit is not None:
+            audit.append(result)
+        if paused:
+            result["status"] = "cooldown"
+            continue
         if not re.fullmatch(r"[1-9]\d*", app_id):
             continue
         url = f"{TAPTAP}/app/{app_id}"
         try:
             page = fetch(url + "/review")
             item = catalog_metadata(page, "VideoGame")
-            if item.get("@id") != url:
+            if str(item.get("@id", "")).rstrip("/") != url:
                 raise ValueError("公开评价页没有对应商品")
-            reviews = taptap_reviews(page, url, app_id)
-            yield save_store_app(conn, "TapTap", category, app_id, url, item, reviews,
-                                 released=item.get("datePublished") or "", release_source="taptap_store_release",
-                                 review_sample=review_sample)
+            reviews = list(taptap_reviews(page, url, app_id))
+            if not reviews and "/review/" in page:
+                raise ValueError("评价页面结构变化")
+            counts = save_store_app(conn, "TapTap", category, app_id, url, item, reviews,
+                                    released=item.get("datePublished") or "", release_source="taptap_store_release",
+                                    review_sample=review_sample)
+            result.update(status="read" if reviews else "empty", parsed=len(reviews), added=counts[1])
+            yield counts
         except (OSError, ValueError, TypeError) as exc:
+            result["status"] = error_code(exc)
+            paused = getattr(exc, "code", None) in (401, 403, 429)
             print(f"[WARN] TapTap 公开评价页未获取 ({app_id}): {exc}")

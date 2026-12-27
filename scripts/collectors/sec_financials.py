@@ -3,6 +3,7 @@ import json
 from datetime import date, timedelta
 
 from collectors.public_institutions import fetch
+from collection_audit import decode_response
 
 
 def consolidated_reports(payload, company, config, as_of):
@@ -77,5 +78,5 @@ def consolidated_reports(payload, company, config, as_of):
 def financial_reports(company, config):
     cik = int(config["cik"])
     url = f"https://data.sec.gov/api/xbrl/companyfacts/CIK{cik:010d}.json"
-    payload = json.loads(fetch(url))
+    payload = json.loads(decode_response(fetch(url), limit=64 * 1024 * 1024))
     return consolidated_reports(payload, company, config, date.today())

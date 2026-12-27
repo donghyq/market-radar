@@ -1,11 +1,13 @@
 """Collect public Chinese and US sources into their respective domain stores."""
 import argparse
+import os
 import datetime as dt
 from concurrent.futures import ThreadPoolExecutor
 from functools import partial
 from pathlib import Path
 
-from collection_audit import write_collection_coverage
+from collection_audit import write_collection_coverage, error_code
+from collectors.institution_http import AccessPaused
 from collectors import public_institutions as sources
 from collectors import china_hiring
 from collectors import enterprise_news as news
@@ -75,10 +77,21 @@ def collect(domain, root=ROOT):
                 coverage.append(observed)
             except Exception as exc:
                 failures.append(label)
-                coverage.append(dict(source=label, table=table, status="failed"))
+                if isinstance(exc, AccessPaused):
+                    reason = "budget" if "上限" in str(exc) else "cooldown"
+                    coverage.append(dict(source=label, table=table, status="skipped", reason=reason))
+                else:
+                    coverage.append(dict(source=label, table=table, status="failed", reason=error_code(exc)))
                 print(f"[{domain}] {label} 未完成：{exc}", flush=True)
     snapshot = domain_snapshot(root, domain, batches)
-    write_collection_coverage(root, domain, {"sources": coverage})
+    report = {"sources": coverage}
+    if domain == "enterprise":
+        report["sec_contact_configured"] = bool(os.getenv("MARKET_RADAR_SEC_CONTACT", "").strip())
+        sec_rows = [entry for entry in coverage if entry["source"].endswith(" SEC 财报")]
+        report["sec"] = {status: sum(entry["status"] == status for entry in sec_rows)
+                         for status in ("read", "empty", "failed", "skipped")}
+        report["sec"]["first_error"] = next((e["reason"] for e in sec_rows if e["status"] == "failed"), None)
+    write_collection_coverage(root, domain, report)
     print(f"[{domain}] " + "，".join(f"{k}={len(v)}" for k, v in snapshot.items()), flush=True)
     return int(bool(failures))
 

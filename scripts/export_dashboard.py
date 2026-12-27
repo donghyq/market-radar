@@ -22,6 +22,8 @@ from market_heat import build_market_heat
 from opportunity_scoring import build_daily_top3_brief, compute_rule_score, evaluate_raw_pool_item, extract_intel_with_llm, match_market_signals
 from persona_and_freshness import enrich_signal_rows
 from signal_time import market_today
+from hosted_payloads import payload_version, write_payload
+from collection_metrics import dashboard_status
 
 BASE_DIR = pathlib.Path(__file__).resolve().parent.parent
 DASHBOARD_DIR = pathlib.Path(__file__).resolve().with_name("dashboard")
@@ -135,8 +137,8 @@ def build_hosted_split(bundle):
     }
     market_json = json.dumps(market_payload, ensure_ascii=False, separators=(",", ":"))
     inst_json = json.dumps(inst_payload, ensure_ascii=False, separators=(",", ":"))
-    m_ver = hashlib.sha256(market_json.encode("utf-8")).hexdigest()[:12]
-    i_ver = hashlib.sha256(inst_json.encode("utf-8")).hexdigest()[:12]
+    m_ver = payload_version(market_json)
+    i_ver = payload_version(inst_json)
 
     chunk_assets = list(bundle.get("published_comment_chunks") or [])
     shell_bundle = {
@@ -464,6 +466,7 @@ def export_all(conn=None, base_dir=BASE_DIR, *, with_comments=False):
         "persona_stats": persona_stats,
         "tech_radar": evaluated_tech,
         "frontier_events": load_frontier_events(base_dir),
+        "collection": dashboard_status(base_dir),
         "daily_brief": daily_brief,
         "project_deep_dives": load_project_deep_dives(base_dir),
         "institutions": {**domain_snapshot(base_dir, "policy"),
@@ -515,7 +518,7 @@ def export_all(conn=None, base_dir=BASE_DIR, *, with_comments=False):
     for rel_asset, text in ((HOSTED_MARKET_ASSET, market_json), (HOSTED_INSTITUTIONS_ASSET, inst_json)):
         asset_path = base_dir / "docs" / rel_asset
         asset_path.parent.mkdir(parents=True, exist_ok=True)
-        asset_path.write_text(text, encoding="utf-8")
+        write_payload(asset_path, text)
     return out
 
 

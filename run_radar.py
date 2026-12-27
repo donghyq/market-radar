@@ -6,6 +6,9 @@ Market Radar 团队通用交互式采集与协同向导 (兼容 macOS / Windows 
 """
 
 import argparse
+import datetime
+import os
+import uuid
 import json
 import pathlib
 import subprocess
@@ -46,24 +49,47 @@ def collect_market():
     return discovery_status or market_status
 
 
-def collect_domains(*, daily=False, history=False, allow_partial=False, publish_comments=False):
+def collect_domains(*, daily=False, history=False, allow_partial=False, publish_comments=False, market_only=False):
+    if daily:
+        now = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=8)))
+        batch = os.environ.get("RADAR_RUN_ID") or f"{now:%Y%m%dT%H%M%S}-{uuid.uuid4().hex[:8]}"
+        context = dict(MR_BATCH_ID=batch, MR_WINDOW_END=now.isoformat(timespec="seconds"),
+                       MR_SCOPE="market" if market_only else "full", MR_PARTIAL="0")
+        previous = {name: os.environ.get(name) for name in context}
+        os.environ.update(context)
+        try:
+            return _collect(daily, history, allow_partial, publish_comments, market_only)
+        finally:
+            for key, value in previous.items():
+                if value is None:
+                    os.environ.pop(key, None)
+                else:
+                    os.environ[key] = value
+    return _collect(daily, history, allow_partial, publish_comments, market_only)
+
+
+def _collect(daily, history, allow_partial, publish_comments, market_only):
     if publish_comments:
         restore_status = run_script("radar_cli.py", ["restore-published-comments"])
         if restore_status:
             return restore_status
     with ThreadPoolExecutor(max_workers=4) as pool:
-        tasks = [pool.submit(run_script, "collect_institutions.py", [domain] + (["--history"] if history else [])) for domain in ("policy", "enterprise")]
-        if daily:
+        tasks = [] if market_only else [pool.submit(run_script, "collect_institutions.py", [domain] + (["--history"] if history else [])) for domain in ("policy", "enterprise")]
+        if market_only:
+            tasks.append(pool.submit(collect_market))
+        elif daily:
             tasks.extend((
                 pool.submit(run_script, "tech_radar.py"),
                 pool.submit(run_script, "frontier_events.py"),
                 pool.submit(collect_market),
             ))
         statuses = [task.result() for task in tasks]
-    if not history:
+    if not history and not market_only:
         product_args = ["collect-product-feedback"] + (["--daily-sample"] if daily else [])
         statuses.append(run_script("radar_cli.py", product_args))
     export_args = ["export", "--publish-comments"] if publish_comments else ["export"]
+    if daily:
+        os.environ["MR_PARTIAL"] = "1" if any(statuses) else "0"
     export_status = run_script("radar_cli.py", export_args)
     if export_status:
         return export_status
@@ -167,21 +193,21 @@ def menu():
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description="Market Radar 采集向导。省略命令打开交互菜单。")
-    parser.add_argument("action", nargs="?", choices=("run-all", "collect-consumer-reviews", "export-local", "xianyu-once",
+    parser.add_argument("action", nargs="?", choices=("run-all", "run-market", "collect-consumer-reviews", "export-local", "xianyu-once",
                                                       "collect-institutions", "backfill-institutions", "import-employment", "collect-product-feedback"),
                         help="日常采集、免登录补采消费评价、导出本地看板或闲鱼单轮采样")
     parser.add_argument("--allow-partial", action="store_true", help="来源失败时仍导出已入库资料，导出失败仍返回错误")
     parser.add_argument("--publish-comments", action="store_true", help="托管采集时恢复和更新公开评论归档")
     args = parser.parse_args(argv)
-    if args.publish_comments and args.action != "run-all":
-        parser.error("--publish-comments 仅适用于 run-all")
+    if args.publish_comments and args.action not in ("run-all", "run-market"):
+        parser.error("--publish-comments 仅适用于 run-all 或 run-market")
     if args.action is None:
         menu()
         return 0
     if args.action == "xianyu-once":
         return run_xianyu_once()
-    if args.action in ("run-all", "collect-institutions"):
-        return collect_domains(daily=args.action == "run-all", allow_partial=args.allow_partial,
+    if args.action in ("run-all", "run-market", "collect-institutions"):
+        return collect_domains(daily=args.action != "collect-institutions", market_only=args.action == "run-market", allow_partial=args.allow_partial,
                                publish_comments=args.publish_comments)
     if args.action == "backfill-institutions":
         return collect_domains(history=True, allow_partial=args.allow_partial)

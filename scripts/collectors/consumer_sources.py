@@ -10,6 +10,7 @@ from html.parser import HTMLParser
 from urllib.error import HTTPError
 
 import radar_cli
+from collection_audit import error_code
 from evidence.record_identity import normalized_text
 from evidence.user_comments import sample_public_reviews, save_comment
 from signal_time import epoch_time
@@ -116,7 +117,7 @@ def fetch_steam_reviews(conn, app_id, *, fetch=read_steam_review_page, page_limi
             if not isinstance(entries, list):
                 raise ValueError("unexpected Steam review list")
         except (OSError, ValueError, KeyError, TypeError) as exc:
-            if isinstance(exc, HTTPError) and exc.code in (401, 403, 429) and not reviews:
+            if not reviews and (page_limit == 1 or isinstance(exc, HTTPError) and exc.code in (401, 403, 429)):
                 raise
             print(f"[WARN] Steam 公开评测分页结束 ({app_id}): {type(exc).__name__}")
             break
@@ -140,28 +141,45 @@ def fetch_steam_reviews(conn, app_id, *, fetch=read_steam_review_page, page_limi
     return review_sample(reviews.values())
 
 
-def collect_steam(conn, terms, *, fetch=read_public_page, review_pages=3, review_sample=sample_public_reviews):
+def collect_steam(conn, terms, *, fetch=read_public_page, review_pages=3, review_sample=sample_public_reviews,
+                  offset=0, focus=None, audit=None):
     seen = set()
-    for term in terms:
+    focus = focus or {}
+    for term in dict.fromkeys([*focus, *terms]):
+        check = dict(term=term, status="empty")
+        if audit is not None:
+            audit.append(check)
         try:
             query = urllib.parse.urlencode({"term": term, "l": "schinese", "cc": "cn"})
-            item = next((row for row in steam_items(fetch(f"{STEAM}/search/?{query}")) if row[0] not in seen), None)
+            choices = [row for row in steam_items(fetch(f"{STEAM}/search/?{query}")) if row[0] not in seen][:6]
+            if term in focus:
+                item = next((row for row in choices if row[0] == focus[term]), None)
+            else:
+                item = choices[offset % len(choices)] if choices else None
             if not item:
                 continue
             app_id, title, price, day = item
             seen.add(app_id)
+            check["target"] = app_id
             url = f"{STEAM}/app/{app_id}/"
             try:
                 reviews = fetch_steam_reviews(conn, app_id, page_limit=review_pages, review_sample=review_sample)
-            except (OSError, ValueError) as exc:
+                check.update(status="read", sampled=len(reviews))
+            except (OSError, ValueError, TypeError, KeyError) as exc:
+                check["status"] = error_code(exc)
                 print(f"[WARN] Steam 公开评测未获取 ({app_id}): {exc}")
                 reviews = None
             yield save_catalog_item(
                 conn, "Steam", PRODUCT, term, url, title, title,
                 price=price, reviews=reviews, released=day,
             )
+            if check["status"] in ("http_401", "http_403", "http_429"):
+                break
         except (OSError, ValueError) as exc:
+            check["status"] = error_code(exc)
             print(f"[WARN] Steam 目录采集跳过 ({term}): {exc}")
+            if getattr(exc, "code", None) in (401, 403, 429):
+                break
 
 
 def notion_product(page):

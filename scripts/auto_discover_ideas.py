@@ -11,6 +11,7 @@ import datetime
 import hashlib
 import http.cookiejar
 import json
+import os
 import pathlib
 import re
 import sqlite3
@@ -22,7 +23,10 @@ from typing import Any, Dict, List
 import radar_cli
 from collab_utils import dump_db_to_jsonl, sync_db_from_jsonl
 from opportunity_scoring import compute_rule_score, extract_intel_with_llm, fetch_github_readme_excerpt, match_market_signals
-from signal_time import epoch_time
+from signal_time import epoch_time, market_now
+from collection_audit import write_collection_coverage, error_code
+from collection_metrics import allocation, sample_budget
+from evidence.user_comments import sample_daily_reviews
 
 BASE_DIR = pathlib.Path(__file__).resolve().parent.parent
 SSL_CTX = ssl._create_unverified_context()
@@ -32,7 +36,15 @@ UA = radar_cli.USER_AGENT
 def collect_dynamic_breakouts(conn: sqlite3.Connection) -> int:
     """抓取过去 14 天内新诞生且快速蹿红的 GitHub 新开源项目（不锁死固定词）+ Steam 桌宠/独立游戏真实信号"""
     added = 0
-    since_14d = (datetime.date.today() - datetime.timedelta(days=14)).strftime("%Y-%m-%d")
+    now = market_now()
+    since_14d = (now.date() - datetime.timedelta(days=14)).isoformat()
+    remaining = allocation(BASE_DIR, now.date(), slot=os.getenv("RADAR_SLOT"))
+    reviews = allocation(BASE_DIR, now.date(), "comments", slot=os.getenv("RADAR_SLOT"))
+
+    def choose_replies(rows):
+        selected, counts = sample_daily_reviews(conn, rows, as_of=now)
+        return sample_budget(conn, selected, reviews, counts)
+    audit = {"GitHub": [], "B站": []}
     headers = {"User-Agent": UA, "Accept": "application/vnd.github.v3+json"}
 
     # 1. GitHub 过去 14 天全新飙升项目（发现未知新方向的核心源头）
@@ -41,14 +53,27 @@ def collect_dynamic_breakouts(conn: sqlite3.Connection) -> int:
         ("独立游戏与桌面宠物", "godot OR desktop-pet OR idle-game stars:>300 pushed:>" + since_14d),
     ]
     for cat, q in gh_queries:
+        if remaining["GitHub"] < 2:
+            break
+        check = {}
+        audit["GitHub"].append(check)
+        before = added
         try:
             url = "https://api.github.com/search/repositories?" + urllib.parse.urlencode(
-                {"q": q, "sort": "stars", "order": "desc", "per_page": 6}
+                {"q": q, "sort": "stars", "order": "desc", "per_page": 30}
             )
             req = urllib.request.Request(url, headers=headers)
-            with urllib.request.urlopen(req, timeout=10, context=SSL_CTX) as resp:
+            if os.getenv("GITHUB_TOKEN"):
+                req.add_unredirected_header("Authorization", "Bearer " + os.environ["GITHUB_TOKEN"])
+            with urllib.request.urlopen(req, timeout=10) as resp:
                 data = json.loads(resp.read().decode("utf-8", errors="ignore"))
-            for it in data.get("items", []):
+            check.update(status="read", parsed=len(data["items"]))
+            for it in data["items"]:
+                if added - before >= min(2, remaining["GitHub"] // 2):
+                    break
+                created = datetime.datetime.fromisoformat(it["created_at"].replace("Z", "+00:00"))
+                if not datetime.timedelta() <= now - created <= datetime.timedelta(hours=72):
+                    continue
                 fn = it.get("full_name", "")
                 st = int(it.get("stargazers_count") or 0)
                 fk = int(it.get("forks_count") or 0)
@@ -72,8 +97,14 @@ def collect_dynamic_breakouts(conn: sqlite3.Connection) -> int:
                 )
                 if ok:
                     added += 1
+            check["new_signals"] = added - before
+            remaining["GitHub"] -= added - before
+            check["remaining"] = remaining["GitHub"]
         except Exception as exc:
+            check.update(status=error_code(exc))
             print(f"[WARN] GitHub 新开源项目扫描跳过 ({cat}): {exc}")
+            if getattr(exc, "code", None) in (401, 403, 429):
+                break
 
     # 2. 抓取独立游戏 / Steam 桌面挂机桌宠 / 微信小游戏变现与版号痛点
     cj = http.cookiejar.CookieJar()
@@ -83,15 +114,33 @@ def collect_dynamic_breakouts(conn: sqlite3.Connection) -> int:
     )
     opener.addheaders = [("User-Agent", UA), ("Referer", "https://www.bilibili.com/")]
     try:
-        opener.open("https://www.bilibili.com/", timeout=8).read()
-        for kw in ["桌面宠物 挂机游戏 Steam", "独立游戏 个人开发者 收入 复盘"]:
+        if remaining["B站"]:
+            opener.open("https://www.bilibili.com/", timeout=8).read()
+        terms = ["桌面宠物 挂机游戏 Steam", "独立游戏 个人开发者 收入 复盘", "独立开发 效率工具", "工作流 自动化 工具"]
+        offset = (now.date().toordinal() + now.hour) % len(terms)
+        for kw in (terms[offset:] + terms[:offset])[:2]:
+            if not remaining["B站"]:
+                break
+            before = added
             b_url = "https://api.bilibili.com/x/web-interface/search/type?" + urllib.parse.urlencode(
-                {"search_type": "video", "keyword": kw}
+                {"search_type": "video", "keyword": kw, "order": "pubdate"}
             )
             res = json.loads(opener.open(b_url, timeout=10).read().decode("utf-8", errors="ignore"))
-            for item in (res.get("data", {}).get("result") or [])[:4]:
+            if res.get("code"):
+                audit["B站"].append(dict(status="restricted", code=res["code"]))
+                break
+            rows = res.get("data", {}).get("result") or []
+            check = dict(status="read" if rows else "empty", parsed=len(rows), comments=0)
+            audit["B站"].append(check)
+            for item in rows:
+                if added - before >= min(3, remaining["B站"]):
+                    break
                 title = radar_cli.strip_html(item.get("title", ""))
                 desc = radar_cli.strip_html(item.get("description", ""))
+                if not re.search(r"桌宠|桌面宠物|独立游戏|独立开发|挂机游戏|效率工具|工作流|自动化工具", title + " " + desc):
+                    continue
+                if not 0 <= now.timestamp() - int(item.get("pubdate") or 0) <= 72*3600:
+                    continue
                 play = int(item.get("play") or 0)
                 fav = int(item.get("favorites") or 0)
                 fav_ratio = round((fav / play * 100), 1) if play > 0 else 0.0
@@ -102,7 +151,7 @@ def collect_dynamic_breakouts(conn: sqlite3.Connection) -> int:
                     conn=conn,
                     channel="B站视频与评论(实时API)",
                     source_tier="实时API抓取",
-                    category="独立游戏与桌面宠物",
+                    category="独立开发与效率工具" if kw in terms[2:] else "独立游戏与桌面宠物",
                     query_term=kw,
                     title=title,
                     content=f"视频简介: {desc[:180] if desc else title}",
@@ -116,17 +165,32 @@ def collect_dynamic_breakouts(conn: sqlite3.Connection) -> int:
                 )
                 if ok:
                     added += 1
+                    if reviews["B站"] and item.get("aid") and item.get("review"):
+                        count = radar_cli.collect_bilibili_replies(
+                            conn, opener, item["aid"], f"https://www.bilibili.com/video/{bvid}",
+                            limit=12, page_size=12, review_sample=choose_replies)
+                        if count is None:
+                            reviews["B站"] = 0
+                        else:
+                            check["comments"] += count
+            check["new_signals"] = added - before
+            remaining["B站"] -= added - before
     except Exception as exc:
+        audit["B站"].append(dict(status=error_code(exc)))
         print(f"[WARN] B站游戏赛道扫描跳过: {exc}")
 
+    audit["微信公众号检索"] = []
     added += radar_cli.collect_wechat_sogou(
         conn,
+        audit=audit["微信公众号检索"],
+        limit=remaining["微信公众号"],
         custom_queries=[
             ("独立游戏与桌面宠物", "Steam 桌面挂机 桌宠 销量 独立开发"),
             ("独立游戏与桌面宠物", "微信小游戏 个人开发者 流量主 收入 版号"),
         ],
     )
     conn.commit()
+    write_collection_coverage(BASE_DIR, "discovery", dict(sources=audit, new_signals=added))
     return added
 
 
@@ -220,7 +284,7 @@ def main():
     added = collect_dynamic_breakouts(conn)
     stats = radar_cli.clean_and_tag_signals(conn)
     dump_db_to_jsonl(conn, BASE_DIR)
-    new_ideas = synthesize_emergent_ideas(conn, BASE_DIR)
+    new_ideas = 0 if os.getenv("MR_SCOPE") == "market" else synthesize_emergent_ideas(conn, BASE_DIR)
     print(f"[AUTO-DISCOVER] 新增动态信号={added}, 总有效信号={stats['valid']}, 自动合成新候选立项={new_ideas}")
 
 

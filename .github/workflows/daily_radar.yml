@@ -2,9 +2,16 @@ name: Daily Market Radar Routine Update
 
 on:
   schedule:
-    # 每天北京时间 18:00（UTC 10:00）采集、去重归档并发布看板。
+    # 北京时间 09:20、14:20 市场增量，18:00 全渠道。
+    - cron: '20 1 * * *'
+    - cron: '20 6 * * *'
     - cron: '0 10 * * *'
   workflow_dispatch:
+    inputs:
+      scope:
+        type: choice
+        options: [run-all, run-market]
+        default: run-all
 
 permissions:
   contents: write
@@ -23,6 +30,15 @@ jobs:
         uses: actions/checkout@v4
         with:
           token: ${{ secrets.ROUTINE_PAT || secrets.GITHUB_TOKEN }}
+          fetch-depth: 0
+
+      - name: Continue a pending routine PR without replacing unpublished data
+        env:
+          GH_TOKEN: ${{ secrets.ROUTINE_PAT || secrets.GITHUB_TOKEN }}
+        run: |
+          git config user.name "market-radar-bot"
+          git config user.email "bot@market-radar.local"
+          bash scripts/prepare_routine_branch.sh
 
       - name: Set up Python 3.11
         uses: actions/setup-python@v5
@@ -44,7 +60,22 @@ jobs:
           DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
           DEEPSEEK_API_BASE: ${{ secrets.DEEPSEEK_API_BASE }}
           DEEPSEEK_MODEL: ${{ secrets.DEEPSEEK_MODEL }}
-        run: python3 run_radar.py run-all --allow-partial --publish-comments
+          RADAR_RUN_ID: actions-${{ github.run_id }}
+          RADAR_SLOT: ${{ github.event.schedule || 'manual' }}
+          MANUAL_SCOPE: ${{ inputs.scope }}
+        run: |
+          case "$RADAR_SLOT" in
+            '20 1 * * *'|'20 6 * * *') scope=run-market ;;
+            '0 10 * * *') scope=run-all ;;
+            manual) scope="${MANUAL_SCOPE:-run-all}" ;;
+            *) exit 1 ;;
+          esac
+          if ! find data/coverage -path "*/runs/$RADAR_RUN_ID/summary.json" -print -quit | grep -q .; then
+            python3 run_radar.py "$scope" --allow-partial --publish-comments
+          fi
+          python3 scripts/verify_ci.py --max-docs-kb 1500
+          python3 scripts/check_collection.py --run-id "$RADAR_RUN_ID"
+          python3 scripts/collection_metrics.py >> "$GITHUB_STEP_SUMMARY"
 
       - name: Save institution request budgets
         if: ${{ always() && steps.institution-budget.outputs.cache-hit != 'true' && hashFiles('.market-radar/institution-http/*.sqlite3') != '' }}
@@ -65,9 +96,8 @@ jobs:
             echo "No incremental changes to publish."
             exit 0
           fi
-          git checkout -B bot/daily-radar-update
           git commit -m "chore(routine): daily incremental market signals and dashboard update"
-          git push --force origin bot/daily-radar-update
+          git push origin HEAD:refs/heads/bot/daily-radar-update
           PR_NUM=$(gh pr list --head bot/daily-radar-update --base main --state open --json number --jq '.[0].number // empty')
           if [ -z "$PR_NUM" ]; then
             PR_URL=$(gh pr create \

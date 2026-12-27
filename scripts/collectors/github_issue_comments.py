@@ -12,7 +12,7 @@ CHANNEL = "GitHub Issues"
 NEXT_PAGE = re.compile(r';\s*rel="next"')
 
 
-def collect_issue_comments(conn, issue_url, *, user_agent):
+def collect_issue_comments(conn, issue_url, *, user_agent, review_sample=None):
     issue = GITHUB_ISSUE_URL.fullmatch(issue_url or "")
     if not issue:
         return 0
@@ -33,14 +33,14 @@ def collect_issue_comments(conn, issue_url, *, user_agent):
             if not isinstance(batch, list) or any(not isinstance(comment, dict) for comment in batch):
                 raise ValueError("expected a list of public issue comments")
             comments.extend(batch)
-            if not more:
+            if not more or review_sample:
                 break
             page += 1
     except (OSError, ValueError) as exc:
         print(f"[WARN] GitHub Issue 评论采集跳过 ({repo} #{number}): {exc}")
         return 0
 
-    inserted = 0
+    normalized = []
     with conn:
         for comment in comments:
             user = comment.get("user") or {}
@@ -48,7 +48,7 @@ def collect_issue_comments(conn, issue_url, *, user_agent):
             body = comment.get("body") or ""
             if user.get("type") == "Bot" or not comment_id.isdigit() or not body.strip():
                 continue
-            inserted += save_comment(conn, {
+            normalized.append({
                 "channel": CHANNEL,
                 "comment_id": comment_id,
                 "thread_id": parent,
@@ -61,5 +61,6 @@ def collect_issue_comments(conn, issue_url, *, user_agent):
                 "commented_at": comment.get("created_at") or "",
                 "comment_time_source": "github_issue_comment_created",
                 "source_updated_at": comment.get("updated_at") or "",
-            }, refresh=True)
-    return inserted
+            })
+        rows = review_sample(normalized) if review_sample else normalized
+        return sum(save_comment(conn, row, refresh=True) for row in rows)

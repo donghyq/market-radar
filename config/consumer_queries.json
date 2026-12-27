@@ -87,16 +87,21 @@
     ["生活记录", "net.daylio"]
   ],
   "taptap": [
+    ["休闲换装", "1007673"],
     ["轻量游戏", "807345"],
     ["轻量游戏", "179246"],
+    ["治愈经营", "45213"],
     ["轻量游戏", "219284"],
     ["轻量游戏", "135162"],
+    ["轻量动作", "1206732"],
     ["轻量游戏", "201463"],
     ["轻量游戏", "899625"],
+    ["节奏音游", "165287"],
     ["轻量游戏", "85170"],
     ["轻量游戏", "228736"]
   ],
   "steam": ["desktop pet", "cozy puzzle", "relaxing color by number", "virtual aquarium", "cozy jigsaw", "hidden cats"],
+  "steam_focus": {"Bongo Cat": "3419430", "Chill Pulse": "2826180", "Spirit City": "2113850", "Tiny Glade": "2198150"},
   "notion": [
     "meal-diet-planner", "meal-prep-pro", "weekly-meal-planner", "recipe-collection-meal-planner",
     "all-in-one-wedding-planner", "pet-care-planner", "my-pet-car-hub", "budgetplanner"

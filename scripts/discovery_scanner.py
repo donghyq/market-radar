@@ -3,17 +3,21 @@
 """Discover consumer digital products and services in public sources."""
 
 import json
+import os
 import pathlib
 import sqlite3
 import ssl
 import urllib.parse
 import urllib.request
 from collections import Counter
+from datetime import datetime, timedelta
 from functools import partial
 from urllib.error import HTTPError
 
 import radar_cli
-from collection_audit import write_collection_coverage
+from collection_audit import batch_id, write_collection_coverage, error_code
+from collection_metrics import remaining_budget, sample_budget
+from collectors.public_discussions import collect_discussions
 from collectors.appinn_collector import collect_appinn
 from collectors.consumer_sources import PRODUCT, collect_jd, collect_notion, collect_steam, consumer_queries, fetch_steam_reviews
 from collectors.product_feedback import product_manifest
@@ -42,18 +46,25 @@ def scan_broad_appstore(conn: sqlite3.Connection, *, review_sample=None, exclude
                                      exclude_reviews=exclude_reviews, include_comment_count=include_comment_count)
 
 
-def scan_broad_wechat_and_web(conn: sqlite3.Connection) -> int:
+def scan_broad_wechat_and_web(conn: sqlite3.Connection, *, audit=None, limit=None) -> int:
     """Search broad buyer language for leads to inspect on the original sites."""
-    return radar_cli.collect_wechat_sogou(conn, custom_queries=consumer_queries()["wechat"])
+    return radar_cli.collect_wechat_sogou(conn, custom_queries=consumer_queries()["wechat"], audit=audit, limit=limit)
 
 
-def scan_v2ex_pain_points(conn: sqlite3.Connection, *, per_node=6, review_sample=None, include_comment_count=False):
+def scan_v2ex_pain_points(conn: sqlite3.Connection, *, per_node=6, review_sample=None, include_comment_count=False, audit=None, limit=None):
     """扫描 V2EX 公开热门/创造者节点中的真实独立开发与工具痛点"""
     added = comments_added = 0
     seen_replies = set()
     rules = default_rules()
     discovery = rules.v2ex_discovery
-    for node in ["create", "programmer", "ideas"]:
+    nodes = ["create", "programmer", "ideas"]
+    if batch_id():
+        hour = market_now().hour
+        nodes.append(("qna", "share", "apps")[0 if hour < 13 else 1 if hour < 17 else 2])
+    for node in nodes:
+        check = {"node": node, "status": "empty"}
+        if audit is not None:
+            audit.append(check)
         try:
             url = f"https://www.v2ex.com/api/topics/show.json?node_name={node}"
             req = urllib.request.Request(url, headers={"User-Agent": UA})
@@ -67,7 +78,17 @@ def scan_v2ex_pain_points(conn: sqlite3.Connection, *, per_node=6, review_sample
                     word in title + content for word in discovery["keywords"])
                 if keyword_match or rules.evaluate({"channel": "V2EX", "title": title, "content": content})["counts_as_demand"]:
                     candidates.append(((it, title, content), epoch_time(it.get("created"))))
-            for (it, title, content), published in newest_results(candidates, per_node):
+            ranked = newest_results(candidates, len(candidates))
+            if limit is not None:
+                known = {r[0] for r in conn.execute("SELECT origin_key FROM raw_signals WHERE origin_key LIKE 'v2ex:%'")}
+                now = market_now()
+                ranked = [pair for pair in ranked if signal_origin(V2EX_CHANNEL, pair[0][0].get("url")) in known
+                          or (pair[1] and now - timedelta(hours=72) <= datetime.fromisoformat(pair[1]) <= now)]
+                ranked.sort(key=lambda pair: (signal_origin(V2EX_CHANNEL, pair[0][0].get("url")) in known) == (added < limit))
+            check.update(parsed=len(items), eligible=len(ranked), status="read" if items else "empty")
+            for (it, title, content), published in ranked[:per_node]:
+                if limit is not None and added >= limit and signal_origin(V2EX_CHANNEL, it.get("url")) not in known:
+                    continue
                 replies = int(it.get("replies") or 0)
                 t_url = it.get("url", "")
                 member = (it.get("member") or {}).get("username", "V2EX用户")
@@ -92,7 +113,10 @@ def scan_v2ex_pain_points(conn: sqlite3.Connection, *, per_node=6, review_sample
                     seen_replies.add(topic_id)
                     comments_added += collect_replies(conn, topic_id, t_url, user_agent=UA, review_sample=review_sample)
         except Exception as exc:
+            check["status"] = error_code(exc)
             print(f"[WARN] V2EX 采集跳过 ({node}): {exc}")
+            if getattr(exc, "code", None) in (401, 403, 429):
+                break
     conn.commit()
     return (added, comments_added) if include_comment_count else added
 
@@ -101,13 +125,28 @@ def collect_discovery(conn, *, exclude_registered_reviews=False):
     config = consumer_queries()
     as_of = market_now()
     coverage = {}
+    light = os.getenv("MR_SCOPE") == "market"
+    remaining = remaining_budget(conn, BASE_DIR, "signals") if batch_id() else {}
+    review_budget = remaining_budget(conn, BASE_DIR, "comments") if batch_id() else {}
+    if review_budget:
+        review_budget["App Store"] //= 3  # Reserve the rest for registered products.
+    checks = {source: [] for source in ("Google Play", "TapTap", "Steam", "微信公众号检索", "V2EX", "小众软件论坛")}
+    slot = (as_of.date().toordinal() * 3 + (0 if as_of.hour < 13 else 1 if as_of.hour < 17 else 2)) if batch_id() else 0
+
+    def rotate(items, limit):
+        if not items or not light:
+            return items
+        start = (slot * limit) % len(items)
+        return (items[start:] + items[:start])[:limit]
 
     def sampler(source):
-        counts = coverage[source] = Counter(review_feeds_read=0, review_feeds_with_rows=0, review_rows_seen=0,
-                                             review_rows_in_window=0, review_rows_after_dedup=0, review_rows_sampled=0)
+        counts = coverage.setdefault(source, Counter(review_feeds_read=0, review_feeds_with_rows=0, review_rows_seen=0,
+                                                     review_rows_in_window=0, review_rows_after_dedup=0, review_rows_sampled=0))
 
         def sample(rows):
             selected, feed_counts = sample_daily_reviews(conn, rows, as_of=as_of)
+            if review_budget:
+                selected = sample_budget(conn, selected, review_budget, feed_counts)
             counts["review_feeds_read"] += 1
             counts["review_feeds_with_rows"] += bool(feed_counts["review_rows_seen"])
             counts.update(feed_counts)
@@ -116,17 +155,20 @@ def collect_discovery(conn, *, exclude_registered_reviews=False):
         return sample
 
     registered = {str(p["app_id"]) for p in product_manifest(BASE_DIR)["products"] if p.get("app_id")} if exclude_registered_reviews else set()
-    added = {
-        "App Store": scan_broad_appstore(conn, review_sample=sampler("App Store"), exclude_reviews=registered,
-                                        include_comment_count=True),
-        "微信公众号检索": (scan_broad_wechat_and_web(conn), 0),
-    }
+    added = {}
+    if not light:
+        added["App Store"] = scan_broad_appstore(conn, review_sample=sampler("App Store"), exclude_reviews=registered,
+                                                  include_comment_count=True)
+    added["微信公众号检索"] = (scan_broad_wechat_and_web(conn, audit=checks["微信公众号检索"],
+                                                      limit=remaining.get("微信公众号")), 0)
     for label, results in (
-        ("Google Play", collect_google_play(conn, config.get("google_play", []), review_sample=sampler("Google Play"))),
-        ("TapTap", collect_taptap(conn, config.get("taptap", []), review_sample=sampler("TapTap"))),
-        ("Steam", collect_steam(conn, config["steam"], review_pages=1, review_sample=sampler("Steam"))),
-        ("Notion 模板", collect_notion(conn, config["notion"], review_sample=sampler("Notion 模板"))),
-        ("京东服务", collect_jd(conn, config["jd"])),
+        ("Google Play", collect_google_play(conn, rotate(config.get("google_play", []), 5),
+                                             review_sample=sampler("Google Play"), audit=checks["Google Play"])),
+        ("TapTap", collect_taptap(conn, rotate(config.get("taptap", []), 3), review_sample=sampler("TapTap"), audit=checks["TapTap"])),
+        ("Steam", collect_steam(conn, config["steam"], review_pages=1, review_sample=sampler("Steam"), offset=slot,
+                                focus=dict(rotate(list(config.get("steam_focus", {}).items()), 2)), audit=checks["Steam"])),
+        ("Notion 模板", collect_notion(conn, [] if light else config["notion"], review_sample=sampler("Notion 模板"))),
+        ("京东服务", collect_jd(conn, [] if light else config["jd"])),
     ):
         signals_added = reviews_added = 0
         for signals, reviews in results:
@@ -134,10 +176,23 @@ def collect_discovery(conn, *, exclude_registered_reviews=False):
             reviews_added += reviews
         added[label] = signals_added, reviews_added
         print(f"[DISCOVERY] {label}: 新增信号={signals_added}，新增评价={reviews_added}")
-    topics, replies = collect_appinn(conn, review_sample=sampler("小众软件论坛"))
+    topics, replies = collect_appinn(conn, limit=4,
+                                     new_limit=remaining.get("小众软件论坛"), review_sample=sampler("小众软件论坛"),
+                                     audit=checks["小众软件论坛"])
     added["小众软件论坛"] = topics, replies
     print(f"[DISCOVERY] 小众软件论坛: 新增主帖={topics}，新增回帖={replies}")
-    added["V2EX"] = scan_v2ex_pain_points(conn, per_node=1, review_sample=sampler("V2EX"), include_comment_count=True)
+    added["V2EX"] = scan_v2ex_pain_points(conn, per_node=4 if remaining.get("V2EX", 0) > 4 else 2,
+                                          limit=remaining.get("V2EX"),
+                                          review_sample=sampler("V2EX"), include_comment_count=True, audit=checks["V2EX"])
+    if batch_id():
+        discussions = collect_discussions(conn, remaining, sampler)
+        for name, details in discussions.items():
+            coverage[name] = {**coverage.get(name, {}), **details}
+            added[name] = (details["new_signals"], details["review_rows_added"])
+        for name, entries in checks.items():
+            coverage[name] = dict(coverage.get(name, {}), targets=entries, requests=sum(
+                t["status"] not in ("skipped", "cooldown") for t in entries),
+                successful_requests=sum(t["status"] in ("read", "empty") for t in entries))
     for source, key in (("Google Play", "google_play"), ("TapTap", "taptap"), ("Notion 模板", "notion")):
         coverage[source]["configured_targets"] = len(config.get(key, ()))
     write_collection_coverage(BASE_DIR, "market", {

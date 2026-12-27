@@ -5,7 +5,8 @@ from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 from urllib.parse import urlencode
 
-from collection_audit import write_collection_coverage
+from collection_audit import write_collection_coverage, batch_id
+from collection_metrics import remaining_budget, sample_budget
 from collectors.public_institutions import fetch
 from evidence.user_comments import (
     DAILY_REVIEW_WINDOW_HOURS, DAILY_REVIEWS_PER_SOURCE_DAY, sample_daily_reviews, sample_public_reviews,
@@ -112,6 +113,7 @@ def collect_feedback(conn, root, *, daily=None, read=read_app, reviews=None):
     products = [p for p in rules["products"] if p.get("app_id")]
     country_names = default_rules().country_names
     totals = {"products": 0, "signals": 0, "comments": 0, "failures": []}
+    budget = remaining_budget(conn, root, "comments") if daily and batch_id() else {}
     releases, coverage = [], []
     pages = APPSTORE_DAILY_REVIEW_PAGES if daily else rules.get("review_window_pages", 1)
 
@@ -146,15 +148,20 @@ def collect_feedback(conn, root, *, daily=None, read=read_app, reviews=None):
             with conn:
                 if daily and review_error is None:
                     sample, counts = sample_daily_reviews(conn, visible, as_of=daily)
+                    if budget:
+                        sample = sample_budget(conn, sample, budget, counts, per_object=1)
                     in_window = counts["review_rows_in_window"]
                     after_dedup = counts["review_rows_after_dedup"]
-                    if after_dedup:
+                    if after_dedup and not sample:
+                        status = "deferred_by_budget"
+                    elif after_dedup:
                         status = "sampled"
                     elif in_window:
                         status = "already_collected"
                     else:
                         status = "no_recent_reviews" if visible else "empty_feed"
                     details = dict(visible_reviews=counts["review_rows_seen"], reviews_in_window=in_window,
+                                   deferred_by_budget=counts.get("deferred_by_budget", 0),
                                    reviews_after_dedup=after_dedup, sampled_reviews=counts["review_rows_sampled"],
                                    visible_by_source_day=Counter(source_day(row.get("commented_at", "")) or "unknown"
                                                                  for row in visible))

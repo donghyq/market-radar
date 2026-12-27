@@ -25,7 +25,7 @@
 
 ## 定时采集与数据
 
-GitHub Actions 每天北京时间 **18:00** 触发一次，增量更新市场、政策、企业和技术四类公开归档及看板。[查看采集任务](https://github.com/donghyq/market-radar/actions/workflows/daily_radar.yml)
+GitHub Actions 每天北京时间 **09:20、14:20** 更新公开市场动态和讨论，**18:00** 更新市场、政策、企业、技术及前沿事件。[查看采集任务](https://github.com/donghyq/market-radar/actions/workflows/daily_radar.yml) · [0.3.6 采集与验收说明](docs/DEV_PLAN_0.3.6.md)
 
 `v0.3.3` 的市场库基线快照共有 **36,377 条记录**，其中信号 5,245 条、评论 31,132 条。在线看板可以查看信号和公开评论，托管任务会恢复已有评论并归档新增。四库整包还包含 424 条历史就业记录。
 

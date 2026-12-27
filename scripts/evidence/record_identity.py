@@ -26,6 +26,9 @@ def signal_origin(channel, source_url):
     if url.scheme not in ("http", "https"):
         return ""
     path = url.path.rstrip("/")
+    if channel == "Stack Overflow" and host == "stackoverflow.com":
+        if match := re.match(r"/questions/([0-9]+)(?:/|$)", path):
+            return f"stackoverflow:{match[1]}"
     if channel.startswith("B站") and not channel.startswith("B站评论区痛点"):
         if host in ("bilibili.com", "www.bilibili.com", "m.bilibili.com"):
             if match := re.fullmatch(r"/video/(BV[A-Za-z0-9]+|av[0-9]+)", path):

@@ -160,6 +160,7 @@ def insert_signal(
     signal_id: Optional[int] = None,
 ) -> bool:
     raw_time, precision = source_time(source_published_at)
+    live = observed_at is None and signal_id is None and source_tier != "本地导表导入"
     observed_at = observed_now() if observed_at is None else observed_at
     author = author_or_app[:100]
     title = title[:200]
@@ -209,6 +210,9 @@ def insert_signal(
         ),
     )
     added = cur.rowcount > 0
+    if live and added:
+        from collection_audit import record_insert
+        record_insert(conn, "signal", cur.lastrowid, channel, observed_at)
     if not added and origin and observed_at:
         cur.execute(
             """UPDATE raw_signals SET metric_primary=?, metric_secondary=?, rating_or_price=?, observed_at=?
@@ -391,7 +395,7 @@ def collect_appstore(conn: sqlite3.Connection, custom_queries: Optional[List[Tup
     return (added, comments_added) if include_comment_count else added
 
 
-def collect_bilibili_replies(conn, opener, aid, parent_url, *, limit=1, page_size=5):
+def collect_bilibili_replies(conn, opener, aid, parent_url, *, limit=1, page_size=5, review_sample=None):
     if not aid:
         return
     rep_url = f"https://api.bilibili.com/x/v2/reply?type=1&oid={aid}&sort=1&ps={page_size}"
@@ -401,13 +405,14 @@ def collect_bilibili_replies(conn, opener, aid, parent_url, *, limit=1, page_siz
     except Exception as exc:
         print(f"[WARN] B站评论采集跳过 ({aid}): {exc}")
         return
+    rows = []
     for reply in replies[:limit]:
         reply_id = str(reply.get("rpid_str") or reply.get("rpid") or "").strip()
         content = (reply.get("content") or {}).get("message") or ""
         if not reply_id or not content.strip():
             continue
         likes = reply.get("like")
-        save_comment(conn, {
+        rows.append({
             "channel": "B站",
             "comment_id": reply_id,
             "parent_url": parent_url,
@@ -417,6 +422,9 @@ def collect_bilibili_replies(conn, opener, aid, parent_url, *, limit=1, page_siz
             "comment_time_source": "bilibili_reply_ctime",
             "source_metric": f"{likes} 赞" if type(likes) is int and likes >= 0 else "",
         })
+    if review_sample:
+        rows = review_sample(rows)
+    return sum(save_comment(conn, row) for row in rows)
 
 
 def collect_bilibili(conn: sqlite3.Connection, custom_queries: Optional[List[Tuple[str, str]]] = None) -> int:
@@ -495,7 +503,7 @@ def collect_bilibili(conn: sqlite3.Connection, custom_queries: Optional[List[Tup
     return added
 
 
-def collect_wechat_sogou(conn: sqlite3.Connection, custom_queries: Optional[List[Tuple[str, str]]] = None) -> int:
+def collect_wechat_sogou(conn: sqlite3.Connection, custom_queries: Optional[List[Tuple[str, str]]] = None, *, audit=None, limit=None) -> int:
     """通过搜狗微信搜索实时抓取微信公众号实战拆解与行业痛点文章"""
     queries = custom_queries or [
         ("闲鱼与虚拟变现闭环", "闲鱼 虚拟 痛点 自动发货 变现"),
@@ -504,19 +512,32 @@ def collect_wechat_sogou(conn: sqlite3.Connection, custom_queries: Optional[List
         ("垂直B端与效率工具", "小红书 获客 工具 痛点 平替 变现"),
     ]
     added = 0
+    from collection_audit import decode_response, error_code
     for category, term in queries:
+        if limit is not None and added >= limit:
+            break
+        check = {"status": "empty"}
+        if audit is not None:
+            audit.append(check)
         try:
             url = "https://weixin.sogou.com/weixin?" + urllib.parse.urlencode({"type": "2", "query": term})
             req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
             with urllib.request.urlopen(req, timeout=10, context=SSL_CTX) as resp:
-                page = resp.read().decode("utf-8", errors="ignore")
-            blocks = re.findall(r'<div class="txt-box">(.*?)</div>\s*</div>', page, re.S)
+                page = decode_response(resp.read())
+            if not page.strip() or "请输入验证码" in page or "访问过于频繁" in page:
+                check["status"] = "empty_response" if not page.strip() else "restricted"
+                break
+            blocks = re.split(r'<div\b[^>]*class=["\x27][^"\x27]*\btxt-box\b[^"\x27]*["\x27][^>]*>', page, flags=re.I)[1:]
+            check.update(parsed=len(blocks), status="read" if blocks else "empty" if "没有找到" in page else "parse_error")
             candidates = []
             for blk in blocks:
-                ts_match = re.search(r"timeConvert\('(\d+)'\)", blk)
+                ts_match = re.search(r"""(?:timeConvert\(\s*['"]?|data-time=['"])(\d{10})""", blk)
                 candidates.append((blk, epoch_time(ts_match.group(1)) if ts_match else ""))
-            for blk, published in newest_results(candidates, 3):
-                t_match = re.search(r"<h3[^>]*>\s*<a[^>]*href=\"([^\"]+)\"[^>]*>(.*?)</a>\s*</h3>", blk, re.S)
+            before = added
+            for blk, published in newest_results(candidates, len(candidates)):
+                if added - before >= 3 or (limit is not None and added >= limit):
+                    break
+                t_match = re.search(r"""<h3[^>]*>\s*<a[^>]*href=['"]([^'"]+)['"][^>]*>(.*?)</a>\s*</h3>""", blk, re.S)
                 p_match = re.search(r'<p class="txt-info"[^>]*>(.*?)</p>', blk, re.S)
                 a_match = re.search(r'<span class="all-time-y2">(.*?)</span>', blk, re.S)
                 pub_dt = source_day(published)
@@ -525,8 +546,10 @@ def collect_wechat_sogou(conn: sqlite3.Connection, custom_queries: Optional[List
                 if not t_match:
                     continue
                 href, raw_title = t_match.group(1), t_match.group(2)
-                if href.startswith("/"):
-                    href = "https://weixin.sogou.com" + href
+                href = urllib.parse.urljoin("https://weixin.sogou.com/", html.unescape(href))
+                parsed = urllib.parse.urlsplit(href)
+                if parsed.scheme not in ("http", "https") or parsed.hostname not in ("mp.weixin.qq.com", "weixin.sogou.com"):
+                    continue
                 title = strip_html(raw_title)
                 abstract = strip_html(p_match.group(1)) if p_match else ""
                 wx_author = strip_html(a_match.group(1)) if a_match else "微信公众号"
@@ -550,7 +573,10 @@ def collect_wechat_sogou(conn: sqlite3.Connection, custom_queries: Optional[List
                 if ok:
                     added += 1
         except Exception as exc:
+            check["status"] = error_code(exc)
             print(f"[WARN] 微信公众号采集异常 ({term}): {exc}")
+            if getattr(exc, "code", None) in (401, 403, 429):
+                break
     conn.commit()
     return added
 
@@ -568,7 +594,7 @@ def ingest_inbox_csv(conn: sqlite3.Connection, inbox_dir: pathlib.Path = INBOX_D
                     if (row.get("record_type") or "").strip().lower() == "comment":
                         try:
                             row["comment_time_source"] = row.get("comment_time_source") or csv_file.name
-                            added += save_comment(conn, row)
+                            added += save_comment(conn, row, imported=True)
                         except ValueError as exc:
                             print(f"[WARN] 跳过评论 ({csv_file.name}:{reader.line_num}): {exc}")
                         continue
@@ -810,6 +836,8 @@ def main() -> None:
         if args.publish_comments:
             restore_published_comments(conn, BASE_WORKSPACE)
             archive_published_comments(conn, BASE_WORKSPACE)
+        from collection_metrics import finish_batch
+        finish_batch(conn, BASE_WORKSPACE, public=args.publish_comments)
         page = export_all(conn, BASE_WORKSPACE, with_comments=args.with_comments)
         print(f"[EXPORT] 交互式看板已生成: {page}")
         if args.with_comments:

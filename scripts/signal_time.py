@@ -1,6 +1,7 @@
 """Time metadata shared by signal and comment ingestion."""
 
 from datetime import date, datetime, timedelta, timezone
+import os
 
 
 MARKET_TIMEZONE = timezone(timedelta(hours=8))
@@ -12,6 +13,8 @@ def observed_now() -> str:
 
 
 def market_now() -> datetime:
+    if stamp := os.environ.get("MR_WINDOW_END"):
+        return datetime.fromisoformat(stamp).astimezone(MARKET_TIMEZONE)
     return datetime.now(MARKET_TIMEZONE)
 
 
