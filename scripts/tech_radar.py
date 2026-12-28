@@ -27,9 +27,6 @@ from domain_libraries import technology_snapshot
 from opportunity_scoring import (
     RADAR_CHANNEL_LABELS,
     TOY_OR_LEGACY_KEYWORDS,
-    VALID_POSITIONINGS,
-    extract_intel_with_llm,
-    fetch_github_readme_excerpt,
 )
 
 BASE_DIR = pathlib.Path(__file__).resolve().parent.parent
@@ -222,51 +219,14 @@ def fetch_hn_show_tools(days: int = 30) -> List[Dict[str, Any]]:
     return items
 
 
-def enrich_items_with_llm_cache(items: List[Dict[str, Any]], prev_items: List[Dict[str, Any]]) -> int:
-    """复用已有 llm_intel 缓存；仅对未分析的新项目在配置了 DEEPSEEK_API_KEY 时拉取 README 并调用模型分析。"""
-    prev_cache: Dict[str, Dict[str, Any]] = {}
-    for p in prev_items:
-        cached = p.get("llm_intel")
-        if isinstance(cached, dict) and cached.get("positioning") in VALID_POSITIONINGS and cached.get("cost_reduction"):
-            prev_cache[str(p.get("name") or "").lower()] = cached
-
-    api_key = os.getenv("DEEPSEEK_API_KEY", "").strip()
-    llm_calls = 0
-    for it in items:
-        key = str(it.get("name") or "").lower()
-        if key in prev_cache:
-            it["llm_intel"] = prev_cache[key]
-            continue
-        if not api_key:
-            continue
-        name = it.get("name") or ""
-        readme = fetch_github_readme_excerpt(name) if ("/" in name and "github.com" in str(it.get("url", ""))) else ""
-        intel = extract_intel_with_llm(
-            name,
-            it.get("description") or "",
-            readme=readme,
-            topics=it.get("topics") or [],
-            stars=int(it.get("stars") or 0),
-            forks=int(it.get("forks") or 0),
-            open_issues=int(it.get("open_issues") or 0),
-            age_days=int(it.get("age_days") if it.get("age_days") is not None else -1),
-            explicit_channel=str(it.get("radar_channel") or ""),
-        )
-        if str(intel.get("extract_mode", "")).startswith("llm:"):
-            it["llm_intel"] = intel
-            llm_calls += 1
-    return llm_calls
-
-
 def main():
-    prev_items = json.loads(OUT_JSON.read_text(encoding="utf-8")).get("items", []) if OUT_JSON.exists() else []
+    # The dashboard scores each raw item using the local rules during export.
     gh_list = fetch_github_targeted_repos()
     hn_list = fetch_hn_show_tools()
     all_items = gh_list + hn_list
     if all_items:
-        llm_calls = enrich_items_with_llm_cache(all_items, prev_items)
         technology_snapshot(BASE_DIR, all_items, replace=True)
-        print(f"[TECH-RADAR] 定向刷新完成：GitHub近90天新锐={len(gh_list)}, Show HN近30天={len(hn_list)}, DeepSeek新分析={llm_calls} -> 已写入 {OUT_JSON}")
+        print(f"[TECH-RADAR] 定向刷新完成：GitHub近90天新锐={len(gh_list)}, Show HN近30天={len(hn_list)}, 本地规则匹配 -> 已写入 {OUT_JSON}")
     else:
         print("[TECH-RADAR] 本轮未拉取到新数据（可能网络受限），保留现有 data/tech_radar.json 不覆盖。")
 

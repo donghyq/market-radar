@@ -16,6 +16,7 @@ import ssl
 import urllib.request
 from typing import Any, Dict, List, Tuple
 
+from evidence_rules import default_rules
 from signal_time import LEGACY_DATE_SOURCE, TIME_COLUMNS, market_today, source_day
 
 SSL_CTX = ssl._create_unverified_context()
@@ -203,27 +204,35 @@ def enrich_signal_rows(rows, ref_date: datetime.date) -> Dict[str, Any]:
     fresh_counts = {"7d_hot": 0, "30d_active": 0, "90d_recent": 0, "180d_halfyear": 0, "stale_archive": 0, "recent_unverified": 0}
     aud_stats: Dict[str, Dict[str, Any]] = {}
     layer_counts = {"demand": 0, "catalog": 0}
+    context_metrics = default_rules().context_only_metrics
+    from collectors.wechat_quality import CHANNEL, verified_articles
+    qualified = {row["id"] for row in verified_articles(rows)}
 
     for r in rows:
+        if r["channel"] == CHANNEL:
+            r["verified_wechat"] = r["id"] in qualified
         published = r["source_published_at"]
         if not published and r["published_time_source"] == LEGACY_DATE_SOURCE:
             published = r["published_at"]
         f_tier, _, is_stale = compute_freshness(source_day(published), ref_date)
         seg, p_note = classify_audience(r["channel"], r["category"], r["query_term"], r["title"], r["content"])
-        catalog = is_static_catalog(r)
+        layer = "catalog" if is_static_catalog(r) else "demand"
+        if layer == "demand" and r.get("metric_primary") in context_metrics:
+            layer = "context"
 
         r.update(
             freshness_tier=f_tier,
             audience_tag=seg,
             persona_note=p_note,
-            signal_layer="catalog" if catalog else "demand",
+            signal_layer=layer,
         )
 
-        if not r["is_noise"]:
-            if catalog:
-                layer_counts["catalog"] += 1
+        if not r["is_noise"] and r.get("verified_wechat") is False:
+            layer_counts["wechat_pending"] = layer_counts.get("wechat_pending", 0) + 1
+        elif not r["is_noise"]:
+            layer_counts[layer] = layer_counts.get(layer, 0) + 1
+            if layer != "demand":
                 continue
-            layer_counts["demand"] += 1
             fresh_counts[f_tier] = fresh_counts.get(f_tier, 0) + 1
             if seg not in aud_stats:
                 prof = AUDIENCE_PROFILES.get(seg, {})

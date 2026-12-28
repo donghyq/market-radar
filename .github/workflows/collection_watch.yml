@@ -1,0 +1,45 @@
+name: Collection delivery check
+on:
+  schedule:
+    # Independent of daily_radar. 90 minutes after each Beijing window.
+    - cron: '50 2 * * *'
+    - cron: '50 7 * * *'
+    - cron: '30 11 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Restore successful delivery checks
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/receipts"
+          last=$(gh run list --workflow collection_watch.yml --branch main --status success --limit 1 --json databaseId --jq '.[0].databaseId // empty')
+          if [ -n "$last" ]; then
+            gh run download "$last" -n delivery-receipts -D "$RUNNER_TEMP/receipts" || echo "::warning::缺少历史发布记录"
+          fi
+      - name: Verify latest expected batch and dashboard
+        env:
+          MARKET_RADAR_URL: ${{ vars.MARKET_RADAR_URL }}
+          MARKET_RADAR_BASIC_AUTH: ${{ secrets.MARKET_RADAR_BASIC_AUTH }}
+        run: |
+          set -o pipefail
+          python3 scripts/check_collection.py --watch --receipts "$RUNNER_TEMP/receipts" | tee -a "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: delivery-receipts
+          path: ${{ runner.temp }}/receipts
+          retention-days: 14

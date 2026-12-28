@@ -1,0 +1,54 @@
+{
+  "w_rss_revision": "b86fa3b2e25198dda5036ca4d4c3bec59a2e3149",
+  "w_rss_accounts": {
+    "66秒未来科技": "MzU5NTU0ODQ0Ng==",
+    "AI Interface": "MzUxMzUzNzUzMw==",
+    "AI Pioneer": "MzI5NDk3OTMxNw==",
+    "AIGC开放社区": "Mzg3Mzg5MjY3Nw==",
+    "AI前线": "MzU1NDA4NjU2MA==",
+    "AI有道": "MzIwOTc2MTUyMg==",
+    "AI浪花": "MzU0NzY4MTgxNg==",
+    "AI绘图划水工程师": "MzIzMTE5MjI3Mg==",
+    "AI网商": "MzA4NjI4NzgwNA==",
+    "Ai绘图教程": "Mzg3OTg3MjM2NA==",
+    "Comfyui": "MzkyNDU3MjEyNg==",
+    "GitHub精选": "MzAwMzE5NzM2Nw==",
+    "SkyNet AI": "MzIzOTEyNDI0MQ==",
+    "可言AI": "MzkzNTUxMDU2NQ==",
+    "开源先锋": "MzkwNzU4NTMyMA==",
+    "开源前线": "MzA3NzA2MDMyNA==",
+    "微信AI": "MzI5MTU5OTM1NQ==",
+    "每日AI动态追踪": "MzkxMzUxNjU4NQ==",
+    "每日AI新工具": "MzIzNDE0Njk0Nw==",
+    "爱范儿": "MjgzMTAwODI0MA==",
+    "白鲸出海": "MzA3NTQ4NjczNw==",
+    "量子位": "MzIzNjc1NzUzMw==",
+    "盘盘Ai": "MzkzMzU5NzIzOA==",
+    "洛克AI": "MzA3NjE3NzcxNQ=="
+  },
+  "markdown_archives": [
+    {
+      "name": "海外独角兽",
+      "repo": "Siqi54747/UO-articles",
+      "revision": "240904c147abecef71d112fa47669eddf65e3cb0",
+      "format": "timestamp",
+      "directory": "uo-articles",
+      "sha256": "275d9504b2a6f57913290434e0c2a6e33fac2ea31538e04b03ccb7d49f497ccb"
+    },
+    {
+      "name": "月半宵夜趣",
+      "repo": "Finnlove/wechat-articles",
+      "revision": "e5842b2fc6edc32e9c54f4d959d6888ecd8b5dcd",
+      "format": "index",
+      "product_title": true,
+      "directory": "yueban",
+      "sha256": "8b40274b727060d907476a80de1883ce5646b5f9d6acf3b1fed5edafcd71d728"
+    }
+  ],
+  "author_index": {
+    "name": "AI应用实战派PRO",
+    "biz": "MzY4NDA4MDUwMA==",
+    "revision": "e2a8d4fe377abf8e50bb264280d75045e55cf0c2",
+    "sha256": "c4a773b7a2a79382c666751d8f6237ba5345de458b8f6d0258b8a1b930a734a9"
+  }
+}

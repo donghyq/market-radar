@@ -1,0 +1,159 @@
+{
+  "as_of": "2026-12-28",
+  "page_checks": {
+    "verified": 14,
+    "date_mismatch": 17,
+    "title_mismatch": 5
+  },
+  "references": [
+    {
+      "id": 17461,
+      "source_url": "https://mp.weixin.qq.com/s?__biz=MzU1NDA4NjU2MA%3D%3D&mid=2247611462&idx=3&sn=93dfdce5713f7b09c971ada282781239",
+      "title": "最新大模型推理优化进展：英伟达、阿里、腾讯和零一万物专家观点解读｜AICon",
+      "day": "2024-04-30",
+      "url": "https://www.infoq.cn/article/wdp1hr6jq7wzahuvv3cp"
+    },
+    {
+      "id": 17529,
+      "source_url": "https://mp.weixin.qq.com/s?__biz=MzU1NDA4NjU2MA%3D%3D&mid=2247611289&idx=1&sn=5da137759eb7006b68a451e5b2d1c0c3",
+      "title": "26岁带着百人团队冲刺大模型，面壁智能天才CTO：高效比参数更重要",
+      "day": "2024-04-29",
+      "url": "https://www.infoq.cn/article/Qc2Wfg8X8No3R7QpQlR7"
+    },
+    {
+      "id": 17613,
+      "source_url": "https://mp.weixin.qq.com/s?__biz=MjgzMTAwODI0MA%3D%3D&mid=2652339466&idx=2&sn=9c907aaba4e892c4d80c5c18d9ff271a",
+      "title": "最强开源大模型深夜炸场！ Llama 3 王者归来，直逼 GPT-4， 马斯克点赞 | 附体验链接",
+      "day": "2024-04-19",
+      "url": "https://www.ifanr.com/1581940"
+    },
+    {
+      "id": 17687,
+      "source_url": "https://mp.weixin.qq.com/s?__biz=MzU1NDA4NjU2MA%3D%3D&mid=2247609895&idx=1&sn=2e24b406e33eec1b65413ea2ba91bcc3",
+      "title": "微软秒删堪比GPT-4的开源大模型！研发总部还被爆在北京？官方：我们只是忘了测试",
+      "day": "2024-04-22",
+      "url": "https://www.infoq.cn/article/cd81ensq0fvxri4ukymv"
+    },
+    {
+      "id": 17733,
+      "source_url": "https://mp.weixin.qq.com/s?__biz=MzU1NDA4NjU2MA%3D%3D&mid=2247609296&idx=1&sn=70b16b34676200d8e3a46ac4698c6db1",
+      "title": "“干掉程序员”，百度是认真的！发布三大开发工具和全新操作系统，李彦宏：只要会说话就会干开发",
+      "day": "2024-04-16",
+      "url": "https://www.infoq.cn/article/27gslwggsfmx5epsiv6r"
+    },
+    {
+      "id": 17772,
+      "source_url": "https://mp.weixin.qq.com/s?__biz=MzU1NDA4NjU2MA%3D%3D&mid=2247608948&idx=1&sn=8deaec246405823928b22fb08b3fd249",
+      "title": "钉钉卡位战：SaaS 挣不到的钱，Agent 会挣到",
+      "day": "2024-04-10",
+      "url": "https://www.infoq.cn/article/L4YFfW6DkuNzyP32JsYt"
+    },
+    {
+      "id": 17859,
+      "source_url": "https://mp.weixin.qq.com/s?__biz=MzU1NDA4NjU2MA%3D%3D&mid=2247605938&idx=2&sn=9cafd0309389f06a02e8956c7914bc94",
+      "title": "宁德核电推出全球参数量最大的核工业大模型｜InfoQ 独家",
+      "day": "2024-03-12",
+      "url": "https://www.infoq.cn/article/d1fLou0pT1CPYSep2OIZ"
+    },
+    {
+      "id": 17887,
+      "source_url": "https://mp.weixin.qq.com/s?__biz=MzU1NDA4NjU2MA%3D%3D&mid=2247603816&idx=2&sn=bdbe8a297f29f07f71a5401e2fef581e",
+      "title": "蚂蚁、智源、百川、讯飞专家齐聚，大模型开发与应用探索，AICon 2024邀您共鉴",
+      "day": "2024-02-23",
+      "url": "https://www.infoq.cn/article/i7hlff5u56jjzqrnz7dt"
+    },
+    {
+      "id": 17897,
+      "source_url": "https://mp.weixin.qq.com/s?__biz=MzU1NDA4NjU2MA%3D%3D&mid=2247603545&idx=1&sn=c924c9ab4a4bb3482ceb3f203e8bad91",
+      "title": "OpenAI的Sora注定死路一条！Yann LeCun火力全开怒喷：这种实现方式“完全没有现实意义”",
+      "day": "2024-02-20",
+      "url": "https://www.infoq.cn/article/Gf8Z4CVHwvqLEOXGlY9c"
+    },
+    {
+      "id": 17915,
+      "source_url": "https://mp.weixin.qq.com/s?__biz=MzU1NDA4NjU2MA%3D%3D&mid=2247602203&idx=2&sn=ee6e3ec6e11e3e0deda869218284dbbf",
+      "title": "百川智能发布超千亿大模型Baichuan 3，中文评测超越GPT-4",
+      "day": "2024-01-29",
+      "url": "https://www.infoq.cn/article/eBpIOezhpdBY7LFPYZu3"
+    },
+    {
+      "id": 17920,
+      "source_url": "https://mp.weixin.qq.com/s?__biz=MzU1NDA4NjU2MA%3D%3D&mid=2247602048&idx=1&sn=56bd059b8bf046ecfdb509a68c809baf",
+      "title": "代码屎山噩梦加速来袭，都是AI生成代码的锅？",
+      "day": "2024-01-25",
+      "url": "https://www.infoq.cn/article/H3NJGImSe4aZA5i76HTL"
+    },
+    {
+      "id": 17922,
+      "source_url": "https://mp.weixin.qq.com/s?__biz=MzU1NDA4NjU2MA%3D%3D&mid=2247602004&idx=1&sn=056fc31851b042b02e72da3630c76f1f",
+      "title": "微软战略AI产品发布一周就翻车！网友：跟ChatGPT Plus 比，简直就是垃圾",
+      "day": "2024-01-24",
+      "url": "https://www.infoq.cn/article/pnnen0es8uhidbpllyi4"
+    },
+    {
+      "id": 17930,
+      "source_url": "https://mp.weixin.qq.com/s?__biz=MzU1NDA4NjU2MA%3D%3D&mid=2247601571&idx=2&sn=f3bcb89c0e18402318ad997d9b346795",
+      "title": "对标OpenAI GPT-4，MiniMax 国内首个 MoE 大语言模型全量上线",
+      "day": "2024-01-16",
+      "url": "https://www.infoq.cn/article/Xtz7v8sDc8tqFrRtyyN0"
+    },
+    {
+      "id": 17966,
+      "source_url": "https://mp.weixin.qq.com/s?__biz=MzU1NDA4NjU2MA%3D%3D&mid=2247600659&idx=1&sn=28ea47c4d4a12d432afed0b14c235207",
+      "title": "苹果的封闭生态为大模型打开！发布开源多模态大模型、每天为AI烧百万美元，零碎的Android 生态打得过吗？",
+      "day": "2023-12-25",
+      "url": "https://www.infoq.cn/article/T3JEAJI1z6SvvMSUuIAN"
+    }
+  ],
+  "reprints": [
+    {
+      "url": "https://www.xinfinite.net/t/topic/3580",
+      "title": "最新大模型推理优化进展：英伟达、阿里、腾讯和零一万物专家观点解读｜AICon",
+      "account": "AI前线",
+      "minute": "2024-04-30 13:55",
+      "source_url": "https://mp.weixin.qq.com/s?__biz=MzU1NDA4NjU2MA%3D%3D&mid=2247611462&idx=3&sn=93dfdce5713f7b09c971ada282781239"
+    },
+    {
+      "url": "https://www.xinfinite.net/t/topic/3574",
+      "title": "探索 Copilot 创新实践：腾讯、字节跳动、PingCAP 与第四范式共聚 AICon",
+      "account": "AI前线",
+      "minute": "2024-04-29 13:39",
+      "source_url": "https://mp.weixin.qq.com/s?__biz=MzU1NDA4NjU2MA%3D%3D&mid=2247611289&idx=3&sn=b51ba29284711a10875804d015a970b4"
+    },
+    {
+      "url": "https://www.xinfinite.net/t/topic/3572",
+      "title": "26岁带着百人团队冲刺大模型，面壁智能天才CTO：高效比参数更重要",
+      "account": "AI前线",
+      "minute": "2024-04-29 13:39",
+      "source_url": "https://mp.weixin.qq.com/s?__biz=MzU1NDA4NjU2MA%3D%3D&mid=2247611289&idx=1&sn=5da137759eb7006b68a451e5b2d1c0c3"
+    },
+    {
+      "url": "https://www.xinfinite.net/t/topic/3569",
+      "title": "大模型开闭源争吵不休：开源落后闭源一年，决定模型能力的不是技术？",
+      "account": "AI前线",
+      "minute": "2024-04-27 12:05",
+      "source_url": "https://mp.weixin.qq.com/s?__biz=MzU1NDA4NjU2MA%3D%3D&mid=2247611062&idx=1&sn=139b63291c411e32fd23937dfb46f63e"
+    },
+    {
+      "url": "https://www.xinfinite.net/t/topic/3483",
+      "title": "InfoQ 中国技术力量之〖AIGC 先锋榜单〗正式启动征集，洞见 AIGC 产业未来",
+      "account": "AI前线",
+      "minute": "2024-04-24 12:40",
+      "source_url": "https://mp.weixin.qq.com/s?__biz=MzU1NDA4NjU2MA%3D%3D&mid=2247610909&idx=2&sn=dc3f1d32bb200d8a4f7ed4ded5a75c9e"
+    },
+    {
+      "url": "https://www.xinfinite.net/t/topic/3330",
+      "title": "华为、阿里、OPPO、喜马拉雅领衔专家深度解析 AI Agent 技术与应用｜AICon",
+      "account": "AI前线",
+      "minute": "2024-04-22 13:25",
+      "source_url": "https://mp.weixin.qq.com/s?__biz=MzU1NDA4NjU2MA%3D%3D&mid=2247609895&idx=3&sn=6d5781885acb89e518ca18bd4a5eae28"
+    },
+    {
+      "url": "https://www.xinfinite.net/t/topic/3265",
+      "title": "钉钉卡位战：SaaS 挣不到的钱，Agent 会挣到",
+      "account": "AI前线",
+      "minute": "2024-04-10 14:45",
+      "source_url": "https://mp.weixin.qq.com/s?__biz=MzU1NDA4NjU2MA%3D%3D&mid=2247608948&idx=1&sn=8deaec246405823928b22fb08b3fd249"
+    }
+  ]
+}

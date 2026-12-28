@@ -5,7 +5,7 @@
 在不引入垃圾水贴的前提下，放开人为 Top-3 截断，将有效信号库扩充至 1,000+ 条统计有效规模：
 1. App Store 消费品类及各星级公开评价沿用常规发现采集口径；
 2. GitHub 高复刻与生产力项目 Issues 痛点深挖：批量拉取具身硬件、知识动画(Remotion/Manim)、独立游戏(Godot)、浏览器自动化、本地Agent项目的真实报错与 Feature Request；
-3. 微信公众号 20 组细分商业变现与行业痛点检索（严格提取真实 timeConvert 时间戳并拦截 >180 天旧文）；
+3. 微信公众号检索复用主采集的检索入口与暂停规则；
 4. V2EX 多技术与创业节点（create / programmer / macos / share / ask / career / apple）真实痛点帖采集。
 """
 
@@ -13,9 +13,7 @@ import concurrent.futures
 import datetime
 import json
 import pathlib
-import re
 import ssl
-import urllib.parse
 import urllib.request
 from typing import Dict, List, Tuple
 
@@ -80,53 +78,6 @@ def fetch_github_issues_batch(repo_info: Tuple[str, str]) -> List[Dict[str, str]
                 "pub": pub_dt,
                 "source_pub": iss.get("created_at") or "",
                 "has_issue_comments": bool(cmts),
-            })
-    except Exception:
-        pass
-    return out
-
-
-def fetch_wechat_batch(cat_and_q: Tuple[str, str]) -> List[Dict[str, str]]:
-    category, term = cat_and_q
-    out: List[Dict[str, str]] = []
-    try:
-        url = "https://weixin.sogou.com/weixin?" + urllib.parse.urlencode({"type": "2", "query": term})
-        req = urllib.request.Request(url, headers={"User-Agent": UA})
-        with urllib.request.urlopen(req, timeout=10, context=SSL_CTX) as resp:
-            page = resp.read().decode("utf-8", errors="ignore")
-        blocks = re.findall(r'<div class="txt-box">(.*?)</div>\s*</div>', page, re.S)
-        for blk in blocks[:8]:
-            tm = re.search(r'<h3[^>]*>\s*<a[^>]*href="([^"]+)"[^>]*>(.*?)</a>\s*</h3>', blk, re.S)
-            pm = re.search(r'<p class="txt-info"[^>]*>(.*?)</p>', blk, re.S)
-            am = re.search(r'<span class="all-time-y2">(.*?)</span>', blk, re.S)
-            tsm = re.search(r"timeConvert\('(\d+)'\)", blk)
-            if not tm or not tsm:
-                continue
-            pub_dt = datetime.datetime.fromtimestamp(int(tsm.group(1))).strftime("%Y-%m-%d")
-            if not is_within_days(pub_dt, 180):
-                continue
-            href = tm.group(1)
-            if href.startswith("/"):
-                href = "https://weixin.sogou.com" + href
-            title = radar_cli.strip_html(tm.group(2))
-            abstract = radar_cli.strip_html(pm.group(1)) if pm else ""
-            if len(abstract) < 20:
-                continue
-            author = radar_cli.strip_html(am.group(1)) if am else "微信公众号"
-            out.append({
-                "channel": "微信公众号检索(实时抓取)",
-                "source_tier": "实时API抓取",
-                "category": category,
-                "query_term": term,
-                "title": title,
-                "content": abstract,
-                "author": author,
-                "m1": "公众号实战拆解",
-                "m2": f"发布于 {pub_dt}",
-                "price": "行业案例与需求",
-                "url": href,
-                "pub": pub_dt,
-                "source_pub": epoch_time(tsm.group(1)),
             })
     except Exception:
         pass
@@ -207,8 +158,7 @@ def main():
     with concurrent.futures.ThreadPoolExecutor(max_workers=6) as ex:
         for batch in ex.map(fetch_github_issues_batch, github_issue_tasks):
             collected_records.extend(batch)
-        for batch in ex.map(fetch_wechat_batch, wechat_tasks):
-            collected_records.extend(batch)
+    inserted += radar_cli.collect_wechat_sogou(conn, custom_queries=wechat_tasks)
 
     collected_records.extend(fetch_v2ex_nodes())
 

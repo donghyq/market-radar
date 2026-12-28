@@ -19,9 +19,11 @@ from evidence.user_comments import (
 )
 from evidence_rules import PROFILE_FIELDS, default_rules
 from market_heat import build_market_heat
-from opportunity_scoring import build_daily_top3_brief, compute_rule_score, evaluate_raw_pool_item, extract_intel_with_llm, match_market_signals
+from opportunity_scoring import build_daily_top3_brief, compute_rule_score, evaluate_raw_pool_item, match_market_signals
 from persona_and_freshness import enrich_signal_rows
 from signal_time import market_today
+from hosted_payloads import payload_version, write_payload
+from collection_metrics import dashboard_status
 
 BASE_DIR = pathlib.Path(__file__).resolve().parent.parent
 DASHBOARD_DIR = pathlib.Path(__file__).resolve().with_name("dashboard")
@@ -46,7 +48,8 @@ PUBLIC_REDUNDANT_FIELDS = ("persona_note", "first_seen", "last_seen", "query_ter
 
 
 def load_frontier_events(base_dir=BASE_DIR):
-    """读取 AI 前沿大事件预警快照（闭源发布 RSS + HN 高赞主贴）。"""
+    """读取前沿事件快照，旧模型缓存也按本地规则重算。"""
+    from frontier_events import fallback_analysis
     path = pathlib.Path(base_dir) / FRONTIER_EVENTS_ASSET
     if not path.is_file():
         return {"items": []}
@@ -55,6 +58,9 @@ def load_frontier_events(base_dir=BASE_DIR):
     except json.JSONDecodeError:
         return {"items": []}
     items = data.get("items") if isinstance(data.get("items"), list) else []
+    for item in items:
+        if str((item.get("analysis") or {}).get("mode", "")).startswith("llm:"):
+            item["analysis"] = fallback_analysis(item)
     return {
         "version": data.get("version"),
         "generated_at": data.get("generated_at"),
@@ -100,7 +106,7 @@ def build_hosted_split(bundle):
     initial_signals = [row for row in all_signals if row.get("id") in linked_ids]
 
     non_comment = [row for row in all_signals if row.get("record_type") != "comment"]
-    valid_cnt = sum(1 for row in non_comment if not row.get("is_noise"))
+    valid_cnt = sum(1 for row in non_comment if not row.get("is_noise") and row.get("verified_wechat") is not False)
     channels = sorted({row.get("channel") for row in non_comment if row.get("channel")})
 
     inst = bundle.get("institutions") or {}
@@ -135,8 +141,8 @@ def build_hosted_split(bundle):
     }
     market_json = json.dumps(market_payload, ensure_ascii=False, separators=(",", ":"))
     inst_json = json.dumps(inst_payload, ensure_ascii=False, separators=(",", ":"))
-    m_ver = hashlib.sha256(market_json.encode("utf-8")).hexdigest()[:12]
-    i_ver = hashlib.sha256(inst_json.encode("utf-8")).hexdigest()[:12]
+    m_ver = payload_version(market_json)
+    i_ver = payload_version(inst_json)
 
     chunk_assets = list(bundle.get("published_comment_chunks") or [])
     shell_bundle = {
@@ -321,7 +327,7 @@ def write_local_csv(path, signals):
     base_fields = (
         "display_id", "id", "published_at", "freshness_tier", "audience_tag", "channel", "source_tier",
         "category", "query_term", "author_or_app", "title", "content", "metric_primary",
-        "metric_secondary", "rating_or_price", "pain_tags", "is_noise", "collected_at", "source_url",
+        "metric_secondary", "rating_or_price", "pain_tags", "is_noise", "verified_wechat", "collected_at", "source_url",
         "record_type", "comment_id", "parent_url", "source_published_at", "published_time_precision",
         "published_time_source", "observed_at", "stance", "intents", "topic_tags",
         "thread_id", "reply_to_id", "author_id", "app_version", "source_updated_at",
@@ -379,6 +385,8 @@ def export_all(conn=None, base_dir=BASE_DIR, *, with_comments=False):
     signals = [dict(r) for r in conn.execute("SELECT * FROM raw_signals ORDER BY is_noise ASC, id ASC").fetchall()]
     for signal in signals:
         signal.pop("origin_key", None)
+    from collectors.wechat_references import attach
+    attach(base_dir, signals)
     published_comments = [] if with_comments else load_published_comments(base_dir)
     rules = default_rules()
     for row in signals:
@@ -464,6 +472,7 @@ def export_all(conn=None, base_dir=BASE_DIR, *, with_comments=False):
         "persona_stats": persona_stats,
         "tech_radar": evaluated_tech,
         "frontier_events": load_frontier_events(base_dir),
+        "collection": dashboard_status(base_dir),
         "daily_brief": daily_brief,
         "project_deep_dives": load_project_deep_dives(base_dir),
         "institutions": {**domain_snapshot(base_dir, "policy"),
@@ -515,7 +524,7 @@ def export_all(conn=None, base_dir=BASE_DIR, *, with_comments=False):
     for rel_asset, text in ((HOSTED_MARKET_ASSET, market_json), (HOSTED_INSTITUTIONS_ASSET, inst_json)):
         asset_path = base_dir / "docs" / rel_asset
         asset_path.parent.mkdir(parents=True, exist_ok=True)
-        asset_path.write_text(text, encoding="utf-8")
+        write_payload(asset_path, text)
     return out
 
 

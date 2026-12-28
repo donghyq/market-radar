@@ -91,7 +91,7 @@ class FrontierEventsTest(unittest.TestCase):
         self.assertIn("Skydive", items[0]["title"])
         self.assertEqual(items[0]["source_type"], "hn_story")
 
-    def test_dedup_and_cache_reuse_and_fallback(self):
+    def test_dedup_and_rule_mode_ignores_model_cache(self):
         events = fe.deduplicate_and_rank(
             [
                 {"id": "a", "url": "https://openai.com/x/", "title": "Skydive desktop agent", "published_at": "2026-12-20", "source_type": "official_rss", "points": 0},
@@ -108,7 +108,7 @@ class FrontierEventsTest(unittest.TestCase):
         ]
         calls = fe.enrich_events(events, cached_prev, ["STRAT-02 桌面陪伴"], use_llm=False)
         self.assertEqual(calls, 0)
-        self.assertEqual(events[1]["analysis"]["mode"], "llm:deepseek-chat")
+        self.assertEqual(events[1]["analysis"]["mode"], "rule")
         self.assertEqual(events[0]["analysis"]["mode"], "rule")
         self.assertIn(events[0]["analysis"]["impact_tag"], fe.VALID_IMPACT_TAGS)
 

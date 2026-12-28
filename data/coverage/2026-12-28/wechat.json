@@ -1,0 +1,290 @@
+{
+  "day": "2026-12-28",
+  "observed_at": "2026-12-27T22:56:19+00:00",
+  "scope": "manual_wechat",
+  "basis": "public_rss_replay",
+  "window_hours": 72,
+  "accounts_with_new": 8,
+  "age": {
+    "72h": 15,
+    "24h": 2
+  },
+  "sources": {
+    "微信公众号订阅": {
+      "targets": [
+        {
+          "account": "Android 开发者",
+          "status": "read",
+          "parsed": 20,
+          "in_window": 0,
+          "query_hits": {},
+          "outside_window": 20
+        },
+        {
+          "account": "Datawhale",
+          "status": "read",
+          "parsed": 20,
+          "in_window": 3,
+          "query_hits": {
+            "AI 知识库": 1
+          },
+          "outside_window": 17,
+          "irrelevant": 2,
+          "new_signals": 1
+        },
+        {
+          "account": "dbaplus社群",
+          "status": "read",
+          "parsed": 20,
+          "in_window": 1,
+          "query_hits": {},
+          "outside_window": 19,
+          "irrelevant": 1
+        },
+        {
+          "account": "千问AI平台",
+          "status": "read",
+          "parsed": 20,
+          "in_window": 1,
+          "query_hits": {},
+          "outside_window": 19,
+          "irrelevant": 1
+        },
+        {
+          "account": "哔哩哔哩技术",
+          "status": "read",
+          "parsed": 20,
+          "in_window": 0,
+          "query_hits": {},
+          "outside_window": 20
+        },
+        {
+          "account": "夕小瑶科技说",
+          "status": "read",
+          "parsed": 20,
+          "in_window": 1,
+          "query_hits": {
+            "Claude Code": 1
+          },
+          "outside_window": 19,
+          "new_signals": 1
+        },
+        {
+          "account": "字节跳动技术团队",
+          "status": "read",
+          "parsed": 20,
+          "in_window": 0,
+          "query_hits": {},
+          "outside_window": 20
+        },
+        {
+          "account": "小众软件",
+          "status": "read",
+          "parsed": 20,
+          "in_window": 14,
+          "query_hits": {
+            "开源 软件": 1,
+            "看图 软件": 2
+          },
+          "outside_window": 6,
+          "new_signals": 5,
+          "irrelevant": 7,
+          "duplicate_title": 2
+        },
+        {
+          "account": "小米技术",
+          "status": "read",
+          "parsed": 20,
+          "in_window": 0,
+          "query_hits": {},
+          "outside_window": 20
+        },
+        {
+          "account": "差评X.PIN",
+          "status": "read",
+          "parsed": 20,
+          "in_window": 16,
+          "query_hits": {},
+          "outside_window": 4,
+          "irrelevant": 16
+        },
+        {
+          "account": "得物技术",
+          "status": "read",
+          "parsed": 20,
+          "in_window": 1,
+          "query_hits": {
+            "Claude Code": 1
+          },
+          "outside_window": 19,
+          "new_signals": 1
+        },
+        {
+          "account": "新智元",
+          "status": "read",
+          "parsed": 20,
+          "in_window": 11,
+          "query_hits": {},
+          "outside_window": 9,
+          "irrelevant": 11
+        },
+        {
+          "account": "未闻Code",
+          "status": "read",
+          "parsed": 20,
+          "in_window": 0,
+          "query_hits": {},
+          "outside_window": 20
+        },
+        {
+          "account": "机器之心",
+          "status": "read",
+          "parsed": 20,
+          "in_window": 11,
+          "query_hits": {},
+          "outside_window": 9,
+          "irrelevant": 8,
+          "new_signals": 3
+        },
+        {
+          "account": "极客公园",
+          "status": "read",
+          "parsed": 20,
+          "in_window": 6,
+          "query_hits": {},
+          "outside_window": 14,
+          "irrelevant": 6
+        },
+        {
+          "account": "浅黑科技",
+          "status": "read",
+          "parsed": 20,
+          "in_window": 0,
+          "query_hits": {},
+          "outside_window": 19,
+          "invalid": 1
+        },
+        {
+          "account": "爱奇艺技术产品团队",
+          "status": "read",
+          "parsed": 20,
+          "in_window": 0,
+          "query_hits": {},
+          "outside_window": 20
+        },
+        {
+          "account": "美团技术团队",
+          "status": "read",
+          "parsed": 20,
+          "in_window": 0,
+          "query_hits": {},
+          "outside_window": 20
+        },
+        {
+          "account": "腾讯技术工程",
+          "status": "read",
+          "parsed": 20,
+          "in_window": 1,
+          "query_hits": {},
+          "outside_window": 19,
+          "new_signals": 1
+        },
+        {
+          "account": "连续创业的Janky",
+          "status": "read",
+          "parsed": 20,
+          "in_window": 3,
+          "query_hits": {
+            "AI 工作流": 1
+          },
+          "outside_window": 17,
+          "irrelevant": 1,
+          "new_signals": 2
+        },
+        {
+          "account": "量子位",
+          "status": "read",
+          "parsed": 20,
+          "in_window": 8,
+          "query_hits": {
+            "语音 输入法": 1
+          },
+          "outside_window": 12,
+          "new_signals": 3,
+          "irrelevant": 5
+        },
+        {
+          "account": "阿虚同学",
+          "status": "read",
+          "parsed": 20,
+          "in_window": 0,
+          "query_hits": {},
+          "outside_window": 20
+        },
+        {
+          "account": "阿里云设计中心",
+          "status": "read",
+          "parsed": 20,
+          "in_window": 1,
+          "query_hits": {},
+          "outside_window": 19,
+          "irrelevant": 1
+        },
+        {
+          "account": "阿里技术",
+          "status": "read",
+          "parsed": 20,
+          "in_window": 0,
+          "query_hits": {},
+          "outside_window": 20
+        }
+      ],
+      "assigned": 24,
+      "deferred": 0,
+      "requests": 24,
+      "successful_requests": 24,
+      "queries": 28,
+      "review_rows_added": 0,
+      "parsed": 480,
+      "invalid": 1,
+      "outside_window": 401,
+      "in_window": 78,
+      "irrelevant": 59,
+      "duplicate_title": 2,
+      "already_collected": 0,
+      "new_signals": 17
+    },
+    "微信公众号检索": {
+      "status": "restricted",
+      "http": 307,
+      "reason": "captcha_redirect",
+      "new_signals": 0
+    },
+    "微信公众号原文": {
+      "status": "restricted",
+      "http": 302,
+      "reason": "captcha_redirect",
+      "new_signals": 0
+    }
+  },
+  "replay_new_signals": 0,
+  "signal_ids": [
+    17025,
+    17026,
+    17027,
+    17028,
+    17029,
+    17030,
+    17031,
+    17032,
+    17033,
+    17034,
+    17035,
+    17036,
+    17037,
+    17038,
+    17039,
+    17040,
+    17041
+  ]
+}

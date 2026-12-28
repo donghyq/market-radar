@@ -109,7 +109,7 @@ function renderProjects() {
   const signals = (DATA.signals || []).filter(record => record.record_type !== 'comment');
   const useSummary = Boolean(DATA.hosted_assets && DATA.signal_summary && !window.__MARKET_LOADED__);
   const totalSignals = useSummary ? DATA.signal_summary.total : signals.length;
-  const valid = useSummary ? DATA.signal_summary.valid : signals.filter(s => !s.is_noise).length;
+  const valid = useSummary ? DATA.signal_summary.valid : signals.filter(s => !s.is_noise && s.verified_wechat !== false).length;
   const channelCount = useSummary
     ? new Set((DATA.signal_summary.channels || []).map(channelLabel).filter(Boolean)).size
     : new Set(signals.map(s => channelLabel(s.channel)).filter(Boolean)).size;
@@ -317,7 +317,7 @@ function renderMatrix(list) {
             <td><button type="button" class="matrix-link" onclick="selectProject(${i})">${esc(shortTitle(p))}<small>${esc(sourceLabel(p))}</small></button></td>
             <td class="matrix-total mono">${scoreText(p)}</td>
             ${factorValues(p).map(x => `<td class="mono">${x.max ? x.score + '/' + x.max : '—'}</td>`).join('')}
-            <td class="mono">${evidenceFor(p).filter(s => !s.is_noise).length}</td>
+            <td class="mono">${evidenceFor(p).filter(s => !s.is_noise && s.verified_wechat !== false).length}</td>
             <td>${esc(stageName(savedReports[p.code]?.stage))}</td>
           </tr>`).join('')}</tbody>
         </table>
@@ -337,7 +337,7 @@ function evidenceKind(s) {
 function renderLinkedEvidence(p) {
   const evidence = evidenceFor(p);
   const missing = new Set(p.evidence_ids || []).size - evidence.length;
-  const active = evidence.filter(s => !s.is_noise);
+  const active = evidence.filter(s => !s.is_noise && s.verified_wechat !== false);
   const kinds = new Set(active.map(s => channelLabel(s.channel)).filter(Boolean));
   const rows = evidence.map(s => `
     <button type="button" class="evidence-item" onclick="openSnap(${Number(s.id)})">

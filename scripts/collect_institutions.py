@@ -1,13 +1,15 @@
 """Collect public Chinese and US sources into their respective domain stores."""
 import argparse
+import os
 import datetime as dt
 from concurrent.futures import ThreadPoolExecutor
 from functools import partial
 from pathlib import Path
 
-from collection_audit import write_collection_coverage
+from collection_audit import write_collection_coverage, error_code
+from collectors.institution_http import AccessPaused
 from collectors import public_institutions as sources
-from collectors import china_hiring
+from collectors import china_hiring, filing_archive, issuer_financials
 from collectors import enterprise_news as news
 from collectors import institution_history as history
 from collectors import policy_notices
@@ -34,6 +36,28 @@ SOURCES = {
 }
 
 
+def supplement_reports(root, profiles, batches, report, stamp, *, missing=None):
+    rows, entries, summary = issuer_financials.collect_reports(root, profiles, missing=missing)
+    accepted = issuer_financials.reconcile(root, rows, entries, summary)
+    if accepted:
+        batches.append(("financial_reports", accepted, None, stamp))
+    report["sources"].extend(entries)
+    report["issuer_web"] = summary
+    print(f"[企业公告财报] {summary}", flush=True)
+    return bool(summary["failed"] or summary["skipped"] or summary["empty"])
+
+
+def collect_issuer_web(root=ROOT):
+    """Read only the configured investor relations pages, without calling EDGAR."""
+    stamp = dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")
+    batches, report = [], {"sources": []}
+    failed = supplement_reports(root, enterprise_profiles(root), batches, report, stamp)
+    if batches:
+        domain_snapshot(root, "enterprise", batches)
+    write_collection_coverage(root, "issuer-web", report)
+    return int(failed or not report["issuer_web"]["read"])
+
+
 def collect(domain, root=ROOT):
     batches, coverage = [], []
     failures = []
@@ -54,10 +78,8 @@ def collect(domain, root=ROOT):
             ("job_postings", partial(sources.lever, profile["lever"], company), company + " 招聘", company + " 招聘")
             for company, profile in profiles.items() if profile.get("lever"))
         sources_to_read.append(("job_postings", china_hiring.deepseek, "深度求索 招聘", "深度求索 招聘"))
-        sources_to_read.extend(
-            ("financial_reports", partial(sec.financial_reports, company, profile["sec"]), None, company + " SEC 财报")
-            for company, profile in profiles.items() if profile.get("sec"))
     with ThreadPoolExecutor(max_workers=4) as pool:
+        financials = pool.submit(sec.collect_reports, root, profiles) if domain == "enterprise" else None
         work = [(table, pool.submit(read), board, label) for table, read, board, label in sources_to_read]
         for table, task, board, label in work:
             try:
@@ -75,10 +97,29 @@ def collect(domain, root=ROOT):
                 coverage.append(observed)
             except Exception as exc:
                 failures.append(label)
-                coverage.append(dict(source=label, table=table, status="failed"))
+                if isinstance(exc, AccessPaused):
+                    reason = "budget" if "上限" in str(exc) else "cooldown"
+                    coverage.append(dict(source=label, table=table, status="skipped", reason=reason))
+                else:
+                    coverage.append(dict(source=label, table=table, status="failed", reason=error_code(exc)))
                 print(f"[{domain}] {label} 未完成：{exc}", flush=True)
+    report = {"sources": coverage}
+    if domain == "enterprise":
+        report["sec_contact_configured"] = bool(os.getenv("MARKET_RADAR_SEC_CONTACT", "").strip())
+        reports, entries, summary = financials.result()
+        batches.extend(("financial_reports", rows, None, stamp) for rows in reports)
+        coverage.extend(entries)
+        report["sec"] = summary
+        if summary["failed"] or summary["skipped"] or summary["empty"]:
+            failures.append("SEC")
+        print(f"[SEC] {summary}", flush=True)
+        if summary["mode"] == "api":
+            covered = {rows[0]["entity"] for rows in reports if rows}
+            missing = {name for name, profile in profiles.items() if profile.get("sec")} - covered
+            if missing and supplement_reports(root, profiles, batches, report, stamp, missing=missing):
+                failures.append("官网财报")
     snapshot = domain_snapshot(root, domain, batches)
-    write_collection_coverage(root, domain, {"sources": coverage})
+    write_collection_coverage(root, domain, report)
     print(f"[{domain}] " + "，".join(f"{k}={len(v)}" for k, v in snapshot.items()), flush=True)
     return int(bool(failures))
 
@@ -126,7 +167,20 @@ if __name__ == "__main__":
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--history",action="store_true")
     mode.add_argument("--local-subsidies", action="store_true")
+    mode.add_argument("--issuer-web", action="store_true", help="仅采集配置的官网或公司署名业绩公告")
+    mode.add_argument("--check-filings", action="store_true", help="按申报编号核对公开财报历史快照，只生成报告")
     args = parser.parse_args()
+    if args.check_filings:
+        if args.domain != "enterprise":
+            parser.error("--check-filings 仅适用于 enterprise")
+        audit = filing_archive.check(ROOT, enterprise_profiles(ROOT))
+        write_collection_coverage(ROOT, "filing-archive", audit)
+        print(f"[财报历史核验] {audit['through']}  共 {audit['companies']} 家，{audit['outcomes']}")
+        raise SystemExit(int(not audit["confirmed"]))
+    if args.issuer_web:
+        if args.domain != "enterprise":
+            parser.error("--issuer-web 仅适用于 enterprise")
+        raise SystemExit(collect_issuer_web())
     if args.local_subsidies:
         if args.domain != "policy":
             parser.error("--local-subsidies 仅适用于 policy")

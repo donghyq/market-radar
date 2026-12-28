@@ -1,7 +1,8 @@
 {
   "date": "2026-12-28",
-  "updated_at": "2026-12-27 16:48:25",
-  "total_signals": 5514,
-  "valid_signals": 5507,
+  "updated_at": "2026-12-28 14:58:43",
+  "total_signals": 7364,
+  "valid_signals": 6707,
+  "wechat_pending": 650,
   "noise_signals": 7
 }

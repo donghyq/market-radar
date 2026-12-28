@@ -51,7 +51,7 @@ function indexProductAggregation(records) {
   const entries = new Map();
   const products = new Map();
   for (const row of records) {
-    if (row.is_noise || ['noise', 'promotional', 'unverified'].includes(row.evidence_status)) continue;
+    if (row.is_noise || row.verified_wechat === false || ['noise', 'promotional', 'unverified'].includes(row.evidence_status)) continue;
     const key = recordKey(row);
     if (entries.has(key)) continue;
     const group = row.classification || {};

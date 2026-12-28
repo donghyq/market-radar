@@ -98,6 +98,8 @@ def classify_market_records(records, classifier=None):
 
 
 def metrics_for(row):
+    if row.get("verified_wechat") is False:
+        return []
     if row.get("is_noise") or row.get("evidence_status") in ("noise", "promotional", "unverified"):
         return []
     release = row.get("published_time_source") in RELEASE_SOURCES and not is_comment(row)

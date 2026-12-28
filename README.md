@@ -1,36 +1,35 @@
 # Market Radar
 
-市场与产业研究看板，汇总市场信号、企业披露、政策和技术动态，并保留证据来源。
+市场与产业研究看板，汇总市场信号、企业披露、政策和技术动态，支持追溯原始证据。
 
-[在线看板](https://donghyq.github.io/market-radar/) · [最新源码 v0.3.5](https://github.com/donghyq/market-radar/tree/v0.3.5) · [版本记录与开发计划](docs/VERSION_HISTORY.md)
+[在线看板](https://donghyq.github.io/market-radar/) · [已发布源码 v0.3.5](https://github.com/donghyq/market-radar/tree/v0.3.5) · [版本记录与开发计划](docs/VERSION_HISTORY.md)
 
-## v0.3.5 更新
+## v0.3.6 更新（本地开发版）
 
-- **市场评论与证据**沿用北京时间最近 72 小时的滚动补采和采样前去重。静态上架目录继续可查，人群与时效统计从需求和交易信号计算。
-- **企业信息**支持按产业大类、细分行业和公司下钻，联动研发披露、招聘岗位、产品与评价、季度营收和地图。
-- **技术雷达**定向收集近期 GitHub 仓库和 Show HN，按能力零件、封装变现和内部提效展示。配置 DeepSeek 时可生成四问分析并复用缓存。
-- **工程与团队协作**沿用线上首屏按需加载与 PR CI。Spare Shift 支持用独立 worktree 领单、交棒和提交 PR。[0.3.5 开发计划](docs/DEV_PLAN_0.3.5.md)
+| 功能 | [v0.3.5](docs/DEV_PLAN_0.3.5.md) | [v0.3.6](docs/DEV_PLAN_0.3.6.md) |
+| --- | --- | --- |
+| 定时采集（北京时间） | 每天 18:00 更新一次 | 09:20、14:20 更新市场动态，18:00 更新全部公开渠道，支持中断续采 |
+| 微信公众号 | 搜狗微信检索 | 接入 231 个公开订阅，按原文链接、标题和摘录去重 |
+| 评论来源 | Google Play 21 款、TapTap 8 款 | Google Play 57 款、TapTap 12 款，新增产品社区回帖 |
+| 美国财报 | 从 SEC 获取季度营收 | 缺失时从公司官网公告和季报 PDF 补采 |
+| 登录态采集 | 本机手动执行 | 全天分时采集，闲鱼和蝉妈妈各自每天最多新增 200 条 |
 
-数据库下载包来自 **v0.3.3** 的发布快照。[发布页](https://github.com/donghyq/market-radar/releases/tag/v0.3.3) · [市场库（含评论）](https://github.com/donghyq/market-radar/releases/download/v0.3.3/market-radar-v0.3.3-market.zip) · [四库整包](https://github.com/donghyq/market-radar/releases/download/v0.3.3/market-radar-v0.3.3-databases.zip)
+公开渠道不设每日入库上限。截至 2026 年 12 月 28 日，**1,017 篇公众号文章**通过规则核验，作为背景资料单列。旧文仍待补齐。[核验结果与提交记录](docs/VERSION_HISTORY.md#036-开发提交)
 
 ## 本地使用
 
-本地采集和导出需要 Python 3.10 或以上。
+1. **查看看板**　双击 `index.html`。在“信号与评论”选择“全部时间”，搜索 `有效公众号` 可查看已核验文章。
+2. **手动采集**　使用 Python 3.10+ 运行 `python run_radar.py run-all`，或打开一键采集向导，选 `1` 采集、选 `6` 查看。
+3. **登录态调度**　用 `python run_radar.py login-plan` 查看[额度分配](config/login_limits.json)。本机登录后运行 `python run_radar.py run-login-schedule`，按 Ctrl+C 停止。
 
-1. 下载或克隆仓库，双击 `index.html` 离线查看公开看板。
-2. 查看评论和完整证据时，把数据库 ZIP 中的 `db/` 解压到新下载的 `v0.3.3` 项目副本根目录，运行 `python run_radar.py export-local`，打开 `.market-radar/index.html`。
-3. 手动采集时，双击 `Windows一键采集向导.bat` 或 `Mac一键采集向导.command`，选 `1` 采集、选 `6` 查看本地看板。也可运行 `python run_radar.py run-all`。
+如需采集季报 PDF，在项目根目录运行以下命令。
 
-团队成员手工提交代码、文档或采集归档时，先推送功能分支，再向 `main` 提交 PR。
+```sh
+python -m pip install --target .market-radar/issuer-pdf --only-binary=:all: -r requirements-issuer.txt
+```
 
-## 定时采集与数据
+## 数据下载与协作
 
-GitHub Actions 每天北京时间 **18:00** 触发一次，增量更新市场、政策、企业和技术四类公开归档及看板。[查看采集任务](https://github.com/donghyq/market-radar/actions/workflows/daily_radar.yml)
+数据库下载包来自 [v0.3.3 发布快照](https://github.com/donghyq/market-radar/releases/tag/v0.3.3)。下载[市场库（含评论）](https://github.com/donghyq/market-radar/releases/download/v0.3.3/market-radar-v0.3.3-market.zip)或[四库整包](https://github.com/donghyq/market-radar/releases/download/v0.3.3/market-radar-v0.3.3-databases.zip)，将 `db/` 解压到新的 v0.3.3 项目副本根目录，运行 `python run_radar.py export-local`，打开 `.market-radar/index.html`。
 
-`v0.3.3` 的市场库基线快照共有 **36,377 条记录**，其中信号 5,245 条、评论 31,132 条。在线看板可以查看信号和公开评论，托管任务会恢复已有评论并归档新增。四库整包还包含 424 条历史就业记录。
-
-## 团队闲时额度协作（Spare Shift）
-
-成员个人订阅套餐（Codex / Claude Code 等）在窗口重置前若有闲置额度，可通过 `agent-ready` Issue + 本机隔离 worktree 认领团队异步任务、过测试后自动提 PR，实现“共享算力产出，不共享账号凭证”。详见 [闲时额度协作指南](team-toolkit/SPARE_SHIFT.md)。
-
-[规则库维护](rules/README.md) · [闲时协作指南](team-toolkit/SPARE_SHIFT.md)
+团队提交先推送功能分支，再向 `main` 提交 PR。[采集任务](.github/workflows/daily_radar.yml) · [规则库维护](rules/README.md) · [闲时协作指南（Spare Shift）](team-toolkit/SPARE_SHIFT.md)

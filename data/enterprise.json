@@ -444701,6 +444701,804 @@
         }
       },
       {
+        "source_url": "https://investor.ciena.com/news/news-details/2026/Ciena-Reports-Fiscal-Fourth-Quarter-2026-and-Year-End-Financial-Results/default.aspx",
+        "source_id": "issuer-936395-quarter-2026-10-31",
+        "title": "Ciena · 截至 2026-10-31 的季度业绩",
+        "publisher": "Ciena 官方业绩公告",
+        "entity": "Ciena",
+        "region": "美国",
+        "category": "",
+        "published_at": "2026-12-10",
+        "observed_at": "2026-12-27T22:41:57+00:00",
+        "summary": "",
+        "status": "企业已披露",
+        "reference_date": "",
+        "source_topic": "",
+        "industry": "通信与网络设备",
+        "period_end": "2026-10-31",
+        "period_label": "截至 2026-10-31 的季度",
+        "currency": "USD",
+        "revenue": "1797581000",
+        "gross_margin": "",
+        "revenue_evidence": "官网合并利润表，截至 2026-10-31 的季度，Total revenue 1,797,581 thousands USD",
+        "period_kind": "quarter",
+        "accounts_receivable": "",
+        "equity_value": "",
+        "valuation_kind": "",
+        "valuation_qualifier": "",
+        "valuation_sources": "",
+        "classification": {
+          "rule_version": "0.3.2.8",
+          "partition": "international",
+          "countries": [
+            "US"
+          ],
+          "places": [],
+          "jurisdiction": "",
+          "matches": [
+            {
+              "rule": "region.name",
+              "evidence": "美国"
+            },
+            {
+              "rule": "industry.enterprise_directory",
+              "evidence": "通信与网络设备"
+            },
+            {
+              "rule": "category.earnings",
+              "evidence": "2026-10-31 · 1797581000"
+            }
+          ],
+          "industry": "通信与网络设备",
+          "category": "季度业绩",
+          "orientation": [],
+          "policy_actions": [],
+          "event_types": [],
+          "case_stages": []
+        }
+      },
+      {
+        "source_url": "https://investor.docusign.com/news-and-events/press-releases/news-details/2026/Docusign-Announces-Third-Quarter-Fiscal-2027-Financial-Results-Company-Increases-Fiscal-Year-2027-Guidance-for-Revenue-ARR-and-IAMs-Percentage-of-Total-ARR/default.aspx",
+        "source_id": "issuer-1261333-quarter-2026-10-31",
+        "title": "DOCUSIGN, INC. · 截至 2026-10-31 的季度业绩",
+        "publisher": "DOCUSIGN, INC. 官方业绩公告",
+        "entity": "DOCUSIGN, INC.",
+        "region": "美国",
+        "category": "",
+        "published_at": "2026-12-03",
+        "observed_at": "2026-12-27T22:41:57+00:00",
+        "summary": "",
+        "status": "企业已披露",
+        "reference_date": "",
+        "source_topic": "",
+        "industry": "互联网与企业软件",
+        "period_end": "2026-10-31",
+        "period_label": "截至 2026-10-31 的季度",
+        "currency": "USD",
+        "revenue": "896906000",
+        "gross_margin": "",
+        "revenue_evidence": "官网合并利润表，截至 2026-10-31 的季度，Revenue 896,906 thousands USD",
+        "period_kind": "quarter",
+        "accounts_receivable": "",
+        "equity_value": "",
+        "valuation_kind": "",
+        "valuation_qualifier": "",
+        "valuation_sources": "",
+        "classification": {
+          "rule_version": "0.3.2.8",
+          "partition": "international",
+          "countries": [
+            "US"
+          ],
+          "places": [],
+          "jurisdiction": "",
+          "matches": [
+            {
+              "rule": "region.name",
+              "evidence": "美国"
+            },
+            {
+              "rule": "industry.enterprise_directory",
+              "evidence": "互联网与企业软件"
+            },
+            {
+              "rule": "category.earnings",
+              "evidence": "2026-10-31 · 896906000"
+            }
+          ],
+          "industry": "互联网与企业软件",
+          "category": "季度业绩",
+          "orientation": [],
+          "policy_actions": [],
+          "event_types": [],
+          "case_stages": []
+        }
+      },
+      {
+        "source_url": "https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Announces-Financial-Results-for-Third-Quarter-Fiscal-2027/default.aspx",
+        "source_id": "issuer-1045810-quarter-2026-10-25",
+        "title": "NVIDIA · 截至 2026-10-25 的季度业绩",
+        "publisher": "NVIDIA 官方业绩公告",
+        "entity": "NVIDIA",
+        "region": "美国",
+        "category": "",
+        "published_at": "2026-11-17",
+        "observed_at": "2026-12-27T22:41:57+00:00",
+        "summary": "",
+        "status": "企业已披露",
+        "reference_date": "",
+        "source_topic": "",
+        "industry": "集成电路设计与芯片",
+        "period_end": "2026-10-25",
+        "period_label": "截至 2026-10-25 的季度",
+        "currency": "USD",
+        "revenue": "115844000000",
+        "gross_margin": "",
+        "revenue_evidence": "官网合并利润表，截至 2026-10-25 的季度，Revenue 115,844 millions USD",
+        "period_kind": "quarter",
+        "accounts_receivable": "",
+        "equity_value": "",
+        "valuation_kind": "",
+        "valuation_qualifier": "",
+        "valuation_sources": "",
+        "classification": {
+          "rule_version": "0.3.2.8",
+          "partition": "international",
+          "countries": [
+            "US"
+          ],
+          "places": [],
+          "jurisdiction": "",
+          "matches": [
+            {
+              "rule": "region.name",
+              "evidence": "美国"
+            },
+            {
+              "rule": "industry.enterprise_directory",
+              "evidence": "集成电路设计与芯片"
+            },
+            {
+              "rule": "category.earnings",
+              "evidence": "2026-10-25 · 115844000000"
+            }
+          ],
+          "industry": "集成电路设计与芯片",
+          "category": "季度业绩",
+          "orientation": [],
+          "policy_actions": [],
+          "event_types": [],
+          "case_stages": []
+        }
+      },
+      {
+        "source_url": "https://investor.okta.com/news-and-events/news-releases/news-details/2026/Okta-Announces-Third-Quarter-Fiscal-Year-2027-Financial-Results/default.aspx",
+        "source_id": "issuer-1660134-quarter-2026-10-31",
+        "title": "Okta, Inc. · 截至 2026-10-31 的季度业绩",
+        "publisher": "Okta, Inc. 官方业绩公告",
+        "entity": "Okta, Inc.",
+        "region": "美国",
+        "category": "",
+        "published_at": "2026-12-01",
+        "observed_at": "2026-12-27T22:41:57+00:00",
+        "summary": "",
+        "status": "企业已披露",
+        "reference_date": "",
+        "source_topic": "",
+        "industry": "互联网与企业软件",
+        "period_end": "2026-10-31",
+        "period_label": "截至 2026-10-31 的季度",
+        "currency": "USD",
+        "revenue": "834000000",
+        "gross_margin": "",
+        "revenue_evidence": "官网合并利润表，截至 2026-10-31 的季度，Total revenue 834 millions USD",
+        "period_kind": "quarter",
+        "accounts_receivable": "",
+        "equity_value": "",
+        "valuation_kind": "",
+        "valuation_qualifier": "",
+        "valuation_sources": "",
+        "classification": {
+          "rule_version": "0.3.2.8",
+          "partition": "international",
+          "countries": [
+            "US"
+          ],
+          "places": [],
+          "jurisdiction": "",
+          "matches": [
+            {
+              "rule": "region.name",
+              "evidence": "美国"
+            },
+            {
+              "rule": "industry.enterprise_directory",
+              "evidence": "互联网与企业软件"
+            },
+            {
+              "rule": "category.earnings",
+              "evidence": "2026-10-31 · 834000000"
+            }
+          ],
+          "industry": "互联网与企业软件",
+          "category": "季度业绩",
+          "orientation": [],
+          "policy_actions": [],
+          "event_types": [],
+          "case_stages": []
+        }
+      },
+      {
+        "source_url": "https://investor.oracle.com/investor-news/news-details/2026/Oracle-announces-Strong-Q2-Results-beating-revenue-guidance-by-nearly-1-billion/default.aspx",
+        "source_id": "issuer-1341439-quarter-2026-11-30",
+        "title": "ORACLE CORP · 截至 2026-11-30 的季度业绩",
+        "publisher": "ORACLE CORP 官方业绩公告",
+        "entity": "ORACLE CORP",
+        "region": "美国",
+        "category": "",
+        "published_at": "2026-12-14",
+        "observed_at": "2026-12-27T22:41:57+00:00",
+        "summary": "",
+        "status": "企业已披露",
+        "reference_date": "",
+        "source_topic": "",
+        "industry": "云服务与算力运营",
+        "period_end": "2026-11-30",
+        "period_label": "截至 2026-11-30 的季度",
+        "currency": "USD",
+        "revenue": "22089000000",
+        "gross_margin": "",
+        "revenue_evidence": "官网合并利润表，截至 2026-11-30 的季度，Total revenues 22,089 millions USD",
+        "period_kind": "quarter",
+        "accounts_receivable": "",
+        "equity_value": "",
+        "valuation_kind": "",
+        "valuation_qualifier": "",
+        "valuation_sources": "",
+        "classification": {
+          "rule_version": "0.3.2.8",
+          "partition": "international",
+          "countries": [
+            "US"
+          ],
+          "places": [],
+          "jurisdiction": "",
+          "matches": [
+            {
+              "rule": "region.name",
+              "evidence": "美国"
+            },
+            {
+              "rule": "industry.enterprise_directory",
+              "evidence": "云服务与算力运营"
+            },
+            {
+              "rule": "category.earnings",
+              "evidence": "2026-11-30 · 22089000000"
+            }
+          ],
+          "industry": "云服务与算力运营",
+          "category": "季度业绩",
+          "orientation": [],
+          "policy_actions": [],
+          "event_types": [],
+          "case_stages": []
+        }
+      },
+      {
+        "source_url": "https://investor.salesforce.com/news/news-details/2026/Salesforce-Delivers-Record-Third-Quarter-Fiscal-2027-Results/default.aspx",
+        "source_id": "issuer-1108524-quarter-2026-10-31",
+        "title": "Salesforce, Inc. · 截至 2026-10-31 的季度业绩",
+        "publisher": "Salesforce, Inc. 官方业绩公告",
+        "entity": "Salesforce, Inc.",
+        "region": "美国",
+        "category": "",
+        "published_at": "2026-12-02",
+        "observed_at": "2026-12-27T22:41:57+00:00",
+        "summary": "",
+        "status": "企业已披露",
+        "reference_date": "",
+        "source_topic": "",
+        "industry": "互联网与企业软件",
+        "period_end": "2026-10-31",
+        "period_label": "截至 2026-10-31 的季度",
+        "currency": "USD",
+        "revenue": "11630000000",
+        "gross_margin": "",
+        "revenue_evidence": "官网合并利润表，截至 2026-10-31 的季度，Total revenues 11,630 millions USD",
+        "period_kind": "quarter",
+        "accounts_receivable": "",
+        "equity_value": "",
+        "valuation_kind": "",
+        "valuation_qualifier": "",
+        "valuation_sources": "",
+        "classification": {
+          "rule_version": "0.3.2.8",
+          "partition": "international",
+          "countries": [
+            "US"
+          ],
+          "places": [],
+          "jurisdiction": "",
+          "matches": [
+            {
+              "rule": "region.name",
+              "evidence": "美国"
+            },
+            {
+              "rule": "industry.enterprise_directory",
+              "evidence": "互联网与企业软件"
+            },
+            {
+              "rule": "category.earnings",
+              "evidence": "2026-10-31 · 11630000000"
+            }
+          ],
+          "industry": "互联网与企业软件",
+          "category": "季度业绩",
+          "orientation": [],
+          "policy_actions": [],
+          "event_types": [],
+          "case_stages": []
+        }
+      },
+      {
+        "source_url": "https://investors.delltechnologies.com/news-events/press-releases/detail/1665/dell-technologies-delivers-third-quarter-fiscal-2027-financial-results",
+        "source_id": "issuer-1571996-quarter-2026-10-30",
+        "title": "Dell Technologies · 截至 2026-10-30 的季度业绩",
+        "publisher": "Dell Technologies 官方业绩公告",
+        "entity": "Dell Technologies",
+        "region": "美国",
+        "category": "",
+        "published_at": "2026-11-24",
+        "observed_at": "2026-12-27T22:41:57+00:00",
+        "summary": "",
+        "status": "企业已披露",
+        "reference_date": "",
+        "source_topic": "",
+        "industry": "算力服务器与基础设施",
+        "period_end": "2026-10-30",
+        "period_label": "截至 2026-10-30 的季度",
+        "currency": "USD",
+        "revenue": "54937000000",
+        "gross_margin": "",
+        "revenue_evidence": "官网合并利润表，截至 2026-10-30 的季度，Total net revenue 54,937 millions USD",
+        "period_kind": "quarter",
+        "accounts_receivable": "",
+        "equity_value": "",
+        "valuation_kind": "",
+        "valuation_qualifier": "",
+        "valuation_sources": "",
+        "classification": {
+          "rule_version": "0.3.2.8",
+          "partition": "international",
+          "countries": [
+            "US"
+          ],
+          "places": [],
+          "jurisdiction": "",
+          "matches": [
+            {
+              "rule": "region.name",
+              "evidence": "美国"
+            },
+            {
+              "rule": "industry.enterprise_directory",
+              "evidence": "算力服务器与基础设施"
+            },
+            {
+              "rule": "category.earnings",
+              "evidence": "2026-10-30 · 54937000000"
+            }
+          ],
+          "industry": "算力服务器与基础设施",
+          "category": "季度业绩",
+          "orientation": [],
+          "policy_actions": [],
+          "event_types": [],
+          "case_stages": []
+        }
+      },
+      {
+        "source_url": "https://investors.jabil.com/news/news-details/2026/Jabil-Posts-First-Quarter-Results/default.aspx",
+        "source_id": "issuer-898293-quarter-2026-11-30",
+        "title": "JABIL INC · 截至 2026-11-30 的季度业绩",
+        "publisher": "JABIL INC 官方业绩公告",
+        "entity": "JABIL INC",
+        "region": "美国",
+        "category": "",
+        "published_at": "2026-12-16",
+        "observed_at": "2026-12-27T22:41:57+00:00",
+        "summary": "",
+        "status": "企业已披露",
+        "reference_date": "",
+        "source_topic": "",
+        "industry": "算力服务器与基础设施",
+        "period_end": "2026-11-30",
+        "period_label": "截至 2026-11-30 的季度",
+        "currency": "USD",
+        "revenue": "12546000000",
+        "gross_margin": "",
+        "revenue_evidence": "官网合并利润表，截至 2026-11-30 的季度，Net revenue 12,546 millions USD",
+        "period_kind": "quarter",
+        "accounts_receivable": "",
+        "equity_value": "",
+        "valuation_kind": "",
+        "valuation_qualifier": "",
+        "valuation_sources": "",
+        "classification": {
+          "rule_version": "0.3.2.8",
+          "partition": "international",
+          "countries": [
+            "US"
+          ],
+          "places": [],
+          "jurisdiction": "",
+          "matches": [
+            {
+              "rule": "region.name",
+              "evidence": "美国"
+            },
+            {
+              "rule": "industry.enterprise_directory",
+              "evidence": "算力服务器与基础设施"
+            },
+            {
+              "rule": "category.earnings",
+              "evidence": "2026-11-30 · 12546000000"
+            }
+          ],
+          "industry": "算力服务器与基础设施",
+          "category": "季度业绩",
+          "orientation": [],
+          "policy_actions": [],
+          "event_types": [],
+          "case_stages": []
+        }
+      },
+      {
+        "source_url": "https://investors.micron.com/news/press-release/2026/Micron-Technology-Inc--Reports-Record-Results-for-the-First-Quarter-of-Fiscal-2027/default.aspx",
+        "source_id": "issuer-723125-quarter-2026-12-03",
+        "title": "Micron Technology · 截至 2026-12-03 的季度业绩",
+        "publisher": "Micron Technology 官方业绩公告",
+        "entity": "Micron Technology",
+        "region": "美国",
+        "category": "",
+        "published_at": "2026-12-17",
+        "observed_at": "2026-12-27T22:41:57+00:00",
+        "summary": "",
+        "status": "企业已披露",
+        "reference_date": "",
+        "source_topic": "",
+        "industry": "集成电路设计与芯片",
+        "period_end": "2026-12-03",
+        "period_label": "截至 2026-12-03 的季度",
+        "currency": "USD",
+        "revenue": "63613000000",
+        "gross_margin": "",
+        "revenue_evidence": "官网合并利润表，截至 2026-12-03 的季度，Revenue 63,613 millions USD",
+        "period_kind": "quarter",
+        "accounts_receivable": "",
+        "equity_value": "",
+        "valuation_kind": "",
+        "valuation_qualifier": "",
+        "valuation_sources": "",
+        "classification": {
+          "rule_version": "0.3.2.8",
+          "partition": "international",
+          "countries": [
+            "US"
+          ],
+          "places": [],
+          "jurisdiction": "",
+          "matches": [
+            {
+              "rule": "region.name",
+              "evidence": "美国"
+            },
+            {
+              "rule": "industry.enterprise_directory",
+              "evidence": "集成电路设计与芯片"
+            },
+            {
+              "rule": "category.earnings",
+              "evidence": "2026-12-03 · 63613000000"
+            }
+          ],
+          "industry": "集成电路设计与芯片",
+          "category": "季度业绩",
+          "orientation": [],
+          "policy_actions": [],
+          "event_types": [],
+          "case_stages": []
+        }
+      },
+      {
+        "source_url": "https://investors.nordson.com/news/news-details/2026/Nordson-Corporation-Reports-Record-Fourth-Quarter-and-Fiscal-Year-2026-Results/default.aspx",
+        "source_id": "issuer-72331-quarter-2026-10-31",
+        "title": "Nordson · 截至 2026-10-31 的季度业绩",
+        "publisher": "Nordson 官方业绩公告",
+        "entity": "Nordson",
+        "region": "美国",
+        "category": "",
+        "published_at": "2026-12-15",
+        "observed_at": "2026-12-27T22:41:57+00:00",
+        "summary": "",
+        "status": "企业已披露",
+        "reference_date": "",
+        "source_topic": "",
+        "industry": "工业仪器与设备",
+        "period_end": "2026-10-31",
+        "period_label": "截至 2026-10-31 的季度",
+        "currency": "USD",
+        "revenue": "848124000",
+        "gross_margin": "",
+        "revenue_evidence": "官网合并利润表，截至 2026-10-31 的季度，Sales 848,124 thousands USD",
+        "period_kind": "quarter",
+        "accounts_receivable": "",
+        "equity_value": "",
+        "valuation_kind": "",
+        "valuation_qualifier": "",
+        "valuation_sources": "",
+        "classification": {
+          "rule_version": "0.3.2.8",
+          "partition": "international",
+          "countries": [
+            "US"
+          ],
+          "places": [],
+          "jurisdiction": "",
+          "matches": [
+            {
+              "rule": "region.name",
+              "evidence": "美国"
+            },
+            {
+              "rule": "industry.enterprise_directory",
+              "evidence": "工业仪器与设备"
+            },
+            {
+              "rule": "category.earnings",
+              "evidence": "2026-10-31 · 848124000"
+            }
+          ],
+          "industry": "工业仪器与设备",
+          "category": "季度业绩",
+          "orientation": [],
+          "policy_actions": [],
+          "event_types": [],
+          "case_stages": []
+        }
+      },
+      {
+        "source_url": "https://investors.planet.com/news/news-details/2026/Planet-Reports-Financial-Results-for-Third-Quarter-of-Fiscal-Year-2027/default.aspx",
+        "source_id": "issuer-1836833-quarter-2026-10-31",
+        "title": "Planet Labs · 截至 2026-10-31 的季度业绩",
+        "publisher": "Planet Labs 官方业绩公告",
+        "entity": "Planet Labs",
+        "region": "美国",
+        "category": "",
+        "published_at": "2026-12-10",
+        "observed_at": "2026-12-27T22:41:57+00:00",
+        "summary": "",
+        "status": "企业已披露",
+        "reference_date": "",
+        "source_topic": "",
+        "industry": "遥感与地理信息",
+        "period_end": "2026-10-31",
+        "period_label": "截至 2026-10-31 的季度",
+        "currency": "USD",
+        "revenue": "107070000",
+        "gross_margin": "",
+        "revenue_evidence": "官网合并利润表，截至 2026-10-31 的季度，Revenue 107,070 thousands USD",
+        "period_kind": "quarter",
+        "accounts_receivable": "",
+        "equity_value": "",
+        "valuation_kind": "",
+        "valuation_qualifier": "",
+        "valuation_sources": "",
+        "classification": {
+          "rule_version": "0.3.2.8",
+          "partition": "international",
+          "countries": [
+            "US"
+          ],
+          "places": [],
+          "jurisdiction": "",
+          "matches": [
+            {
+              "rule": "region.name",
+              "evidence": "美国"
+            },
+            {
+              "rule": "industry.enterprise_directory",
+              "evidence": "遥感与地理信息"
+            },
+            {
+              "rule": "category.earnings",
+              "evidence": "2026-10-31 · 107070000"
+            }
+          ],
+          "industry": "遥感与地理信息",
+          "category": "季度业绩",
+          "orientation": [],
+          "policy_actions": [],
+          "event_types": [],
+          "case_stages": []
+        }
+      },
+      {
+        "source_url": "https://investors.power.com/news/news-details/2026/Power-Integrations-Reports-Third-Quarter-Financial-Results/default.aspx",
+        "source_id": "issuer-833640-quarter-2026-09-30",
+        "title": "POWER INTEGRATIONS INC · 截至 2026-09-30 的季度业绩",
+        "publisher": "POWER INTEGRATIONS INC 官方业绩公告",
+        "entity": "POWER INTEGRATIONS INC",
+        "region": "美国",
+        "category": "",
+        "published_at": "2026-11-04",
+        "observed_at": "2026-12-27T22:41:57+00:00",
+        "summary": "",
+        "status": "企业已披露",
+        "reference_date": "",
+        "source_topic": "",
+        "industry": "集成电路设计与芯片",
+        "period_end": "2026-09-30",
+        "period_label": "截至 2026-09-30 的季度",
+        "currency": "USD",
+        "revenue": "125476000",
+        "gross_margin": "",
+        "revenue_evidence": "官网合并利润表，截至 2026-09-30 的季度，Net revenue 125,476 thousands USD",
+        "period_kind": "quarter",
+        "accounts_receivable": "",
+        "equity_value": "",
+        "valuation_kind": "",
+        "valuation_qualifier": "",
+        "valuation_sources": "",
+        "classification": {
+          "rule_version": "0.3.2.8",
+          "partition": "international",
+          "countries": [
+            "US"
+          ],
+          "places": [],
+          "jurisdiction": "",
+          "matches": [
+            {
+              "rule": "region.name",
+              "evidence": "美国"
+            },
+            {
+              "rule": "industry.enterprise_directory",
+              "evidence": "集成电路设计与芯片"
+            },
+            {
+              "rule": "category.earnings",
+              "evidence": "2026-09-30 · 125476000"
+            }
+          ],
+          "industry": "集成电路设计与芯片",
+          "category": "季度业绩",
+          "orientation": [],
+          "policy_actions": [],
+          "event_types": [],
+          "case_stages": []
+        }
+      },
+      {
+        "source_url": "https://investors.powerint.com/news/news-details/2026/Power-Integrations-Reports-Second-Quarter-Financial-Results/default.aspx",
+        "source_id": "issuer-833640-quarter-2026-06-30",
+        "title": "POWER INTEGRATIONS INC · 截至 2026-06-30 的季度业绩",
+        "publisher": "POWER INTEGRATIONS INC 官方业绩公告",
+        "entity": "POWER INTEGRATIONS INC",
+        "region": "美国",
+        "category": "",
+        "published_at": "2026-08-05",
+        "observed_at": "2026-12-28T13:56:32+00:00",
+        "summary": "",
+        "status": "企业已披露",
+        "reference_date": "",
+        "source_topic": "",
+        "industry": "集成电路设计与芯片",
+        "period_end": "2026-06-30",
+        "period_label": "截至 2026-06-30 的季度",
+        "currency": "USD",
+        "revenue": "118939000",
+        "gross_margin": "",
+        "revenue_evidence": "官网合并利润表，截至 2026-06-30 的季度，Net revenue 118,939 thousands USD",
+        "period_kind": "quarter",
+        "accounts_receivable": "",
+        "equity_value": "",
+        "valuation_kind": "",
+        "valuation_qualifier": "",
+        "valuation_sources": "",
+        "classification": {
+          "rule_version": "0.3.2.8",
+          "partition": "international",
+          "countries": [
+            "US"
+          ],
+          "places": [],
+          "jurisdiction": "",
+          "matches": [
+            {
+              "rule": "region.name",
+              "evidence": "美国"
+            },
+            {
+              "rule": "industry.enterprise_directory",
+              "evidence": "集成电路设计与芯片"
+            },
+            {
+              "rule": "category.earnings",
+              "evidence": "2026-06-30 · 118939000"
+            }
+          ],
+          "industry": "集成电路设计与芯片",
+          "category": "季度业绩",
+          "orientation": [],
+          "policy_actions": [],
+          "event_types": [],
+          "case_stages": []
+        }
+      },
+      {
+        "source_url": "https://investors.snowflake.com/news/news-details/2026/Snowflake-Reports-Financial-Results-for-the-Third-Quarter-of-Fiscal-2027/default.aspx",
+        "source_id": "issuer-1640147-quarter-2026-10-31",
+        "title": "Snowflake Inc. · 截至 2026-10-31 的季度业绩",
+        "publisher": "Snowflake Inc. 官方业绩公告",
+        "entity": "Snowflake Inc.",
+        "region": "美国",
+        "category": "",
+        "published_at": "2026-12-02",
+        "observed_at": "2026-12-27T22:41:57+00:00",
+        "summary": "",
+        "status": "企业已披露",
+        "reference_date": "",
+        "source_topic": "",
+        "industry": "互联网与企业软件",
+        "period_end": "2026-10-31",
+        "period_label": "截至 2026-10-31 的季度",
+        "currency": "USD",
+        "revenue": "1735375000",
+        "gross_margin": "",
+        "revenue_evidence": "官网合并利润表，截至 2026-10-31 的季度，Revenue 1,735,375 thousands USD",
+        "period_kind": "quarter",
+        "accounts_receivable": "",
+        "equity_value": "",
+        "valuation_kind": "",
+        "valuation_qualifier": "",
+        "valuation_sources": "",
+        "classification": {
+          "rule_version": "0.3.2.8",
+          "partition": "international",
+          "countries": [
+            "US"
+          ],
+          "places": [],
+          "jurisdiction": "",
+          "matches": [
+            {
+              "rule": "region.name",
+              "evidence": "美国"
+            },
+            {
+              "rule": "industry.enterprise_directory",
+              "evidence": "互联网与企业软件"
+            },
+            {
+              "rule": "category.earnings",
+              "evidence": "2026-10-31 · 1735375000"
+            }
+          ],
+          "industry": "互联网与企业软件",
+          "category": "季度业绩",
+          "orientation": [],
+          "policy_actions": [],
+          "event_types": [],
+          "case_stages": []
+        }
+      },
+      {
         "source_url": "https://ir.aurora.tech/sec-filings/all-sec-filings/content/0001828108-26-000016/aur-20251231.htm",
         "source_id": "Aurora Innovation-annual-2025",
         "title": "Aurora Innovation · 2025 年度业绩",
@@ -444808,6 +445606,63 @@
           ],
           "industry": "车载算力与域控制",
           "category": "年度业绩",
+          "orientation": [],
+          "policy_actions": [],
+          "event_types": [],
+          "case_stages": []
+        }
+      },
+      {
+        "source_url": "https://johndeere.widen.net/content/q7quftbaro/original/deere-4q26-earnings-release.pdf?u=47cufg",
+        "source_id": "issuer-315189-quarter-2026-11-01",
+        "title": "Deere & Company · 截至 2026-11-01 的季度业绩",
+        "publisher": "Deere & Company 官方业绩公告",
+        "entity": "Deere & Company",
+        "region": "美国",
+        "category": "",
+        "published_at": "2026-11-25",
+        "observed_at": "2026-12-28T14:12:36+00:00",
+        "summary": "",
+        "status": "企业已披露",
+        "reference_date": "",
+        "source_topic": "",
+        "industry": "工业仪器与设备",
+        "period_end": "2026-11-01",
+        "period_label": "截至 2026-11-01 的季度",
+        "currency": "USD",
+        "revenue": "12115000000",
+        "gross_margin": "",
+        "revenue_evidence": "官网合并利润表，截至 2026-11-01 的季度，PDF p.8, Total net sales and revenues 12,115 millions USD",
+        "period_kind": "quarter",
+        "accounts_receivable": "",
+        "equity_value": "",
+        "valuation_kind": "",
+        "valuation_qualifier": "",
+        "valuation_sources": "",
+        "classification": {
+          "rule_version": "0.3.2.8",
+          "partition": "international",
+          "countries": [
+            "US"
+          ],
+          "places": [],
+          "jurisdiction": "",
+          "matches": [
+            {
+              "rule": "region.name",
+              "evidence": "美国"
+            },
+            {
+              "rule": "industry.enterprise_directory",
+              "evidence": "工业仪器与设备"
+            },
+            {
+              "rule": "category.earnings",
+              "evidence": "2026-11-01 · 12115000000"
+            }
+          ],
+          "industry": "工业仪器与设备",
+          "category": "季度业绩",
           "orientation": [],
           "policy_actions": [],
           "event_types": [],
@@ -445150,6 +446005,63 @@
           ],
           "industry": "大模型与 AI 平台",
           "category": "融资估值",
+          "orientation": [],
+          "policy_actions": [],
+          "event_types": [],
+          "case_stages": []
+        }
+      },
+      {
+        "source_url": "https://www.adobe.com/cc-shared/assets/investor-relations/pdfs/90216202/ay5t34tarergf.pdf",
+        "source_id": "issuer-796343-quarter-2026-11-27",
+        "title": "ADOBE INC. · 截至 2026-11-27 的季度业绩",
+        "publisher": "ADOBE INC. 官方业绩公告",
+        "entity": "ADOBE INC.",
+        "region": "美国",
+        "category": "",
+        "published_at": "2026-12-09",
+        "observed_at": "2026-12-28T03:00:10+00:00",
+        "summary": "",
+        "status": "企业已披露",
+        "reference_date": "",
+        "source_topic": "",
+        "industry": "互联网与企业软件",
+        "period_end": "2026-11-27",
+        "period_label": "截至 2026-11-27 的季度",
+        "currency": "USD",
+        "revenue": "6866000000",
+        "gross_margin": "",
+        "revenue_evidence": "官网合并利润表，截至 2026-11-27 的季度，PDF p.5, Total revenue 6,866 millions USD",
+        "period_kind": "quarter",
+        "accounts_receivable": "",
+        "equity_value": "",
+        "valuation_kind": "",
+        "valuation_qualifier": "",
+        "valuation_sources": "",
+        "classification": {
+          "rule_version": "0.3.2.8",
+          "partition": "international",
+          "countries": [
+            "US"
+          ],
+          "places": [],
+          "jurisdiction": "",
+          "matches": [
+            {
+              "rule": "region.name",
+              "evidence": "美国"
+            },
+            {
+              "rule": "industry.enterprise_directory",
+              "evidence": "互联网与企业软件"
+            },
+            {
+              "rule": "category.earnings",
+              "evidence": "2026-11-27 · 6866000000"
+            }
+          ],
+          "industry": "互联网与企业软件",
+          "category": "季度业绩",
           "orientation": [],
           "policy_actions": [],
           "event_types": [],
@@ -448285,6 +449197,63 @@
           ],
           "industry": "通信与网络设备",
           "category": "年度业绩",
+          "orientation": [],
+          "policy_actions": [],
+          "event_types": [],
+          "case_stages": []
+        }
+      },
+      {
+        "source_url": "https://www.prnewswire.com/news-releases/broadcom-inc-announces-fourth-quarter-and-fiscal-year-2026-financial-results-and-quarterly-dividend-302962491.html",
+        "source_id": "issuer-1730168-quarter-2026-11-01",
+        "title": "Broadcom · 截至 2026-11-01 的季度业绩",
+        "publisher": "Broadcom Inc.（PR Newswire 发布）",
+        "entity": "Broadcom",
+        "region": "美国",
+        "category": "",
+        "published_at": "2026-12-09",
+        "observed_at": "2026-12-28T14:12:36+00:00",
+        "summary": "",
+        "status": "企业已披露",
+        "reference_date": "",
+        "source_topic": "",
+        "industry": "集成电路设计与芯片",
+        "period_end": "2026-11-01",
+        "period_label": "截至 2026-11-01 的季度",
+        "currency": "USD",
+        "revenue": "35442000000",
+        "gross_margin": "",
+        "revenue_evidence": "企业署名公告合并利润表，截至 2026-11-01 的季度，Revenue 35,442 millions USD",
+        "period_kind": "quarter",
+        "accounts_receivable": "",
+        "equity_value": "",
+        "valuation_kind": "",
+        "valuation_qualifier": "",
+        "valuation_sources": "",
+        "classification": {
+          "rule_version": "0.3.2.8",
+          "partition": "international",
+          "countries": [
+            "US"
+          ],
+          "places": [],
+          "jurisdiction": "",
+          "matches": [
+            {
+              "rule": "region.name",
+              "evidence": "美国"
+            },
+            {
+              "rule": "industry.enterprise_directory",
+              "evidence": "集成电路设计与芯片"
+            },
+            {
+              "rule": "category.earnings",
+              "evidence": "2026-11-01 · 35442000000"
+            }
+          ],
+          "industry": "集成电路设计与芯片",
+          "category": "季度业绩",
           "orientation": [],
           "policy_actions": [],
           "event_types": [],

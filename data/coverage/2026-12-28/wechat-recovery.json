@@ -1,0 +1,182 @@
+{
+  "day": "2026-12-28",
+  "observed_at": "2026-12-28T14:58:48+00:00",
+  "execution": "offline_pinned_local_author_archive",
+  "external_requests": 0,
+  "scope": "wechat_verified_archive_recovery",
+  "baseline": "43c5175",
+  "source_revision": "e2a8d4fe377abf8e50bb264280d75045e55cf0c2",
+  "source_index_sha256": "c4a773b7a2a79382c666751d8f6237ba5345de458b8f6d0258b8a1b930a734a9",
+  "before": {
+    "total": 1001,
+    "has_content": 400,
+    "qualified": 334,
+    "missing": {
+      "wechat_author_date": 28,
+      "wechat_rss_pubdate": 5,
+      "wechat_archive_pubdate": 568
+    },
+    "all_qualified": 1000
+  },
+  "after": {
+    "total": 1001,
+    "has_content": 417,
+    "qualified": 351,
+    "missing": {
+      "wechat_author_date": 11,
+      "wechat_rss_pubdate": 5,
+      "wechat_archive_pubdate": 568
+    },
+    "all_qualified": 1017
+  },
+  "needed": 951,
+  "remaining": 534,
+  "author_pass": {
+    "requests": 28,
+    "read": 28,
+    "history_enriched": 17,
+    "rejected": 11
+  },
+  "repeat": {
+    "requests": 11,
+    "read": 11,
+    "history_enriched": 0,
+    "rejected": 11
+  },
+  "fields_changed": {
+    "metric_secondary": 17,
+    "content": 17
+  },
+  "new_signals": 0,
+  "independent_demand_added": 0,
+  "reprint_reference_ids": [
+    17461,
+    17513,
+    17529,
+    17558,
+    17628,
+    17677,
+    17772
+  ],
+  "documents": [
+    {
+      "id": 17205,
+      "url": "https://mp.weixin.qq.com/s/5LddrGuTC_DreAd6G3_WTQ",
+      "source_day": "2026-12-01",
+      "sha256": "1eb0b306beb30f7c5744b483603eed9d4f84c726261b0a1742000e2fad2ffb18",
+      "author_document": "https://github.com/wangge-dev/wangge-articles/blob/e2a8d4fe377abf8e50bb264280d75045e55cf0c2/articles/2026/2026-12-01-1526.md"
+    },
+    {
+      "id": 17270,
+      "url": "https://mp.weixin.qq.com/s/8Yo_RIznPAxDKjNLaQhS4w",
+      "source_day": "2026-11-19",
+      "sha256": "03114b5a7f3f8ae521bca8e9fac0b0f527d4ed378650adff1691981c6a043b31",
+      "author_document": "https://github.com/wangge-dev/wangge-articles/blob/e2a8d4fe377abf8e50bb264280d75045e55cf0c2/articles/2026/2026-11-19-1825.md"
+    },
+    {
+      "id": 17307,
+      "url": "https://mp.weixin.qq.com/s/vmYeZLq4UvnKGBLrOqzALg",
+      "source_day": "2026-11-12",
+      "sha256": "931470caec88deaa2c420cffa79a1f562d3c3fe3d89fa09f9f6966c3956b7f83",
+      "author_document": "https://github.com/wangge-dev/wangge-articles/blob/e2a8d4fe377abf8e50bb264280d75045e55cf0c2/articles/2026/2026-11-12-1809.md"
+    },
+    {
+      "id": 17378,
+      "url": "https://mp.weixin.qq.com/s/NAeybdt2MiKh9C2m-yjFyg",
+      "source_day": "2026-10-20",
+      "sha256": "30dae633d52e0a8a4cc562b344d1df469e6790ff957d88065112475c8dd05f0b",
+      "author_document": "https://github.com/wangge-dev/wangge-articles/blob/e2a8d4fe377abf8e50bb264280d75045e55cf0c2/articles/2026/2026-10-20-1810.md"
+    },
+    {
+      "id": 17398,
+      "url": "https://mp.weixin.qq.com/s/tILm62j27LQTXtGIa_VORQ",
+      "source_day": "2026-09-17",
+      "sha256": "7148e7b21dcab7bc81e56f20ba8a3101cee54530fded7a30896aeed8027639a1",
+      "author_document": "https://github.com/wangge-dev/wangge-articles/blob/e2a8d4fe377abf8e50bb264280d75045e55cf0c2/articles/2026/2026-09-17-2219.md"
+    },
+    {
+      "id": 17399,
+      "url": "https://mp.weixin.qq.com/s/XHCCvT6VYqBJOjOvcPrlIg",
+      "source_day": "2026-09-15",
+      "sha256": "67f080f0860d9121a230a12ae3294c7167f94214810519c2e8b35acfc7ef793c",
+      "author_document": "https://github.com/wangge-dev/wangge-articles/blob/e2a8d4fe377abf8e50bb264280d75045e55cf0c2/articles/2026/2026-09-15-1119.md"
+    },
+    {
+      "id": 17401,
+      "url": "https://mp.weixin.qq.com/s/hXSDxH0ka3gcr4jYykztKw",
+      "source_day": "2026-09-10",
+      "sha256": "f57410974707218c0f4fdc108e29b7e2370a5063c245e5e630e00ee4f4455d1f",
+      "author_document": "https://github.com/wangge-dev/wangge-articles/blob/e2a8d4fe377abf8e50bb264280d75045e55cf0c2/articles/2026/2026-09-10-2210.md"
+    },
+    {
+      "id": 17402,
+      "url": "https://mp.weixin.qq.com/s/dfTjSJWsKi1cbPX-Dn7z3A",
+      "source_day": "2026-09-09",
+      "sha256": "6b8b0bbc738fceffb0bd7a611a3f6105ebe8e8ffe131af4dac95bd8beb586c72",
+      "author_document": "https://github.com/wangge-dev/wangge-articles/blob/e2a8d4fe377abf8e50bb264280d75045e55cf0c2/articles/2026/2026-09-09-2137.md"
+    },
+    {
+      "id": 17407,
+      "url": "https://mp.weixin.qq.com/s?__biz=MzY4NDA4MDUwMA%3D%3D&mid=2247485021&idx=1&sn=9656268ab448e5a534c1311fe23cf6af",
+      "source_day": "2026-09-02",
+      "sha256": "ca41c135a3f21eb4b9ab9bb573e33c031ead3f138262cbd5ee01123f17dbd6ed",
+      "author_document": "https://github.com/wangge-dev/wangge-articles/blob/e2a8d4fe377abf8e50bb264280d75045e55cf0c2/articles/2026/2026-09-02-2208.md"
+    },
+    {
+      "id": 17408,
+      "url": "https://mp.weixin.qq.com/s?__biz=MzY4NDA4MDUwMA%3D%3D&mid=2247485006&idx=1&sn=e6c83816e3c283e84db7958d77997cee",
+      "source_day": "2026-08-30",
+      "sha256": "7f5ee8868ea4948576853d8e23b8d3459ec568b138c6b15c168b2e5abcea77fd",
+      "author_document": "https://github.com/wangge-dev/wangge-articles/blob/e2a8d4fe377abf8e50bb264280d75045e55cf0c2/articles/2026/2026-08-30-2214.md"
+    },
+    {
+      "id": 17413,
+      "url": "https://mp.weixin.qq.com/s/EtjOGeiZNbYnS2UIEgNurw",
+      "source_day": "2026-08-19",
+      "sha256": "0bf4af8774c516bb36ecea8a94996f7422f9a3b3edda192615257b729ffcd9b8",
+      "author_document": "https://github.com/wangge-dev/wangge-articles/blob/e2a8d4fe377abf8e50bb264280d75045e55cf0c2/articles/2026/2026-08-19-0000.md"
+    },
+    {
+      "id": 17418,
+      "url": "https://mp.weixin.qq.com/s?__biz=MzY4NDA4MDUwMA%3D%3D&mid=2247484639&idx=1&sn=2c95ed24b4a9c5409ae7ef5c4d116aa6",
+      "source_day": "2026-07-27",
+      "sha256": "2cb0e942011304379874dccca053bc2bb6dff16acb1eb6e3bbb037993abc8041",
+      "author_document": "https://github.com/wangge-dev/wangge-articles/blob/e2a8d4fe377abf8e50bb264280d75045e55cf0c2/articles/2026/2026-07-27-1800.md"
+    },
+    {
+      "id": 17422,
+      "url": "https://mp.weixin.qq.com/s?__biz=MzY4NDA4MDUwMA%3D%3D&mid=2247484533&idx=1&sn=cc152a93792d47b4d127538878af3200",
+      "source_day": "2026-07-13",
+      "sha256": "bdeb54b1ed96e30a88f0e884733ff7edd110e4ace53ee4dc45e0cbc5932415ae",
+      "author_document": "https://github.com/wangge-dev/wangge-articles/blob/e2a8d4fe377abf8e50bb264280d75045e55cf0c2/articles/2026/2026-07-13-1629.md"
+    },
+    {
+      "id": 17433,
+      "url": "https://mp.weixin.qq.com/s?__biz=MzY4NDA4MDUwMA%3D%3D&mid=2247484134&idx=1&sn=45b425bac946350285021aec0d703fe7",
+      "source_day": "2026-06-06",
+      "sha256": "48ec7ad3b9b2b15e314ed54ee6660e7b551a2cca288a2a1204d12fa7d6ed8c31",
+      "author_document": "https://github.com/wangge-dev/wangge-articles/blob/e2a8d4fe377abf8e50bb264280d75045e55cf0c2/articles/2026/2026-06-06-1801.md"
+    },
+    {
+      "id": 17435,
+      "url": "https://mp.weixin.qq.com/s?__biz=MzY4NDA4MDUwMA%3D%3D&mid=2247484099&idx=1&sn=d0805c16ca0602c48b40ae2fe0fe102e",
+      "source_day": "2026-06-03",
+      "sha256": "892309b7c316a405f584b7b556794a964c18831ea966c391b0e1569ac8f830e8",
+      "author_document": "https://github.com/wangge-dev/wangge-articles/blob/e2a8d4fe377abf8e50bb264280d75045e55cf0c2/articles/2026/2026-06-03-1516.md"
+    },
+    {
+      "id": 17439,
+      "url": "https://mp.weixin.qq.com/s/OlKtlIQwbyhgA4OKgmtuFg",
+      "source_day": "2026-05-28",
+      "sha256": "cc3ba1d892e3837ed5530b22fe06c5efc5cfcb70e123b1f721e4ab59da8a8efc",
+      "author_document": "https://github.com/wangge-dev/wangge-articles/blob/e2a8d4fe377abf8e50bb264280d75045e55cf0c2/articles/2026/2026-05-28-0000.md"
+    },
+    {
+      "id": 17448,
+      "url": "https://mp.weixin.qq.com/s?__biz=MzY4NDA4MDUwMA%3D%3D&mid=2247483774&idx=1&sn=3a17f044b250ee3ba4ed569021417d92",
+      "source_day": "2026-04-26",
+      "sha256": "6b59c5010313b54c7c4bd757cef6c5fdd78f511d70cee63deed4914607faa1a5",
+      "author_document": "https://github.com/wangge-dev/wangge-articles/blob/e2a8d4fe377abf8e50bb264280d75045e55cf0c2/articles/2026/2026-04-26-1527.md"
+    }
+  ]
+}

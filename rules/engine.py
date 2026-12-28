@@ -140,11 +140,25 @@ class EvidenceRules:
         self.noise = [(entry["id"], re.compile(entry["pattern"])) for entry in legacy["noise"]]
         self.text_exception = re.compile(legacy["noise_except"]["text"])
         self.metric_exception = re.compile(legacy["noise_except"]["metric_primary"])
+        self.discovery = {key: re.compile(pattern, re.I) for key, pattern in config.get("discovery", {}).items()}
+        self.context_only_metrics = frozenset(config.get("context_only_metrics", []))
+        self.stack_tags = frozenset(config.get("stack_tags", []))
+        self.anchors = {
+            terms[0]: re.compile("|".join(
+                (r"(?<![a-z0-9])" if re.match("[a-z0-9]", term) else "") + re.escape(term)
+                + (r"(?![a-z0-9])" if re.search("[a-z0-9]$", term) else "")
+                for term in terms), re.I)
+            for terms in config.get("market_anchors", [])
+        }
+        self.collection_noise = [(entry, re.compile(entry["pattern"], re.I))
+                                 for entry in config.get("collection_noise", [])]
         self.v2ex_discovery = config["v2ex_discovery"]
         self.tags = self.compile_labels(legacy["tags"])
         self.intents = self.compile_labels([entry for entry in config["intents"] if not entry.get("platforms")])
         self.intent_types = {entry["id"]: entry["record_types"] for entry in config["intents"]
                              if entry.get("record_types")}
+        self.intent_tiers = {entry["id"]: entry["source_tiers"] for entry in config["intents"]
+                             if entry.get("source_tiers")}
         self.context_intents = {entry["id"] for entry in config["intents"] if not entry.get("counts_as_demand", True)}
         self.intent_fields = {entry["id"]: entry["field"] for entry in config["intents"] if entry.get("field")}
         self.intent_exclusions = {entry["id"]: re.compile(entry["exclude_pattern"], re.I)
@@ -358,6 +372,8 @@ class EvidenceRules:
         for rule_id, label, pattern in (*self.intents, *self.platform_intents.get(platform, ())):
             if rule_id in self.intent_types and kind not in self.intent_types[rule_id]:
                 continue
+            if rule_id in self.intent_tiers and record.get("source_tier") not in self.intent_tiers[rule_id]:
+                continue
             field = self.intent_fields.get(rule_id, "text")
             subject = text if field == "text" else record.get(field) or ""
             if exclusion := self.intent_exclusions.get(rule_id):
@@ -384,9 +400,11 @@ class EvidenceRules:
         consumer = market.get("segment") in ("virtual_product", "virtual_service")
         facts = market.get("facts", {})
         reported_payment = bool(facts.get("paid_price") or facts.get("paid_report"))
-        if consumer:
+        if kind == "signal" and metric in self.context_only_metrics:
+            demand_intents.clear()
+        elif consumer:
             role = market["role"]
-            if role in ("seller", "listing") or metric == "公众号深度拆解":
+            if role in ("seller", "listing"):
                 demand_intents.clear()
             elif (label := "已付费" if reported_payment else "买家需求" if role == "buyer_request" else ""):
                 if label not in intents:
@@ -414,6 +432,18 @@ class EvidenceRules:
                 if match:
                     tags.append(label)
                     matches.append(match_details(rule_id, match, field, source_url))
+        if not status:
+            for entry, pattern in self.collection_noise:
+                if demand_intents and not entry.get("override_intent"):
+                    continue
+                if kind not in entry.get("record_types", [kind]) or platform not in entry.get("platforms", [platform]):
+                    continue
+                field = entry["field"]
+                if match := pattern.search(record.get(field) or ""):
+                    status, reason = "noise", entry["reason"]
+                    demand_intents.clear()
+                    matches.append(match_details(entry["id"], match, field, source_url))
+                    break
         tags.extend(demand_intents)
         status = status or ("eligible" if demand_intents else "context")
         if market:
