@@ -69,6 +69,18 @@ class InstitutionHttpTest(unittest.TestCase):
         self.assertEqual(self.client().fetch(SECOND), b"ok")
         self.assertEqual(self.sent, [(FIRST, 100), (SECOND, 100)])
 
+    def test_site_cooldown_is_used_only_when_retry_after_is_absent(self):
+        self.limits["hosts"]["first.example"] = dict(self.limits["default"], retry_429_seconds=21600)
+        for header, seconds in (({}, 21600), ({"Retry_After": "28000"}, 28000)):
+            self.responses[FIRST] = response_error(FIRST, 429, **header)
+            with self.assertRaises(HTTPError):
+                self.client().fetch(FIRST)
+            self.now += seconds - 1
+            with self.assertRaises(AccessPaused):
+                self.client().fetch(FIRST)
+            self.now += 1
+            self.assertEqual(self.client().fetch(FIRST), b"ok")
+
     def test_rate_limit_obeys_retry_after_and_keeps_other_sites_available(self):
         self.responses[FIRST] = response_error(FIRST, 429, Retry_After="300")
         with self.assertRaises(HTTPError):

@@ -6,8 +6,13 @@ Market Radar 团队通用交互式采集与协同向导 (兼容 macOS / Windows 
 """
 
 import argparse
+import datetime
+import os
+import uuid
 import json
 import pathlib
+import re
+import threading
 import subprocess
 import sys
 import webbrowser
@@ -40,33 +45,122 @@ def run_xianyu_once():
     return run_script("auto_browser_collector.py", ["--login", "--collect", "--consumer-once"])
 
 
-def collect_market():
-    discovery_status = run_script("auto_discover_ideas.py")
-    market_status = run_script("radar_cli.py", ["update-market", "--daily-sample"])
+class BatchProgress:
+    """Resume an interrupted job locally or restore the failed stages of a published batch."""
+
+    def __init__(self, batch, context, publish_comments):
+        if not re.fullmatch(r"[a-zA-Z0-9_-]{1,96}", batch):
+            raise ValueError("无效采集批次")
+        self.path = ROOT / ".market-radar" / "progress" / f"{batch}.json"
+        self.lock = threading.Lock()
+        self.done = set()
+        self.failed = {}
+        self.meta = dict(scope=context["MR_SCOPE"], scheduled=os.getenv("RADAR_SLOT", "manual"),
+                         public=publish_comments)
+        self.complete = False
+        summaries = list((ROOT / "data/coverage").glob(f"*/runs/{batch}/summary.json"))
+        if len(summaries) > 1:
+            raise ValueError("同一批次存在多份汇总")
+        previous = summaries[0] if summaries else self.path
+        if previous.exists():
+            state = json.loads(previous.read_text(encoding="utf-8"))
+            if any(state.get(k, v) != v for k, v in self.meta.items()):
+                raise ValueError("同一批次不能变更任务范围、时段或评论发布设置")
+            context["MR_WINDOW_END"] = state["started"]
+            self.done.update(state.get("completed_steps", []))
+            if summaries:
+                latest = ROOT / "data/collection_status.json"
+                current = json.loads(latest.read_text(encoding="utf-8")) if latest.exists() else {}
+                if current.get("batch_id") != batch and current.get("checked", "") > state["checked"]:
+                    # A late rerun must not replace a newer published window.
+                    self.complete = True
+                elif not state.get("failed_steps") and not self.path.exists():
+                    self.complete = True
+
+    def run(self, name, args=None):
+        step = name if not args else args[0]
+        if step in self.done:
+            return 0
+        code = run_script(name, args) if args else run_script(name)
+        with self.lock:
+            if code:
+                self.failed[step] = code
+            else:
+                self.done.add(step)
+            self.path.parent.mkdir(parents=True, exist_ok=True)
+            state = dict(self.meta, started=os.environ["MR_WINDOW_END"], completed_steps=sorted(self.done))
+            temp = self.path.with_suffix(".tmp")
+            temp.write_text(json.dumps(state), encoding="utf-8")
+            temp.replace(self.path)
+        return code
+
+
+def collect_market(run):
+    discovery_status = run("auto_discover_ideas.py")
+    market_status = run("radar_cli.py", ["update-market", "--daily-sample"])
     return discovery_status or market_status
 
 
-def collect_domains(*, daily=False, history=False, allow_partial=False, publish_comments=False):
+def collect_domains(*, daily=False, history=False, allow_partial=False, publish_comments=False, market_only=False):
+    if daily:
+        now = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=8)))
+        batch = os.environ.get("RADAR_RUN_ID") or f"{now:%Y%m%dT%H%M%S}-{uuid.uuid4().hex[:8]}"
+        context = dict(MR_BATCH_ID=batch, MR_WINDOW_END=now.isoformat(timespec="seconds"),
+                       MR_SCOPE="market" if market_only else "full", MR_PARTIAL="0")
+        progress = None
+        if os.getenv("RADAR_RUN_ID"):
+            progress = BatchProgress(batch, context, publish_comments)
+            if progress.complete:
+                print(f"批次 {batch} 已导出或已有更新批次，继续核对发布结果。")
+                return 0
+        context.update(MR_FAILED_STEPS="[]", MR_COMPLETED_STEPS="[]")
+        previous = {name: os.environ.get(name) for name in context}
+        os.environ.update(context)
+        try:
+            return _collect(daily, history, allow_partial, publish_comments, market_only, progress)
+        finally:
+            for key, value in previous.items():
+                if value is None:
+                    os.environ.pop(key, None)
+                else:
+                    os.environ[key] = value
+    return _collect(daily, history, allow_partial, publish_comments, market_only)
+
+
+def _collect(daily, history, allow_partial, publish_comments, market_only, progress=None):
+    run = progress.run if progress else run_script
     if publish_comments:
         restore_status = run_script("radar_cli.py", ["restore-published-comments"])
         if restore_status:
             return restore_status
     with ThreadPoolExecutor(max_workers=4) as pool:
-        tasks = [pool.submit(run_script, "collect_institutions.py", [domain] + (["--history"] if history else [])) for domain in ("policy", "enterprise")]
-        if daily:
+        tasks = [] if market_only else [pool.submit(run, "collect_institutions.py", [domain] + (["--history"] if history else [])) for domain in ("policy", "enterprise")]
+        if market_only:
+            tasks.append(pool.submit(collect_market, run))
+            if daily and os.getenv("RADAR_SLOT") == "20 1 * * *":
+                tasks.append(pool.submit(run, "frontier_events.py"))
+        elif daily:
             tasks.extend((
-                pool.submit(run_script, "tech_radar.py"),
-                pool.submit(run_script, "frontier_events.py"),
-                pool.submit(collect_market),
+                pool.submit(run, "tech_radar.py"),
+                pool.submit(run, "frontier_events.py"),
+                pool.submit(collect_market, run),
             ))
         statuses = [task.result() for task in tasks]
-    if not history:
+    scheduled_feedback = daily and os.getenv("RADAR_SLOT") in ("20 1 * * *", "20 6 * * *")
+    if not history and (not market_only or scheduled_feedback):
         product_args = ["collect-product-feedback"] + (["--daily-sample"] if daily else [])
-        statuses.append(run_script("radar_cli.py", product_args))
+        statuses.append(run("radar_cli.py", product_args))
     export_args = ["export", "--publish-comments"] if publish_comments else ["export"]
+    if daily:
+        os.environ["MR_PARTIAL"] = "1" if any(statuses) else "0"
+    if progress:
+        os.environ["MR_COMPLETED_STEPS"] = json.dumps(sorted(progress.done))
+        os.environ["MR_FAILED_STEPS"] = json.dumps(sorted(progress.failed))
     export_status = run_script("radar_cli.py", export_args)
     if export_status:
         return export_status
+    if progress:
+        progress.path.unlink(missing_ok=True)
     failed = next((code for code in statuses if code), 0)
     if failed and allow_partial:
         print("部分来源未完成，已导出本轮成功入库的资料。", flush=True)
@@ -167,21 +261,24 @@ def menu():
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description="Market Radar 采集向导。省略命令打开交互菜单。")
-    parser.add_argument("action", nargs="?", choices=("run-all", "collect-consumer-reviews", "export-local", "xianyu-once",
+    parser.add_argument("action", nargs="?", choices=("run-all", "run-market", "run-login-schedule", "login-plan",
+                                                      "collect-consumer-reviews", "export-local", "xianyu-once",
                                                       "collect-institutions", "backfill-institutions", "import-employment", "collect-product-feedback"),
                         help="日常采集、免登录补采消费评价、导出本地看板或闲鱼单轮采样")
     parser.add_argument("--allow-partial", action="store_true", help="来源失败时仍导出已入库资料，导出失败仍返回错误")
     parser.add_argument("--publish-comments", action="store_true", help="托管采集时恢复和更新公开评论归档")
     args = parser.parse_args(argv)
-    if args.publish_comments and args.action != "run-all":
-        parser.error("--publish-comments 仅适用于 run-all")
+    if args.publish_comments and args.action not in ("run-all", "run-market"):
+        parser.error("--publish-comments 仅适用于 run-all 或 run-market")
     if args.action is None:
         menu()
         return 0
     if args.action == "xianyu-once":
         return run_xianyu_once()
-    if args.action in ("run-all", "collect-institutions"):
-        return collect_domains(daily=args.action == "run-all", allow_partial=args.allow_partial,
+    if args.action in ("login-plan", "run-login-schedule"):
+        return run_script("login_schedule.py", ["--run"] if args.action == "run-login-schedule" else [])
+    if args.action in ("run-all", "run-market", "collect-institutions"):
+        return collect_domains(daily=args.action != "collect-institutions", market_only=args.action == "run-market", allow_partial=args.allow_partial,
                                publish_comments=args.publish_comments)
     if args.action == "backfill-institutions":
         return collect_domains(history=True, allow_partial=args.allow_partial)

@@ -1,6 +1,5 @@
 {
   "review_window_pages": 2,
-  "reviews_per_product": 30,
   "products": [
     {"id":"wechat-ios","company":"腾讯","name":"微信","form":"社交通信 App（iOS）","app_id":414478124,"store_name":"微信|WeChat"},
     {"id":"doubao-ios","company":"字节跳动","name":"豆包","form":"AI 助手 App（iOS）","app_id":6459478672,"store_name":"^豆包(?:$|[ -])"},

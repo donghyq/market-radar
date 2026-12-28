@@ -17,12 +17,12 @@
       "how_to_extend": "在 scripts/radar_cli.py 的 collect_bilibili() 列表里添加新关键词元组即可。"
     },
     {
-      "name": "渠道 3：微信公众号（搜狗微信）实战拆解采集器",
-      "type": "全自动网页解析 · 免登录",
-      "count_info": "本轮抓取 12 条（含闲鱼虚拟变现拆解、教培 78% 续费率案例、AI 视频收益实测）",
-      "how_it_works": "通过 weixin.sogou.com/weixin?type=2 检索最新发布的公众号实战复盘文章，提取标题、核心数据摘要与公众号名称，用于交叉验证某个赛道的真实变现天花板（如实测 B 站 50 万播放仅赚 500 元）。",
-      "limitations": "搜狗微信免登录仅展示文章核心摘要与临时跳转链接，因此我们在抓取时已将核心摘要完整存入本地快照库。",
-      "how_to_extend": "在 scripts/radar_cli.py 的 collect_wechat_sogou() 列表中添加新检索词即可。"
+      "name": "渠道 3 · 微信公众号",
+      "type": "公开订阅与网页检索 · 免登录",
+      "count_info": "按文章标识、标题和正文片段去重。有效记录只显示具备产品、动作和具体细节的公众号文章。可切换到“公众号待核实”查找仅有标题或未通过正文规则的旧索引。",
+      "how_it_works": "分时读取 Xlab 和 BestBlogs 的公开订阅。核对账号、微信原文和发布时间，按本地规则匹配摘要或正文片段。近 72 小时的合格文章作为背景资讯，历史回补单独统计。搜索框可组合渠道、账号和关键词，例如“公众号 小众软件 看图”。",
+      "limitations": "订阅有收录延迟。遇到验证码或站点拒绝时暂停该入口。没有发布时间的目录链接暂存待核验，原文可读且时间合格后才能计入新增。",
+      "how_to_extend": "在 config/watch_keywords.json 的 wechat_queries 增加本地检索词。在 config/consumer_queries.json 中通过 wechat_accounts 维护带时间的订阅，provider 可填 xlab 或 bestblogs，通过 wechat_directories 维护发现原文链接的目录。"
     },
     {
       "name": "渠道 4：蝉妈妈 / 闲鱼 / 小红书 Playwright XHR 自动抓包器 + CSV 双通道",

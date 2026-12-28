@@ -1,5 +1,6 @@
 """Independent SQLite stores and portable public archives for the domain dashboards."""
 import json
+import re
 import sqlite3
 from contextlib import closing
 from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
@@ -112,7 +113,12 @@ def save_row(conn, table, row):
     if not all(values[k] for k in ("title", "publisher", "observed_at")):
         raise ValueError(f"{table} 缺少标题、来源或采集时间")
     document = values.get("document_no")
-    if table == "economic_policies" and document:
+    issuer_quarter = table == "financial_reports" and re.fullmatch(
+        r"issuer-(\d+-quarter-\d{4}-\d{2}-\d{2})", values["source_id"])
+    if issuer_quarter:
+        # Share the SEC storage key, keeping the actual publisher and URL on the row.
+        key = "id:SEC EDGAR:sec-" + issuer_quarter[1]
+    elif table == "economic_policies" and document:
         key = "doc:" + values["region"] + ":" + document
     elif values["source_id"]:
         owner = values["entity"] if table == "job_postings" else values["publisher"]
@@ -126,7 +132,11 @@ def save_row(conn, table, row):
         old = conn.execute(f"SELECT * FROM {table} WHERE source_url=? AND (source_id='' OR source_id=?){live_only}",
                            (values["source_url"], values["source_id"])).fetchone()
     if old:
-        if old["observed_at"] > values["observed_at"]:
+        if issuer_quarter and old["publisher"] == "SEC EDGAR":
+            return
+        sec_upgrade = (table == "financial_reports" and values["publisher"] == "SEC EDGAR"
+                       and old["source_id"].startswith("issuer-"))
+        if not sec_upgrade and old["observed_at"] > values["observed_at"]:
             return
         prior_key, part = old["record_key"], old["storage_partition"]
         if key != prior_key and not prior_key.startswith(("id:", "doc:", "history:")):

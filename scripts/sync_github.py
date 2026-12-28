@@ -28,6 +28,7 @@ from export_dashboard import (
 from enterprise_profiles import enterprise_directory
 from domain_libraries import TABLES, archive_rows, domain_snapshot, technology_snapshot
 from persona_and_freshness import ensure_columns, enrich_all_signals
+from hosted_payloads import read_payload
 
 BASE = pathlib.Path(__file__).resolve().parent.parent
 REPO_SLUG = os.environ.get("MR_GITHUB_REPO", "donghyq/market-radar")
@@ -46,6 +47,7 @@ def docs_comment_assets(root):
     return [p.relative_to(root).as_posix() for p in sorted(chunk_dir.glob(f"{COMMENT_CHUNK_PREFIX}*.js"))]
 RENDERER_FILES = (
     "scripts/export_dashboard.py",
+    "scripts/hosted_payloads.py", "scripts/collection_schedule.py", "scripts/collection_metrics.py", "scripts/collection_audit.py",
     "scripts/opportunity_scoring.py",
     "scripts/domain_libraries.py",
     "scripts/enterprise_profiles.py",
@@ -84,7 +86,7 @@ RENDERER_FILES = (
 DATA_FILES = (
     "config/watch_keywords.json",
     "data/policy.json", "data/enterprise.json",
-    "config/consumer_queries.json",
+    "config/consumer_queries.json", "config/login_limits.json",
     "inbox/chanmama_xianyu_xhs_signals.csv", "exports/signals_full.csv",
     "data/signals/signals_master.jsonl", "data/signals/retired_ids.json", "data/tech_radar.json", "data/frontier_events.json", "data/persona_stats.json",
     "data/project_deep_dives.json",
@@ -238,11 +240,12 @@ def prepare_files(root, remote, include_code=False, *, check_only=False):
             or html != render_page(bundle)
             or not all((root / p).is_file() for p in PAGE_FILES[1:])
             or (lambda sb, mj, ij: (root / PAGE_FILES[1]).read_text(encoding="utf-8") != render_page(sb)
-                or (root / PAGE_FILES[2]).read_text(encoding="utf-8") != mj
-                or (root / PAGE_FILES[3]).read_text(encoding="utf-8") != ij)(*build_hosted_split(bundle))):
+                or read_payload(root / PAGE_FILES[2]) != mj
+                or read_payload(root / PAGE_FILES[3]) != ij)(*build_hosted_split(bundle))):
         export_all(None, root)
 
     files = list(DATA_FILES) + list(PAGE_FILES)
+    files.extend(p.relative_to(root).as_posix() for p in sorted((root / "docs/data").glob("hosted-*-part-*.json")))
     files.extend(deep_dive_config_files(root))
     if comment_archive_exists:
         files.extend([PUBLISHED_COMMENT_ASSET, *docs_comment_assets(root)])
@@ -250,7 +253,8 @@ def prepare_files(root, remote, include_code=False, *, check_only=False):
         files.extend(RENDERER_FILES)
         files.extend([
             "README.md", "run_radar.py", "Mac一键采集向导.command", "Windows一键采集向导.bat",
-            ".github/workflows/daily_radar.yml", ".github/workflows/ci.yml", "config/institution_http_limits.json",
+            ".github/workflows/daily_radar.yml", ".github/workflows/collection_watch.yml",
+            "scripts/prepare_routine_branch.sh", ".github/workflows/ci.yml", "config/institution_http_limits.json",
             *[p.relative_to(root).as_posix() for folder in ("scripts", "rules", "tests")
               for p in sorted((root / folder).rglob("*"))
               if p.is_file() and p.suffix in (".py", ".cjs", ".json", ".md")],

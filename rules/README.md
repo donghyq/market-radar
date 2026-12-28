@@ -32,9 +32,20 @@ python rules/engine.py input.jsonl --output output.jsonl
 - 用 `counts_as_demand` 筛出可用的需求证据记录。统计独立用户时可按平台和已知作者 ID 去重。`promotional` 表示明确推广，`unverified` 表示待复核，`context` 表示背景线索，`noise` 表示噪音。原文和来源随记录保留。
 - `market` 输出虚拟产品、虚拟服务或极客品类，以及商家发布、买家求助、购后反馈等角色。`facts` 保留标价、预算、实付自述和交付等原文，`matches` 保留相应的来源。目录信号可传入 `source_tier=公开目录`、`category` 和 `rating_or_price`。排序优先采用买家自述的付费依据，再结合交付物和交付时间。
 
+## 采集与自动匹配
+
+- `discovery`、`stack_tags` 和 `v2ex_discovery` 维护讨论、视频和软件资讯的候选范围。入选后仍要核对原站链接、发布时间与重复记录。
+- 产品社区的求助、故障和建议规则使用 `source_tiers` 限定为公开产品社区。资讯引用相同用语时只作背景。采集还会检查 `community_exclude` 和 `community_promotion`，过滤公告、展示和自荐。论坛表单中的固定提问通过 `exclude_pattern` 排除。
+- `discovery.frontier` 过滤 Hacker News 前沿事件标题。普通文章匹配、论坛求助匹配和前沿事件筛选分别维护，避免混用来源。
+- `collection_noise` 用平台、记录类型和指定字段识别维护记录、纯链接和空泛回复。保留命中编号、原文片段和来源。已有明确需求或推广判断时优先保留原判断。仅明确设置 `override_intent` 的整句找群、版务请求可覆盖问句触发的需求标记，已识别的推广不受影响。
+- `context_only_metrics` 将软件资讯和公众号拆解作为背景。即使文章引用了用户求助，也不会增加独立需求数。
+- `market_anchors` 每组首项用于展示，其余为同一细分场景的别名。项目和需求各自命中同一组词或精确产品名后，检查需求证据。英文短词按边界匹配。仅有交易记录时使用 `transaction_context`。
+- 分类库的 `fallback_categories` 复用已有的细分用途 ID。对同一输入字段先检查原有分类表达式，没有匹配才尝试补充表达式。只有产品名、标题、分类、查询词与正文全部无法确定用途时，才对产品名、标题、正文依次使用 `unclassified_categories`。仍未命中时保留待分类。
+- 运行 `python -m unittest discover -s tests -p "test_collection_rules_036.py"` 可离线核对命中、排除、去重和恢复行为。例行匹配不需要模型服务或密钥。
+
 ## 维护
 
-修改 JSON 中的匹配条件时保留稳定的规则 ID，并递增 `rule_version`。意图规则可用 `platforms` 和 `record_types` 限定适用范围，用 `field` 指定匹配字段。需要上下文的回复可用 `parent_pattern` 检查原帖或被引用评论，命中后同时输出上下文来源。`exclude_pattern` 可去掉模板表达或推测性表述，再匹配对应规则。 [规则配置](evidence_rules.json)
+修改 JSON 中的匹配条件时保留稳定的规则 ID，并递增 `rule_version`。意图规则可用 `platforms`、`source_tiers` 和 `record_types` 限定适用范围，用 `field` 指定匹配字段。需要上下文的回复可用 `parent_pattern` 检查原帖或被引用评论，命中后同时输出上下文来源。`exclude_pattern` 可去掉模板表达或推测性表述，再匹配对应规则。 [规则配置](evidence_rules.json)
 
 主题规则放在 `comment_topics`。意图规则可设 `counts_as_demand: false`。仅命中这类规则时，修复确认、操作建议、更新说明和普通推荐以背景线索保留，仍可按标签检索。
 

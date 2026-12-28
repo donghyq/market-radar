@@ -952,3 +952,16 @@ body { background: radial-gradient(ellipse at 52% -25%, #1c304a 0%, var(--bg) 46
 @media (max-width: 1080px) {
   .dd-split, .dd-decisions { grid-template-columns: 1fr; }
 }
+.source-coverage {
+  background: var(--surface, transparent);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px 16px;
+  margin-bottom: 14px;
+  font-size: 13px;
+  line-height: 1.65;
+}
+.source-coverage summary { cursor: pointer; font-weight: 600; }
+.source-coverage p, .source-coverage small { color: var(--text-secondary); }
+.source-summary { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 12px; }
+.source-summary span { border: 1px solid var(--border); border-radius: 6px; padding: 3px 8px; }

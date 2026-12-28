@@ -1,12 +1,9 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-商机筛选漏斗与规则算分引擎 (AI 抽客观标签与白话情报 + 固定规则硬算分 + 真实需求端交叉印证)
+商机筛选漏斗与规则算分引擎
 
-职责切分：
-1. 情报抽取层：
-   - 配置了环境变量 DEEPSEEK_API_KEY 时，拉取 README 前 2400 字并调用模型（temperature=0 + 严格 JSON）生成中文人话标题、白话说明、走红原因与处置建议；
-   - 未配置 Key 时，使用领域特征提取器产出真实中文描述，绝不输出“近期在 GitHub 社区获得高星关注，反映一线开发者兴趣”等套话！
+1. 例行任务根据项目元数据和 README 的领域特征提取标签。
 2. 真实需求×技术交叉印证（match_market_signals）：
    - 严禁拿纯应用目录（AppStore应用 / Notion模板 / Steam商品列表 / GitHub自身）充当“需求印证”；
    - 只在真实交易与痛点渠道（闲鱼真实交易 / AppStore差评 / 小红书笔记 / B站视频与评论 / 微信公众号 / 蝉妈妈 / V2EX）中匹配精准实体词或明确痛点词；
@@ -28,12 +25,15 @@ import ssl
 import urllib.request
 from typing import Any, Dict, List, Optional
 
+from collectors.feed_registry import COMMUNITIES
+from evidence_rules import default_rules
+
 SSL_CTX = ssl._create_unverified_context()
 UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36"
 
 # 只允许真实需求/交易/痛点渠道参与“需求×技术交叉印证”，绝不把纯软件目录当需求！
 REAL_DEMAND_CHANNELS = (
-    "闲鱼", "小红书", "差评", "B站", "微信", "蝉妈妈", "V2EX", "京东服务",
+    "闲鱼", "小红书", "差评", "B站", "微信", "蝉妈妈", "V2EX", "京东服务", "Hacker News", "Stack Overflow", "小众软件论坛",
 )
 
 HIGH_RISK_KEYWORDS = (
@@ -507,33 +507,17 @@ def match_market_signals(
     what_it_does: str,
     signals: List[Dict[str, Any]],
 ) -> List[Dict[str, Any]]:
-    """
-    严格的需求×技术交叉印证：
-    1. 仅匹配真实需求/痛点/交易渠道（闲鱼/小红书/AppStore差评/B站/微信/蝉妈妈/V2EX），
-       彻底排除 AppStore应用目录、Notion模板、Steam商品页、GitHub自身！
-    2. 只认高区分度专有词（如项目自身短名、microduck、remotion、manim、godot、playwright、桌宠、标书、报价单等），
-       严禁拿 video/image/photo/agent/tool 等泛词乱匹配无关 App！
-    """
+    """用产品名和细分场景交叉匹配需求证据，单列精确的交易线索。"""
     short = repo_name.split("/")[-1].lower()
     raw_text = f"{repo_name} {desc} {what_it_does}".lower()
 
-    # 精准实体词（要求非泛词，且长度足够区分）
-    strict_terms = []
+    rules = default_rules()
+    direct = None
     if len(short) >= 4 and short not in GENERIC_STOP_WORDS and re.fullmatch(r"[a-z0-9_-]+", short):
-        strict_terms.append(short)
-        if "-" in short:
-            for part in short.split("-"):
-                if len(part) >= 5 and part not in GENERIC_STOP_WORDS:
-                    strict_terms.append(part)
-
-    # 高辨识度专业场景词白名单（仅当项目和需求信号同时精确命中同一窄场景才算交叉印证）
-    domain_anchors = (
-        "microduck", "机器鸭", "remotion", "manim", "开智小曲", "知识动画", "godot",
-        "桌宠", "桌面宠物", "playwright", "rustdesk", "远控", "远程桌面", "标书", "门窗报价",
-        "提词器", "错题打印", "考研规划", "openmontage",
-        "hyperframes", "lerobot", "mujoco", "esp32", "tts", "实时语音", "语音合成", "口播", "剪辑", "字幕",
-    )
-    anchor_hits = [a for a in domain_anchors if a in raw_text]
+        direct = re.compile(rf"(?<![a-z0-9]){re.escape(short)}(?![a-z0-9])")
+    anchors = [(label, pattern) for label, pattern in rules.anchors.items() if pattern.search(raw_text)]
+    if not anchors and not direct:
+        return []
 
     matched = []
     for s in signals:
@@ -541,13 +525,23 @@ def match_market_signals(
             continue
         ch = str(s.get("channel") or "")
         # 严格过滤：必须是真实需求/交易/差评渠道，绝不匹配纯软件上架目录
-        if "应用(" in ch or "GitHub" in ch or not any(valid_ch in ch for valid_ch in REAL_DEMAND_CHANNELS):
+        if ch not in COMMUNITIES and ("应用(" in ch or "GitHub" in ch or not any(
+                valid_ch in ch for valid_ch in REAL_DEMAND_CHANNELS)):
             continue
         hay = f"{s.get('title', '')} {s.get('content', '')}".lower()
-        direct_repo_hit = any(re.search(rf"(?<![a-z0-9]){re.escape(t)}(?![a-z0-9])", hay) for t in strict_terms[:1])
-        same_anchor_hits = [a for a in anchor_hits if a in hay]
-        if direct_repo_hit or len(same_anchor_hits) >= 1:
+        direct_repo_hit = direct and direct.search(hay)
+        same_anchor_hits = [label for label, pattern in anchors if pattern.search(hay)]
+        if direct_repo_hit or same_anchor_hits:
+            assessment = rules.evaluate(s)
+            blocked = ("promotional", "unverified", "noise")
+            if assessment["evidence_status"] in blocked or s.get("evidence_status") in blocked:
+                continue
+            # Exact product references on the transaction channel are market context, not buyer quotes.
+            transaction = ch.startswith("闲鱼真实交易") and direct_repo_hit and s.get("source_tier") != "登录态目录"
+            if not assessment["counts_as_demand"] and not transaction:
+                continue
             matched.append({
+                "evidence_kind": "demand" if assessment["counts_as_demand"] else "transaction_context",
                 "id": s.get("id"),
                 "display_id": s.get("display_id") or f"S{s.get('id')}",
                 "channel": ch,
@@ -653,21 +647,17 @@ def evaluate_raw_pool_item(
     topics = item.get("topics") or []
     explicit_channel = str(item.get("radar_channel") or "")
 
-    cached_llm = item.get("llm_intel")
-    if isinstance(cached_llm, dict) and cached_llm.get("positioning") in VALID_POSITIONINGS and cached_llm.get("cost_reduction"):
-        intel = dict(cached_llm)
-    else:
-        readme = fetch_github_readme_excerpt(name) if (fetch_readme and "/" in name and "github.com" in str(item.get("url", ""))) else ""
-        intel = extract_intel_with_llm(
-            name, desc, readme=readme, topics=topics,
-            stars=stars, forks=forks, open_issues=open_issues,
-            age_days=age_days, explicit_channel=explicit_channel,
-        )
+    # A fresh rule evaluation must not depend on credentials or archived model labels.
+    readme = fetch_github_readme_excerpt(name) if (fetch_readme and "/" in name and "github.com" in str(item.get("url", ""))) else ""
+    intel = heuristic_extract_tags(
+        name, desc, readme=readme, topics=topics, stars=stars, forks=forks,
+        open_issues=open_issues, age_days=age_days, explicit_channel=explicit_channel,
+    )
     cross_hits = match_market_signals(name, desc, intel["what_it_does"], signals)
     scoring = compute_rule_score(intel, stars=stars, forks=forks, cross_signal_count=len(cross_hits))
 
     return {
-        **item,
+        **{k: v for k, v in item.items() if k != "llm_intel"},
         "radar_channel": intel.get("radar_channel") or explicit_channel or "internal_eff",
         "radar_channel_label": intel.get("radar_channel_label") or "技术原料池",
         "fork_rate": round(forks / stars * 100, 1) if stars > 0 else 0.0,

@@ -8,9 +8,7 @@ AI 前沿大事件预警采集器 (Frontier AI Events)
    - 官方实验室博客 RSS / Atom（OpenAI / Google DeepMind / Hugging Face / Anthropic）；
    - Hacker News Algolia 高赞主贴（tags=story，不限于 show_hn，专门捕获闭源模型发布、
      Computer-Use Agent、多 Agent 编排等全行业刷屏大事件）。
-2. 自动对照团队当前已立项方向（config/project_deep_dives/*.json），在配置 DEEPSEEK_API_KEY
-   时生成中文一句总结与「卖水机会 / 利好主线 / 正面冲击 / 行业风向」简评；
-   按事件 id 复用历史缓存，避免每日重复消耗 Token。
+2. 例行任务按本地规则生成事件简评，忽略历史模型缓存。
 3. 原子写入 data/frontier_events.json；若本轮全部抓取失败，保留上一次成功数据不覆盖。
 
 独立运行：python3 scripts/frontier_events.py
@@ -26,21 +24,24 @@ import pathlib
 import re
 import ssl
 import sys
-import time
 import urllib.error
 import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
 from typing import Any, Dict, List, Optional
+from collections import defaultdict
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 
 from collab_utils import atomic_text
+from collection_audit import decode_response, error_code, write_collection_coverage
+from signal_time import market_today, market_now
+from evidence_rules import default_rules
 
 BASE_DIR = pathlib.Path(__file__).resolve().parent.parent
 OUT_JSON = BASE_DIR / "data" / "frontier_events.json"
 DEEP_DIVE_CONFIG_DIR = BASE_DIR / "config" / "project_deep_dives"
-SSL_CTX = ssl._create_unverified_context()
+SSL_CTX = ssl.create_default_context()
 UA = "Mozilla/5.0 (compatible; market-radar-frontier/1.0; +https://github.com/donghyq/market-radar)"
 
 VALID_IMPACT_TAGS = ("卖水机会", "利好主线", "正面冲击", "行业风向")
@@ -52,21 +53,9 @@ RSS_FEEDS = (
 )
 
 # HN 主贴高赞检索词：覆盖闭源模型发布、桌面 Agent、多 Agent 与端侧 AI
-HN_FRONTIER_QUERIES = (
-    "OpenAI OR Anthropic OR DeepMind OR DeepSeek",
-    "computer use OR Skydive OR GPT-Ada OR coding agent",
-)
+HN_FRONTIER_QUERIES = ("OpenAI", "Anthropic", "DeepMind", "DeepSeek", "computer use", "coding agent")
 
-AI_RELEVANCE_RE = re.compile(
-    r"\b("
-    r"openai|chatgpt|gpt[-\s]?\w+|codex|skydive|voyager|anthropic|claude|deepmind|gemini|"
-    r"deepseek|llama|qwen|mistral|nvidia|gtc|agent|agents|agentic|computer[\s-]use|"
-    r"llm|reasoning|multimodal|model|ai\b|robotics|embodied|vla|mcp"
-    r")",
-    re.I,
-)
-
-# 用于无 API Key 时的轻量规则归类
+# Title relevance belongs to the same portable library as market matching.
 WATER_SELLER_RE = re.compile(r"computer[\s-]use|skydive|screen|desktop|video|audio|privacy|security|guardrail", re.I)
 TAILWIND_RE = re.compile(r"agent|codex|claude|mcp|pet|companion|embodied|robot|local|voice", re.I)
 SHOCK_RE = re.compile(r"gpt[-\s]?\w+|frontier|launch|announce|introduc|release|replace|free", re.I)
@@ -108,7 +97,7 @@ def _strip_html(text: str, max_chars: int = 320) -> str:
 def _http_get_text(url: str, timeout: int = 12) -> str:
     req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "application/xml, application/json, text/xml, */*"})
     with urllib.request.urlopen(req, timeout=timeout, context=SSL_CTX) as resp:
-        return resp.read().decode("utf-8", errors="ignore")
+        return decode_response(resp.read(16 * 1024 * 1024 + 1))
 
 
 def parse_feed_xml(xml_text: str, source: str, today: Optional[datetime.date] = None, max_age_days: int = 30) -> List[Dict[str, Any]]:
@@ -146,10 +135,10 @@ def parse_feed_xml(xml_text: str, source: str, today: Optional[datetime.date] = 
                 pub = _normalize_date(child.text or "")
             elif ctag in ("description", "summary", "content") and not summary:
                 summary = _strip_html(child.text or "", 320)
-        if not title or not link:
+        if not title or not re.match(r"^https?://[^/]+", link, re.I):
             continue
         age_days = _parse_age_days(pub, today)
-        if age_days >= 0 and age_days > max_age_days:
+        if age_days < 0 or age_days > max_age_days or pub > today.isoformat():
             continue
         items.append(
             {
@@ -165,17 +154,22 @@ def parse_feed_xml(xml_text: str, source: str, today: Optional[datetime.date] = 
                 "comments": 0,
             }
         )
-    return items[:6]
+    return sorted(items, key=lambda item: item["published_at"], reverse=True)
 
 
-def fetch_official_rss(today: Optional[datetime.date] = None, max_age_days: int = 30) -> List[Dict[str, Any]]:
+def fetch_official_rss(today: Optional[datetime.date] = None, max_age_days: int = 30, *, audit=None) -> List[Dict[str, Any]]:
     results: List[Dict[str, Any]] = []
     for source, feed_url in RSS_FEEDS:
         try:
             xml_text = _http_get_text(feed_url, timeout=12)
+            ET.fromstring(xml_text)
             parsed = parse_feed_xml(xml_text, source, today=today, max_age_days=max_age_days)
+            if audit is not None:
+                audit[source] = dict(status="read" if parsed else "empty", rows=len(parsed))
             results.extend(parsed)
         except Exception as exc:
+            if audit is not None:
+                audit[source] = dict(status=error_code(exc))
             print(f"[WARN] 官方 RSS 抓取跳过 ({source}): {exc}")
     return results
 
@@ -191,15 +185,17 @@ def parse_hn_hits(data: Dict[str, Any], today: Optional[datetime.date] = None, m
         points = int(hit.get("points") or 0)
         if points < min_points:
             continue
-        if not AI_RELEVANCE_RE.search(title):
+        if not default_rules().discovery["frontier"].search(title):
             continue
         comments = int(hit.get("num_comments") or 0)
         object_id = str(hit.get("objectID") or "").strip()
         url = str(hit.get("url") or "").strip() or (f"https://news.ycombinator.com/item?id={object_id}" if object_id else "")
-        if not url:
+        if not re.match(r"^https?://[^/]+", url, re.I):
             continue
         pub = _normalize_date(hit.get("created_at") or "")
         age_days = _parse_age_days(pub, today)
+        if age_days < 0 or pub > today.isoformat():
+            continue
         items.append(
             {
                 "id": _event_id(url, title),
@@ -218,9 +214,9 @@ def parse_hn_hits(data: Dict[str, Any], today: Optional[datetime.date] = None, m
     return items
 
 
-def fetch_hn_frontier_stories(days: int = 30, min_points: int = 180) -> List[Dict[str, Any]]:
-    today = datetime.date.today()
-    cutoff_ts = int(time.time()) - days * 86400
+def fetch_hn_frontier_stories(days: int = 30, min_points: int = 180, *, audit=None) -> List[Dict[str, Any]]:
+    today = market_today()
+    cutoff_ts = int(market_now().timestamp()) - days * 86400
     items: List[Dict[str, Any]] = []
     for query in HN_FRONTIER_QUERIES:
         try:
@@ -228,22 +224,34 @@ def fetch_hn_frontier_stories(days: int = 30, min_points: int = 180) -> List[Dic
                 {
                     "query": query,
                     "tags": "story",
-                    "numericFilters": f"points>{min_points},created_at_i>{cutoff_ts}",
+                    "numericFilters": f"points>={min_points},created_at_i>={cutoff_ts}",
                     "hitsPerPage": 12,
                 }
             )
             raw = _http_get_text(url, timeout=12)
-            items.extend(parse_hn_hits(json.loads(raw), today=today, min_points=min_points))
+            payload = json.loads(raw)
+            if not isinstance(payload.get("hits"), list):
+                raise ValueError("HN 返回格式异常")
+            selected = [item for item in parse_hn_hits(payload, today=today, min_points=min_points)
+                        if 0 <= item["age_days"] <= days and item["published_at"] <= today.isoformat()]
+            items.extend(selected)
+            if audit is not None:
+                audit["HN " + query] = dict(status="read" if selected else "empty",
+                                             parsed=len(payload["hits"]), rows=len(selected))
         except Exception as exc:
+            if audit is not None:
+                audit["HN " + query] = dict(status=error_code(exc))
             print(f"[WARN] HN 高赞大事件抓取跳过 ({query}): {exc}")
+            if getattr(exc, "code", None) in (401, 403, 429):
+                break
     return items
 
 
 def deduplicate_and_rank(
     events: List[Dict[str, Any]],
     max_items: int = 16,
-    max_rss: int = 10,
-    max_hn: int = 6,
+    max_rss: int = 12,
+    max_hn: int = 4,
 ) -> List[Dict[str, Any]]:
     by_key: Dict[str, Dict[str, Any]] = {}
     for ev in events:
@@ -260,14 +268,24 @@ def deduplicate_and_rank(
         1 if e.get("source_type") == "official_rss" else 0,
         int(e.get("points") or 0),
     )
-    rss_items = sorted((e for e in by_key.values() if e.get("source_type") == "official_rss"), key=sort_key, reverse=True)
-    hn_items = sorted((e for e in by_key.values() if e.get("source_type") != "official_rss"), key=sort_key, reverse=True)
-    selected = rss_items[:max_rss] + hn_items[:max_hn]
-    if len(selected) < max_items:
-        used = {id(e) for e in selected}
-        leftovers = sorted((e for e in by_key.values() if id(e) not in used), key=sort_key, reverse=True)
-        selected.extend(leftovers[: max_items - len(selected)])
-    return sorted(selected, key=sort_key, reverse=True)[:max_items]
+    # Order by rank within a source, breaking ties by recency. Retain the
+    # existing RSS/HN reservations, then fill gaps with available stories.
+    ranks = defaultdict(int)
+    ordered = []
+    for ev in sorted(by_key.values(), key=sort_key, reverse=True):
+        source = ev.get("source") or ev.get("source_type")
+        ordered.append((ranks[source], ev))
+        ranks[source] += 1
+    selected, spare = [], []
+    available = {"official_rss": max_rss, "hn_story": max_hn}
+    for _, ev in sorted(ordered, key=lambda pair: pair[0]):
+        kind = ev.get("source_type") or "hn_story"
+        if available.get(kind, 0):
+            selected.append(ev)
+            available[kind] -= 1
+        else:
+            spare.append(ev)
+    return (selected + spare)[:max_items]
 
 
 def load_team_directions(config_dir: pathlib.Path = DEEP_DIVE_CONFIG_DIR) -> List[str]:
@@ -314,7 +332,9 @@ def analyze_event_with_deepseek(event: Dict[str, Any], directions: List[str]) ->
     api_key = os.getenv("DEEPSEEK_API_KEY", "").strip()
     if not api_key:
         return None
-    api_base = os.getenv("DEEPSEEK_API_BASE", "https://api.deepseek.com/v1").rstrip("/")
+    api_base = (os.getenv("DEEPSEEK_API_BASE", "").strip() or "https://api.deepseek.com/v1").rstrip("/")
+    if not api_base.startswith("https://"):
+        return None
     model = os.getenv("DEEPSEEK_MODEL", "deepseek-chat").strip() or "deepseek-chat"
     prompt = (
         "你是独立小团队的 AI 商业分析师。团队规模 2.5 人，主线方向：\n"
@@ -340,17 +360,10 @@ def analyze_event_with_deepseek(event: Dict[str, Any], directions: List[str]) ->
         },
         ensure_ascii=False,
     ).encode("utf-8")
-    req = urllib.request.Request(
-        f"{api_base}/chat/completions",
-        data=body,
-        headers={
-            "Authorization": f"Bearer {api_key}",
-            "Content-Type": "application/json",
-            "User-Agent": UA,
-        },
-        method="POST",
-    )
     try:
+        req = urllib.request.Request(f"{api_base}/chat/completions", data=body,
+                                     headers={"Content-Type": "application/json", "User-Agent": UA})
+        req.add_unredirected_header("Authorization", f"Bearer {api_key}")
         with urllib.request.urlopen(req, timeout=25, context=SSL_CTX) as resp:
             raw = json.loads(resp.read().decode("utf-8", errors="ignore"))
         content = json.loads(raw["choices"][0]["message"]["content"])
@@ -368,7 +381,7 @@ def analyze_event_with_deepseek(event: Dict[str, Any], directions: List[str]) ->
             "team_note": note[:140],
             "mode": f"llm:{model}",
         }
-    except (urllib.error.URLError, OSError, KeyError, IndexError, TypeError, ValueError, json.JSONDecodeError):
+    except (urllib.error.URLError, OSError, KeyError, IndexError, TypeError, ValueError, AttributeError):
         return None
 
 
@@ -377,10 +390,10 @@ def enrich_events(
     prev_events: List[Dict[str, Any]],
     directions: List[str],
     *,
-    use_llm: bool = True,
+    use_llm: bool = False,
 ) -> int:
     cache: Dict[str, Dict[str, str]] = {}
-    for item in prev_events:
+    for item in (prev_events if use_llm else []):
         eid = str(item.get("id") or "")
         analysis = item.get("analysis")
         if eid and isinstance(analysis, dict) and str(analysis.get("mode", "")).startswith("llm:"):
@@ -389,7 +402,7 @@ def enrich_events(
     llm_calls = 0
     for ev in events:
         eid = str(ev.get("id") or "")
-        if eid in cache:
+        if use_llm and eid in cache:
             ev["analysis"] = cache[eid]
             continue
         analyzed = analyze_event_with_deepseek(ev, directions) if use_llm else None
@@ -412,24 +425,53 @@ def load_previous_events(path: pathlib.Path = OUT_JSON) -> List[Dict[str, Any]]:
         return []
 
 
-def run(output_path: pathlib.Path = OUT_JSON, *, offline: bool = False, use_llm: bool = True) -> Dict[str, Any]:
+def run(output_path: pathlib.Path = OUT_JSON, *, offline: bool = False, use_llm: bool = False) -> Dict[str, Any]:
     prev_events = load_previous_events(output_path)
     if offline:
-        events = prev_events
-        llm_calls = 0
+        return {"items": prev_events, "llm_calls": 0, "updated": False}
     else:
-        raw_events = fetch_official_rss() + fetch_hn_frontier_stories()
-        events = deduplicate_and_rank(raw_events)
-        if not events:
+        audit = {}
+        raw_events = fetch_official_rss(today=market_today(), audit=audit) + fetch_hn_frontier_stories(audit=audit)
+        successful = sum(entry["status"] in ("read", "empty") for entry in audit.values())
+        if output_path == OUT_JSON:
+            write_collection_coverage(BASE_DIR, "frontier", dict(sources=audit, successful_requests=successful))
+        if not raw_events:
             print("[FRONTIER] 本轮未拉取到新大事件（可能网络受限），保留现有 data/frontier_events.json 不覆盖。")
-            return {"items": prev_events, "llm_calls": 0, "updated": False}
-        directions = load_team_directions()
+            return {"items": prev_events, "llm_calls": 0, "updated": False, "failed": not successful}
+        # Keep unexpired events only for unavailable publishers, and expose their provenance.
+        unavailable = {name + " 官方博客" for name, _ in RSS_FEEDS
+                       if audit.get(name, {}).get("status") not in (None, "read", "empty")}
+        if any(key.startswith("HN ") and entry["status"] not in ("read", "empty") for key, entry in audit.items()):
+            unavailable.add("Hacker News 高赞主贴")
+        retained = []
+        today = market_today()
+        seen = {item["id"] for item in raw_events}
+        for event in prev_events:
+            if event.get("id") in seen or event.get("source") not in unavailable:
+                continue
+            published = event.get("published_at", "")
+            age = _parse_age_days(published, today)
+            if 0 <= age <= 30 and published <= today.isoformat():
+                retained.append(dict(event, age_days=age, retained=True))
+        events = deduplicate_and_rank(raw_events + retained)
+        if not events:
+            return {"items": prev_events, "llm_calls": 0, "updated": False, "failed": True}
+        directions = load_team_directions() if use_llm else []
         llm_calls = enrich_events(events, prev_events, directions, use_llm=use_llm)
+        if output_path == OUT_JSON:
+            rules = sum(e["analysis"]["mode"] == "rule" for e in events)
+            enabled = use_llm and bool(os.getenv("DEEPSEEK_API_KEY", "").strip())
+            write_collection_coverage(BASE_DIR, "frontier", dict(
+                sources=audit, successful_requests=successful, selected=len(events),
+                candidates=len(raw_events), retained=sum(bool(e.get("retained")) for e in events),
+                latest_published=max(e["published_at"] for e in events),
+                analysis=dict(configured=enabled, new=llm_calls, cached=len(events)-rules-llm_calls,
+                              rules=rules, fallback=rules if enabled else 0)))
 
     payload = {
         "version": 1,
-        "generated_at": datetime.datetime.now().strftime("%Y-%m-%d %H:%M"),
-        "sources": [s for s, _ in RSS_FEEDS] + ["Hacker News 高赞主贴 (points>180)"],
+        "generated_at": market_now().isoformat(timespec="seconds"),
+        "sources": [s for s, _ in RSS_FEEDS] + ["Hacker News 高赞主贴 (points>=180)"],
         "items": events,
     }
     output_path = pathlib.Path(output_path)
@@ -443,11 +485,12 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description="AI 前沿大事件预警采集器（官方博客 RSS + HN 高赞主贴）")
     parser.add_argument("--output", default=str(OUT_JSON), help="输出 JSON 路径")
     parser.add_argument("--offline", action="store_true", help="不联网，保留并校验现有快照")
-    parser.add_argument("--no-llm", action="store_true", help="跳过 DeepSeek 冲击简评")
+    parser.add_argument("--no-llm", action="store_true", help=argparse.SUPPRESS)
     args = parser.parse_args(argv)
-    res = run(pathlib.Path(args.output), offline=args.offline, use_llm=not args.no_llm)
-    print(f"[FRONTIER] AI 前沿大事件刷新完成：事件={len(res['items'])} 条, DeepSeek新简评={res['llm_calls']} 条 -> {args.output}")
-    return 0
+    res = run(pathlib.Path(args.output), offline=args.offline, use_llm=False)
+    state = "已更新" if res["updated"] else "沿用历史快照"
+    print(f"[FRONTIER] {state}：事件={len(res['items'])} 条，本地规则匹配 -> {args.output}")
+    return int(bool(res.get("failed")))
 
 
 if __name__ == "__main__":

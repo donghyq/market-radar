@@ -125,7 +125,7 @@ class CollectedCommentsTest(unittest.TestCase):
         self.assertIn(records[0], selected)
         self.assertIn(records[-1], selected)
 
-    def test_daily_discovery_backfills_at_beijing_midnight_and_deduplicates_before_sampling(self):
+    def test_daily_discovery_keeps_all_new_rows_and_stops_on_repeated_page(self):
         as_of = datetime.fromisoformat("2026-12-07T02:22:00+08:00")
         _, original_responses = self.appstore_responses()
         cutoff = "2026-12-03T18:22:00+00:00"
@@ -160,18 +160,18 @@ class CollectedCommentsTest(unittest.TestCase):
             patch("radar_cli.urllib.request.urlopen", side_effect=responses),
         ):
             self.assertEqual(collect_discovery(self.conn)["App Store"], 1)
-        self.assertEqual(len(pages), 1)
-        self.assertIn("/page=1/", pages[0])
+        self.assertEqual(len(pages), 2)
+        self.assertIn("/page=2/", pages[1])
         reviews = [row for row in load_comments(self.conn) if row["comment_id"] not in known]
-        self.assertEqual(len(reviews), 12)
+        self.assertEqual(len(reviews), 30)
         self.assertEqual([row["commented_at"] for row in reviews].count(cutoff), 6)
-        self.assertEqual([row["commented_at"] for row in reviews].count(delayed), 6)
+        self.assertEqual([row["commented_at"] for row in reviews].count(delayed), 24)
         coverage = json.loads((self.root / "data/coverage/2026-12-07/market.json").read_text("utf-8"))
         self.assertEqual(coverage["review_window_end"], as_of.isoformat())
         self.assertEqual(coverage["review_window_hours"], 72)
         self.assertEqual(coverage["sources"]["App Store"], dict(
             review_feeds_read=1, review_feeds_with_rows=1, review_rows_seen=51, review_rows_in_window=48,
-            review_rows_after_dedup=30, review_rows_sampled=12, new_signals=1, review_rows_added=12,
+            review_rows_after_dedup=30, review_rows_sampled=30, new_signals=1, review_rows_added=30,
         ))
 
     def test_app_catalog_keeps_listings_after_review_rate_limit(self):
@@ -209,7 +209,7 @@ class CollectedCommentsTest(unittest.TestCase):
             save_comment(self.conn, stored)
 
         def feed(app_id, *, page_limit, strict, review_sample):
-            self.assertEqual(page_limit, 1)
+            self.assertEqual(page_limit, 6)
             self.assertTrue(strict)
             if app_id == 204:
                 raise OSError("feed unavailable")
@@ -225,7 +225,7 @@ class CollectedCommentsTest(unittest.TestCase):
             _, totals = collect_feedback(self.conn, self.root, daily=as_of, read=catalog, reviews=feed)
             featured.assert_not_called()
         self.assertEqual(totals["signals"], 5)
-        self.assertEqual(totals["comments"], 7)
+        self.assertEqual(totals["comments"], 25)
         comments = load_comments(self.conn)
         self.assertEqual([row["commented_at"] for row in comments].count("2026-11-26"), 1)
         self.assertEqual(next(row["content"] for row in comments if row["comment_id"] == "27"), edited["content"])
@@ -237,8 +237,8 @@ class CollectedCommentsTest(unittest.TestCase):
         self.assertEqual(targets[0]["visible_by_source_day"], {"2026-11-26": 1, "2026-11-27": 24})
         self.assertEqual(targets[0]["reviews_in_window"], 25)
         self.assertEqual(targets[0]["reviews_after_dedup"], 25)
-        self.assertEqual(targets[0]["sampled_reviews"], 7)
-        self.assertEqual(targets[0]["added_comments"], 7)
+        self.assertEqual(targets[0]["sampled_reviews"], 25)
+        self.assertEqual(targets[0]["added_comments"], 25)
         self.assertEqual(targets[-1]["reviews_in_window"], 1)
         self.assertEqual(targets[-1]["reviews_after_dedup"], 0)
         self.assertEqual(targets[-1]["added_comments"], 0)

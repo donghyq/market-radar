@@ -10,9 +10,10 @@ from html.parser import HTMLParser
 from urllib.error import HTTPError
 
 import radar_cli
+from collection_audit import error_code, pause_source, source_paused
 from evidence.record_identity import normalized_text
-from evidence.user_comments import sample_public_reviews, save_comment
-from signal_time import epoch_time
+from evidence.user_comments import DAILY_REVIEW_WINDOW_HOURS, sample_public_reviews, save_comment
+from signal_time import epoch_time, market_now
 
 
 CONFIG = pathlib.Path(__file__).resolve().parents[2] / "config" / "consumer_queries.json"
@@ -109,6 +110,7 @@ def fetch_steam_reviews(conn, app_id, *, fetch=read_steam_review_page, page_limi
     params = {"appid": int(app_id), "filter": 1, "languages": ["schinese", "tchinese"],
               "review_type": 0, "purchase_type": 1, "num_per_page": 100, "cursor": "*"}
     reviews = {}
+    cutoff = market_now().timestamp() - DAILY_REVIEW_WINDOW_HOURS * 3600
     for _ in range(page_limit):
         try:
             response = fetch(params)
@@ -116,7 +118,9 @@ def fetch_steam_reviews(conn, app_id, *, fetch=read_steam_review_page, page_limi
             if not isinstance(entries, list):
                 raise ValueError("unexpected Steam review list")
         except (OSError, ValueError, KeyError, TypeError) as exc:
-            if isinstance(exc, HTTPError) and exc.code in (401, 403, 429) and not reviews:
+            if isinstance(exc, HTTPError) and exc.code in (401, 403, 429):
+                pause_source(radar_cli.BASE_WORKSPACE, "Steam", error_code(exc))
+            if not reviews and (page_limit == 1 or isinstance(exc, HTTPError) and exc.code in (401, 403, 429)):
                 raise
             print(f"[WARN] Steam 公开评测分页结束 ({app_id}): {type(exc).__name__}")
             break
@@ -136,32 +140,54 @@ def fetch_steam_reviews(conn, app_id, *, fetch=read_steam_review_page, page_limi
         cursor = response.get("cursor")
         if not entries or not cursor or cursor == params["cursor"]:
             break
+        if review_sample is not sample_public_reviews and all(
+                0 < int(row.get("timestamp_created") or 0) < cutoff for row in entries):
+            break
         params["cursor"] = cursor
     return review_sample(reviews.values())
 
 
-def collect_steam(conn, terms, *, fetch=read_public_page, review_pages=3, review_sample=sample_public_reviews):
+def collect_steam(conn, terms, *, fetch=read_public_page, review_pages=3, review_sample=sample_public_reviews,
+                  offset=0, focus=None, audit=None):
     seen = set()
-    for term in terms:
+    focus = focus or {}
+    for term in dict.fromkeys([*focus, *terms]):
+        if source_paused(radar_cli.BASE_WORKSPACE, "Steam"):
+            break
+        check = dict(term=term, status="empty")
+        if audit is not None:
+            audit.append(check)
         try:
             query = urllib.parse.urlencode({"term": term, "l": "schinese", "cc": "cn"})
-            item = next((row for row in steam_items(fetch(f"{STEAM}/search/?{query}")) if row[0] not in seen), None)
+            choices = [row for row in steam_items(fetch(f"{STEAM}/search/?{query}")) if row[0] not in seen][:6]
+            if term in focus:
+                item = next((row for row in choices if row[0] == focus[term]), None)
+            else:
+                item = choices[offset % len(choices)] if choices else None
             if not item:
                 continue
             app_id, title, price, day = item
             seen.add(app_id)
+            check["target"] = app_id
             url = f"{STEAM}/app/{app_id}/"
             try:
                 reviews = fetch_steam_reviews(conn, app_id, page_limit=review_pages, review_sample=review_sample)
-            except (OSError, ValueError) as exc:
+                check.update(status="read", sampled=len(reviews))
+            except (OSError, ValueError, TypeError, KeyError) as exc:
+                check["status"] = error_code(exc)
                 print(f"[WARN] Steam 公开评测未获取 ({app_id}): {exc}")
                 reviews = None
             yield save_catalog_item(
                 conn, "Steam", PRODUCT, term, url, title, title,
                 price=price, reviews=reviews, released=day,
             )
+            if check["status"] in ("http_401", "http_403", "http_429"):
+                break
         except (OSError, ValueError) as exc:
+            check["status"] = error_code(exc)
             print(f"[WARN] Steam 目录采集跳过 ({term}): {exc}")
+            if getattr(exc, "code", None) in (401, 403, 429):
+                break
 
 
 def notion_product(page):

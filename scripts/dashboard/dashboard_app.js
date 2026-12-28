@@ -85,7 +85,7 @@ function renderPersonaAndFreshness() {
   const distribution = new Map(windows.map(([key]) => [key, {signals: 0, comments: 0}]));
   const now = Date.now();
   for (const record of DATA.signals || []) {
-    if (record.is_noise) continue;
+    if (record.is_noise || record.verified_wechat === false) continue;
     const {hour24, tier} = signalTiming(record, now);
     const counts = distribution.get(hour24 ? '24h' : tier);
     counts[record.record_type === 'comment' ? 'comments' : 'signals']++;
@@ -135,8 +135,9 @@ function renderPersonaAndFreshness() {
   const layer = ps.signal_layer_breakdown || {};
   const demandCnt = Number(layer.demand || 0);
   const catalogCnt = Number(layer.catalog || 0);
-  const layerNote = catalogCnt > 0
-    ? `仅统计真实需求与交易信号 ${demandCnt.toLocaleString('zh-CN')} 条（已自动隔离 ${catalogCnt.toLocaleString('zh-CN')} 条静态应用/模板上架目录干扰）`
+  const contextCnt = Number(layer.context || 0);
+  const layerNote = catalogCnt + contextCnt > 0
+    ? `画像统计覆盖 ${demandCnt.toLocaleString('zh-CN')} 条动态。已排除静态目录 ${catalogCnt.toLocaleString('zh-CN')} 条、背景资讯 ${contextCnt.toLocaleString('zh-CN')} 条。`
     : `按近 30 天当下信号热度排序`;
 
   const el = document.getElementById("tab-persona");
@@ -249,14 +250,22 @@ function ensureCommentsLoaded() {
   return commentsPayloadPromise;
 }
 
+async function loadHostedPayload(path) {
+  async function read(src) {
+    const response = await fetch(src);
+    if (!response.ok) throw new Error("HTTP " + response.status);
+    return response.json();
+  }
+  const manifest = await read(path);
+  if (!Array.isArray(manifest.parts)) return manifest;
+  const parts = await Promise.all(manifest.parts.map(read));
+  return JSON.parse(parts.join(""));
+}
+
 function ensureMarketLoaded() {
   if (window.__MARKET_LOADED__ || !DATA.hosted_assets?.market) return Promise.resolve();
   if (marketPayloadPromise) return marketPayloadPromise;
-  marketPayloadPromise = fetch(DATA.hosted_assets.market)
-    .then(resp => {
-      if (!resp.ok) throw new Error("HTTP " + resp.status);
-      return resp.json();
-    })
+  marketPayloadPromise = loadHostedPayload(DATA.hosted_assets.market)
     .then(payload => {
       const existingComments = (DATA.signals || []).filter(r => r.record_type === "comment");
       if (Array.isArray(payload.signals)) DATA.signals = payload.signals.concat(existingComments);
@@ -285,11 +294,7 @@ function ensureMarketLoaded() {
 function ensureInstitutionsLoaded() {
   if (window.__INST_LOADED__ || !DATA.hosted_assets?.institutions) return Promise.resolve();
   if (instPayloadPromise) return instPayloadPromise;
-  instPayloadPromise = fetch(DATA.hosted_assets.institutions)
-    .then(resp => {
-      if (!resp.ok) throw new Error("HTTP " + resp.status);
-      return resp.json();
-    })
+  instPayloadPromise = loadHostedPayload(DATA.hosted_assets.institutions)
     .then(payload => {
       if (payload.institutions) DATA.institutions = payload.institutions;
       if (payload.enterprise_directory) DATA.enterprise_directory = payload.enterprise_directory;
@@ -440,6 +445,61 @@ let SIG_PAGE = 1;
 const SIG_PAGE_SIZE = 50;
 let FILTERED_SIGS = [];
 
+function channelGroup(raw) {
+  const channel = String(raw || '').trim();
+  if (/^App\s?Store/.test(channel)) return 'App Store';
+  if (/^Hacker\s?News/.test(channel)) return 'Hacker News';
+  if (channel === '小众软件') return '小众软件论坛';
+  for (const prefix of ['V2EX', 'GitHub', '小众软件论坛', '微信公众号', 'B站', '小红书', '闲鱼', '蝉妈妈']) {
+    if (channel.startsWith(prefix)) return prefix;
+  }
+  return channelLabel(channel);
+}
+
+function rotatePlatforms(sorted) {
+  // Keep recency within each platform. Exhausted groups simply drop out.
+  const groups = new Map();
+  for (const row of sorted) {
+    const key = channelGroup(row.signal.channel);
+    if (!groups.has(key)) groups.set(key, []);
+    groups.get(key).push(row);
+  }
+  const result = [];
+  for (let i = 0; groups.size; i++) {
+    for (const [key, rows] of groups) {
+      result.push(rows[i]);
+      if (i + 1 === rows.length) groups.delete(key);
+    }
+  }
+  return result;
+}
+
+function collectionPanel() {
+  const run = DATA.collection;
+  if (!run?.checked) return '';
+  const time = stamp => stamp ? new Date(stamp).toLocaleString('zh-CN', { timeZone: 'Asia/Shanghai', hour12: false }) : '暂无';
+  const delayed = !run.success || Date.now() > Date.parse(run.next_due);
+  const state = delayed ? '采集延迟' : run.partial ? '部分来源未完成' :
+    (run.new_signals || run.new_comments) ? '已更新' : '本轮无新增';
+  const block = (kind, title) => {
+    const counts = run[kind] || {};
+    const remaining = run.remaining?.[kind] || {};
+    const total = Object.values(counts).reduce((sum, n) => sum + n, 0);
+    const keys = [...new Set([...Object.keys(remaining), ...Object.keys(counts)])];
+    return `<div><strong>${title} · ${total} 条</strong><div class="source-summary">${keys.map(key => {
+      const n = counts[key] || 0;
+      const gap = remaining[key] || 0;
+      const pct = total ? (100*n/total).toFixed(1) : 0;
+      return `<span>${esc(key)} <b>${n}</b> · ${pct}%${gap ? ' · 还差 ' + gap : ''}</span>`;
+    }).join('')}</div></div>`;
+  };
+  return `<details class="source-coverage"><summary>${esc(run.day)} · 北京时间 · ${state} · 本轮新增 ${run.new_signals} 条动态、${run.new_comments} 条评论 · 查看各平台占比</summary>
+    <p>最近检查 ${time(run.checked)}　市场采集成功 ${time(run.success)}　最近新增 ${time(run.changed)}</p>
+    ${run.alerts?.length ? '<p>' + run.alerts.map(esc).join('　') + '</p>' : ''}
+    ${block('signals','当日有效新动态')}${block('comments','当日新增评论')}
+    <small>按首次入库时间统计。缺口按各平台当日采集目标计算，独立于下方筛选和排序。</small></details>`;
+}
+
 function renderSignals() {
   const sigs = DATA.signals || [];
   const allAuds = [...new Set(sigs.map(s => cleanText(s.audience_tag)).filter(Boolean))];
@@ -452,7 +512,13 @@ function renderSignals() {
     .map(s => [s.classification.category_id, s.classification.category]));
   const classificationOptions = [...classifications].sort((a, b) => a[1].localeCompare(b[1], 'zh-CN'));
 
-  document.getElementById('tab-signals').innerHTML = `
+  // Comment chunks can finish loading after someone has already started searching.
+  const panel = document.getElementById('tab-signals');
+  const previous = [...panel.querySelectorAll('.signal-controls input, .signal-controls select')];
+  const focused = previous.find(field => field === document.activeElement);
+  const recordType = selectedRecordType();
+  panel.innerHTML = `
+    ${collectionPanel()}
     ${coverage ? `
       <div class="record-views" id="recordViews" role="group" aria-label="按记录类型查看">
         <span>库内总量</span>
@@ -461,7 +527,7 @@ function renderSignals() {
         <button type="button" class="btn" data-record-type="comment" aria-pressed="false" onclick="selectRecordView(this)">评论 ${comments.length.toLocaleString('zh-CN')}</button>
       </div>` : '<div class="record-views"><span>评论明细请在本地看板查看。</span></div>'}
     <div class="signal-controls" style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px;">
-      <input id="qInput" style="max-width:260px;" aria-label="搜索展示编号、原文或标签" placeholder="搜索编号（S12 / C12）、原文或标签" oninput="SIG_PAGE=1;filterRows()">
+      <input id="qInput" style="max-width:260px;" aria-label="搜索编号、渠道、作者、原文或标签，用空格组合多个关键词" placeholder="编号、渠道、作者或关键词，空格分隔" oninput="SIG_PAGE=1;filterRows()">
       <select id="timeSelect" style="max-width:205px;" aria-label="按发布时效筛选" onchange="SIG_PAGE=1;filterRows()">
         <option value="24h">近 24 小时</option>
         <option value="7d" selected>近 7 天</option>
@@ -479,7 +545,7 @@ function renderSignals() {
         <option value="all" selected>全部品类</option>
       </select>` : ''}
       ${coverage || DATA.consumer_market ? `<select id="sortSelect" aria-label="排序方式" onchange="SIG_PAGE=1;filterRows()">
-        ${DATA.consumer_market ? '<option value="market" selected>有付费依据优先</option>' : ''}
+        ${DATA.consumer_market ? '<option value="balanced" selected>平台均衡 · 各平台最新优先</option><option value="market">有付费依据优先</option>' : ''}
         <option value="post">发帖时间优先</option>
         ${coverage ? '<option value="comment"' + (DATA.consumer_market ? '' : ' selected') + '>新评时间优先</option>' : ''}
       </select>` : ''}
@@ -498,6 +564,7 @@ function renderSignals() {
       <select id="noiseSelect" style="max-width:120px;" aria-label="按有效性筛选" onchange="SIG_PAGE=1;filterRows()">
         <option value="valid">${coverage ? '有效记录' : '有效信号'}</option>
         ${coverage ? '<option value="demand">独立需求证据</option><option value="review">待核实</option><option value="promotion">推广线索</option>' : ''}
+        <option value="wechat_pending">公众号待核实</option>
         <option value="all">含噪音</option>
       </select>
       ${intents.length ? '<select id="commentIntentSelect" aria-label="按评论意图筛选" onchange="SIG_PAGE=1;filterRows()"><option value="">全部评论意图</option>'
@@ -520,6 +587,20 @@ function renderSignals() {
     </div>
     <div id="sigPager" style="display:flex;justify-content:space-between;align-items:center;margin-top:12px;"></div>
   `;
+  for (const old of previous) {
+    const current = document.getElementById(old.id);
+    if (!current || (current.options && ![...current.options].some(o => o.value === old.value))) continue;
+    current.value = old.value;
+    if (old === focused) {
+      current.focus({preventScroll: true});
+      if (old.selectionStart != null) current.setSelectionRange(old.selectionStart, old.selectionEnd);
+    }
+  }
+  if (recordType) {
+    for (const button of panel.querySelectorAll('#recordViews button')) {
+      button.setAttribute('aria-pressed', String(button.dataset.recordType === recordType));
+    }
+  }
   filterRows();
 }
 
@@ -579,7 +660,7 @@ function renderSigPage() {
           <b>${escapeHtml(recordIdLabel(s))}</b><br>
           ${freshBadge(timing.tier, signalPublishedText(s), timing.hour24)}<br>
           ${commentTime}
-          <small>入库 ${esc(colDate)}</small>
+          <small>观测 ${esc(colDate)}</small>
         </td>
         <td>
           <span class="pill" title="${esc(s.channel)}">${esc(channelLabel(s.channel))}</span><br>
@@ -1072,6 +1153,19 @@ function openSnap(key) {
   if (parent && parent.url !== source?.url) {
     hint.append(evidenceLink(parent, '原帖'));
   }
+  if (!isComment && s.verified_wechat === false) {
+    hint.append(s.content ? '未通过公众号正文或去重规则' : '仅有标题，待补充正文');
+  }
+  const related = !isComment && s.channel === '微信公众号' && sourceLink(s.related_article?.url);
+  if (related) {
+    if (hint.hasChildNodes()) hint.append(' · ');
+    hint.append(evidenceLink(related, s.related_article.publisher + ' 同日同题文章（独立来源）'));
+  }
+  const reprint = !isComment && s.channel === '微信公众号' && sourceLink(s.reprint_url);
+  if (reprint) {
+    if (hint.hasChildNodes()) hint.append(' · ');
+    hint.append(evidenceLink(reprint, '冷月清谈转载（含原文链接）'));
+  }
   const profile = isComment && sourceLink(s.author_profile_url);
   if (profile) {
     if (hint.hasChildNodes()) hint.append(' · ');
@@ -1402,11 +1496,17 @@ function switchTab(id) {
   if (Object.hasOwn(INSTITUTION_PAGES, id)) renderInstitutionPage(id);
 }
 
-function signalMatches(s, query) {
+function signalMatches(s, terms) {
   const tags = s.profile_tags ? commentTagLines(s).join(' ') : '';
-  return [displayedId(s), s.title, s.content, s.author_or_app, s.audience_tag, tags,
+  const wechat = s.channel === '微信公众号' && /^https:\/\/mp\.weixin\.qq\.com\/s[/?]/.test(s.source_url)
+    ? ['公众号原文', 'mp.weixin.qq.com', s.source_tier, s.metric_secondary,
+      s.verified_wechat === true ? '有效公众号' : s.verified_wechat === false ? '公众号待核实' : '',
+      s.reprint_url ? '冷月清谈 转载' : '',
+      s.related_article ? '同日同题文章 ' + s.related_article.publisher : ''].join(' ') : '';
+  const text = [displayedId(s), channelLabel(s.channel), s.title, s.content, s.author_or_app, s.audience_tag, tags, wechat,
     s.classification?.category, s.classification?.topic, s.classification?.product_name,
-    MARKET_SEGMENTS[s.market?.segment], ...marketLabelLines(s.market), ...commentLabelLines(s)].join(' ').toLowerCase().includes(query);
+    MARKET_SEGMENTS[s.market?.segment], ...marketLabelLines(s.market), ...commentLabelLines(s)].join(' ').normalize('NFKC').toLowerCase();
+  return terms.every(term => text.includes(term));
 }
 
 function capGeekRows(rows) {
@@ -1420,7 +1520,8 @@ function capGeekRows(rows) {
 
 function filterRows() {
   const sigs = DATA.signals || [];
-  const q = (document.getElementById('qInput')?.value || '').trim().toLowerCase();
+  const q = (document.getElementById('qInput')?.value || '').normalize('NFKC').trim().toLowerCase();
+  const terms = q.split(/\s+/);
   const id = q.match(/^#?([sc]\d+)$/)?.[1] || (q.startsWith('#') ? q.slice(1) : '');
   const ch = document.getElementById('chSelect')?.value || '';
   const tMode = document.getElementById('timeSelect')?.value || '7d';
@@ -1444,6 +1545,8 @@ function filterRows() {
   const now = Date.now();
   const timing = new Map(sigs.map(s => [s, signalTiming(s, now)]));
   const noiseMatches = s => {
+    if (noise === 'wechat_pending') return s.verified_wechat === false;
+    if (noise === 'valid' && s.verified_wechat === false) return false;
     if (noise === 'demand') return s.counts_as_demand === true;
     if (noise === 'review') return s.evidence_status === 'unverified';
     if (noise === 'promotion') return s.evidence_status === 'promotional';
@@ -1479,7 +1582,7 @@ function filterRows() {
     if (aud && cleanText(s.audience_tag) !== aud && cleanText(post.audience_tag) !== aud) return false;
     if (q) {
       if (id) return String(displayedId(s)).toLowerCase() === id;
-      return signalMatches(s, q) || (post !== s && signalMatches(post, q));
+      return signalMatches(s, terms) || (post !== s && signalMatches(post, terms));
     }
     return true;
   });
@@ -1500,7 +1603,8 @@ function filterRows() {
   const sorted = [...rows.values()].sort((a, b) => (sortMode === 'market' ? b.priority - a.priority : 0)
     || sortTime(b) - sortTime(a)
     || recordIdOrder.compare(a.signal.id, b.signal.id));
-  FILTERED_SIGS = marketFilter === 'consumer' ? capGeekRows(sorted) : sorted;
+  const ordered = sortMode === 'balanced' ? rotatePlatforms(sorted) : sorted;
+  FILTERED_SIGS = marketFilter === 'consumer' ? capGeekRows(ordered) : ordered;
   renderSigPage();
 }
 

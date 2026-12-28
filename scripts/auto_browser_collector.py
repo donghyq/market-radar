@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 """
 蝉妈妈 / 闲鱼 / 小红书 全自动真机 XHR 精确采集器
-利用本地 .browser_profile 登录态 + 反 webdriver 检测，直接拦截并精确解析：
+使用本地浏览器登录态读取获准访问的内容。仅在本机手动运行。
 1. 闲鱼 (mtop.taobao.idlemtopsearch.pc.search/1.0)：提取真实商品描述、价格、想要人数、好评标签、地区与单品直达链接；
 2. 小红书 (so.xiaohongshu.com/api/sns/web/v2/search/notes)：提取真实痛点笔记标题、点赞数、作者、发布日期与 xsec_token 链接；
 3. 蝉妈妈 (/douyin/ 搜索与热榜 API)：提取抖音带货选品、低粉爆款视频与实时商业热词。
@@ -18,7 +18,8 @@ import sys
 import urllib.parse
 from typing import Any, Dict, List
 
-from signal_time import MARKET_TIMEZONE, market_today, source_time
+from signal_time import MARKET_TIMEZONE, market_now, market_today, source_time
+from collection_schedule import LOGIN_CHANNELS, login_limits, login_remaining
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 
@@ -64,7 +65,6 @@ def load_default_keywords(key="browser_xhr_keywords") -> str:
     return "microduck,桌面机器人,知识动画代做,标书检查,考研学习规划表" if key == "browser_xhr_keywords" else ""
 
 CHROME_PATH = find_system_browser()
-TODAY = market_today()
 
 
 def parse_xhs_date(tag_text: str) -> str:
@@ -125,7 +125,7 @@ def parse_xianyu_response(data: Dict[str, Any], kw: str) -> List[Dict[str, str]]
                 "m2": tag_summary[:60],
                 "price": f"¥{price_val}" if price_val else "定制报价",
                 "url": f"https://www.goofish.com/item?id={item_id}" if item_id else f"https://www.goofish.com/search?q={urllib.parse.quote(kw)}",
-                "pub": TODAY.isoformat(),
+                "pub": market_today().isoformat(),
             })
         except Exception:
             continue
@@ -153,7 +153,7 @@ def parse_xhs_response(data: Dict[str, Any], kw: str) -> List[Dict[str, str]]:
                     pub_raw = tg.get("text") or ""
             pub_dt = parse_xhs_date(pub_raw)
             # 拦截超 180 天的陈旧小红书笔记
-            if pub_dt and (TODAY - datetime.date.fromisoformat(pub_dt[:10])).days > 180:
+            if pub_dt and (market_today() - datetime.date.fromisoformat(pub_dt[:10])).days > 180:
                 continue
 
             url = f"https://www.xiaohongshu.com/explore/{nid}" + (f"?xsec_token={xsec}&xsec_source=pc_search" if xsec else "")
@@ -188,7 +188,7 @@ def parse_chanmama_response(url: str, data: Dict[str, Any], kw: str) -> List[Dic
     if not isinstance(rows, list):
         return out
 
-    for r in rows[:15]:
+    for r in rows:
         if not isinstance(r, dict):
             continue
         title = str(r.get("title") or r.get("product_title") or r.get("aweme_title") or "").strip()
@@ -212,7 +212,7 @@ def parse_chanmama_response(url: str, data: Dict[str, Any], kw: str) -> List[Dic
             "m2": f"检索词: {kw}",
             "price": f"¥{price}" if price else "抖音商业数据",
             "url": "https://www.chanmama.com/douyin/",
-            "pub": TODAY.isoformat(),
+            "pub": market_today().isoformat(),
         })
     return out
 
@@ -263,7 +263,7 @@ class XianyuSearchStopped(Exception):
     """Stop this sampling pass after a navigation or service failure."""
 
 
-def collect_xianyu_once(page, keywords):
+def collect_xianyu_once(page, keywords, *, consumer_only=True, paused=None):
     from playwright.sync_api import Error as BrowserError, TimeoutError as BrowserTimeout
     from collectors.consumer_sources import UNRELATED_LISTING
 
@@ -275,7 +275,9 @@ def collect_xianyu_once(page, keywords):
                 "mtop.taobao.idlemtopsearch.pc.search/1.0" in endpoint.path.casefold())
 
     collected = {}
-    for keyword in dict.fromkeys(keywords[:4]):
+    for index, keyword in enumerate(dict.fromkeys(keywords[:4])):
+        if index:
+            page.wait_for_timeout(8000)
         search_url = "https://www.goofish.com/search?q=" + urllib.parse.quote(keyword)
         print(f"[闲鱼] 正在检索 {keyword}", flush=True)
         try:
@@ -296,9 +298,13 @@ def collect_xianyu_once(page, keywords):
             if failure := xianyu_payload_failure(payload):
                 raise XianyuSearchStopped(failure)
         except BrowserTimeout:
+            if paused is not None:
+                paused.add("xianyu")
             print("[闲鱼] 等待搜索接口返回超时，本轮停止。")
             break
         except (XianyuSearchStopped, BrowserError) as exc:
+            if paused is not None:
+                paused.add("xianyu")
             reason = str(exc) if isinstance(exc, XianyuSearchStopped) else "浏览器导航或连接异常"
             print(f"[闲鱼] {reason}，本轮停止。")
             break
@@ -307,12 +313,10 @@ def collect_xianyu_once(page, keywords):
         for row in parse_xianyu_response(payload, keyword):
             url = row["url"]
             if (not re.fullmatch(r"https://www\.goofish\.com/item\?id=\d+", url)
-                    or url in collected or UNRELATED_LISTING.search(row["title"])
-                    or re.search(r"包邮|寄送|实物发货|实体相框|印刷成册", row["title"])):
+                    or url in collected or (consumer_only and UNRELATED_LISTING.search(row["title"]))
+                    or (consumer_only and re.search(r"包邮|寄送|实物发货|实体相框|印刷成册", row["title"]))):
                 continue
             matches.setdefault(url, row)
-            if len(matches) == 6:
-                break
         collected.update(matches)
         print(f"[闲鱼] {keyword} 保留 {len(matches)} 个符合范围的商品。")
     return list(collected.values())
@@ -331,15 +335,63 @@ def confirm_xianyu_login(page):
     return True
 
 
-def run_browser_collector(mode: str, targets: List[str], keywords: List[str], *, consumer_once=False) -> int:
-    try:
-        from playwright.sync_api import sync_playwright
-    except ImportError:
-        raise SystemExit("未检测到 playwright 库，请先在终端执行一次: pip3 install playwright")
+def save_login_records(conn, captured, limits, targets, *, consumer_once=False):
+    """Recheck the allowance under a write lock. Only new rows use the daily allocation."""
+    import radar_cli
+    added = 0
+    with conn:
+        if not conn.in_transaction:
+            conn.execute("BEGIN IMMEDIATE")
+        now = market_now()
+        remaining = login_remaining(conn, limits, now)
+        rows = list(captured)
+        random.shuffle(rows)
+        for rec in rows:
+            name = next((key for key, prefix in LOGIN_CHANNELS.items() if rec["channel"].startswith(prefix)), None)
+            if name not in targets or not remaining.get(name):
+                continue
+            if radar_cli.insert_signal(
+                conn=conn, channel=rec["channel"],
+                source_tier="登录态目录" if consumer_once else "真机XHR实时抓包",
+                category="消费级虚拟服务" if consumer_once else rec["category"],
+                query_term=rec["query_term"], title=rec["title"], content=rec["content"],
+                author_or_app=rec["author"], metric_primary=rec["m1"],
+                metric_secondary="评论未获取" if consumer_once else rec["m2"],
+                rating_or_price=rec["price"], source_url=rec["url"], published_at=rec["pub"],
+                collected_at=now.strftime("%Y-%m-%d %H:%M:%S"),
+                source_published_at=rec.get("source_pub", ""), published_time_source="xiaohongshu_publish_label",
+            ):
+                remaining[name] -= 1
+                added += 1
+    return added
+
+
+def run_browser_collector(mode: str, targets: List[str], keywords: List[str], *, consumer_once=False,
+                          scheduled_at=None, paused=None) -> int:
     import radar_cli
     from collab_utils import dump_db_to_jsonl, sync_db_from_jsonl
     from persona_and_freshness import ensure_columns, enrich_all_signals
 
+    if mode != "login":
+        limits = login_limits(BASE_DIR)
+        conn = radar_cli.get_conn()
+        try:
+            radar_cli.init_db(conn)
+            sync_db_from_jsonl(conn, BASE_DIR, radar_cli.insert_signal)
+            remaining = login_remaining(conn, limits, market_now())
+        finally:
+            conn.close()
+        targets = [name for name in targets if name in ("xianyu", "chanmama") and remaining.get(name)]
+        if not targets:
+            print("[登录态] 当前时段额度已用完或渠道已暂停，跳过访问。")
+            return 0
+        for name in targets:
+            print(f"[登录态] {LOGIN_CHANNELS[name]} 本时段还可新增 {remaining[name]} 条，全天上限 {limits[name]} 条。")
+
+    try:
+        from playwright.sync_api import sync_playwright
+    except ImportError:
+        raise SystemExit("未检测到 playwright 库，请先在终端执行一次: pip3 install playwright")
     PROFILE_DIR.mkdir(parents=True, exist_ok=True)
     captured: List[Dict[str, str]] = []
     cur_kw = {"kw": ""}
@@ -350,14 +402,10 @@ def run_browser_collector(mode: str, targets: List[str], keywords: List[str], *,
             "headless": False,
             "viewport": {"width": 1360, "height": 860},
         }
-        if not consumer_once:
-            launch_kwargs["args"] = ["--disable-blink-features=AutomationControlled"]
         if CHROME_PATH and pathlib.Path(CHROME_PATH).exists():
             launch_kwargs["executable_path"] = CHROME_PATH
 
         context = p.chromium.launch_persistent_context(**launch_kwargs)
-        if not consumer_once:
-            context.add_init_script("Object.defineProperty(navigator, 'webdriver', {get: () => undefined});")
         page = context.pages[0] if context.pages else context.new_page()
 
         if mode == "login":
@@ -374,20 +422,22 @@ def run_browser_collector(mode: str, targets: List[str], keywords: List[str], *,
             context.close()
             return 0
 
+        if paused is None:
+            paused = set()
+
         def on_response(resp):
             u = resp.url
-            if resp.status != 200:
+            if "api-service.chanmama.com" not in u or "chanmama" not in targets or "chanmama" in paused:
                 return
-            try:
-                if "mtop.taobao.idlemtopsearch.pc.search/1.0" in u:
-                    captured.extend(parse_xianyu_response(resp.json(), cur_kw["kw"]))
-                elif "/api/sns/web/v2/search/notes" in u or "/api/sns/web/v1/search/notes" in u:
-                    captured.extend(parse_xhs_response(resp.json(), cur_kw["kw"]))
-                elif "api-service.chanmama.com" in u and "json" in resp.headers.get("content-type", ""):
+            if resp.status in (401, 403, 429):
+                paused.add("chanmama")
+                return
+            if resp.status == 200 and "json" in resp.headers.get("content-type", ""):
+                try:
                     if not any(skip in u for skip in ["/config/", "/user/", "aiQuestion"]):
                         captured.extend(parse_chanmama_response(u, resp.json(), cur_kw["kw"]))
-            except Exception:
-                pass
+                except (ValueError, TypeError, KeyError):
+                    paused.add("chanmama")
 
         if consumer_once:
             if mode == "login_collect":
@@ -400,41 +450,36 @@ def run_browser_collector(mode: str, targets: List[str], keywords: List[str], *,
             page.on("response", on_response)
 
         if not consumer_once and "xianyu" in targets:
-            for kw in dict.fromkeys(keywords[:4]):
-                cur_kw["kw"] = kw
-                u = "https://www.goofish.com/search?q=" + urllib.parse.quote(kw)
-                print(f"[闲鱼抓包] 正在检索: {kw}")
-                try:
-                    page.goto(u, wait_until="domcontentloaded", timeout=15000)
-                    page.wait_for_timeout(random.randint(6500, 11500))
-                except Exception as exc:
-                    print(f"  [WARN] 闲鱼跳过 ({kw}): {exc}")
-
-        if "xhs" in targets:
-            print("[安全拦截] 小红书反 AI 自动化浏览风控极严，为保护团队成员账号安全，已默认熔断小红书登录态自动抓取！请改用免登录公开检索或人工录入高赞神帖。")
-        if False and "xhs" in targets:
-            for kw in keywords:
-                cur_kw["kw"] = kw
-                u = f"https://www.xiaohongshu.com/search_result?keyword={urllib.parse.quote(kw)}&source=web_search_result_notes"
-                print(f"[小红书抓包] 正在检索: {kw}")
-                try:
-                    page.goto(u, wait_until="domcontentloaded", timeout=15000)
-                    page.wait_for_timeout(random.randint(6500, 11500))
-                except Exception as exc:
-                    print(f"  [WARN] 小红书跳过 ({kw}): {exc}")
+            captured.extend(collect_xianyu_once(page, keywords, consumer_only=False, paused=paused))
 
         if "chanmama" in targets:
             cm_pages = [
                 ("抖音带货销量商品榜", "https://www.chanmama.com/promotionRank/tikGoodsSale/"),
                 ("抖音带货爆款视频榜", "https://www.chanmama.com/awemeRank/promotionAweme/"),
             ]
+            terms = ["错题", "桌面宠物", "软件", "课程"]
+            if scheduled_at is not None:
+                hour = scheduled_at.hour
+                cm_pages = [cm_pages[hour % len(cm_pages)]]
+                terms = [terms[(hour // 2) % len(terms)]] if remaining["chanmama"] >= 8 else []
             for label, cm_url in cm_pages:
+                if "chanmama" in paused:
+                    break
                 cur_kw["kw"] = label
                 print(f"[蝉妈妈抓包] 正在读取: {label}")
                 try:
-                    page.goto(cm_url, wait_until="domcontentloaded", timeout=18000)
+                    response = page.goto(cm_url, wait_until="domcontentloaded", timeout=18000)
+                    if response is None or response.status >= 400:
+                        paused.add("chanmama")
+                        break
                     page.wait_for_timeout(4000)
-                    for kw in ["错题", "桌面宠物", "软件", "课程"]:
+                    for kw in [*terms, None]:
+                        if "chanmama" in paused or re.search(r"login|captcha|verify", page.url, re.I) or page.get_by_text(
+                                re.compile("请输入验证码|安全验证|请先登录|访问过于频繁")).count():
+                            paused.add("chanmama")
+                            break
+                        if kw is None:
+                            break
                         inps = page.locator("input:visible:not([readonly])[placeholder*='商品'], input:visible:not([readonly])[placeholder*='视频'], input:visible:not([readonly])[placeholder*='关键'], input:visible:not([readonly])[placeholder*='搜索']")
                         if inps.count() > 0:
                             cur_kw["kw"] = kw
@@ -442,46 +487,32 @@ def run_browser_collector(mode: str, targets: List[str], keywords: List[str], *,
                             inps.first.press("Enter")
                             page.wait_for_timeout(3500)
                 except Exception as exc:
-                    print(f"  [WARN] 蝉妈妈跳过 ({label}): {exc}")
+                    paused.add("chanmama")
+                    print(f"  [WARN] 蝉妈妈停止 ({label}): {type(exc).__name__}")
+                    break
 
         context.close()
 
-    if consumer_once and not captured:
-        print("[闲鱼] 本轮未新增样本。")
+    if not captured:
+        print("[登录态] 本轮未新增样本。")
         return 0
     conn = radar_cli.get_conn()
     radar_cli.init_db(conn)
     ensure_columns(conn)
     sync_db_from_jsonl(conn, BASE_DIR, radar_cli.insert_signal)
-    added = 0
-    for rec in captured:
-        ok = radar_cli.insert_signal(
-            conn=conn,
-            channel=rec["channel"],
-            source_tier="登录态目录" if consumer_once else rec["source_tier"],
-            category="消费级虚拟服务" if consumer_once else rec["category"],
-            query_term=rec["query_term"],
-            title=rec["title"],
-            content=rec["content"],
-            author_or_app=rec["author"],
-            metric_primary=rec["m1"],
-            metric_secondary="评论未获取" if consumer_once else rec["m2"],
-            rating_or_price=rec["price"],
-            source_url=rec["url"],
-            published_at=rec["pub"],
-            source_published_at=rec.get("source_pub", ""),
-            published_time_source="xiaohongshu_publish_label",
-        )
-        if ok:
-            added += 1
-    conn.commit()
+    added = save_login_records(conn, captured, limits, targets, consumer_once=consumer_once)
+    if scheduled_at is not None and not added:
+        conn.close()
+        return 0
 
     stats = radar_cli.clean_and_tag_signals(conn)
-    rep = enrich_all_signals(conn, TODAY.isoformat())
-    dump_db_to_jsonl(conn, BASE_DIR)
-    (BASE_DIR / "data" / "persona_stats.json").write_text(json.dumps(rep, ensure_ascii=False, indent=2), encoding="utf-8")
+    rep = enrich_all_signals(conn, market_today().isoformat())
+    if scheduled_at is None:
+        dump_db_to_jsonl(conn, BASE_DIR)
+        (BASE_DIR / "data" / "persona_stats.json").write_text(json.dumps(rep, ensure_ascii=False, indent=2), encoding="utf-8")
     from export_dashboard import export_all
-    export_all(conn, BASE_DIR, with_comments=consumer_once)
+    export_all(conn, BASE_DIR, with_comments=consumer_once or scheduled_at is not None)
+    conn.close()
     print(f"[AUTO-BROWSER] 采集完毕：截获候选={len(captured)} 条，去重后新增入库={added} 条 | 当前库内总信号={stats['total']} (有效={stats['valid']})")
     return added
 
@@ -492,7 +523,6 @@ def main():
     parser.add_argument("--collect", action="store_true", help="全自动拦截 XHR 数据包入库")
     parser.add_argument("--targets", help="目标平台: xianyu,chanmama")
     parser.add_argument("--consumer-once", action="store_true", help="使用闲鱼消费服务词执行一轮采样，遇到验证或异常即停止")
-    parser.add_argument("--force-unsafe-xhs", action="store_true", help="不推荐：强制使用测试小号抓小红书")
     parser.add_argument(
         "--keywords",
         help="逗号分隔的搜索词",

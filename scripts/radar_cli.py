@@ -34,7 +34,8 @@ from typing import Any, Dict, List, Optional, Tuple
 from evidence.evidence_cache import init_evidence_cache, update_signal_assessments
 from database_paths import database_path
 from evidence.record_identity import appstore_id, duplicate_legacy_review, init_record_identity, normalized_text, signal_origin
-from evidence.user_comments import assess_comments, load_comments, sample_public_reviews, save_comment
+from evidence.user_comments import DAILY_REVIEW_WINDOW_HOURS, assess_comments, load_comments, sample_public_reviews, save_comment
+from collection_audit import pause_source, source_paused
 from signal_time import epoch_time, market_now, market_today, newest_results, observed_now, source_day, source_time
 
 BASE_WORKSPACE = pathlib.Path(__file__).resolve().parent.parent
@@ -42,7 +43,7 @@ DB_PATH = BASE_WORKSPACE / "db" / "market.db"
 INBOX_DIR = BASE_WORKSPACE / "inbox"
 EXPORT_DIR = BASE_WORKSPACE / "exports"
 HTML_PATH = BASE_WORKSPACE / "index.html"
-APPSTORE_DAILY_REVIEW_PAGES = 1
+APPSTORE_DAILY_REVIEW_PAGES = 6
 
 SSL_CTX = ssl._create_unverified_context()
 USER_AGENT = (
@@ -160,6 +161,7 @@ def insert_signal(
     signal_id: Optional[int] = None,
 ) -> bool:
     raw_time, precision = source_time(source_published_at)
+    live = observed_at is None and signal_id is None and source_tier != "本地导表导入"
     observed_at = observed_now() if observed_at is None else observed_at
     author = author_or_app[:100]
     title = title[:200]
@@ -209,6 +211,9 @@ def insert_signal(
         ),
     )
     added = cur.rowcount > 0
+    if live and added:
+        from collection_audit import record_insert
+        record_insert(conn, "signal", cur.lastrowid, channel, observed_at)
     if not added and origin and observed_at:
         cur.execute(
             """UPDATE raw_signals SET metric_primary=?, metric_secondary=?, rating_or_price=?, observed_at=?
@@ -307,13 +312,18 @@ def save_appstore_feedback(conn, app, category, term, reviews, *, include_commen
 def fetch_appstore_reviews(app_id, *, page_limit=6, review_sample=sample_public_reviews, strict=False):
     """Read a bounded window from the latest public review feed."""
     reviews = {}
+    cutoff = market_now() - datetime.timedelta(hours=DAILY_REVIEW_WINDOW_HOURS)
     for page in range(1, page_limit + 1):
+        if source_paused(BASE_WORKSPACE, "App Store"):
+            break
         rss_url = f"https://itunes.apple.com/cn/rss/customerreviews/page={page}/id={app_id}/sortby=mostrecent/json"
         request = urllib.request.Request(rss_url, headers={"User-Agent": USER_AGENT})
         try:
             with urllib.request.urlopen(request, timeout=8) as response:
                 entries = (json.load(response).get("feed") or {}).get("entry") or []
         except HTTPError as exc:
+            if exc.code in (401, 403, 429):
+                pause_source(BASE_WORKSPACE, "App Store", f"http_{exc.code}")
             if not reviews and (strict or exc.code in (401, 403, 429)):
                 raise
             print(f"[WARN] App Store 评价分页结束 ({app_id}, HTTP {exc.code})")
@@ -332,6 +342,14 @@ def fetch_appstore_reviews(app_id, *, page_limit=6, review_sample=sample_public_
                 reviews.setdefault(comment["comment_id"], comment)
         if len(reviews) == previous_count or len(entries) < 50:
             break
+        # The public feed is newest first. Keep paging while the current page
+        # still contains recent records, subject to the existing request ceiling.
+        if strict and page_limit == APPSTORE_DAILY_REVIEW_PAGES:
+            page_rows = list(reviews.values())[previous_count:]
+            stamps = [source_time(row.get("commented_at", "")) for row in page_rows]
+            if all(precision == "timestamp" and datetime.datetime.fromisoformat(ts) < cutoff
+                   for ts, precision in stamps):
+                break
     return review_sample(reviews.values())
 
 
@@ -343,7 +361,7 @@ def appstore_candidates(apps):
         count = int(app.get("userRatingCount") or 0)
         tiers.setdefault(0 if count < 100 else 1 if count < 5000 else 2, app)
     priority = {app["trackId"]: app for app in (*tiers.values(), *valid)}
-    return list(priority.values())[:3]
+    return list(priority.values())
 
 
 def collect_appstore(conn: sqlite3.Connection, custom_queries: Optional[List[Tuple[str, str]]] = None,
@@ -359,6 +377,8 @@ def collect_appstore(conn: sqlite3.Connection, custom_queries: Optional[List[Tup
     seen = set()
     reviews_blocked = False
     for category, term in queries:
+        if source_paused(BASE_WORKSPACE, "App Store"):
+            break
         try:
             search_url = "https://itunes.apple.com/search?" + urllib.parse.urlencode(
                 {"term": term, "country": "cn", "entity": "software", "limit": 6}
@@ -372,7 +392,7 @@ def collect_appstore(conn: sqlite3.Connection, custom_queries: Optional[List[Tup
                     continue
                 seen.add(track_id)
                 reviews = []
-                if track_id not in exclude_reviews and not reviews_blocked:
+                if track_id not in exclude_reviews and not reviews_blocked and not source_paused(BASE_WORKSPACE, "App Store"):
                     try:
                         reviews = fetch_reviews(track_id)
                     except (OSError, ValueError) as exc:
@@ -384,6 +404,7 @@ def collect_appstore(conn: sqlite3.Connection, custom_queries: Optional[List[Tup
         except HTTPError as exc:
             print(f"[WARN] App Store 采集异常 ({term}, HTTP {exc.code})")
             if exc.code in (401, 403, 429):
+                pause_source(BASE_WORKSPACE, "App Store", f"http_{exc.code}")
                 break
         except Exception as exc:
             print(f"[WARN] AppStore采集异常 ({term}): {exc}")
@@ -391,23 +412,30 @@ def collect_appstore(conn: sqlite3.Connection, custom_queries: Optional[List[Tup
     return (added, comments_added) if include_comment_count else added
 
 
-def collect_bilibili_replies(conn, opener, aid, parent_url, *, limit=1, page_size=5):
-    if not aid:
+def collect_bilibili_replies(conn, opener, aid, parent_url, *, limit=None, page_size=5, review_sample=None):
+    if not aid or source_paused(BASE_WORKSPACE, "B站"):
         return
     rep_url = f"https://api.bilibili.com/x/v2/reply?type=1&oid={aid}&sort=1&ps={page_size}"
     try:
         response = opener.open(rep_url, timeout=6).read().decode("utf-8", errors="ignore")
-        replies = (json.loads(response).get("data") or {}).get("replies") or []
+        payload = json.loads(response)
+        if payload.get("code") in (-101, -111, -352, -412, -509):
+            pause_source(BASE_WORKSPACE, "B站", "restricted")
+            return
+        replies = (payload.get("data") or {}).get("replies") or []
     except Exception as exc:
+        if getattr(exc, "code", None) in (401, 403, 429):
+            pause_source(BASE_WORKSPACE, "B站", f"http_{exc.code}")
         print(f"[WARN] B站评论采集跳过 ({aid}): {exc}")
         return
+    rows = []
     for reply in replies[:limit]:
         reply_id = str(reply.get("rpid_str") or reply.get("rpid") or "").strip()
         content = (reply.get("content") or {}).get("message") or ""
         if not reply_id or not content.strip():
             continue
         likes = reply.get("like")
-        save_comment(conn, {
+        rows.append({
             "channel": "B站",
             "comment_id": reply_id,
             "parent_url": parent_url,
@@ -417,6 +445,9 @@ def collect_bilibili_replies(conn, opener, aid, parent_url, *, limit=1, page_siz
             "comment_time_source": "bilibili_reply_ctime",
             "source_metric": f"{likes} 赞" if type(likes) is int and likes >= 0 else "",
         })
+    if review_sample:
+        rows = review_sample(rows)
+    return sum(save_comment(conn, row) for row in rows)
 
 
 def collect_bilibili(conn: sqlite3.Connection, custom_queries: Optional[List[Tuple[str, str]]] = None) -> int:
@@ -453,7 +484,7 @@ def collect_bilibili(conn: sqlite3.Connection, custom_queries: Optional[List[Tup
             res = json.loads(raw)
             items = res.get("data", {}).get("result", []) or []
             candidates = ((item, epoch_time(item.get("pubdate"))) for item in items)
-            for item, published in newest_results(candidates, 4):
+            for item, published in newest_results(candidates, len(items)):
                 title = strip_html(item.get("title", ""))
                 desc = strip_html(item.get("description", ""))
                 play = int(item.get("play") or 0)
@@ -495,62 +526,75 @@ def collect_bilibili(conn: sqlite3.Connection, custom_queries: Optional[List[Tup
     return added
 
 
-def collect_wechat_sogou(conn: sqlite3.Connection, custom_queries: Optional[List[Tuple[str, str]]] = None) -> int:
+def collect_wechat_sogou(conn: sqlite3.Connection, custom_queries: Optional[List[Tuple[str, str]]] = None, *, audit=None) -> int:
     """通过搜狗微信搜索实时抓取微信公众号实战拆解与行业痛点文章"""
-    queries = custom_queries or [
+    queries = custom_queries if custom_queries is not None else [
         ("闲鱼与虚拟变现闭环", "闲鱼 虚拟 痛点 自动发货 变现"),
         ("教培与督学工具", "教培机构 续费 招生 学情 工具 痛点"),
         ("知识可视化与Vibe视频", "知识可视化 动画 视频 变现 AI"),
         ("垂直B端与效率工具", "小红书 获客 工具 痛点 平替 变现"),
     ]
     added = 0
+    from collection_audit import decode_response, error_code
+    from collectors.public_feeds import NoRedirect, WECHAT, WECHAT_QUERY, article_status, wechat_links
+    now = market_now()
+    opener = urllib.request.build_opener(NoRedirect())
     for category, term in queries:
+        if source_paused(BASE_WORKSPACE, "微信公众号检索", check_backoff=True):
+            if audit is not None:
+                audit.append({"status": "cooldown"})
+            break
+        check = {"status": "empty", "query": term, "category": category, "new_signals": 0}
+        if audit is not None:
+            audit.append(check)
         try:
-            url = "https://weixin.sogou.com/weixin?" + urllib.parse.urlencode({"type": "2", "query": term})
+            url = "https://www.sogou.com/iweixin?" + urllib.parse.urlencode(
+                {"tab": "weixin_vertical", "query": term, "s_from": "result_up"})
             req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
-            with urllib.request.urlopen(req, timeout=10, context=SSL_CTX) as resp:
-                page = resp.read().decode("utf-8", errors="ignore")
-            blocks = re.findall(r'<div class="txt-box">(.*?)</div>\s*</div>', page, re.S)
+            with opener.open(req, timeout=10) as resp:
+                page = decode_response(resp.read())
+            if not page.strip() or any(word in page for word in ("请输入验证码", "访问过于频繁", "/captcha/", "搜狗搜索验证")):
+                check["status"] = "empty_response" if not page.strip() else "restricted"
+                pause_source(BASE_WORKSPACE, "微信公众号检索", check["status"],
+                             retry_seconds=86400 if check["status"] == "restricted" else 3600)
+                break
+            blocks = re.split(r'<div\b[^>]*class=["\x27][^"\x27]*\btxt-box\b[^"\x27]*["\x27][^>]*>', page, flags=re.I)[1:]
+            check.update(parsed=len(blocks), status="read" if blocks else "empty" if "没有找到" in page else "parse_error")
             candidates = []
             for blk in blocks:
-                ts_match = re.search(r"timeConvert\('(\d+)'\)", blk)
+                ts_match = re.search(r"""(?:timeConvert\(\s*['"]?|data-time=['"])(\d{10})""", blk)
                 candidates.append((blk, epoch_time(ts_match.group(1)) if ts_match else ""))
-            for blk, published in newest_results(candidates, 3):
-                t_match = re.search(r"<h3[^>]*>\s*<a[^>]*href=\"([^\"]+)\"[^>]*>(.*?)</a>\s*</h3>", blk, re.S)
+            for blk, published in newest_results(candidates, len(candidates)):
+                t_match = re.search(r"""<h3[^>]*>\s*<a[^>]*href=['"]([^'"]+)['"][^>]*>(.*?)</a>\s*</h3>""", blk, re.S)
                 p_match = re.search(r'<p class="txt-info"[^>]*>(.*?)</p>', blk, re.S)
                 a_match = re.search(r'<span class="all-time-y2">(.*?)</span>', blk, re.S)
-                pub_dt = source_day(published)
-                if pub_dt and (market_today() - datetime.date.fromisoformat(pub_dt)).days > 180:
-                    continue
-                if not t_match:
-                    continue
-                href, raw_title = t_match.group(1), t_match.group(2)
-                if href.startswith("/"):
-                    href = "https://weixin.sogou.com" + href
-                title = strip_html(raw_title)
-                abstract = strip_html(p_match.group(1)) if p_match else ""
-                wx_author = strip_html(a_match.group(1)) if a_match else "微信公众号"
-                ok = insert_signal(
-                    conn=conn,
-                    channel="微信公众号检索(实时抓取)",
-                    source_tier="实时API抓取",
-                    category=category,
-                    query_term=term,
-                    title=title,
-                    content=abstract,
-                    author_or_app=wx_author,
-                    metric_primary="公众号深度拆解",
-                    metric_secondary=f"检索词: {term}",
-                    rating_or_price="行业一线案例",
-                    source_url=href,
-                    published_at=pub_dt,
-                    source_published_at=published,
-                    published_time_source="sogou_article_time",
-                )
-                if ok:
-                    added += 1
-        except Exception as exc:
-            print(f"[WARN] 微信公众号采集异常 ({term}): {exc}")
+                if not published:
+                    result = "unknown_time"
+                elif not datetime.timedelta() <= now - datetime.datetime.fromisoformat(published) <= datetime.timedelta(hours=72):
+                    result = "outside_window"
+                elif not t_match:
+                    result = "invalid"
+                else:
+                    href = html.unescape(t_match.group(1))
+                    link = next(wechat_links(href), "") if WECHAT.match(href) or WECHAT_QUERY.match(href) else ""
+                    if not link:
+                        result = "unverified_link"
+                    else:
+                        result = article_status(
+                            conn, "微信公众号", link, strip_html(t_match.group(2)),
+                            strip_html(p_match.group(1)) if p_match else "",
+                            datetime.datetime.fromisoformat(published), now,
+                            account=strip_html(a_match.group(1)) if a_match else "", via="search")
+                check[result] = check.get(result, 0) + 1
+                added += int(result == "new_signals")
+        except (OSError, ValueError) as exc:
+            headers = getattr(exc, "headers", None) or {}
+            restricted = "captcha" in headers.get("Location", "").lower()
+            check["status"] = "restricted" if restricted else error_code(exc)
+            print(f"[WARN] 微信公众号检索 ({term}) {check['status']}")
+            if restricted or getattr(exc, "code", None) in (401, 403, 429):
+                pause_source(BASE_WORKSPACE, "微信公众号检索", check["status"], retry_seconds=86400)
+                break
     conn.commit()
     return added
 
@@ -568,7 +612,7 @@ def ingest_inbox_csv(conn: sqlite3.Connection, inbox_dir: pathlib.Path = INBOX_D
                     if (row.get("record_type") or "").strip().lower() == "comment":
                         try:
                             row["comment_time_source"] = row.get("comment_time_source") or csv_file.name
-                            added += save_comment(conn, row)
+                            added += save_comment(conn, row, imported=True)
                         except ValueError as exc:
                             print(f"[WARN] 跳过评论 ({csv_file.name}:{reader.line_num}): {exc}")
                         continue
@@ -810,6 +854,8 @@ def main() -> None:
         if args.publish_comments:
             restore_published_comments(conn, BASE_WORKSPACE)
             archive_published_comments(conn, BASE_WORKSPACE)
+        from collection_metrics import finish_batch
+        finish_batch(conn, BASE_WORKSPACE, public=args.publish_comments)
         page = export_all(conn, BASE_WORKSPACE, with_comments=args.with_comments)
         print(f"[EXPORT] 交互式看板已生成: {page}")
         if args.with_comments:

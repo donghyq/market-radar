@@ -1,6 +1,9 @@
 {
   "default": {"interval_seconds": 3, "requests_per_day": 32},
   "hosts": {
+    "wechat2rss.bestblogs.dev": {"interval_seconds": 4, "requests_per_day": 204, "retry_429_seconds": 86400},
+    "play.google.com": {"interval_seconds": 3, "requests_per_day": 270},
+    "meta.appinn.net": {"interval_seconds": 4, "requests_per_day": 24, "retry_429_seconds": 21600},
     "data.sec.gov": {"interval_seconds": 1, "requests_per_day": 120},
     "www.gov.cn": {"interval_seconds": 3, "requests_per_day": 64},
     "www.federalreserve.gov": {"interval_seconds": 3, "requests_per_day": 128},

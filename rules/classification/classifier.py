@@ -60,6 +60,13 @@ class MarketClassifier:
         self.topic_groups[UNKNOWN] = UNKNOWN
         self.labels[UNKNOWN] = "待分类"
         self.patterns = [(row["id"], re.compile(row["pattern"], re.I)) for row in config["categories"]]
+        self.unclassified_patterns = []
+        for key, patterns in (("fallback_categories", self.patterns),
+                              ("unclassified_categories", self.unclassified_patterns)):
+            for row in config.get(key, []):
+                if row["id"] not in self.topic_labels:
+                    raise ValueError("Unknown fallback category")
+                patterns.append((row["id"], re.compile(row["pattern"], re.I)))
         self.contexts = {normalize(value): row["id"] for row in config["categories"]
                          for value in (*row.get("context", []), row["label"])}
         self.named_products = config["products"]
@@ -82,6 +89,14 @@ class MarketClassifier:
                 return group, field
         if group := self.match_topic(record.get("content")):
             return group, "content"
+        # Only use broader aliases when more specific evidence across all fields failed.
+        for field, text in (("product_name", product_name), ("title", record.get("title")),
+                            ("content", record.get("content"))):
+            value = normalize(text)
+            if value:
+                for topic, pattern in self.unclassified_patterns:
+                    if pattern.search(value):
+                        return topic, field
         return UNKNOWN, ""
 
     def match_topic(self, text):

@@ -148,10 +148,15 @@ def dump_db_to_jsonl(conn: sqlite3.Connection, base_dir: pathlib.Path) -> int:
         "date": today,
         "updated_at": now_str(),
         "total_signals": len(rows),
-        "valid_signals": sum(1 for r in rows if not r["is_noise"]),
+        "valid_signals": sum(1 for r in rows if not r["is_noise"]) - rep["signal_layer_breakdown"].get("wechat_pending", 0),
+        "wechat_pending": rep["signal_layer_breakdown"].get("wechat_pending", 0),
         "noise_signals": sum(1 for r in rows if r["is_noise"]),
     }
-    (arch_dir / f"{today}.json").write_text(json.dumps(snap, ensure_ascii=False, indent=2), encoding="utf-8")
+    from collection_audit import write_json, run_folder, batch_id
+    if batch_id():
+        snap["batch_id"] = batch_id()
+        write_json(run_folder(base_dir) / "archive.json", snap)
+    write_json(arch_dir / f"{today}.json", snap)
     (base_dir / "data" / "persona_stats.json").write_text(json.dumps(rep, ensure_ascii=False, indent=2), encoding="utf-8")
     return len(rows)
 

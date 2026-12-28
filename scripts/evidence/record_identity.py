@@ -6,9 +6,11 @@ from collections import defaultdict
 from difflib import SequenceMatcher
 from urllib.parse import parse_qs, urlsplit
 
+from collectors.feed_registry import FORUM_HOSTS, PUBLISHERS
 from evidence_rules import GITHUB_ISSUE_URL, platform_name, thread_key
 
 
+PUBLISHER_HOSTS = {urlsplit(url).hostname for url, _ in PUBLISHERS.values()}
 TEXT_MATCH_PLATFORMS = ("V2EX", "GitHub Issues", "小众软件论坛", "B站")
 
 
@@ -26,6 +28,22 @@ def signal_origin(channel, source_url):
     if url.scheme not in ("http", "https"):
         return ""
     path = url.path.rstrip("/")
+    if host == "mp.weixin.qq.com" and channel.startswith("微信公众号"):
+        if re.fullmatch(r"/s/[\w-]{10,80}", path, re.ASCII):
+            return "wechat:" + path[3:]
+        query = parse_qs(url.query)
+        if path == "/s" and all(len(query.get(k, [])) == 1 for k in ("__biz", "mid", "idx")):
+            biz, mid, idx = (query[k][0] for k in ("__biz", "mid", "idx"))
+            if re.fullmatch(r"[\w+=/-]+", biz, re.ASCII) and mid.isdigit() and idx.isdigit():
+                return f"wechat:{biz}:{mid}:{idx}"
+    if host in FORUM_HOSTS and (match := re.fullmatch(r"/t/(?:[^/]+/)?([0-9]+)", path)):
+        return f"forum:{host}:{match[1]}"
+    if path and host in PUBLISHER_HOSTS:
+        if not url.query or all(key.startswith("utm_") for key in parse_qs(url.query, keep_blank_values=True)):
+            return "article:" + host + path
+    if channel == "Stack Overflow" and host == "stackoverflow.com":
+        if match := re.match(r"/questions/([0-9]+)(?:/|$)", path):
+            return f"stackoverflow:{match[1]}"
     if channel.startswith("B站") and not channel.startswith("B站评论区痛点"):
         if host in ("bilibili.com", "www.bilibili.com", "m.bilibili.com"):
             if match := re.fullmatch(r"/video/(BV[A-Za-z0-9]+|av[0-9]+)", path):
