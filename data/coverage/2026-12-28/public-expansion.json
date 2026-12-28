@@ -1,0 +1,389 @@
+{
+  "day": "2026-12-28",
+  "observed_at": "2026-12-28T03:00:00+00:00",
+  "scope": "public_pages_single_collection",
+  "window_end": "2026-12-28T10:59:58.988594+08:00",
+  "wechat": {
+    "directory": {
+      "targets": [
+        {
+          "account": "腾讯研究院",
+          "status": "read",
+          "discovered": 1,
+          "irrelevant": 0
+        },
+        {
+          "account": "腾讯科技",
+          "status": "read",
+          "discovered": 1,
+          "irrelevant": 0
+        },
+        {
+          "account": "科技美学",
+          "status": "read",
+          "discovered": 4,
+          "irrelevant": 0
+        },
+        {
+          "account": "AI未来课代表",
+          "status": "read",
+          "discovered": 2,
+          "irrelevant": 0
+        },
+        {
+          "account": "皓思维度-AI视野",
+          "status": "read",
+          "discovered": 4,
+          "irrelevant": 1
+        },
+        {
+          "account": "计算机视觉life",
+          "status": "read",
+          "discovered": 2,
+          "irrelevant": 0
+        },
+        {
+          "account": "科技区角",
+          "status": "read",
+          "discovered": 1,
+          "irrelevant": 0
+        },
+        {
+          "account": "DeepTech深科技",
+          "status": "read",
+          "discovered": 2,
+          "irrelevant": 0
+        }
+      ],
+      "assigned": 8,
+      "pending": 16,
+      "discovered": 17,
+      "irrelevant": 1,
+      "history_enriched": 0,
+      "requests": 8,
+      "successful_requests": 8,
+      "new_signals": 0,
+      "review_rows_added": 0
+    },
+    "original_requests": 0,
+    "matched_history": 89,
+    "updated_history_ids": [
+      17084,
+      17135,
+      17228,
+      17249,
+      17322,
+      17336,
+      17349,
+      17362,
+      17389
+    ],
+    "author_sample": {
+      "requests": 24,
+      "read": 24,
+      "history_enriched": 9,
+      "rejected": 15
+    },
+    "repeat": {
+      "requests": 15,
+      "read": 15,
+      "history_enriched": 0,
+      "rejected": 15
+    },
+    "new_signals": 1,
+    "repeat_scope": "cached_markdown_replay",
+    "subscriptions": {
+      "targets": [
+        {
+          "account": "千问AI平台",
+          "status": "read",
+          "parsed": 20,
+          "in_window": 1,
+          "query_hits": {},
+          "outside_window": 19,
+          "already_collected": 1
+        },
+        {
+          "account": "字节跳动技术团队",
+          "status": "read",
+          "parsed": 20,
+          "in_window": 0,
+          "query_hits": {},
+          "outside_window": 20
+        },
+        {
+          "account": "小众软件",
+          "status": "read",
+          "parsed": 20,
+          "in_window": 14,
+          "query_hits": {
+            "开源 软件": 1,
+            "看图 软件": 2
+          },
+          "irrelevant": 8,
+          "outside_window": 6,
+          "already_collected": 5,
+          "no_action": 1
+        },
+        {
+          "account": "小米技术",
+          "status": "read",
+          "parsed": 20,
+          "in_window": 0,
+          "query_hits": {},
+          "outside_window": 20
+        },
+        {
+          "account": "差评X.PIN",
+          "status": "read",
+          "parsed": 20,
+          "in_window": 16,
+          "query_hits": {},
+          "irrelevant": 15,
+          "outside_window": 4,
+          "already_collected": 1
+        },
+        {
+          "account": "我爱计算机视觉",
+          "status": "read",
+          "parsed": 20,
+          "in_window": 3,
+          "query_hits": {},
+          "outside_window": 17,
+          "already_collected": 1,
+          "irrelevant": 2
+        },
+        {
+          "account": "新智元",
+          "status": "read",
+          "parsed": 20,
+          "in_window": 8,
+          "query_hits": {
+            "智能体 开发": 1
+          },
+          "irrelevant": 4,
+          "outside_window": 12,
+          "already_collected": 2,
+          "insufficient_detail": 1,
+          "no_action": 1
+        },
+        {
+          "account": "机器之心",
+          "status": "read",
+          "parsed": 20,
+          "in_window": 11,
+          "query_hits": {
+            "Agent 工具": 1
+          },
+          "irrelevant": 5,
+          "outside_window": 9,
+          "already_collected": 5,
+          "insufficient_detail": 1
+        },
+        {
+          "account": "极客公园",
+          "status": "read",
+          "parsed": 20,
+          "in_window": 5,
+          "query_hits": {
+            "智能体 开发": 1
+          },
+          "irrelevant": 3,
+          "outside_window": 15,
+          "already_collected": 2
+        },
+        {
+          "account": "腾讯技术工程",
+          "status": "read",
+          "parsed": 20,
+          "in_window": 1,
+          "query_hits": {
+            "Agent 工具": 1
+          },
+          "outside_window": 19,
+          "already_collected": 1
+        },
+        {
+          "account": "量子位",
+          "status": "read",
+          "parsed": 20,
+          "in_window": 8,
+          "query_hits": {
+            "Agent 工具": 2,
+            "Agent 自动化": 1,
+            "语音 输入法": 1
+          },
+          "irrelevant": 3,
+          "outside_window": 12,
+          "already_collected": 5
+        },
+        {
+          "account": "阿里技术",
+          "status": "read",
+          "parsed": 20,
+          "in_window": 0,
+          "query_hits": {},
+          "outside_window": 20
+        },
+        {
+          "account": "阿里云 AgentCore",
+          "status": "read",
+          "parsed": 20,
+          "in_window": 1,
+          "query_hits": {
+            "Agent 工具": 1
+          },
+          "outside_window": 19,
+          "new_signals": 1
+        }
+      ],
+      "assigned": 13,
+      "deferred": 0,
+      "requests": 13,
+      "successful_requests": 13,
+      "queries": 40,
+      "review_rows_added": 0,
+      "parsed": 260,
+      "invalid": 0,
+      "outside_window": 192,
+      "in_window": 68,
+      "irrelevant": 40,
+      "duplicate_title": 0,
+      "insufficient_detail": 2,
+      "no_action": 2,
+      "already_collected": 23,
+      "enriched": 0,
+      "history_enriched": 0,
+      "with_excerpt": 0,
+      "new_signals": 1
+    },
+    "repeat_subscription_added": 0,
+    "subscription_window_end": "2026-12-28T11:04:31.948856+08:00",
+    "added_signal_ids": [
+      18027
+    ]
+  },
+  "google_play": {
+    "pages": "zh_CN",
+    "products": [
+      {
+        "package": "com.openai.chatgpt",
+        "seen": 3,
+        "dated": 3,
+        "in_window": 1,
+        "added": 1,
+        "catalogs": 1
+      },
+      {
+        "package": "com.anthropic.claude",
+        "seen": 3,
+        "dated": 3,
+        "in_window": 0,
+        "added": 0,
+        "catalogs": 0
+      },
+      {
+        "package": "ai.perplexity.app.android",
+        "seen": 3,
+        "dated": 3,
+        "in_window": 0,
+        "added": 0,
+        "catalogs": 0
+      },
+      {
+        "package": "com.deepseek.chat",
+        "seen": 3,
+        "dated": 3,
+        "in_window": 0,
+        "added": 0,
+        "catalogs": 0
+      },
+      {
+        "package": "com.google.android.apps.bard",
+        "seen": 3,
+        "dated": 3,
+        "in_window": 2,
+        "added": 2,
+        "catalogs": 1
+      },
+      {
+        "package": "cn.wps.moffice_eng",
+        "seen": 3,
+        "dated": 3,
+        "in_window": 0,
+        "added": 0,
+        "catalogs": 0
+      },
+      {
+        "package": "com.microsoft.office.onenote",
+        "seen": 3,
+        "dated": 3,
+        "in_window": 0,
+        "added": 0,
+        "catalogs": 0
+      },
+      {
+        "package": "com.microsoft.office.officehubrow",
+        "seen": 3,
+        "dated": 3,
+        "in_window": 0,
+        "added": 0,
+        "catalogs": 0
+      },
+      {
+        "package": "com.lemon.lvoverseas",
+        "seen": 3,
+        "dated": 3,
+        "in_window": 0,
+        "added": 0,
+        "catalogs": 0
+      },
+      {
+        "package": "com.quizlet.quizletandroid",
+        "seen": 3,
+        "dated": 3,
+        "in_window": 0,
+        "added": 0,
+        "catalogs": 0
+      },
+      {
+        "package": "com.google.android.apps.translate",
+        "seen": 3,
+        "dated": 3,
+        "in_window": 0,
+        "added": 0,
+        "catalogs": 0
+      },
+      {
+        "package": "com.adobe.reader",
+        "seen": 3,
+        "dated": 3,
+        "in_window": 0,
+        "added": 0,
+        "catalogs": 0
+      }
+    ],
+    "added": 3,
+    "added_catalog_items": 2,
+    "repeat_added": 0,
+    "comment_precision": "date"
+  },
+  "rules": {
+    "baseline_commit": "267694e",
+    "version": "0.3.6.6",
+    "matched_rows": 6514,
+    "unknown_before": 66,
+    "unknown_after": 20,
+    "changed_prior": 0,
+    "signals_after": 6517,
+    "remaining_unknown": 20,
+    "store_comments_scanned": 28786,
+    "matched_new_patterns": 7,
+    "new_rule_matches": {
+      "store-feature-removed": 5,
+      "store-conversation-history": 2
+    },
+    "new_eligible": 3,
+    "fresh_google_play_eligible": 3
+  }
+}

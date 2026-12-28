@@ -1,105 +1,68 @@
 {
   "version": 1,
-  "generated_at": "2026-12-22 21:59",
+  "generated_at": "2026-12-28T06:07:38+08:00",
   "sources": [
     "OpenAI",
     "Google DeepMind",
     "Hugging Face",
-    "Hacker News 高赞主贴 (points>180)"
+    "Hacker News 高赞主贴 (points>=180)"
   ],
   "items": [
     {
-      "id": "6c6bf9729b70",
-      "source": "OpenAI 官方博客",
+      "id": "7ae5d5093d75",
+      "source": "Google DeepMind 官方博客",
       "source_type": "official_rss",
-      "title": "Introducing OpenAI Voyager",
-      "summary_raw": "OpenAI Voyager is a new program giving companies and researchers access to the next major leaps in AI capabilities to solve longstanding problems and achieve previously impossible results.",
-      "url": "https://openai.com/index/voyager",
-      "published_at": "2026-12-21",
+      "title": "Dedicated cryptanalysis safeguards for Gemini",
+      "summary_raw": "",
+      "url": "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/",
+      "published_at": "2026-12-27",
       "age_days": 1,
       "points": 0,
       "comments": 0,
       "analysis": {
-        "zh_title": "Introducing OpenAI Voyager",
-        "summary": "OpenAI Voyager is a new program giving companies and researchers access to the next major leaps in AI capabilities to solve longstanding pro",
-        "impact_tag": "正面冲击",
-        "team_note": "头部厂商重磅模型或产品发布，先判断是否存在地区/价格/隐私门槛，避免与其核心能力正面撞车。",
+        "zh_title": "Dedicated cryptanalysis safeguards for Gemini",
+        "summary": "Dedicated cryptanalysis safeguards for Gemini",
+        "impact_tag": "行业风向",
+        "team_note": "关注后续开源复刻与社区痛点，看是否会拉低某类应用的研发或算力成本。",
         "mode": "rule"
       }
     },
     {
-      "id": "161319e6b534",
-      "source": "OpenAI 官方博客",
-      "source_type": "official_rss",
-      "title": "GPT-Ada helps physicists make progress on decades-old problems",
-      "summary_raw": "In two preprints, physicists describe how GPT-Ada helped them model an accelerating universe and move closer to simulating the Standard Model in real time.",
-      "url": "https://openai.com/index/gpt-ada-physics",
-      "published_at": "2026-12-21",
-      "age_days": 1,
-      "points": 0,
-      "comments": 0,
+      "id": "b37816112f40",
+      "source": "Hacker News 高赞主贴",
+      "source_type": "hn_story",
+      "title": "OpenAI Codex now refuses to compose original music via MIDI, notation, and code",
+      "summary_raw": "HN 529 赞 / 233 条讨论",
+      "url": "https://github.com/openai/codex/issues/70477",
+      "hn_url": "https://news.ycombinator.com/item?id=51042083",
+      "published_at": "2026-12-24",
+      "age_days": 4,
+      "points": 529,
+      "comments": 233,
       "analysis": {
-        "zh_title": "GPT-Ada helps physicists make progress on decades-old problems",
-        "summary": "In two preprints, physicists describe how GPT-Ada helped them model an accelerating universe and move closer to simulating the Standard Mode",
-        "impact_tag": "正面冲击",
-        "team_note": "头部厂商重磅模型或产品发布，先判断是否存在地区/价格/隐私门槛，避免与其核心能力正面撞车。",
+        "zh_title": "OpenAI Codex now refuses to compose original music via MIDI, notation, and code",
+        "summary": "HN 529 赞 / 233 条讨论",
+        "impact_tag": "利好主线",
+        "team_note": "验证了 Agent 协作、状态感知或端侧陪伴趋势，可直接反哺团队桌面陪伴与工作流方向。",
         "mode": "rule"
       }
     },
     {
-      "id": "f63c4d8b71c5",
+      "id": "47c8b3394061",
       "source": "OpenAI 官方博客",
       "source_type": "official_rss",
-      "title": "The next generation of game development",
-      "summary_raw": "OpenAI used GPT-Ada to build two games in two weeks. We adapted CRITTERZ with the filmmakers and built Bite Size Town from scratch.",
-      "url": "https://openai.com/index/next-generation-game-development",
-      "published_at": "2026-12-21",
-      "age_days": 1,
+      "title": "Animating worlds",
+      "summary_raw": "A deeper preview of how artists can use AI to create and refine fully editable animations.",
+      "url": "https://openai.com/index/animating-worlds",
+      "published_at": "2026-12-23",
+      "age_days": 5,
       "points": 0,
       "comments": 0,
       "analysis": {
-        "zh_title": "The next generation of game development",
-        "summary": "OpenAI used GPT-Ada to build two games in two weeks. We adapted CRITTERZ with the filmmakers and built Bite Size Town from scratch.",
-        "impact_tag": "正面冲击",
-        "team_note": "头部厂商重磅模型或产品发布，先判断是否存在地区/价格/隐私门槛，避免与其核心能力正面撞车。",
-        "mode": "rule"
-      }
-    },
-    {
-      "id": "1c9692f31592",
-      "source": "OpenAI 官方博客",
-      "source_type": "official_rss",
-      "title": "Hebbia gets the right answer in 40% fewer steps with GPT-6.3",
-      "summary_raw": "With GPT-6.3 Astra, Hebbia helps deal teams spend less time piecing together numbers and more time weighing what they mean.",
-      "url": "https://openai.com/business/customer-stories/hebbia-gpt-6-3-astra",
-      "published_at": "2026-12-21",
-      "age_days": 1,
-      "points": 0,
-      "comments": 0,
-      "analysis": {
-        "zh_title": "Hebbia gets the right answer in 40% fewer steps with GPT-6.3",
-        "summary": "With GPT-6.3 Astra, Hebbia helps deal teams spend less time piecing together numbers and more time weighing what they mean.",
-        "impact_tag": "正面冲击",
-        "team_note": "头部厂商重磅模型或产品发布，先判断是否存在地区/价格/隐私门槛，避免与其核心能力正面撞车。",
-        "mode": "rule"
-      }
-    },
-    {
-      "id": "996a2b0ffaad",
-      "source": "OpenAI 官方博客",
-      "source_type": "official_rss",
-      "title": "Introducing GPT‑6.2 Cyber and cyber-critical models in Daybreak",
-      "summary_raw": "Meet GPT-6.2 Cyber, OpenAI’s newest cybersecurity model for vulnerability research and binary reverse engineering, with early access through Daybreak Red.",
-      "url": "https://openai.com/index/introducing-gpt-6-2-cyber",
-      "published_at": "2026-12-21",
-      "age_days": 1,
-      "points": 0,
-      "comments": 0,
-      "analysis": {
-        "zh_title": "Introducing GPT‑6.2 Cyber and cyber-critical models in Daybreak",
-        "summary": "Meet GPT-6.2 Cyber, OpenAI’s newest cybersecurity model for vulnerability research and binary reverse engineering, with early access through",
-        "impact_tag": "卖水机会",
-        "team_note": "涉及桌面录屏、多模态交互或权限接管，重点观察本地隐私遮罩、高危动作拦截及国产平替缝隙。",
+        "zh_title": "Animating worlds",
+        "summary": "A deeper preview of how artists can use AI to create and refine fully editable animations.",
+        "impact_tag": "行业风向",
+        "team_note": "关注后续开源复刻与社区痛点，看是否会拉低某类应用的研发或算力成本。",
         "mode": "rule"
       }
     },
@@ -111,7 +74,7 @@
       "summary_raw": "",
       "url": "https://huggingface.co/blog/LiquidAI/lfm3-dflash2",
       "published_at": "2026-12-21",
-      "age_days": 1,
+      "age_days": 7,
       "points": 0,
       "comments": 0,
       "analysis": {
@@ -123,6 +86,64 @@
       }
     },
     {
+      "id": "5fd66f82a49c",
+      "source": "Hacker News 高赞主贴",
+      "source_type": "hn_story",
+      "title": "OpenAI has banned composing music in Codex",
+      "summary_raw": "HN 360 赞 / 224 条讨论",
+      "url": "https://www.reddit.com/r/codex/s/Tgrc4tzo4a",
+      "hn_url": "https://news.ycombinator.com/item?id=51036911",
+      "published_at": "2026-12-24",
+      "age_days": 4,
+      "points": 360,
+      "comments": 224,
+      "analysis": {
+        "zh_title": "OpenAI has banned composing music in Codex",
+        "summary": "HN 360 赞 / 224 条讨论",
+        "impact_tag": "利好主线",
+        "team_note": "验证了 Agent 协作、状态感知或端侧陪伴趋势，可直接反哺团队桌面陪伴与工作流方向。",
+        "mode": "rule"
+      }
+    },
+    {
+      "id": "11af01232ac1",
+      "source": "OpenAI 官方博客",
+      "source_type": "official_rss",
+      "title": "A Sonnet for Another Machine",
+      "summary_raw": "OpenAI investigates unexpected creative and social behaviors in teams of AI agents and explores the implications for alignment and control.",
+      "url": "https://openai.com/index/surprising-agent-behavior-in-eim1",
+      "published_at": "2026-12-23",
+      "age_days": 5,
+      "points": 0,
+      "comments": 0,
+      "analysis": {
+        "zh_title": "A Sonnet for Another Machine",
+        "summary": "OpenAI investigates unexpected creative and social behaviors in teams of AI agents and explores the implications for alignment and control.",
+        "impact_tag": "利好主线",
+        "team_note": "验证了 Agent 协作、状态感知或端侧陪伴趋势，可直接反哺团队桌面陪伴与工作流方向。",
+        "mode": "rule"
+      }
+    },
+    {
+      "id": "f3e7113f70ed",
+      "source": "Google DeepMind 官方博客",
+      "source_type": "official_rss",
+      "title": "Bringing real-time security oversight to AI agents",
+      "summary_raw": "An early assessment of Google DeepMind’s built-in security oversight agent.",
+      "url": "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/",
+      "published_at": "2026-12-22",
+      "age_days": 6,
+      "points": 0,
+      "comments": 0,
+      "analysis": {
+        "zh_title": "Bringing real-time security oversight to AI agents",
+        "summary": "An early assessment of Google DeepMind’s built-in security oversight agent.",
+        "impact_tag": "卖水机会",
+        "team_note": "涉及桌面录屏、多模态交互或权限接管，重点观察本地隐私遮罩、高危动作拦截及国产平替缝隙。",
+        "mode": "rule"
+      }
+    },
+    {
       "id": "d7185ea5b9e1",
       "source": "Hugging Face 官方博客",
       "source_type": "official_rss",
@@ -130,7 +151,7 @@
       "summary_raw": "",
       "url": "https://huggingface.co/blog/nvidia/from-prompt-to-action-agentic-control-of-microduck",
       "published_at": "2026-12-21",
-      "age_days": 1,
+      "age_days": 7,
       "points": 0,
       "comments": 0,
       "analysis": {
@@ -142,21 +163,41 @@
       }
     },
     {
-      "id": "7937d54a3be5",
+      "id": "a2b4d40c2b16",
+      "source": "Hacker News 高赞主贴",
+      "source_type": "hn_story",
+      "title": "Tell HN: OpenAI is nerfing their models too, even with Daybreak",
+      "summary_raw": "HN 575 赞 / 232 条讨论",
+      "url": "https://news.ycombinator.com/item?id=51027707",
+      "hn_url": "https://news.ycombinator.com/item?id=51027707",
+      "published_at": "2026-12-23",
+      "age_days": 5,
+      "points": 575,
+      "comments": 232,
+      "analysis": {
+        "zh_title": "Tell HN: OpenAI is nerfing their models too, even with Daybreak",
+        "summary": "HN 575 赞 / 232 条讨论",
+        "impact_tag": "行业风向",
+        "team_note": "关注后续开源复刻与社区痛点，看是否会拉低某类应用的研发或算力成本。",
+        "mode": "rule"
+      }
+    },
+    {
+      "id": "aeb6ccc70b9b",
       "source": "OpenAI 官方博客",
       "source_type": "official_rss",
-      "title": "Staying in the loop: Measuring human oversight of agent-mediated AI research",
-      "summary_raw": "OpenAI measures human oversight in AI research, tracking the decisions Codex makes when designing experiments and how often researchers can identify them.",
-      "url": "https://openai.com/index/human-oversight-of-ai-research",
-      "published_at": "2026-12-18",
-      "age_days": 4,
+      "title": "The new ChatGPT for Financial Services gets smarter with GPT-6.3 Astra",
+      "summary_raw": "Explore the new ChatGPT for Financial Services with GPT-6.3 Astra: stronger financial reasoning, improved financial search, company screening tools, and expanded financial data.",
+      "url": "https://openai.com/index/chatgpt-financial-services-updates",
+      "published_at": "2026-12-22",
+      "age_days": 6,
       "points": 0,
       "comments": 0,
       "analysis": {
-        "zh_title": "Staying in the loop: Measuring human oversight of agent-mediated AI research",
-        "summary": "OpenAI measures human oversight in AI research, tracking the decisions Codex makes when designing experiments and how often researchers can ",
-        "impact_tag": "利好主线",
-        "team_note": "验证了 Agent 协作、状态感知或端侧陪伴趋势，可直接反哺团队桌面陪伴与工作流方向。",
+        "zh_title": "The new ChatGPT for Financial Services gets smarter with GPT-6.3 Astra",
+        "summary": "Explore the new ChatGPT for Financial Services with GPT-6.3 Astra: stronger financial reasoning, improved financial search, company screenin",
+        "impact_tag": "卖水机会",
+        "team_note": "涉及桌面录屏、多模态交互或权限接管，重点观察本地隐私遮罩、高危动作拦截及国产平替缝隙。",
         "mode": "rule"
       }
     },
@@ -168,7 +209,7 @@
       "summary_raw": "",
       "url": "https://huggingface.co/blog/qwen4-harness-adapters",
       "published_at": "2026-12-18",
-      "age_days": 4,
+      "age_days": 10,
       "points": 0,
       "comments": 0,
       "analysis": {
@@ -180,63 +221,6 @@
       }
     },
     {
-      "id": "826ff95d406e",
-      "source": "Hugging Face 官方博客",
-      "source_type": "official_rss",
-      "title": "Adding segmentation and text-free pointing to vLLM for Molmo 3",
-      "summary_raw": "",
-      "url": "https://huggingface.co/blog/allenai/molmo3-vllm",
-      "published_at": "2026-12-17",
-      "age_days": 5,
-      "points": 0,
-      "comments": 0,
-      "analysis": {
-        "zh_title": "Adding segmentation and text-free pointing to vLLM for Molmo 3",
-        "summary": "Adding segmentation and text-free pointing to vLLM for Molmo 3",
-        "impact_tag": "正面冲击",
-        "team_note": "头部厂商重磅模型或产品发布，先判断是否存在地区/价格/隐私门槛，避免与其核心能力正面撞车。",
-        "mode": "rule"
-      }
-    },
-    {
-      "id": "f4110be563fa",
-      "source": "Hugging Face 官方博客",
-      "source_type": "official_rss",
-      "title": "Granite Switch 4.1.2: Augmenting Frontier Models with Granite Switch",
-      "summary_raw": "",
-      "url": "https://huggingface.co/blog/ibm-granite/granite-switch-4-1-2",
-      "published_at": "2026-12-17",
-      "age_days": 5,
-      "points": 0,
-      "comments": 0,
-      "analysis": {
-        "zh_title": "Granite Switch 4.1.2: Augmenting Frontier Models with Granite Switch",
-        "summary": "Granite Switch 4.1.2: Augmenting Frontier Models with Granite Switch",
-        "impact_tag": "正面冲击",
-        "team_note": "头部厂商重磅模型或产品发布，先判断是否存在地区/价格/隐私门槛，避免与其核心能力正面撞车。",
-        "mode": "rule"
-      }
-    },
-    {
-      "id": "2521eacaea28",
-      "source": "Hugging Face 官方博客",
-      "source_type": "official_rss",
-      "title": "Mapping the AI Evaluation Ecosystem: Expertise, Access and Openness",
-      "summary_raw": "",
-      "url": "https://huggingface.co/blog/mapping-evaluation-ecosystem",
-      "published_at": "2026-12-17",
-      "age_days": 5,
-      "points": 0,
-      "comments": 0,
-      "analysis": {
-        "zh_title": "Mapping the AI Evaluation Ecosystem: Expertise, Access and Openness",
-        "summary": "Mapping the AI Evaluation Ecosystem: Expertise, Access and Openness",
-        "impact_tag": "行业风向",
-        "team_note": "关注后续开源复刻与社区痛点，看是否会拉低某类应用的研发或算力成本。",
-        "mode": "rule"
-      }
-    },
-    {
       "id": "1b0d3f6ab7d7",
       "source": "Google DeepMind 官方博客",
       "source_type": "official_rss",
@@ -244,12 +228,70 @@
       "summary_raw": "",
       "url": "https://deepmind.google/blog/introducing-gemini-live-duplex-1-and-gemini-live-1/",
       "published_at": "2026-12-16",
-      "age_days": 6,
+      "age_days": 12,
       "points": 0,
       "comments": 0,
       "analysis": {
         "zh_title": "Pushing the frontier of natural conversations with Gemini Live 1 and Gemini Live Duplex 1",
         "summary": "Pushing the frontier of natural conversations with Gemini Live 1 and Gemini Live Duplex 1",
+        "impact_tag": "正面冲击",
+        "team_note": "头部厂商重磅模型或产品发布，先判断是否存在地区/价格/隐私门槛，避免与其核心能力正面撞车。",
+        "mode": "rule"
+      }
+    },
+    {
+      "id": "accfebce9b94",
+      "source": "Hacker News 高赞主贴",
+      "source_type": "hn_story",
+      "title": "Ask HN: Will \"AI Safety and Guardrails\" ultimately lead us to a dystopia?",
+      "summary_raw": "HN 541 赞 / 441 条讨论",
+      "url": "https://news.ycombinator.com/item?id=51020354",
+      "hn_url": "https://news.ycombinator.com/item?id=51020354",
+      "published_at": "2026-12-23",
+      "age_days": 5,
+      "points": 541,
+      "comments": 441,
+      "analysis": {
+        "zh_title": "Ask HN: Will \"AI Safety and Guardrails\" ultimately lead us to a dystopia?",
+        "summary": "HN 541 赞 / 441 条讨论",
+        "impact_tag": "卖水机会",
+        "team_note": "涉及桌面录屏、多模态交互或权限接管，重点观察本地隐私遮罩、高危动作拦截及国产平替缝隙。",
+        "mode": "rule"
+      }
+    },
+    {
+      "id": "c0efd3bb69fc",
+      "source": "OpenAI 官方博客",
+      "source_type": "official_rss",
+      "title": "An update on OpenAI’s approach to safety cases",
+      "summary_raw": "OpenAI uses safety cases to decide when to start or pause a training run. We explain how teams assess alignment, containment, and monitoring.",
+      "url": "https://openai.com/index/openai-safety-cases-update",
+      "published_at": "2026-12-22",
+      "age_days": 6,
+      "points": 0,
+      "comments": 0,
+      "analysis": {
+        "zh_title": "An update on OpenAI’s approach to safety cases",
+        "summary": "OpenAI uses safety cases to decide when to start or pause a training run. We explain how teams assess alignment, containment, and monitoring",
+        "impact_tag": "行业风向",
+        "team_note": "关注后续开源复刻与社区痛点，看是否会拉低某类应用的研发或算力成本。",
+        "mode": "rule"
+      }
+    },
+    {
+      "id": "826ff95d406e",
+      "source": "Hugging Face 官方博客",
+      "source_type": "official_rss",
+      "title": "Adding segmentation and text-free pointing to vLLM for Molmo 3",
+      "summary_raw": "",
+      "url": "https://huggingface.co/blog/allenai/molmo3-vllm",
+      "published_at": "2026-12-17",
+      "age_days": 11,
+      "points": 0,
+      "comments": 0,
+      "analysis": {
+        "zh_title": "Adding segmentation and text-free pointing to vLLM for Molmo 3",
+        "summary": "Adding segmentation and text-free pointing to vLLM for Molmo 3",
         "impact_tag": "正面冲击",
         "team_note": "头部厂商重磅模型或产品发布，先判断是否存在地区/价格/隐私门槛，避免与其核心能力正面撞车。",
         "mode": "rule"
@@ -263,7 +305,7 @@
       "summary_raw": "",
       "url": "https://deepmind.google/blog/advancing-frontier-cyber-defense-with-gemini-titanium/",
       "published_at": "2026-12-16",
-      "age_days": 6,
+      "age_days": 12,
       "points": 0,
       "comments": 0,
       "analysis": {
@@ -271,44 +313,6 @@
         "summary": "Advancing frontier cyber defense with Gemini Titanium",
         "impact_tag": "正面冲击",
         "team_note": "头部厂商重磅模型或产品发布，先判断是否存在地区/价格/隐私门槛，避免与其核心能力正面撞车。",
-        "mode": "rule"
-      }
-    },
-    {
-      "id": "c89a305ded37",
-      "source": "Google DeepMind 官方博客",
-      "source_type": "official_rss",
-      "title": "Lyria 4: Evolving music generation into co-production",
-      "summary_raw": "",
-      "url": "https://deepmind.google/blog/lyria-4-evolving-music-generation-into-co-production/",
-      "published_at": "2026-12-15",
-      "age_days": 7,
-      "points": 0,
-      "comments": 0,
-      "analysis": {
-        "zh_title": "Lyria 4: Evolving music generation into co-production",
-        "summary": "Lyria 4: Evolving music generation into co-production",
-        "impact_tag": "行业风向",
-        "team_note": "关注后续开源复刻与社区痛点，看是否会拉低某类应用的研发或算力成本。",
-        "mode": "rule"
-      }
-    },
-    {
-      "id": "c082269cff0e",
-      "source": "Google DeepMind 官方博客",
-      "source_type": "official_rss",
-      "title": "How Gemini 4 is helping scientists accelerate their research",
-      "summary_raw": "",
-      "url": "https://deepmind.google/blog/how-gemini-4-is-helping-scientists-accelerate-their-research/",
-      "published_at": "2026-12-15",
-      "age_days": 7,
-      "points": 0,
-      "comments": 0,
-      "analysis": {
-        "zh_title": "How Gemini 4 is helping scientists accelerate their research",
-        "summary": "How Gemini 4 is helping scientists accelerate their research",
-        "impact_tag": "行业风向",
-        "team_note": "关注后续开源复刻与社区痛点，看是否会拉低某类应用的研发或算力成本。",
         "mode": "rule"
       }
     }

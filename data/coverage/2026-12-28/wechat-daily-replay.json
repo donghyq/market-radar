@@ -1,0 +1,80 @@
+{
+  "scope": "offline_daily_wechat_replay",
+  "window_end": "2026-12-28T10:27:05+08:00",
+  "baseline_total": 6514,
+  "originals_fetched": 0,
+  "search_requests": 0,
+  "live_writes": 0,
+  "unique_accounts": 54,
+  "slots": [
+    {
+      "slot": "09:20",
+      "subscriptions": 9,
+      "directories": 8,
+      "parsed": 180,
+      "in_window": 27,
+      "pending": 12,
+      "valid": 0,
+      "within_24h": 0,
+      "previous_48h": 0,
+      "rejected": {
+        "outside_window": 153,
+        "irrelevant": 13,
+        "insufficient_detail": 1,
+        "no_action": 1,
+        "already_collected": 12
+      }
+    },
+    {
+      "slot": "14:20",
+      "subscriptions": 11,
+      "directories": 8,
+      "parsed": 220,
+      "in_window": 35,
+      "pending": 38,
+      "valid": 1,
+      "within_24h": 0,
+      "previous_48h": 1,
+      "rejected": {
+        "outside_window": 185,
+        "irrelevant": 24,
+        "insufficient_detail": 1,
+        "already_collected": 9
+      }
+    },
+    {
+      "slot": "18:00",
+      "subscriptions": 10,
+      "directories": 8,
+      "parsed": 200,
+      "in_window": 21,
+      "pending": 51,
+      "valid": 0,
+      "within_24h": 0,
+      "previous_48h": 0,
+      "rejected": {
+        "outside_window": 178,
+        "invalid": 1,
+        "irrelevant": 11,
+        "no_action": 1,
+        "already_collected": 9
+      }
+    }
+  ],
+  "repeat_added": 0,
+  "summary": {
+    "parsed": 600,
+    "in_window": 83,
+    "valid": 1,
+    "within_24h": 0,
+    "previous_48h": 1
+  },
+  "rejected": {
+    "outside_window": 516,
+    "irrelevant": 48,
+    "insufficient_detail": 2,
+    "no_action": 2,
+    "already_collected": 30,
+    "invalid": 1
+  }
+}

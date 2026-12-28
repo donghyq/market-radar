@@ -1,0 +1,41 @@
+{
+  "day": "2026-12-28",
+  "observed_at": "2026-12-28T02:46:43+00:00",
+  "scope": "offline_rule_comparison",
+  "before": "25e6fbd",
+  "after": "0.3.6.5",
+  "changed_previously_classified": 0,
+  "paired_72h": {
+    "before": {
+      "rows": 228,
+      "text_only_unknown": 29,
+      "unknown": 17,
+      "noise": 0,
+      "non_noise_unclassified": 17
+    },
+    "after": {
+      "rows": 228,
+      "text_only_unknown": 9,
+      "unknown": 4,
+      "noise": 3,
+      "non_noise_unclassified": 2
+    },
+    "additional_noise": 3
+  },
+  "signals_master": {
+    "before": {
+      "rows": 6514,
+      "text_only_unknown": 2462,
+      "unknown": 184,
+      "noise": 7,
+      "non_noise_unclassified": 184
+    },
+    "after": {
+      "rows": 6514,
+      "text_only_unknown": 2044,
+      "unknown": 66,
+      "noise": 7,
+      "non_noise_unclassified": 66
+    }
+  }
+}

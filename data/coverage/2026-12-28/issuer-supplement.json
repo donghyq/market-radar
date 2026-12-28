@@ -1,0 +1,70 @@
+{
+  "day": "2026-12-28",
+  "observed_at": "2026-12-28T13:56:37+00:00",
+  "scope": "official_html",
+  "sources": [
+    {
+      "source": "Applied Digital Corp.",
+      "source_url": "https://ir.applieddigital.com/news-events/press-releases/detail/163/applied-digital-reports-fiscal-first-quarter-2027-results",
+      "status": "read",
+      "period_end": "2026-08-31",
+      "revenue_usd": "341875000",
+      "revenue_components_usd": {
+        "Services revenue": "262755000",
+        "Data center rental and other revenue": "79120000"
+      },
+      "matching_components": [
+        "Services revenue"
+      ],
+      "previous_revenue_usd": "262755000",
+      "previous_url": "https://www.sec.gov/Archives/edgar/data/1144879/000114487926000059/0001144879-26-000059-index.htm",
+      "difference_usd": "79120000",
+      "review_reason": "prior_matches_component",
+      "previous_basis": "10-Q 合并报表（RevenueFromContractWithCustomerExcludingAssessedTax，2026-06-01 至 2026-08-31）",
+      "issuer_basis": "官网合并利润表，截至 2026-08-31 的季度，Total revenue 341,875 thousands USD",
+      "outcome": "conflict"
+    },
+    {
+      "source": "POWER INTEGRATIONS INC",
+      "source_url": "https://investors.powerint.com/news/news-details/2026/Power-Integrations-Reports-Second-Quarter-Financial-Results/default.aspx",
+      "status": "read",
+      "period_end": "2026-06-30",
+      "revenue_usd": "118939000",
+      "revenue_components_usd": {},
+      "outcome": "accepted"
+    },
+    {
+      "source": "TERAWULF INC.",
+      "source_url": "https://investors.terawulf.com/news-events/press-releases/detail/144/terawulf-reports-second-quarter-2026-results",
+      "status": "read",
+      "period_end": "2026-06-30",
+      "revenue_usd": "44767000",
+      "revenue_components_usd": {
+        "Digital asset revenue": "12835000",
+        "HPC lease revenue": "31932000"
+      },
+      "matching_components": [
+        "Digital asset revenue"
+      ],
+      "previous_revenue_usd": "12835000",
+      "previous_url": "https://www.sec.gov/Archives/edgar/data/1083301/000108330126000166/0001083301-26-000166-index.htm",
+      "difference_usd": "31932000",
+      "review_reason": "prior_matches_component",
+      "previous_basis": "10-Q 合并报表（RevenueFromContractWithCustomerIncludingAssessedTax，2026-04-01 至 2026-06-30）",
+      "issuer_basis": "官网合并利润表，截至 2026-06-30 的季度，Total revenue 44,767 thousands USD",
+      "outcome": "conflict"
+    }
+  ],
+  "issuer_web": {
+    "accepted": 1,
+    "confirmed": 0,
+    "unchanged": 0,
+    "conflict": 2
+  },
+  "repeat": {
+    "accepted": 0,
+    "confirmed": 0,
+    "unchanged": 1,
+    "conflict": 2
+  }
+}

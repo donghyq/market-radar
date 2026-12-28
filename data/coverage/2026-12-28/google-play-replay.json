@@ -1,0 +1,110 @@
+{
+  "day": "2026-12-28",
+  "observed_at": "2026-12-28T02:45:15+00:00",
+  "scope": "cached_public_product_pages_in_empty_db",
+  "window_end": "2026-12-28T10:27:05+08:00",
+  "regions": [
+    "DE",
+    "FR",
+    "ES"
+  ],
+  "products": [
+    {
+      "package": "com.canva.editor",
+      "pages": 3,
+      "cards": 9,
+      "dated": 9,
+      "recent_distinct": 0
+    },
+    {
+      "package": "com.duolingo",
+      "pages": 3,
+      "cards": 9,
+      "dated": 9,
+      "recent_distinct": 0
+    },
+    {
+      "package": "com.google.android.keep",
+      "pages": 3,
+      "cards": 9,
+      "dated": 9,
+      "recent_distinct": 0
+    },
+    {
+      "package": "com.ticktick.task",
+      "pages": 3,
+      "cards": 9,
+      "dated": 9,
+      "recent_distinct": 0
+    },
+    {
+      "package": "com.todoist",
+      "pages": 3,
+      "cards": 9,
+      "dated": 9,
+      "recent_distinct": 0
+    },
+    {
+      "package": "md.obsidian",
+      "pages": 3,
+      "cards": 9,
+      "dated": 9,
+      "recent_distinct": 3
+    }
+  ],
+  "baseline": [
+    {
+      "target": "md.obsidian",
+      "status": "read",
+      "pages": 6,
+      "successful_pages": 6,
+      "supplemental_regions": [
+        "TW",
+        "IN",
+        "JP"
+      ],
+      "supplemental_pages": 3,
+      "newest_visible_day": "2026-12-26",
+      "undated": 0,
+      "parsed": 12,
+      "added": 4
+    }
+  ],
+  "rotation": [
+    {
+      "target": "md.obsidian",
+      "status": "read",
+      "pages": 6,
+      "successful_pages": 6,
+      "supplemental_regions": [
+        "FR",
+        "ES",
+        "DE"
+      ],
+      "supplemental_pages": 3,
+      "newest_visible_day": "2026-12-26",
+      "undated": 0,
+      "parsed": 15,
+      "added": 3
+    }
+  ],
+  "repeat": [
+    {
+      "target": "md.obsidian",
+      "status": "read",
+      "pages": 6,
+      "successful_pages": 6,
+      "supplemental_regions": [
+        "FR",
+        "ES",
+        "DE"
+      ],
+      "supplemental_pages": 3,
+      "newest_visible_day": "2026-12-26",
+      "undated": 0,
+      "parsed": 15,
+      "added": 0
+    }
+  ],
+  "inserted_into_archive": 0
+}
