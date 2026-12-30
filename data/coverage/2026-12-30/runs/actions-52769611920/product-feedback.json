@@ -1,0 +1,64 @@
+{
+  "day": "2026-12-30",
+  "observed_at": "2026-12-30T14:28:07+00:00",
+  "source": "App Store",
+  "review_pages": 6,
+  "assigned_targets": 3,
+  "pagination": {
+    "pages_read": 8,
+    "overlap_stops": 0,
+    "cutoff_stops": 2
+  },
+  "review_window_hours": 72,
+  "review_window_end": "2026-12-30T22:26:08+08:00",
+  "reviews_per_source_day": null,
+  "targets": [
+    {
+      "product": "doubao-study-ios",
+      "catalog_status": "read",
+      "review_status": "sampled",
+      "added_comments": 22,
+      "visible_reviews": 50,
+      "reviews_in_window": 22,
+      "reviews_after_dedup": 22,
+      "sampled_reviews": 22,
+      "visible_by_source_day": {
+        "2026-12-29": 2,
+        "2026-12-28": 20,
+        "2026-12-27": 20,
+        "2026-12-26": 8
+      }
+    },
+    {
+      "product": "bilibili-ios",
+      "catalog_status": "read",
+      "review_status": "sampled",
+      "added_comments": 43,
+      "visible_reviews": 50,
+      "reviews_in_window": 43,
+      "reviews_after_dedup": 43,
+      "sampled_reviews": 43,
+      "visible_by_source_day": {
+        "2026-12-29": 12,
+        "2026-12-28": 29,
+        "2026-12-27": 9
+      }
+    },
+    {
+      "product": "doubao-ios",
+      "catalog_status": "read",
+      "review_status": "sampled",
+      "added_comments": 300,
+      "visible_reviews": 300,
+      "reviews_in_window": 300,
+      "reviews_after_dedup": 300,
+      "sampled_reviews": 300,
+      "visible_by_source_day": {
+        "2026-12-29": 57,
+        "2026-12-28": 243
+      }
+    }
+  ],
+  "batch_id": "actions-52769611920",
+  "window_end": "2026-12-30T22:26:08+08:00"
+}

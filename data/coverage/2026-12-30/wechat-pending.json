@@ -1,6 +1,6 @@
 {
   "day": "2026-12-30",
-  "observed_at": "2026-12-30T09:07:11+00:00",
+  "observed_at": "2026-12-30T14:27:48+00:00",
   "articles": {
     "https://mp.weixin.qq.com/s/Z3GwlNJoB8qe3PHZjIUbUg": {
       "account": "APPSO",
@@ -478,6 +478,6 @@
       "seen": "2026-12-30T16:56:12+08:00"
     }
   },
-  "batch_id": "actions-52716075378",
-  "window_end": "2026-12-30T16:56:12+08:00"
+  "batch_id": "actions-52769611920",
+  "window_end": "2026-12-30T22:26:08+08:00"
 }

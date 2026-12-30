@@ -1,7 +1,7 @@
 {
   "ref_date": "2026-12-30",
   "freshness_breakdown": {
-    "7d_hot": 435,
+    "7d_hot": 456,
     "30d_active": 201,
     "90d_recent": 1052,
     "180d_halfyear": 335,
@@ -11,8 +11,8 @@
   "audience_personas": [
     {
       "audience": "大众效率与副业人群",
-      "total": 365,
-      "fresh_30d": 309,
+      "total": 377,
+      "fresh_30d": 321,
       "stale_cnt": 3,
       "pay_habit": "关注实用工具与性价比",
       "price_band": "19.9~99 元",
@@ -20,8 +20,8 @@
     },
     {
       "audience": "极客与AI/硬件开发者",
-      "total": 324,
-      "fresh_30d": 183,
+      "total": 331,
+      "fresh_30d": 190,
       "stale_cnt": 4,
       "pay_habit": "愿为免配环境整合包、校准固件与节省折腾时间买单",
       "price_band": "99~399 元 镜像/买断包",
@@ -38,8 +38,8 @@
     },
     {
       "audience": "B端企业与招投标专员",
-      "total": 236,
-      "fresh_30d": 23,
+      "total": 237,
+      "fresh_30d": 24,
       "stale_cnt": 24,
       "pay_habit": "防损失驱动（防废标/防泄密），客单价高且年卡续费稳，重视本地隐私",
       "price_band": "49 元/次 或 699~1980 元/年",
@@ -56,8 +56,8 @@
     },
     {
       "audience": "备考学生与K12家长",
-      "total": 251,
-      "fresh_30d": 5,
+      "total": 252,
+      "fresh_30d": 6,
       "stale_cnt": 35,
       "pay_habit": "焦虑驱动型即时付费，先款后货零账期，极重打印排版体验",
       "price_band": "9.9~49.9 元 单次定制/打印包",
@@ -92,9 +92,9 @@
     }
   ],
   "signal_layer_breakdown": {
-    "demand": 2179,
-    "catalog": 3763,
-    "context": 1251,
+    "demand": 2200,
+    "catalog": 3764,
+    "context": 1255,
     "wechat_pending": 648
   }
 }
