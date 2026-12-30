@@ -122,13 +122,13 @@ def build_hosted_split(bundle):
         "market_signals": len(non_comment),
         "market_comments": int(bundle.get("published_comments") or 0),
         "directions": dev_cnt,
+        "enterprise_profiles": len(ed.get("profiles") or {}),
         "products": len(ed.get("products") or []),
         "finance": len(inst.get("financial_reports") or []),
         "enterprise_total": len(rd) + len(jobs) + len(inst.get("financial_reports") or []),
         "economic": len(inst.get("economic_policies") or []),
         "events": len(inst.get("political_events") or []),
         "policy_total": len(inst.get("economic_policies") or []) + len(inst.get("political_events") or []),
-        "enterprise_total": len(jobs) + len(rd) + len(inst.get("financial_reports") or []),
     }
 
     market_payload = {

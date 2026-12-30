@@ -103,6 +103,14 @@ def check_data_integrity(base_dir: pathlib.Path, max_docs_html_kb: int = 1500) -
                                    for table in ("research_directions", "job_postings", "financial_reports"))
             if (bundle.get("nav_counts") or {}).get("enterprise_total") != enterprise_total:
                 errors.append("首屏企业信息计数与企业载荷记录总数不一致")
+            profiles = i_data.get("enterprise_directory", {}).get("profiles") or {}
+            archive = base_dir / "data/enterprise_profiles.json"
+            if archive.is_file():
+                companies = json.loads(archive.read_text(encoding="utf-8"))["companies"]
+                if not companies or profiles.keys() != companies.keys():
+                    errors.append("托管版企业档案与企业名录不一致")
+            if bundle.get("nav_counts", {}).get("enterprise_profiles") != len(profiles):
+                errors.append("首屏企业档案数与托管版企业名录不一致")
 
     for row in all_public_signals:
         if row.get("author_profile_url"):
@@ -207,9 +215,31 @@ def check_browser_smoke(base_dir: pathlib.Path, chrome_path: str = "") -> dict:
                 timings["sig_rows"] = page.locator("#sigTbody tr").count()
 
                 # 2. 企业信息全部子页（验证懒加载企业目录、产品与营收）
+                # Simulate a missing fragment. The shell's hiring targets must never
+                # be rendered as the directory, even after the automatic retry.
+                failed_requests = []
+
+                def fail_fragment(route):
+                    failed_requests.append(route.request.url)
+                    route.fulfill(status=503, body="temporarily unavailable")
+
+                manifest = "data/hosted-institutions.json"
+                parts = json.loads((docs_dir / manifest).read_text(encoding="utf-8")).get("parts")
+                fragment = "**/" + (urlsplit(parts[0]).path if parts else manifest) + "*"
+                page.route(fragment, fail_fragment)
                 page.locator('button[data-section="enterprise"]').click()
                 page.wait_for_selector("#tab-directions:not([hidden])", timeout=15000)
+                retry = page.locator("#tab-directions [role=alert] button")
+                retry.wait_for(timeout=15000)
+                if len(failed_requests) != 2 or page.locator("#tab-directions .inst-head-count").count():
+                    errors.append("企业分片失败后未按预期重试，或误显示了不完整的企业名录")
+                page.unroute(fragment, fail_fragment)
+                retry.click()
                 page.wait_for_function("() => window.__INST_LOADED__ === true", timeout=15000)
+                page.wait_for_selector("#tab-directions .inst-head-count", timeout=15000)
+                timings["enterprise_profiles"] = page.evaluate("Object.keys(DATA.enterprise_directory.profiles).length")
+                if timings["enterprise_profiles"] != page.evaluate("DATA.nav_counts.enterprise_profiles"):
+                    errors.append("重新加载后企业档案数与发布数量不一致")
                 loaded_count = page.evaluate(
                     "ENTERPRISE_TABLES.reduce((total, table) => total + (DATA.institutions[table]?.length || 0), 0).toLocaleString('zh-CN')"
                 )

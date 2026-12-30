@@ -186,9 +186,15 @@ class SecCollectionTests(unittest.TestCase):
         env.start()
         self.addCleanup(env.stop)
 
-    def test_missing_contact_skips_all_company_requests(self):
+    def test_disabled_api_does_not_count_companies_as_skipped(self):
         with patch.object(sec_financials, "fetch", side_effect=AssertionError):
-            _, entries, report = sec_financials.collect_reports(self.root, self.profiles)
+            batches, entries, report = sec_financials.collect_reports(self.root, self.profiles)
+        self.assertEqual((batches, entries), ([], []))
+        self.assertEqual((report["mode"], report["attempted"], report["skipped"]), ("disabled", 0, 0))
+
+    def test_explicit_api_request_still_requires_contact(self):
+        with patch.object(sec_financials, "fetch", side_effect=AssertionError):
+            _, entries, report = sec_financials.collect_reports(self.root, self.profiles, allow_api=True)
         self.assertEqual(report["attempted"], 0)
         self.assertEqual(report["skipped"], 119)
         self.assertEqual({e["reason"] for e in entries}, {"missing_contact"})
@@ -197,7 +203,7 @@ class SecCollectionTests(unittest.TestCase):
         os.environ["MARKET_RADAR_SEC_CONTACT"] = "test@example.org"
         failures = [HTTPError("https://example.org", code, "test", {}, None) for code in [404, 403]]
         with patch.object(sec_financials, "fetch", side_effect=failures) as request:
-            _, _, report = sec_financials.collect_reports(self.root, self.profiles)
+            _, _, report = sec_financials.collect_reports(self.root, self.profiles, allow_api=True)
         self.assertEqual(request.call_count, 2)
         self.assertEqual(report["paused_reason"], "http_403")
         self.assertEqual((report["failed"], report["skipped"]), (2, 117))
