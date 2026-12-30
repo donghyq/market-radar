@@ -1,0 +1,103 @@
+{
+  "day": "2026-12-30",
+  "observed_at": "2026-12-30T09:07:43+00:00",
+  "source": "App Store",
+  "review_pages": 6,
+  "assigned_targets": 8,
+  "pagination": {},
+  "review_window_hours": 72,
+  "review_window_end": "2026-12-30T16:56:12+08:00",
+  "reviews_per_source_day": null,
+  "targets": [
+    {
+      "product": "wechat-ios",
+      "catalog_status": "read",
+      "review_status": "empty_feed",
+      "added_comments": 0,
+      "visible_reviews": 0,
+      "reviews_in_window": 0,
+      "reviews_after_dedup": 0,
+      "sampled_reviews": 0,
+      "visible_by_source_day": {}
+    },
+    {
+      "product": "doubao-ios",
+      "catalog_status": "read",
+      "review_status": "empty_feed",
+      "added_comments": 0,
+      "visible_reviews": 0,
+      "reviews_in_window": 0,
+      "reviews_after_dedup": 0,
+      "sampled_reviews": 0,
+      "visible_by_source_day": {}
+    },
+    {
+      "product": "doubao-study-ios",
+      "catalog_status": "read",
+      "review_status": "empty_feed",
+      "added_comments": 0,
+      "visible_reviews": 0,
+      "reviews_in_window": 0,
+      "reviews_after_dedup": 0,
+      "sampled_reviews": 0,
+      "visible_by_source_day": {}
+    },
+    {
+      "product": "qwen-ios",
+      "catalog_status": "read",
+      "review_status": "empty_feed",
+      "added_comments": 0,
+      "visible_reviews": 0,
+      "reviews_in_window": 0,
+      "reviews_after_dedup": 0,
+      "sampled_reviews": 0,
+      "visible_by_source_day": {}
+    },
+    {
+      "product": "deepseek-ios",
+      "catalog_status": "read",
+      "review_status": "empty_feed",
+      "added_comments": 0,
+      "visible_reviews": 0,
+      "reviews_in_window": 0,
+      "reviews_after_dedup": 0,
+      "sampled_reviews": 0,
+      "visible_by_source_day": {}
+    },
+    {
+      "product": "duolingo-ios",
+      "catalog_status": "read",
+      "review_status": "empty_feed",
+      "added_comments": 0,
+      "visible_reviews": 0,
+      "reviews_in_window": 0,
+      "reviews_after_dedup": 0,
+      "sampled_reviews": 0,
+      "visible_by_source_day": {}
+    },
+    {
+      "product": "bilibili-ios",
+      "catalog_status": "read",
+      "review_status": "empty_feed",
+      "added_comments": 0,
+      "visible_reviews": 0,
+      "reviews_in_window": 0,
+      "reviews_after_dedup": 0,
+      "sampled_reviews": 0,
+      "visible_by_source_day": {}
+    },
+    {
+      "product": "netease-cloudmusic-ios",
+      "catalog_status": "read",
+      "review_status": "empty_feed",
+      "added_comments": 0,
+      "visible_reviews": 0,
+      "reviews_in_window": 0,
+      "reviews_after_dedup": 0,
+      "sampled_reviews": 0,
+      "visible_by_source_day": {}
+    }
+  ],
+  "batch_id": "actions-52716075378",
+  "window_end": "2026-12-30T16:56:12+08:00"
+}

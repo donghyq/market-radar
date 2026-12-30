@@ -1,0 +1,55 @@
+{
+  "code": "RADAR-10C0",
+  "pool_stage": "raw_pool",
+  "source_repo": "andrew-babo/gflow4ai",
+  "source_url": "https://github.com/andrew-babo/gflow4ai",
+  "stars": 2110,
+  "forks": 55,
+  "category_tag": "封装变现观察（待测需求）",
+  "title": "待验工具 · gflow4ai",
+  "score": 65,
+  "score_detail": "需求与热度 13/30 · 人群与变现 26/30 · 交付成本 16/20 · 主线契合度 10/20",
+  "plain_what_to_do": "GFlow for AI Agents — a free, open-source Windows studio that lets Claude, ChatGPT, Cursor or any MCP/REST age",
+  "why_hot": "社区热度达 2,110 Star（55 Fork），属于同类高关注项目。",
+  "ai_sharp_review": "面向中小B行业的潜在工具方向，目前尚缺国内真实买家证据，建议先查闲鱼/小红书求助帖再决定是否晋级。",
+  "intel": {
+    "target_audience": "中小B行业",
+    "delivery_form": "桌面GUI",
+    "compliance_risk": "无",
+    "pet_line_fit": "间接相关",
+    "plain_title": "待验工具 · gflow4ai",
+    "what_it_does": "GFlow for AI Agents — a free, open-source Windows studio that lets Claude, ChatGPT, Cursor or any MCP/REST age",
+    "why_hot": "社区热度达 2,110 Star（55 Fork），属于同类高关注项目。",
+    "disposal_advice": "面向中小B行业的潜在工具方向，目前尚缺国内真实买家证据，建议先查闲鱼/小红书求助帖再决定是否晋级。",
+    "cost_reduction": "把人工数小时剪辑/配字幕/做动画压到几分钟代码或批量出片，人力耗时降 5~10 倍。",
+    "fork_issue_signal": "Star 2,110 但 Fork 率仅 2.6%——偏“点赞收藏吃灰”型关注，慎防极客自嗨，必须有社媒需求印证再动手。",
+    "positioning": "适合封装变现（待测需求）",
+    "landing_gap": "缺中文场景模板、国内付费闭环与低门槛新手引导；先去闲鱼/B站/小红书验证是否有真实求助帖再决定封装。",
+    "radar_channel": "wrapper_biz",
+    "radar_channel_label": "封装变现池",
+    "extract_mode": "rule_fallback"
+  },
+  "rule_score": {
+    "total": 65,
+    "raw_total": 65,
+    "capped": false,
+    "cap_reason": "",
+    "blocked": false,
+    "block_reason": "",
+    "track": "raw_watch",
+    "track_label": "封装变现观察（待测需求）",
+    "pool_stage": "raw_pool",
+    "breakdown": {
+      "需求与热度": "13/30",
+      "人群与变现": "26/30",
+      "交付成本": "16/20",
+      "主线契合度": "10/20"
+    },
+    "score_detail": "需求与热度 13/30 · 人群与变现 26/30 · 交付成本 16/20 · 主线契合度 10/20"
+  },
+  "cross_signals": [],
+  "evidence_ids": [
+    18876
+  ],
+  "plan_48h": "面向中小B行业的潜在工具方向，目前尚缺国内真实买家证据，建议先查闲鱼/小红书求助帖再决定是否晋级。"
+}
