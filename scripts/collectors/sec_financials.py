@@ -103,14 +103,17 @@ def archive_reports(archive, company, config):
     return consolidated_reports(payload, company, config, market_today())
 
 
-def collect_reports(root, profiles):
-    """Visit one issuer at a time. A host refusal stops the queue, never the rest of enterprise."""
+def collect_reports(root, profiles, *, allow_api=False):
+    """Read local filings by default. API access requires an explicit opt-in and contact."""
     configured = os.getenv("MARKET_RADAR_SEC_ARCHIVE", "").strip()
     path = Path(configured) if configured else root / ".market-radar/sec/companyfacts.zip"
     contact = os.getenv("MARKET_RADAR_SEC_CONTACT", "").strip()
     archive = None
     pause = None
     mode = "archive" if configured or path.is_file() else "api"
+    if mode == "api" and not allow_api:
+        return [], [], dict(mode="disabled", attempted=0, read=0, empty=0, failed=0, skipped=0,
+                            first_error=None, paused_reason=None, latest_filing="")
     if mode == "archive":
         try:
             archive = ZipFile(path)

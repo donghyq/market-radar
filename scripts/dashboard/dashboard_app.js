@@ -250,11 +250,21 @@ function ensureCommentsLoaded() {
   return commentsPayloadPromise;
 }
 
-async function loadHostedPayload(path) {
+async function loadHostedPayload(path, retry = false) {
   async function read(src) {
-    const response = await fetch(src);
-    if (!response.ok) throw new Error("HTTP " + response.status);
-    return response.json();
+    for (let attempt = 0; ; attempt++) {
+      let response;
+      try {
+        const options = retry ? {cache: attempt ? 'reload' : 'no-cache', signal: AbortSignal.timeout?.(30000)} : {};
+        response = await fetch(src, options);
+        if (!response.ok) throw new Error("HTTP " + response.status);
+        return await response.json();
+      } catch (error) {
+        // Retry only the missing fragment, never an access denial or rate limit.
+        if (!retry || attempt || (response && !response.ok && response.status < 500)) throw error;
+        await new Promise(resolve => setTimeout(resolve, 500));
+      }
+    }
   }
   const manifest = await read(path);
   if (!Array.isArray(manifest.parts)) return manifest;
@@ -294,27 +304,23 @@ function ensureMarketLoaded() {
 function ensureInstitutionsLoaded() {
   if (window.__INST_LOADED__ || !DATA.hosted_assets?.institutions) return Promise.resolve();
   if (instPayloadPromise) return instPayloadPromise;
-  instPayloadPromise = loadHostedPayload(DATA.hosted_assets.institutions)
+  instPayloadPromise = loadHostedPayload(DATA.hosted_assets.institutions, true)
     .then(payload => {
-      if (payload.institutions) DATA.institutions = payload.institutions;
-      if (payload.enterprise_directory) DATA.enterprise_directory = payload.enterprise_directory;
-      if (typeof enterpriseDirectoryCache !== "undefined") enterpriseDirectoryCache = null;
+      const {institutions, enterprise_directory: directory} = payload;
+      const expected = DATA.nav_counts || {};
+      if (!institutions || !directory ||
+          (expected.enterprise_profiles != null && Object.keys(directory.profiles || {}).length !== expected.enterprise_profiles) ||
+          (expected.finance != null && (institutions.financial_reports?.length || 0) !== expected.finance)) {
+        throw new Error('企业档案或财报与看板版本不一致');
+      }
+      DATA.institutions = institutions;
+      DATA.enterprise_directory = directory;
+      enterpriseDirectoryCache = null;
       window.__INST_LOADED__ = true;
-      for (const tid of ["tab-directions", "tab-finance", "tab-products", "tab-economic", "tab-events"]) {
-        const el = document.getElementById(tid);
-        if (el && el.querySelector(".loading-payload-tip")) el.innerHTML = "";
-      }
-      if (!document.getElementById("tab-directions").hidden) renderEnterpriseDirectory();
-      if (!document.getElementById("tab-finance").hidden) renderEnterpriseFinance();
-      if (!document.getElementById("tab-products").hidden) renderEnterpriseProducts();
-      for (const pid of Object.keys(INSTITUTION_PAGES || {})) {
-        const el = document.getElementById(pid);
-        if (el && !el.hidden) renderInstitutionPage(pid);
-      }
     })
     .catch(err => {
       instPayloadPromise = null;
-      console.error("Failed to load hosted institutions payload:", err);
+      throw err;
     });
   return instPayloadPromise;
 }
@@ -1475,15 +1481,30 @@ function switchTab(id) {
   const needInst = (id === 'tab-directions' || id === 'tab-finance' || id === 'tab-products' || Object.hasOwn(INSTITUTION_PAGES, id));
   if (needInst && !window.__INST_LOADED__) {
     const target = document.getElementById(id);
-    if (target && !target.querySelector(".loading-payload-tip")) {
-      target.innerHTML = '<div class="inspector loading-payload-tip" style="text-align:center;padding:36px;color:var(--text-secondary);">正在按需加载企业与政策数据...</div>';
+    const tip = document.createElement('div');
+    tip.className = 'inspector loading-payload-tip';
+    tip.setAttribute('role', 'status');
+    tip.textContent = '正在加载企业与政策数据…';
+    target.replaceChildren(tip);
+    if (location.protocol === 'file:') {
+      tip.innerHTML = '托管版需要通过网站加载数据。离线查看请打开<a href="../index.html">项目根目录的 index.html</a>。';
+      return;
     }
     ensureInstitutionsLoaded().then(() => {
-      if (target && target.querySelector(".loading-payload-tip")) target.innerHTML = "";
-      if (id === 'tab-directions') renderEnterpriseDirectory();
-      if (id === 'tab-finance') renderEnterpriseFinance();
-      if (id === 'tab-products') renderEnterpriseProducts();
-      if (Object.hasOwn(INSTITUTION_PAGES, id)) renderInstitutionPage(id);
+      if (!tip.isConnected) return;
+      tip.remove();
+      if (!target.hidden) switchTab(id);
+    }, error => {
+      if (!tip.isConnected) return;
+      console.warn('企业与政策数据加载失败', error);
+      if (target.hidden) return tip.remove();
+      tip.setAttribute('role', 'alert');
+      tip.textContent = '企业与政策数据未完整加载。请重试，若仍失败请刷新页面。 ';
+      const retry = document.createElement('button');
+      retry.className = 'btn';
+      retry.textContent = '重新加载';
+      retry.onclick = () => switchTab(id);
+      tip.append(retry);
     });
     return;
   }

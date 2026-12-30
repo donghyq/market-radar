@@ -10,7 +10,7 @@ on:
     inputs:
       scope:
         type: choice
-        options: [run-all, run-market]
+        options: [run-all, run-market, sample-issuer]
         default: run-all
 
 permissions:
@@ -22,7 +22,38 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  sample-issuer:
+    if: github.event_name == 'workflow_dispatch' && inputs.scope == 'sample-issuer'
+    permissions:
+      contents: read
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/cache/restore@v5
+        with:
+          path: .market-radar/institution-http
+          key: institution-http-v1-main-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: institution-http-v1-main-
+      - name: Check one Cisco earnings release against the archive
+        run: |
+          set -o pipefail
+          python3 scripts/collect_institutions.py enterprise --issuer-sample "Cisco Systems" | tee -a "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always() && hashFiles('.market-radar/issuer-sample.json') != ''
+        with:
+          name: issuer-sample
+          path: .market-radar/issuer-sample.json
+          include-hidden-files: true
+          retention-days: 14
+
   collect-and-publish:
+    if: github.event_name == 'schedule' || inputs.scope == 'run-all' || inputs.scope == 'run-market'
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
@@ -74,7 +105,6 @@ jobs:
         env:
           PYTHONUNBUFFERED: '1'
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          MARKET_RADAR_SEC_CONTACT: ${{ vars.MARKET_RADAR_SEC_CONTACT }}
           RADAR_RUN_ID: actions-${{ github.run_id }}
           RADAR_SLOT: ${{ github.event.schedule || 'manual' }}
           MANUAL_SCOPE: ${{ inputs.scope }}

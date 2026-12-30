@@ -1,12 +1,12 @@
 """Collect public Chinese and US sources into their respective domain stores."""
 import argparse
-import os
 import datetime as dt
+import json
 from concurrent.futures import ThreadPoolExecutor
 from functools import partial
 from pathlib import Path
 
-from collection_audit import write_collection_coverage, error_code
+from collection_audit import write_collection_coverage, write_json, error_code
 from collectors.institution_http import AccessPaused
 from collectors import public_institutions as sources
 from collectors import china_hiring, filing_archive, issuer_financials
@@ -18,6 +18,7 @@ from collectors import sec_financials as sec
 from collectors.local_subsidies import local_subsidy_rows
 from domain_libraries import TABLES, domain_snapshot
 from enterprise_profiles import enterprise_profiles
+from signal_time import market_today
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -58,6 +59,26 @@ def collect_issuer_web(root=ROOT):
     return int(failed or not report["issuer_web"]["read"])
 
 
+def collect_issuer_sample(company, root=ROOT):
+    """Check one first-party HTML release without publishing a daily batch."""
+    profile = enterprise_profiles(root).get(company, {})
+    cik = profile.get("sec", {}).get("cik")
+    config = json.loads((root / "rules/enterprise/quarterly_sources.json").read_text(encoding="utf-8"))
+    sources = [s for s in config["issuer_web"] if cik and s["cik"] == int(cik)
+               and s.get("format", "html") == "html"]
+    if len(sources) != 1:
+        raise ValueError("小规模采集需要唯一的企业官网 HTML 来源")
+    entry, row = issuer_financials.read_issuer(company, sources[0], market_today(), issuer_financials.read_page)
+    summary = {}
+    issuer_financials.reconcile(root, [row] if row else [], [entry], summary)
+    write_json(root / ".market-radar/issuer-sample.json", dict(source=entry, filing=row, comparison=summary))
+    print(f"{company} · 官网请求 {entry['requests']} 次 · 读取 {int(row is not None)} 份 · "
+          f"{entry.get('outcome') or entry.get('reason') or entry['status']}")
+    if row:
+        print(f"\n[季度业绩公告]({row['source_url']}) · 截至 {row['period_end']} · 仅核对，未发布")
+    return int(row is None)
+
+
 def collect(domain, root=ROOT):
     batches, coverage = [], []
     failures = []
@@ -79,7 +100,8 @@ def collect(domain, root=ROOT):
             for company, profile in profiles.items() if profile.get("lever"))
         sources_to_read.append(("job_postings", china_hiring.deepseek, "深度求索 招聘", "深度求索 招聘"))
     with ThreadPoolExecutor(max_workers=4) as pool:
-        financials = pool.submit(sec.collect_reports, root, profiles) if domain == "enterprise" else None
+        # Routine collection uses company sites. Keep local Company Facts imports offline.
+        financials = pool.submit(sec.collect_reports, root, profiles, allow_api=False) if domain == "enterprise" else None
         work = [(table, pool.submit(read), board, label) for table, read, board, label in sources_to_read]
         for table, task, board, label in work:
             try:
@@ -105,7 +127,6 @@ def collect(domain, root=ROOT):
                 print(f"[{domain}] {label} 未完成：{exc}", flush=True)
     report = {"sources": coverage}
     if domain == "enterprise":
-        report["sec_contact_configured"] = bool(os.getenv("MARKET_RADAR_SEC_CONTACT", "").strip())
         reports, entries, summary = financials.result()
         batches.extend(("financial_reports", rows, None, stamp) for rows in reports)
         coverage.extend(entries)
@@ -113,7 +134,7 @@ def collect(domain, root=ROOT):
         if summary["failed"] or summary["skipped"] or summary["empty"]:
             failures.append("SEC")
         print(f"[SEC] {summary}", flush=True)
-        if summary["mode"] == "api":
+        if summary["mode"] != "archive":
             covered = {rows[0]["entity"] for rows in reports if rows}
             missing = {name for name, profile in profiles.items() if profile.get("sec")} - covered
             if missing and supplement_reports(root, profiles, batches, report, stamp, missing=missing):
@@ -168,8 +189,13 @@ if __name__ == "__main__":
     mode.add_argument("--history",action="store_true")
     mode.add_argument("--local-subsidies", action="store_true")
     mode.add_argument("--issuer-web", action="store_true", help="仅采集配置的官网或公司署名业绩公告")
+    mode.add_argument("--issuer-sample", metavar="COMPANY", help="只核对一家企业的一份官网季报，不写入正式归档")
     mode.add_argument("--check-filings", action="store_true", help="按申报编号核对公开财报历史快照，只生成报告")
     args = parser.parse_args()
+    if args.issuer_sample is not None:
+        if args.domain != "enterprise":
+            parser.error("--issuer-sample 仅适用于 enterprise")
+        raise SystemExit(collect_issuer_sample(args.issuer_sample))
     if args.check_filings:
         if args.domain != "enterprise":
             parser.error("--check-filings 仅适用于 enterprise")

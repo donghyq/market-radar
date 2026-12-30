@@ -1,4 +1,5 @@
 import json
+import os
 import sys
 import tempfile
 import unittest
@@ -188,6 +189,46 @@ class IssuerCollectionTests(unittest.TestCase):
                 _, channel, report = log.call_args.args
                 self.assertEqual(channel, "issuer-web")
                 self.assertEqual(report["issuer_web"]["accepted"], accepted)
+        self.assertEqual(len(domain_snapshot(self.root, "enterprise")["financial_reports"]), 1)
+
+    def test_sample_reads_one_release_without_publishing_or_contacting_sec(self):
+        self.store(self.sec, "2026-11-04")
+        archive = self.root / "data/enterprise.json"
+        before = archive.read_bytes()
+        with (patch.object(web, "read_page", side_effect=[RSS, PAGE]) as read,
+              patch.object(cli.sec, "collect_reports", side_effect=AssertionError),
+              patch.object(cli, "write_collection_coverage", side_effect=AssertionError)):
+            self.assertEqual(cli.collect_issuer_sample("Example", self.root), 0)
+        self.assertEqual(read.call_count, 2)
+        result = json.loads((self.root / ".market-radar/issuer-sample.json").read_text(encoding="utf-8"))
+        self.assertEqual(result["filing"]["source_url"], URL)
+        self.assertEqual(result["comparison"]["confirmed"], 1)
+        self.assertEqual(archive.read_bytes(), before)
+
+    def test_sample_does_not_expand_when_source_or_release_is_missing(self):
+        with patch.object(web, "read_page", return_value="<rss/>") as read:
+            with self.assertRaises(ValueError):
+                cli.collect_issuer_sample("Other", self.root)
+            read.assert_not_called()
+            self.assertEqual(cli.collect_issuer_sample("Example", self.root), 1)
+            read.assert_called_once()
+        self.assertFalse((self.root / "data/enterprise.json").exists())
+
+    def test_routine_uses_issuer_sites_without_sec_requests_or_skipped_filings(self):
+        for contact in ("", "existing@example.org"):
+            with (self.subTest(contact=contact),
+                  patch.dict(os.environ, MARKET_RADAR_SEC_ARCHIVE="", MARKET_RADAR_SEC_CONTACT=contact),
+                  patch.dict(cli.SOURCES, enterprise=()), patch.object(cli.china_hiring, "sources", return_value=[]),
+                  patch.object(cli.china_hiring, "deepseek", return_value=([], set())),
+                  patch.object(cli.sec, "fetch", side_effect=AssertionError("SEC API disabled")),
+                  patch.object(web, "read_page", side_effect=[RSS, PAGE]) as read,
+                  patch.object(cli, "write_collection_coverage") as log):
+                self.assertEqual(cli.collect("enterprise", self.root), 0)
+                report = log.call_args.args[2]
+                self.assertEqual(report["sec"]["mode"], "disabled")
+                self.assertEqual((report["sec"]["attempted"], report["sec"]["skipped"]), (0, 0))
+                self.assertFalse(any("SEC 财报" in item["source"] for item in report["sources"]))
+                self.assertEqual(read.call_count, 2)
         self.assertEqual(len(domain_snapshot(self.root, "enterprise")["financial_reports"]), 1)
 
     def test_api_pause_supplements_while_archive_stays_offline(self):
