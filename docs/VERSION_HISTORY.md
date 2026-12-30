@@ -2,12 +2,13 @@
 
 ## 开发与验收
 
-- [0.3.6 信息抓取与更新周期修复](DEV_PLAN_0.3.6.md) · 本地 `dev` 已完成功能验证，公众号旧文仍待补齐。尚未合入 `main` 或发布，本轮不做持续稳定性验收。
+- [v0.3.6-r1](https://github.com/donghyq/market-radar/tree/v0.3.6-r1) · [定时采集热修复 #43](https://github.com/donghyq/market-radar/pull/43) 增加多来源并行采集、App Store 评价增量翻页和中断续采。[验证结果](DEV_PLAN_0.3.6.md)
+- [v0.3.6 信息抓取与更新周期修复](DEV_PLAN_0.3.6.md) · 已通过 [#42](https://github.com/donghyq/market-radar/pull/42) 合入 `main` 并[发布源码](https://github.com/donghyq/market-radar/tree/v0.3.6)。公众号旧文仍待补齐。
 - [0.3.7 核心渠道与信息配比优化](DEV_PLAN_0.3.7.md) · 单虚拟账号试点，优化核心渠道稳定性、App Store 展示占比和其他数据来源。
 
 ## 0.3.6 开发提交
 
-在 [主线基线 f1360b6](https://github.com/donghyq/market-radar/commit/f1360b6ef39aa1e0a8c51ad717ff7d7ed9aab37e) 上按职责整理为 4 条本地提交。运行 `git log --reverse --oneline --fixed-strings --grep=v0.3.6 f1360b6..dev` 可查看提交号。
+在 [主线基线 f1360b6](https://github.com/donghyq/market-radar/commit/f1360b6ef39aa1e0a8c51ad717ff7d7ed9aab37e) 上按职责整理为 4 条提交。运行 `git log --reverse --oneline --no-merges f1360b6..v0.3.6` 可查看提交号。
 
 | 提交 | 内容 |
 | --- | --- |

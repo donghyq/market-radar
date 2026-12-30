@@ -2,11 +2,13 @@
 
 市场与产业研究看板，汇总市场信号、企业披露、政策和技术动态，支持追溯原始证据。
 
-[在线看板](https://donghyq.github.io/market-radar/) · [已发布源码 v0.3.5](https://github.com/donghyq/market-radar/tree/v0.3.5) · [版本记录与开发计划](docs/VERSION_HISTORY.md)
+[在线看板](https://donghyq.github.io/market-radar/) · [已发布源码 v0.3.6-r1](https://github.com/donghyq/market-radar/tree/v0.3.6-r1) · [版本记录与开发计划](docs/VERSION_HISTORY.md)
 
-## v0.3.6 更新（本地开发版）
+## v0.3.6-r1 更新
 
-| 功能 | [v0.3.5](docs/DEV_PLAN_0.3.5.md) | [v0.3.6](docs/DEV_PLAN_0.3.6.md) |
+[本次热修复](docs/DEV_PLAN_0.3.6.md)针对定时采集超时，增加多来源并行采集、App Store 评价增量翻页和中断续采。
+
+| 功能 | [v0.3.5](docs/DEV_PLAN_0.3.5.md) | [v0.3.6-r1](docs/DEV_PLAN_0.3.6.md) |
 | --- | --- | --- |
 | 定时采集（北京时间） | 每天 18:00 更新一次 | 09:20、14:20 更新市场动态，18:00 更新全部公开渠道，支持中断续采 |
 | 微信公众号 | 搜狗微信检索 | 接入 231 个公开订阅，按原文链接、标题和摘录去重 |
