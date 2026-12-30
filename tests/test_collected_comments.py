@@ -1,5 +1,6 @@
 import io
 import json
+import os
 import pathlib
 import sys
 import tempfile
@@ -24,6 +25,11 @@ class CollectedCommentsTest(unittest.TestCase):
         directory = tempfile.TemporaryDirectory()
         self.addCleanup(directory.cleanup)
         self.root = pathlib.Path(directory.name)
+        for mock in (patch.object(radar_cli, "BASE_WORKSPACE", self.root),
+                     patch("discovery_scanner.BASE_DIR", self.root),
+                     patch.dict(os.environ, MR_BATCH_ID="", MR_WINDOW_END="", MR_SCOPE="", RADAR_SLOT="manual")):
+            mock.start()
+            self.addCleanup(mock.stop)
         self.conn = radar_cli.get_conn(self.root / "radar.db")
         self.addCleanup(self.conn.close)
         radar_cli.init_db(self.conn)
@@ -152,7 +158,6 @@ class CollectedCommentsTest(unittest.TestCase):
                                              parent_url="https://apps.apple.com/cn/app/id123"))
         with (
             patch("discovery_scanner.market_now", return_value=as_of),
-            patch("discovery_scanner.BASE_DIR", self.root),
             patch("discovery_scanner.consumer_queries", return_value=dict(appstore=[("测试", "测试")], steam=[], notion=[], jd=[])),
             patch("discovery_scanner.scan_broad_wechat_and_web", return_value=0),
             patch("discovery_scanner.collect_appinn", return_value=(0, 0)),

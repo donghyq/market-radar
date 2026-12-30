@@ -30,6 +30,9 @@ class MarketHotfixTest(unittest.TestCase):
         tmp = TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
         self.root = Path(tmp.name)
+        workspace = patch.object(radar_cli, "BASE_WORKSPACE", self.root)
+        workspace.start()
+        self.addCleanup(workspace.stop)
         self.batch = "actions-13"
         env = patch.dict(os.environ, MR_BATCH_ID=self.batch, RADAR_RUN_ID=self.batch,
                          MR_WINDOW_END="2026-12-30T01:38:06+08:00", MR_SCOPE="market", RADAR_SLOT=schedule.SLOTS[2])
@@ -197,7 +200,6 @@ class MarketHotfixTest(unittest.TestCase):
             return {}, dict(assigned=len(assigned), targets=[], new_signals=0, review_rows_added=0)
 
         with (patch.object(scanner, "BASE_DIR", self.root),
-              patch.object(radar_cli, "BASE_WORKSPACE", self.root),
               patch.object(scanner, "consumer_queries", return_value=config),
               patch.object(scanner, "scan_broad_appstore", side_effect=apps),
               patch.object(scanner, "scan_broad_wechat_and_web", return_value=0),

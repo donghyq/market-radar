@@ -31,6 +31,9 @@ class CollectionTest(unittest.TestCase):
         folder = tempfile.TemporaryDirectory()
         self.addCleanup(folder.cleanup)
         self.root = Path(folder.name)
+        workspace = patch.object(radar_cli, "BASE_WORKSPACE", self.root)
+        workspace.start()
+        self.addCleanup(workspace.stop)
         self.conn = sqlite3.connect(":memory:")
         self.conn.row_factory = sqlite3.Row
         self.addCleanup(self.conn.close)
