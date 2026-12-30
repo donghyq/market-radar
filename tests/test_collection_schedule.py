@@ -25,6 +25,12 @@ from evidence.user_comments import sample_daily_reviews, sample_public_reviews, 
 class SchedulerTest(unittest.TestCase):
     def setUp(self):
         self.now = dt.datetime.fromisoformat("2026-12-28T09:20:00+08:00")
+        directory = tempfile.TemporaryDirectory()
+        self.addCleanup(directory.cleanup)
+        self.root = Path(directory.name)
+        workspace = patch.object(radar_cli, "BASE_WORKSPACE", self.root)
+        workspace.start()
+        self.addCleanup(workspace.stop)
         self.conn = sqlite3.connect(":memory:")
         self.conn.row_factory = sqlite3.Row
         self.addCleanup(self.conn.close)
@@ -106,15 +112,14 @@ class SchedulerTest(unittest.TestCase):
                         "im:rating":{"label":"3"}, "updated":{"label":self.now.isoformat()}}
                        for i in range(first, first + 50)]
             return io.BytesIO(json.dumps({"feed": {"entry": entries}}).encode())
-        with tempfile.TemporaryDirectory() as tmp, patch.object(radar_cli, "BASE_WORKSPACE", Path(tmp)), \
-                patch.dict(os.environ, MR_BATCH_ID="first"), patch("radar_cli.urllib.request.urlopen",
+        with patch.dict(os.environ, MR_BATCH_ID="first"), patch("radar_cli.urllib.request.urlopen",
                 side_effect=[page(1), page(51), HTTPError("https://example.org", 429, "limit", {}, None)]) as get:
             self.assertEqual(len(radar_cli.fetch_appstore_reviews("1", strict=True)), 100)
-            self.assertTrue(source_paused(Path(tmp), "App Store"))
+            self.assertTrue(source_paused(self.root, "App Store"))
             self.assertEqual(radar_cli.fetch_appstore_reviews("2", strict=True), [])
             self.assertEqual(get.call_count, 3)
             with patch.dict(os.environ, MR_BATCH_ID="second"):
-                self.assertFalse(source_paused(Path(tmp), "App Store"))
+                self.assertFalse(source_paused(self.root, "App Store"))
 
     def login_rows(self, channel, start=0):
         return [dict(channel=channel, category="test", query_term="test", title=f"test {i}", content=str(i),
