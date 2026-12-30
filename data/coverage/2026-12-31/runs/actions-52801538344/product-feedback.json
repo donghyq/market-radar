@@ -1,0 +1,61 @@
+{
+  "day": "2026-12-31",
+  "observed_at": "2026-12-30T17:25:05+00:00",
+  "source": "App Store",
+  "review_pages": 6,
+  "assigned_targets": 3,
+  "pagination": {
+    "pages_read": 7,
+    "overlap_stops": 0,
+    "cutoff_stops": 2
+  },
+  "review_window_hours": 72,
+  "review_window_end": "2026-12-31T01:23:03+08:00",
+  "reviews_per_source_day": null,
+  "targets": [
+    {
+      "product": "wechat-ios",
+      "catalog_status": "read",
+      "review_status": "sampled",
+      "added_comments": 194,
+      "visible_reviews": 200,
+      "reviews_in_window": 194,
+      "reviews_after_dedup": 194,
+      "sampled_reviews": 194,
+      "visible_by_source_day": {
+        "2026-12-29": 94,
+        "2026-12-28": 106
+      }
+    },
+    {
+      "product": "qwen-ios",
+      "catalog_status": "read",
+      "review_status": "sampled",
+      "added_comments": 50,
+      "visible_reviews": 50,
+      "reviews_in_window": 50,
+      "reviews_after_dedup": 50,
+      "sampled_reviews": 50,
+      "visible_by_source_day": {
+        "2026-12-29": 50
+      }
+    },
+    {
+      "product": "doubao-study-ios",
+      "catalog_status": "read",
+      "review_status": "sampled",
+      "added_comments": 15,
+      "visible_reviews": 50,
+      "reviews_in_window": 36,
+      "reviews_after_dedup": 15,
+      "sampled_reviews": 15,
+      "visible_by_source_day": {
+        "2026-12-29": 17,
+        "2026-12-28": 19,
+        "2026-12-27": 14
+      }
+    }
+  ],
+  "batch_id": "actions-52801538344",
+  "window_end": "2026-12-31T01:23:03+08:00"
+}
