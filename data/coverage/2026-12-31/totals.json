@@ -1,0 +1,31 @@
+{
+  "signals": {
+    "V2EX": 7,
+    "小众软件论坛": 2,
+    "Stack Overflow": 1,
+    "EndeavourOS 社区": 2,
+    "Bitwarden 社区": 2,
+    "量子位": 1,
+    "爱范儿": 1,
+    "IT之家": 6,
+    "Plex 社区": 2,
+    "Blender 社区": 1
+  },
+  "comments": {
+    "Steam": 2,
+    "App Store": 310,
+    "V2EX": 23,
+    "TapTap": 1,
+    "Hacker News": 11,
+    "小众软件论坛": 18,
+    "Zorin OS 社区": 9,
+    "EndeavourOS 社区": 12,
+    "Bitwarden 社区": 8,
+    "Fedora 社区": 7,
+    "Blender 社区": 7
+  },
+  "fresh": 24,
+  "batches": [
+    "actions-52801538344"
+  ]
+}
