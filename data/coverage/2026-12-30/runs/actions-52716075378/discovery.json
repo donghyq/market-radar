@@ -1,0 +1,76 @@
+{
+  "day": "2026-12-30",
+  "observed_at": "2026-12-30T08:56:28+00:00",
+  "sources": {
+    "GitHub": [
+      {
+        "status": "read",
+        "parsed": 30,
+        "new_signals": 0
+      },
+      {
+        "status": "read",
+        "parsed": 30,
+        "new_signals": 0
+      }
+    ],
+    "B站": [
+      {
+        "status": "read",
+        "parsed": 20,
+        "comments": 0,
+        "new_signals": 0
+      },
+      {
+        "status": "read",
+        "parsed": 16,
+        "comments": 0,
+        "new_signals": 0
+      },
+      {
+        "status": "read",
+        "parsed": 20,
+        "comments": 0,
+        "new_signals": 1
+      },
+      {
+        "status": "read",
+        "parsed": 20,
+        "comments": 17,
+        "new_signals": 13
+      },
+      {
+        "status": "read",
+        "parsed": 9,
+        "comments": 0,
+        "new_signals": 0
+      },
+      {
+        "status": "read",
+        "parsed": 20,
+        "comments": 0,
+        "new_signals": 0
+      },
+      {
+        "status": "read",
+        "parsed": 20,
+        "comments": 0,
+        "new_signals": 0
+      },
+      {
+        "status": "read",
+        "parsed": 20,
+        "comments": 0,
+        "new_signals": 0
+      }
+    ],
+    "微信公众号检索": [
+      {
+        "status": "cooldown"
+      }
+    ]
+  },
+  "new_signals": 14,
+  "batch_id": "actions-52716075378",
+  "window_end": "2026-12-30T16:56:12+08:00"
+}

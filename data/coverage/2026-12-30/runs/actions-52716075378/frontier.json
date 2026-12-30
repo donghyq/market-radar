@@ -1,0 +1,62 @@
+{
+  "day": "2026-12-30",
+  "observed_at": "2026-12-30T08:56:17+00:00",
+  "sources": {
+    "OpenAI": {
+      "status": "read",
+      "rows": 62
+    },
+    "Google DeepMind": {
+      "status": "read",
+      "rows": 14
+    },
+    "Hugging Face": {
+      "status": "read",
+      "rows": 29
+    },
+    "HN OpenAI": {
+      "status": "read",
+      "parsed": 12,
+      "rows": 12
+    },
+    "HN Anthropic": {
+      "status": "read",
+      "parsed": 12,
+      "rows": 12
+    },
+    "HN DeepMind": {
+      "status": "read",
+      "parsed": 7,
+      "rows": 2
+    },
+    "HN DeepSeek": {
+      "status": "read",
+      "parsed": 11,
+      "rows": 10
+    },
+    "HN computer use": {
+      "status": "read",
+      "parsed": 4,
+      "rows": 1
+    },
+    "HN coding agent": {
+      "status": "read",
+      "parsed": 7,
+      "rows": 4
+    }
+  },
+  "successful_requests": 9,
+  "selected": 16,
+  "candidates": 146,
+  "retained": 0,
+  "latest_published": "2026-12-28",
+  "analysis": {
+    "configured": false,
+    "new": 0,
+    "cached": 0,
+    "rules": 16,
+    "fallback": 0
+  },
+  "batch_id": "actions-52716075378",
+  "window_end": "2026-12-30T16:56:12+08:00"
+}

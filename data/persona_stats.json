@@ -1,7 +1,7 @@
 {
   "ref_date": "2026-12-30",
   "freshness_breakdown": {
-    "7d_hot": 354,
+    "7d_hot": 435,
     "30d_active": 201,
     "90d_recent": 1052,
     "180d_halfyear": 335,
@@ -11,8 +11,8 @@
   "audience_personas": [
     {
       "audience": "大众效率与副业人群",
-      "total": 307,
-      "fresh_30d": 251,
+      "total": 365,
+      "fresh_30d": 309,
       "stale_cnt": 3,
       "pay_habit": "关注实用工具与性价比",
       "price_band": "19.9~99 元",
@@ -20,8 +20,8 @@
     },
     {
       "audience": "极客与AI/硬件开发者",
-      "total": 307,
-      "fresh_30d": 166,
+      "total": 324,
+      "fresh_30d": 183,
       "stale_cnt": 4,
       "pay_habit": "愿为免配环境整合包、校准固件与节省折腾时间买单",
       "price_band": "99~399 元 镜像/买断包",
@@ -38,8 +38,8 @@
     },
     {
       "audience": "B端企业与招投标专员",
-      "total": 235,
-      "fresh_30d": 22,
+      "total": 236,
+      "fresh_30d": 23,
       "stale_cnt": 24,
       "pay_habit": "防损失驱动（防废标/防泄密），客单价高且年卡续费稳，重视本地隐私",
       "price_band": "49 元/次 或 699~1980 元/年",
@@ -47,8 +47,8 @@
     },
     {
       "audience": "视频博主与内容创作者",
-      "total": 283,
-      "fresh_30d": 15,
+      "total": 285,
+      "fresh_30d": 17,
       "stale_cnt": 29,
       "pay_habit": "高频生产刚需，极其反感流氓自动续费，偏好买断或按量计费",
       "price_band": "29.9~69 元 买断或月卡",
@@ -56,12 +56,21 @@
     },
     {
       "audience": "备考学生与K12家长",
-      "total": 250,
-      "fresh_30d": 4,
+      "total": 251,
+      "fresh_30d": 5,
       "stale_cnt": 35,
       "pay_habit": "焦虑驱动型即时付费，先款后货零账期，极重打印排版体验",
       "price_band": "9.9~49.9 元 单次定制/打印包",
       "channels": "闲鱼搜索、小红书备考/鸡娃笔记、家长微信群"
+    },
+    {
+      "audience": "电商与跨境卖家",
+      "total": 289,
+      "fresh_30d": 3,
+      "stale_cnt": 13,
+      "pay_habit": "按 ROI 算账，凡能防违规封店、提效测款均爽快付费",
+      "price_band": "39~299 元/月 订阅制",
+      "channels": "抖音电商群、小红书店群帖、深圳/义乌卖家圈"
     },
     {
       "audience": "高客单专业服务IP(律所/教培/财税)",
@@ -71,15 +80,6 @@
       "pay_habit": "获客与续费导向（成一单赚数千上万），愿为能装门面逼单的工具付年费",
       "price_band": "199~299 元/月 或 299~999 元/年",
       "channels": "小红书低赞专业博主私信、教培校长/督导群"
-    },
-    {
-      "audience": "电商与跨境卖家",
-      "total": 287,
-      "fresh_30d": 1,
-      "stale_cnt": 13,
-      "pay_habit": "按 ROI 算账，凡能防违规封店、提效测款均爽快付费",
-      "price_band": "39~299 元/月 订阅制",
-      "channels": "抖音电商群、小红书店群帖、深圳/义乌卖家圈"
     },
     {
       "audience": "线下门店与个体商户",
@@ -92,9 +92,9 @@
     }
   ],
   "signal_layer_breakdown": {
-    "demand": 2098,
-    "catalog": 3725,
-    "context": 1116,
-    "wechat_pending": 649
+    "demand": 2179,
+    "catalog": 3763,
+    "context": 1251,
+    "wechat_pending": 648
   }
 }

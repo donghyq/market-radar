@@ -1,6 +1,6 @@
 {
   "day": "2026-12-30",
-  "observed_at": "2026-12-30T08:03:04+00:00",
+  "observed_at": "2026-12-30T08:56:17+00:00",
   "sources": {
     "OpenAI": {
       "status": "read",
@@ -57,6 +57,6 @@
     "rules": 16,
     "fallback": 0
   },
-  "batch_id": "actions-52707995717",
-  "window_end": "2026-12-30T16:02:41+08:00"
+  "batch_id": "actions-52716075378",
+  "window_end": "2026-12-30T16:56:12+08:00"
 }
