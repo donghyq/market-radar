@@ -1,0 +1,333 @@
+{
+  "day": "2026-12-30",
+  "observed_at": "2026-12-30T08:07:37+00:00",
+  "articles": {
+    "https://mp.weixin.qq.com/s/Z3GwlNJoB8qe3PHZjIUbUg": {
+      "account": "APPSO",
+      "title": "花 12 块把安卓平板刷成 Mac，AI 正在复活刷机时代",
+      "seen": "2026-12-28T07:22:37+08:00"
+    },
+    "https://mp.weixin.qq.com/s/0zaLXSIoAUVw4-U0GvwU-Q": {
+      "account": "APPSO",
+      "title": "哈佛最新研究，揭秘AI看病最大的坑",
+      "seen": "2026-12-28T07:22:37+08:00"
+    },
+    "https://mp.weixin.qq.com/s/LQSQzXsLlXyf36pQ1lJdZw": {
+      "account": "APPSO",
+      "title": "爆仓300亿后，25岁「AI股神」再放暴论：2027过后，人类再无正常日子",
+      "seen": "2026-12-28T07:22:37+08:00"
+    },
+    "https://mp.weixin.qq.com/s/VYTpiOpYbeE8pVwZDWpSEg": {
+      "account": "APPSO",
+      "title": "一毛一样！这届AI个人助手怎么集体长毛",
+      "seen": "2026-12-28T07:22:37+08:00"
+    },
+    "https://mp.weixin.qq.com/s/0nAxBKxjbopirNlqCpiVug": {
+      "account": "少数派",
+      "title": "最近开发者自荐了3个有用的App",
+      "seen": "2026-12-28T07:22:37+08:00"
+    },
+    "https://mp.weixin.qq.com/s/AgKwXfAmptuq6kObOkxz_A": {
+      "account": "少数派",
+      "title": "给iPhone装上一条「机械臂」",
+      "seen": "2026-12-28T07:22:37+08:00"
+    },
+    "https://mp.weixin.qq.com/s/7EeoyfKuVKFCQx2bc0rmqg": {
+      "account": "少数派",
+      "title": "少数派在现场I稀土掘金 2026 JueJinXLab",
+      "seen": "2026-12-28T07:22:37+08:00"
+    },
+    "https://mp.weixin.qq.com/s/oyj2ZEzNzWHe8ywOA5sSJw": {
+      "account": "人人都是产品经理",
+      "title": "腾讯又做了个新产品，马化腾这次很克制",
+      "seen": "2026-12-28T07:22:37+08:00"
+    },
+    "https://mp.weixin.qq.com/s/jfzgBbbMjIAUbx6PE2c7EA": {
+      "account": "人人都是产品经理",
+      "title": "腾讯AI产品类岗位扩招39%，不懂技术如何转型?",
+      "seen": "2026-12-28T07:22:37+08:00"
+    },
+    "https://mp.weixin.qq.com/s/vVsxv6HkkNZEJuVxjsuvfg": {
+      "account": "人人都是产品经理",
+      "title": "AI时代，如何用AI设计真正好用的后台数据看板?",
+      "seen": "2026-12-28T07:22:37+08:00"
+    },
+    "https://mp.weixin.qq.com/s/uIQGfKFY4HDi_154Z4LmnQ": {
+      "account": "白鲸出海",
+      "title": "出海4.0：效率被AI抹平之后，品牌是唯一复制不了的护城河",
+      "seen": "2026-12-28T07:22:37+08:00"
+    },
+    "https://mp.weixin.qq.com/s/-KdKn6o13mjRBQoXTlPTzQ": {
+      "account": "白鲸出海",
+      "title": "一个月订阅费999美元？AI陪伴硬件的帐，算不过来了",
+      "seen": "2026-12-28T07:22:37+08:00"
+    },
+    "https://mp.weixin.qq.com/s/7uxwe-r3oVfsGj1t62n0dg": {
+      "account": "白鲸出海",
+      "title": "Voodoo、SayGames都在做，物理破坏成了混合休闲的新机会？",
+      "seen": "2026-12-28T07:22:37+08:00"
+    },
+    "https://mp.weixin.qq.com/s/NgaWaxdI8d_b8YdH2y6Xzg": {
+      "account": "游戏葡萄",
+      "title": "被AI创死的我，究竟还有什么用？",
+      "seen": "2026-12-28T07:22:37+08:00"
+    },
+    "https://mp.weixin.qq.com/s/3unGRC_dL7TfRSr3_qcZVQ": {
+      "account": "游戏葡萄",
+      "title": "擅用《恋与深空》角色办活动、卖香水，两案共赔50万|一周说「法」",
+      "seen": "2026-12-28T07:22:37+08:00"
+    },
+    "https://mp.weixin.qq.com/s/hO-3q7LR_pF8MTBOxlR5jQ": {
+      "account": "腾讯CDC体验设计",
+      "title": "AIGC应用实践|30秒生成可视化用户旅程地图&精益画布",
+      "seen": "2026-12-28T07:22:37+08:00"
+    },
+    "https://mp.weixin.qq.com/s/yMAcRL3EM5VPkj7Rq3W5fA": {
+      "account": "产品犬舍",
+      "title": "下牌桌",
+      "seen": "2026-12-28T07:22:37+08:00"
+    },
+    "https://mp.weixin.qq.com/s/4Lbe5MRKJ3IrKaJPaZslHw": {
+      "account": "爱范儿",
+      "title": "AI时代最靠谱的离线备份，藏在100年前的老胶片里",
+      "seen": "2026-12-28T07:22:37+08:00"
+    },
+    "https://mp.weixin.qq.com/s/vfodrcK7naoBnafcvETqQQ": {
+      "account": "爱范儿",
+      "title": "鸿蒙的第一个1亿，属于谁？",
+      "seen": "2026-12-28T07:22:37+08:00"
+    },
+    "https://mp.weixin.qq.com/s/XF7iUbN03ZrZtkTjf9v7NA": {
+      "account": "爱范儿",
+      "title": "REDMI Note 18 Pro Max 体验:2099元起，涨价潮下的「好用」选择",
+      "seen": "2026-12-28T07:22:37+08:00"
+    },
+    "https://mp.weixin.qq.com/s/iXpxfEHM1GKYW3RwhMd1gA": {
+      "account": "InfoQ",
+      "title": "只会调用API的公司必死无疑|对话知名投资人Steve Hoffman",
+      "seen": "2026-12-28T07:22:37+08:00"
+    },
+    "https://mp.weixin.qq.com/s/hSW2hBCmvnU-xvoM_gVjEw": {
+      "account": "InfoQ",
+      "title": "利用智能手机传感器构建可靠的远程信息处理管道",
+      "seen": "2026-12-28T07:22:37+08:00"
+    },
+    "https://mp.weixin.qq.com/s/DKbbiBO4dhPPvU7opPlLCw": {
+      "account": "InfoQ",
+      "title": "Linkedln 在 50 万台裸金属服务器上运行自托管Kubernetes",
+      "seen": "2026-12-28T07:22:37+08:00"
+    },
+    "https://mp.weixin.qq.com/s/Fv4NdoIslf92zCYAlDNUTw": {
+      "account": "InfoQ",
+      "title": "AI搜索的基础设施之争，元宝搜索做到了什么水平？",
+      "seen": "2026-12-28T07:22:37+08:00"
+    },
+    "https://mp.weixin.qq.com/s/GXjjlxpIJ604HVCCZJkUBA": {
+      "account": "歸藏的AI工具箱",
+      "title": "开源一个 PPT SkillI压进了我 10 年的设计经验",
+      "seen": "2026-12-28T07:22:37+08:00"
+    },
+    "https://mp.weixin.qq.com/s/1fkSMQblZumpYuP6YfU1ew": {
+      "account": "数字生命卡兹克",
+      "title": "AI正在校园里，制造一种新的不公平。",
+      "seen": "2026-12-28T07:22:37+08:00"
+    },
+    "https://mp.weixin.qq.com/s/W2D4MsSXE6lerJRDUztBPg": {
+      "account": "扩展迷AIGC",
+      "title": "5年心血被他人用AI花11美元、20分钟抄走，开发者经历“网暴”后哀...",
+      "seen": "2026-12-28T07:22:37+08:00"
+    },
+    "https://mp.weixin.qq.com/s/YMrr_gvnbAytjZTYnpqzfQ": {
+      "account": "扩展迷AIGC",
+      "title": "Anthropic狂收85万公斤图书扫描后销毁",
+      "seen": "2026-12-28T07:22:37+08:00"
+    },
+    "https://mp.weixin.qq.com/s/PAt8pk8PMgtstF_DVAgKRw": {
+      "account": "扩展迷AIGC",
+      "title": "Via浏览器云同步功能将在27年1月31日停止服务用户需提前导出数据",
+      "seen": "2026-12-28T07:22:37+08:00"
+    },
+    "https://mp.weixin.qq.com/s/3AWSYVYenS73bqEIvWBCmQ": {
+      "account": "扩展迷AIGC",
+      "title": "fans聊|新的一年有什么小目标?",
+      "seen": "2026-12-28T07:22:37+08:00"
+    },
+    "https://mp.weixin.qq.com/s/zhXdFIrulMrjwfXI2jaAFA": {
+      "account": "扩展迷AIGC",
+      "title": "神吐槽|“M属性大爆发”",
+      "seen": "2026-12-28T07:22:37+08:00"
+    },
+    "https://mp.weixin.qq.com/s/5v328NX0G2_II4jdcLpQFw": {
+      "account": "树莓派开发者",
+      "title": "什么黑科技？树莓派竟然用激光追踪小行星！",
+      "seen": "2026-12-28T07:22:37+08:00"
+    },
+    "https://mp.weixin.qq.com/s/XF9wqORCewAV4ZQCSL33ZA": {
+      "account": "树莓派开发者",
+      "title": "接入NASA数据，树莓派瞄准太空，激光追踪距离地球最近的小行星！",
+      "seen": "2026-12-28T07:22:37+08:00"
+    },
+    "https://mp.weixin.qq.com/s/bKSY4d_QDs3-zJsmRmfqug": {
+      "account": "树莓派开发者",
+      "title": "树莓派5运行 macOS 27，还是原生启动！",
+      "seen": "2026-12-28T07:22:37+08:00"
+    },
+    "https://mp.weixin.qq.com/s/1yxlR5rXu-8JaosawX8u0A": {
+      "account": "TAPTAP发现好游戏",
+      "title": "神仙打架！2026TapTap大赏入围名单公布，你的本命上榜了吗？",
+      "seen": "2026-12-28T07:22:37+08:00"
+    },
+    "https://mp.weixin.qq.com/s/DBhOYGdG_Dqm-_uhpyY8jQ": {
+      "account": "青柠学术",
+      "title": "AI构建知网消化，蚕织成篇",
+      "seen": "2026-12-28T07:22:37+08:00"
+    },
+    "https://mp.weixin.qq.com/s/WltwEzhxgiTD1g4hxESY6w": {
+      "account": "晚点LatePost",
+      "title": "押注、造血、全球化，一家中国创新药企走过十五年",
+      "seen": "2026-12-28T07:22:37+08:00"
+    },
+    "https://mp.weixin.qq.com/s/DhZuUwezwD_4M8PkbGXQXg": {
+      "account": "晚点LatePost",
+      "title": "10万专家、8 千元一条数据和12%通过率，大模型背后的数据生意",
+      "seen": "2026-12-28T07:22:37+08:00"
+    },
+    "https://mp.weixin.qq.com/s/ALrJgEDYti5gg6T3hVmsdg": {
+      "account": "海外独角兽",
+      "title": "从Labs 里走出来的Agent Swarm，模型的下一个重要范式?",
+      "seen": "2026-12-28T07:22:37+08:00"
+    },
+    "https://mp.weixin.qq.com/s/K7bBLTtdsvVmSkBCYAHfjw": {
+      "account": "海外独角兽",
+      "title": "Anthropic和OpenAl 是怎么做Robotics 的?",
+      "seen": "2026-12-28T07:22:37+08:00"
+    },
+    "https://mp.weixin.qq.com/s/zoz5RSlvArQXbHUylqjhUA": {
+      "account": "智能体AI",
+      "title": "从单 Agent 到企业级Workflow：一文讲透 Agent 的 7种主流架构",
+      "seen": "2026-12-30T16:02:41+08:00"
+    },
+    "https://mp.weixin.qq.com/s/B0qbSRQ69jSFfQ3WCu1Srw": {
+      "account": "智能体AI",
+      "title": "AI提效个人，为何拖垮组织？",
+      "seen": "2026-12-30T16:02:41+08:00"
+    },
+    "https://mp.weixin.qq.com/s/c7ZvWjvL-zlaTFaoczqFtA": {
+      "account": "智能体AI",
+      "title": "FDE是作战人员，Ontology是业务世界：一套可复制的企业AI 交付...",
+      "seen": "2026-12-30T16:02:41+08:00"
+    },
+    "https://mp.weixin.qq.com/s/MKeyYc1yjfwlxMKpIGOpwA": {
+      "account": "青柠学术",
+      "title": "GPT 6.2 Astra 碰上 Claude和Gemini，谁更会干活！",
+      "seen": "2026-12-30T16:02:41+08:00"
+    },
+    "https://mp.weixin.qq.com/s/4s9VtfblHaLkJW6iWtFcvQ": {
+      "account": "腾讯科技",
+      "title": "2026腾讯科技HiTechDay：沸腾之下，AI向善，人类如何跟上AI的速度？",
+      "seen": "2026-12-30T16:02:41+08:00"
+    },
+    "https://mp.weixin.qq.com/s/f5KdD3rX47mkjIuvRSaS_Q": {
+      "account": "腾讯科技",
+      "title": "腾讯新闻负责人何毅进：沸腾之下，AI向善",
+      "seen": "2026-12-30T16:02:41+08:00"
+    },
+    "https://mp.weixin.qq.com/s/eu63A3OoP9xY7t31wxv31A": {
+      "account": "腾讯科技",
+      "title": "在AGI的门前，我们将如何选择？「企鹅智库《2026年度AI趋势报告》",
+      "seen": "2026-12-30T16:02:41+08:00"
+    },
+    "https://mp.weixin.qq.com/s/_O5N1NVjlBQNmPDDcVJY4g": {
+      "account": "腾讯科技",
+      "title": "GPT-Ada之后，具身智能的胜负手只有落地",
+      "seen": "2026-12-30T16:02:41+08:00"
+    },
+    "https://mp.weixin.qq.com/s/eeRAKrkicJC1MBfNoA1hWg": {
+      "account": "瓜哥AI新知",
+      "title": "吴恩达：A将迎来对产品经理的需求井喷、但技能要求变了！结合瓜.",
+      "seen": "2026-12-30T16:02:41+08:00"
+    },
+    "https://mp.weixin.qq.com/s/-bZ5m1eW9mEj22Hi7vOfIA": {
+      "account": "瓜哥AI新知",
+      "title": "24岁的DeepSeek核心算子工程师：我宝刀未老，但这个时代不用刀了...",
+      "seen": "2026-12-30T16:02:41+08:00"
+    },
+    "https://mp.weixin.qq.com/s/FalqEImAw9Y4LMec2I9Fxw": {
+      "account": "瓜哥AI新知",
+      "title": "回归，AI初创企业的\"烧钱换增长\"...",
+      "seen": "2026-12-30T16:02:41+08:00"
+    },
+    "https://mp.weixin.qq.com/s/1r5r7QSd224EzTkx1Q4awg": {
+      "account": "白鲸出海",
+      "title": "今天，Tipsy成了独角兽，AI陪伴也放出了年末成绩单",
+      "seen": "2026-12-30T16:02:41+08:00"
+    },
+    "https://mp.weixin.qq.com/s/sFsOxywvRbdlNqCDcDgnIw": {
+      "account": "白鲸出海",
+      "title": "腾讯游戏2026年成绩单：自研游戏爆了5款，持续加注海外休闲",
+      "seen": "2026-12-30T16:02:41+08:00"
+    },
+    "https://mp.weixin.qq.com/s/PmP2CPUr1dh90xoWQarWDQ": {
+      "account": "白鲸出海",
+      "title": "年销6亿，国产潮玩被老外疯抢",
+      "seen": "2026-12-30T16:02:41+08:00"
+    },
+    "https://mp.weixin.qq.com/s/0Q4tuR7YvQ8tm1yNmsO4nw": {
+      "account": "白鲸出海",
+      "title": "AI陪伴应用「TipsyChat」新融资后估值超10亿美元，跻身独角兽；…..",
+      "seen": "2026-12-30T16:02:41+08:00"
+    },
+    "https://mp.weixin.qq.com/s/npY0g1QStbI9I3TXs783Hw": {
+      "account": "皓思维度-AI视野",
+      "title": "皓思AI前沿动态|0.5B模型跑出6OHz机器人闭环，腾讯开源Hy..",
+      "seen": "2026-12-30T16:02:41+08:00"
+    },
+    "https://mp.weixin.qq.com/s/Ia_IemFw4cZG8wPVqgZ4FA": {
+      "account": "皓思维度-AI视野",
+      "title": "皓思Al重磅访谈I贾西谈agentic电商，谭待说MaaS只是中间态",
+      "seen": "2026-12-30T16:02:41+08:00"
+    },
+    "https://mp.weixin.qq.com/s/lQuXtabnSi8Eq6cJlZxvrg": {
+      "account": "AgenticAI",
+      "title": "开源组织OSI元老Raymond发文宣战Anthropic",
+      "seen": "2026-12-30T16:02:41+08:00"
+    },
+    "https://mp.weixin.qq.com/s/XkgIQf1z6OR-Ggl42WWLhQ": {
+      "account": "数字生命卡兹克",
+      "title": "毫无保留地分享一下，我们折腾了一整年的AI+短视频制作的全套工作流。",
+      "seen": "2026-12-30T16:02:41+08:00"
+    },
+    "https://mp.weixin.qq.com/s/Rc4TUY7O9YVhnXj5y2pnWA": {
+      "account": "AI前线",
+      "title": "苦等三个月，DeepSeek Harness官方Linux桌面端终于来了！免配环境...",
+      "seen": "2026-12-30T16:02:41+08:00"
+    },
+    "https://mp.weixin.qq.com/s/2oWJ-8voAc3EyDcR_Bpkow": {
+      "account": "APPSO",
+      "title": "全球首个「机器人爱豆」出道，练习时长不到两年半",
+      "seen": "2026-12-30T16:02:41+08:00"
+    },
+    "https://mp.weixin.qq.com/s/XQXcjmHBWhTvcJ9Cgd2gyQ": {
+      "account": "APPSO",
+      "title": "车主福利|边边线「上车」图鉴，实测不挑车",
+      "seen": "2026-12-30T16:02:41+08:00"
+    },
+    "https://mp.weixin.qq.com/s/FCszQhsirBd1I9yoGdqi7A": {
+      "account": "APPSO",
+      "title": "刚刚，Codex 要颠覆 iPhone 应用开发，实测发现苹果还留了一手",
+      "seen": "2026-12-30T16:02:41+08:00"
+    },
+    "https://mp.weixin.qq.com/s/6UTaNfE1cWxHl3FT_vRhrw": {
+      "account": "APPSO",
+      "title": "摩尔线程发布新一代GPU！T1000专攻推理，国芯训国模再提速",
+      "seen": "2026-12-30T16:02:41+08:00"
+    },
+    "https://mp.weixin.qq.com/s/wfyQ8HdaiQgLdZj4Gqau2w": {
+      "account": "APPSO",
+      "title": "AI时代，如何科学「睡大觉」",
+      "seen": "2026-12-30T16:02:41+08:00"
+    }
+  },
+  "batch_id": "actions-52707995717",
+  "window_end": "2026-12-30T16:02:41+08:00"
+}

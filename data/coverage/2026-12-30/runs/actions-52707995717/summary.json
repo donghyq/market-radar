@@ -1,0 +1,4339 @@
+{
+  "batch_id": "actions-52707995717",
+  "scope": "market",
+  "started": "2026-12-30T16:02:41+08:00",
+  "checked": "2026-12-30T08:07:53+00:00",
+  "new_signals": 202,
+  "new_comments": 290,
+  "success": "2026-12-30T08:07:53+00:00",
+  "changed": "2026-12-30T08:07:53+00:00",
+  "partial": true,
+  "scheduled": "20 1 * * *",
+  "alerts": [
+    "Arduino 社区 · http_404",
+    "Hacker News · timeout",
+    "微信公众号原文 · restricted",
+    "微信公众号检索 · cooldown",
+    "微信公众号检索 · restricted"
+  ],
+  "next_due": "2026-12-30T19:30:00+08:00",
+  "items": [
+    {
+      "key": "s:18875",
+      "first_at": "2026-12-30T08:02:45+00:00",
+      "platform": "GitHub",
+      "age": "72h",
+      "evidence": "context",
+      "topic": "general_tools",
+      "rule_ids": [],
+      "text_id": "4ee5db05b676d6a5f0b25ef8f6c59448acfc2cd0b88e644dbd4fbc2a04d4d820"
+    },
+    {
+      "key": "s:18876",
+      "first_at": "2026-12-30T08:02:45+00:00",
+      "platform": "GitHub",
+      "age": "24h",
+      "evidence": "context",
+      "topic": "ai",
+      "rule_ids": [
+        "setup-topic"
+      ],
+      "text_id": "ecdf8f390464f51aeba67fa665fb4008918d0feb471cddec98289dcf4832dcd6"
+    },
+    {
+      "key": "s:18877",
+      "first_at": "2026-12-30T08:02:45+00:00",
+      "platform": "GitHub",
+      "age": "72h",
+      "evidence": "context",
+      "topic": "general_tools",
+      "rule_ids": []
+    },
+    {
+      "key": "s:18878",
+      "first_at": "2026-12-30T08:02:45+00:00",
+      "platform": "GitHub",
+      "age": "72h",
+      "evidence": "context",
+      "topic": "developer",
+      "rule_ids": []
+    },
+    {
+      "key": "s:18879",
+      "first_at": "2026-12-30T08:02:48+00:00",
+      "platform": "B站",
+      "age": "72h",
+      "evidence": "context",
+      "topic": "media",
+      "rule_ids": []
+    },
+    {
+      "key": "s:18880",
+      "first_at": "2026-12-30T08:02:48+00:00",
+      "platform": "B站",
+      "age": "72h",
+      "evidence": "context",
+      "topic": "developer",
+      "rule_ids": [],
+      "text_id": "9810edbccb104ccd4a2ac5d7e3c857f2d1137a940884d4b4927c3d7efecd8251"
+    },
+    {
+      "key": "c:B站:328349879648",
+      "first_at": "2026-12-30T08:02:48+00:00",
+      "platform": "B站",
+      "age": "comment"
+    },
+    {
+      "key": "s:18881",
+      "first_at": "2026-12-30T08:03:11+00:00",
+      "platform": "App Store",
+      "age": "excluded"
+    },
+    {
+      "key": "s:18882",
+      "first_at": "2026-12-30T08:03:11+00:00",
+      "platform": "App Store",
+      "age": "excluded"
+    },
+    {
+      "key": "s:18883",
+      "first_at": "2026-12-30T08:03:12+00:00",
+      "platform": "App Store",
+      "age": "excluded"
+    },
+    {
+      "key": "s:18884",
+      "first_at": "2026-12-30T08:03:14+00:00",
+      "platform": "App Store",
+      "age": "excluded"
+    },
+    {
+      "key": "s:18885",
+      "first_at": "2026-12-30T08:03:19+00:00",
+      "platform": "App Store",
+      "age": "excluded"
+    },
+    {
+      "key": "s:18886",
+      "first_at": "2026-12-30T08:03:20+00:00",
+      "platform": "App Store",
+      "age": "excluded"
+    },
+    {
+      "key": "s:18887",
+      "first_at": "2026-12-30T08:03:20+00:00",
+      "platform": "App Store",
+      "age": "excluded"
+    },
+    {
+      "key": "s:18888",
+      "first_at": "2026-12-30T08:03:20+00:00",
+      "platform": "Google Play",
+      "age": "excluded"
+    },
+    {
+      "key": "s:18889",
+      "first_at": "2026-12-30T08:03:21+00:00",
+      "platform": "App Store",
+      "age": "excluded"
+    },
+    {
+      "key": "s:18890",
+      "first_at": "2026-12-30T08:03:23+00:00",
+      "platform": "App Store",
+      "age": "excluded"
+    },
+    {
+      "key": "s:18891",
+      "first_at": "2026-12-30T08:03:23+00:00",
+      "platform": "微信公众号",
+      "age": "72h",
+      "evidence": "context",
+      "topic": "ai",
+      "rule_ids": [],
+      "text_id": "bd0bfa680fc3cd776e5f09ad564abb2f96e8be0e60812e5c86c6afbb1569c728"
+    },
+    {
+      "key": "s:18892",
+      "first_at": "2026-12-30T08:03:24+00:00",
+      "platform": "App Store",
+      "age": "excluded"
+    },
+    {
+      "key": "s:18893",
+      "first_at": "2026-12-30T08:03:24+00:00",
+      "platform": "App Store",
+      "age": "excluded"
+    },
+    {
+      "key": "s:18894",
+      "first_at": "2026-12-30T08:03:25+00:00",
+      "platform": "App Store",
+      "age": "excluded"
+    },
+    {
+      "key": "s:18895",
+      "first_at": "2026-12-30T08:03:25+00:00",
+      "platform": "App Store",
+      "age": "excluded"
+    },
+    {
+      "key": "s:18896",
+      "first_at": "2026-12-30T08:03:25+00:00",
+      "platform": "App Store",
+      "age": "excluded"
+    },
+    {
+      "key": "s:18897",
+      "first_at": "2026-12-30T08:03:27+00:00",
+      "platform": "微信公众号",
+      "age": "72h",
+      "evidence": "context",
+      "topic": "ai",
+      "rule_ids": [
+        "compute-cost",
+        "setup-topic"
+      ]
+    },
+    {
+      "key": "s:18898",
+      "first_at": "2026-12-30T08:03:27+00:00",
+      "platform": "微信公众号",
+      "age": "72h",
+      "evidence": "context",
+      "topic": "developer",
+      "rule_ids": [
+        "compute-cost"
+      ]
+    },
+    {
+      "key": "s:18899",
+      "first_at": "2026-12-30T08:03:27+00:00",
+      "platform": "微信公众号",
+      "age": "72h",
+      "evidence": "context",
+      "topic": "general_tools",
+      "rule_ids": []
+    },
+    {
+      "key": "s:18900",
+      "first_at": "2026-12-30T08:03:28+00:00",
+      "platform": "App Store",
+      "age": "excluded"
+    },
+    {
+      "key": "s:18901",
+      "first_at": "2026-12-30T08:03:30+00:00",
+      "platform": "Steam",
+      "age": "excluded"
+    },
+    {
+      "key": "c:Steam:2198150:76561199514979182",
+      "first_at": "2026-12-30T08:03:30+00:00",
+      "platform": "Steam",
+      "age": "comment"
+    },
+    {
+      "key": "s:18902",
+      "first_at": "2026-12-30T08:03:35+00:00",
+      "platform": "微信公众号",
+      "age": "72h",
+      "evidence": "context",
+      "topic": "ai",
+      "rule_ids": []
+    },
+    {
+      "key": "s:18903",
+      "first_at": "2026-12-30T08:03:37+00:00",
+      "platform": "TapTap",
+      "age": "excluded"
+    },
+    {
+      "key": "c:TapTap:51811036",
+      "first_at": "2026-12-30T08:03:37+00:00",
+      "platform": "TapTap",
+      "age": "comment"
+    },
+    {
+      "key": "c:TapTap:51812407",
+      "first_at": "2026-12-30T08:03:37+00:00",
+      "platform": "TapTap",
+      "age": "comment"
+    },
+    {
+      "key": "c:TapTap:51816194",
+      "first_at": "2026-12-30T08:03:37+00:00",
+      "platform": "TapTap",
+      "age": "comment"
+    },
+    {
+      "key": "c:TapTap:51822722",
+      "first_at": "2026-12-30T08:03:37+00:00",
+      "platform": "TapTap",
+      "age": "comment"
+    },
+    {
+      "key": "c:TapTap:51824905",
+      "first_at": "2026-12-30T08:03:37+00:00",
+      "platform": "TapTap",
+      "age": "comment"
+    },
+    {
+      "key": "c:TapTap:51826240",
+      "first_at": "2026-12-30T08:03:37+00:00",
+      "platform": "TapTap",
+      "age": "comment"
+    },
+    {
+      "key": "c:TapTap:51828209",
+      "first_at": "2026-12-30T08:03:37+00:00",
+      "platform": "TapTap",
+      "age": "comment"
+    },
+    {
+      "key": "c:TapTap:51829507",
+      "first_at": "2026-12-30T08:03:37+00:00",
+      "platform": "TapTap",
+      "age": "comment"
+    },
+    {
+      "key": "c:TapTap:51830405",
+      "first_at": "2026-12-30T08:03:37+00:00",
+      "platform": "TapTap",
+      "age": "comment"
+    },
+    {
+      "key": "c:TapTap:51831160",
+      "first_at": "2026-12-30T08:03:37+00:00",
+      "platform": "TapTap",
+      "age": "comment"
+    },
+    {
+      "key": "s:18904",
+      "first_at": "2026-12-30T08:03:39+00:00",
+      "platform": "微信公众号",
+      "age": "24h",
+      "evidence": "context",
+      "topic": "notes",
+      "rule_ids": []
+    },
+    {
+      "key": "s:18905",
+      "first_at": "2026-12-30T08:03:47+00:00",
+      "platform": "小众软件论坛",
+      "age": "24h",
+      "evidence": "context",
+      "topic": "unclassified",
+      "rule_ids": [],
+      "text_id": "f39e83c26c99d9794061456676538aecff89efa0866d71b97fd315623c70c405"
+    },
+    {
+      "key": "c:小众软件论坛:372615",
+      "first_at": "2026-12-30T08:03:47+00:00",
+      "platform": "小众软件论坛",
+      "age": "comment"
+    },
+    {
+      "key": "c:小众软件论坛:372616",
+      "first_at": "2026-12-30T08:03:47+00:00",
+      "platform": "小众软件论坛",
+      "age": "comment"
+    },
+    {
+      "key": "c:小众软件论坛:372620",
+      "first_at": "2026-12-30T08:03:47+00:00",
+      "platform": "小众软件论坛",
+      "age": "comment"
+    },
+    {
+      "key": "c:小众软件论坛:372621",
+      "first_at": "2026-12-30T08:03:47+00:00",
+      "platform": "小众软件论坛",
+      "age": "comment"
+    },
+    {
+      "key": "c:小众软件论坛:372626",
+      "first_at": "2026-12-30T08:03:47+00:00",
+      "platform": "小众软件论坛",
+      "age": "comment"
+    },
+    {
+      "key": "c:小众软件论坛:372639",
+      "first_at": "2026-12-30T08:03:47+00:00",
+      "platform": "小众软件论坛",
+      "age": "comment"
+    },
+    {
+      "key": "s:18906",
+      "first_at": "2026-12-30T08:03:51+00:00",
+      "platform": "微信公众号",
+      "age": "72h",
+      "evidence": "context",
+      "topic": "robotics",
+      "rule_ids": [
+        "compute-cost"
+      ]
+    },
+    {
+      "key": "s:18907",
+      "first_at": "2026-12-30T08:03:51+00:00",
+      "platform": "小众软件论坛",
+      "age": "72h",
+      "evidence": "context",
+      "topic": "general_tools",
+      "rule_ids": [],
+      "text_id": "7720311b11b058cb3a204f213d450ed3033a7f1a493f452477f1e745866f7c89"
+    },
+    {
+      "key": "c:小众软件论坛:372037",
+      "first_at": "2026-12-30T08:03:51+00:00",
+      "platform": "小众软件论坛",
+      "age": "comment"
+    },
+    {
+      "key": "c:小众软件论坛:372168",
+      "first_at": "2026-12-30T08:03:51+00:00",
+      "platform": "小众软件论坛",
+      "age": "comment"
+    },
+    {
+      "key": "c:小众软件论坛:372380",
+      "first_at": "2026-12-30T08:03:51+00:00",
+      "platform": "小众软件论坛",
+      "age": "comment"
+    },
+    {
+      "key": "c:小众软件论坛:372383",
+      "first_at": "2026-12-30T08:03:51+00:00",
+      "platform": "小众软件论坛",
+      "age": "comment"
+    },
+    {
+      "key": "s:18908",
+      "first_at": "2026-12-30T08:03:55+00:00",
+      "platform": "微信公众号",
+      "age": "72h",
+      "evidence": "context",
+      "topic": "media",
+      "rule_ids": []
+    },
+    {
+      "key": "s:18909",
+      "first_at": "2026-12-30T08:03:56+00:00",
+      "platform": "小众软件论坛",
+      "age": "excluded",
+      "evidence": "promotional",
+      "topic": "education",
+      "rule_ids": [
+        "payment-topic",
+        "self-promotion",
+        "use-feedback"
+      ],
+      "text_id": "66a57594dc92a8d154d5d884d519953e44e56612f0d5e6125e151efaaadfcb14"
+    },
+    {
+      "key": "c:V2EX开发者与需求社区(实时API):18439698",
+      "first_at": "2026-12-30T08:03:59+00:00",
+      "platform": "V2EX",
+      "age": "comment"
+    },
+    {
+      "key": "c:V2EX开发者与需求社区(实时API):18439826",
+      "first_at": "2026-12-30T08:03:59+00:00",
+      "platform": "V2EX",
+      "age": "comment"
+    },
+    {
+      "key": "c:V2EX开发者与需求社区(实时API):18439834",
+      "first_at": "2026-12-30T08:03:59+00:00",
+      "platform": "V2EX",
+      "age": "comment"
+    },
+    {
+      "key": "c:V2EX开发者与需求社区(实时API):18440061",
+      "first_at": "2026-12-30T08:03:59+00:00",
+      "platform": "V2EX",
+      "age": "comment"
+    },
+    {
+      "key": "c:V2EX开发者与需求社区(实时API):18440068",
+      "first_at": "2026-12-30T08:03:59+00:00",
+      "platform": "V2EX",
+      "age": "comment"
+    },
+    {
+      "key": "c:V2EX开发者与需求社区(实时API):18440177",
+      "first_at": "2026-12-30T08:03:59+00:00",
+      "platform": "V2EX",
+      "age": "comment"
+    },
+    {
+      "key": "c:V2EX开发者与需求社区(实时API):18440206",
+      "first_at": "2026-12-30T08:03:59+00:00",
+      "platform": "V2EX",
+      "age": "comment"
+    },
+    {
+      "key": "c:V2EX开发者与需求社区(实时API):18440236",
+      "first_at": "2026-12-30T08:03:59+00:00",
+      "platform": "V2EX",
+      "age": "comment"
+    },
+    {
+      "key": "s:18910",
+      "first_at": "2026-12-30T08:03:59+00:00",
+      "platform": "微信公众号",
+      "age": "72h",
+      "evidence": "context",
+      "topic": "developer",
+      "rule_ids": [
+        "compute-cost"
+      ],
+      "text_id": "852b9a19680512ae47303d595f2b9cfd02b4bc1507085e92af81eeb1f2c74eb4"
+    },
+    {
+      "key": "s:18911",
+      "first_at": "2026-12-30T08:03:59+00:00",
+      "platform": "微信公众号",
+      "age": "24h",
+      "evidence": "context",
+      "topic": "ai",
+      "rule_ids": []
+    },
+    {
+      "key": "s:18912",
+      "first_at": "2026-12-30T08:03:59+00:00",
+      "platform": "小众软件论坛",
+      "age": "excluded",
+      "evidence": "promotional",
+      "topic": "developer",
+      "rule_ids": [
+        "alternative-topic",
+        "compute-cost",
+        "education-topic",
+        "payment-topic",
+        "self-promotion"
+      ],
+      "text_id": "e7986e32dd466e826e785cc59d61c803beabf8ac85b0cfa2557a012727499805"
+    },
+    {
+      "key": "s:18913",
+      "first_at": "2026-12-30T08:03:59+00:00",
+      "platform": "V2EX",
+      "age": "24h",
+      "evidence": "context",
+      "topic": "ai",
+      "rule_ids": [],
+      "text_id": "853a59264d139d9cccb834beefd1e9b0459781042e6a7ecccb2bf23086149fd6"
+    },
+    {
+      "key": "s:18914",
+      "first_at": "2026-12-30T08:03:59+00:00",
+      "platform": "V2EX",
+      "age": "24h",
+      "evidence": "context",
+      "topic": "ai",
+      "rule_ids": [],
+      "text_id": "76c902abaddafd926f63278db97d6328713ee40f7c66145126252ab4cf53eb2a"
+    },
+    {
+      "key": "s:18915",
+      "first_at": "2026-12-30T08:03:59+00:00",
+      "platform": "V2EX",
+      "age": "24h",
+      "evidence": "context",
+      "topic": "media",
+      "rule_ids": [],
+      "text_id": "9b3c3d7537221dd11a2de93c18ccb016ddef722575985e4f3b396dd68a9d20e0"
+    },
+    {
+      "key": "s:18916",
+      "first_at": "2026-12-30T08:03:59+00:00",
+      "platform": "V2EX",
+      "age": "24h",
+      "evidence": "context",
+      "topic": "media",
+      "rule_ids": [],
+      "text_id": "cfa4bea6f9cfbf46a3a3c1f448d774d62b4ae2d8dc88ef1b94282d3c46f3d280"
+    },
+    {
+      "key": "s:18917",
+      "first_at": "2026-12-30T08:03:59+00:00",
+      "platform": "V2EX",
+      "age": "24h",
+      "evidence": "eligible",
+      "topic": "developer",
+      "rule_ids": [
+        "report-fault"
+      ],
+      "text_id": "c0755ff696a3b33fd400faa11a384eb0fbff703dd25323f137e3eb9b298e3343"
+    },
+    {
+      "key": "s:18918",
+      "first_at": "2026-12-30T08:03:59+00:00",
+      "platform": "V2EX",
+      "age": "24h",
+      "evidence": "context",
+      "topic": "unclassified",
+      "rule_ids": [],
+      "text_id": "70692b3bae60873215f44f12ba9dc2116d259d90a528dca8a67b910c05908f98"
+    },
+    {
+      "key": "c:小众软件论坛:372669",
+      "first_at": "2026-12-30T08:03:59+00:00",
+      "platform": "小众软件论坛",
+      "age": "comment"
+    },
+    {
+      "key": "c:V2EX开发者与需求社区(实时API):18437402",
+      "first_at": "2026-12-30T08:04:00+00:00",
+      "platform": "V2EX",
+      "age": "comment"
+    },
+    {
+      "key": "c:V2EX开发者与需求社区(实时API):18437489",
+      "first_at": "2026-12-30T08:04:00+00:00",
+      "platform": "V2EX",
+      "age": "comment"
+    },
+    {
+      "key": "c:V2EX开发者与需求社区(实时API):18437599",
+      "first_at": "2026-12-30T08:04:00+00:00",
+      "platform": "V2EX",
+      "age": "comment"
+    },
+    {
+      "key": "c:V2EX开发者与需求社区(实时API):18437866",
+      "first_at": "2026-12-30T08:04:00+00:00",
+      "platform": "V2EX",
+      "age": "comment"
+    },
+    {
+      "key": "c:V2EX开发者与需求社区(实时API):18437872",
+      "first_at": "2026-12-30T08:04:00+00:00",
+      "platform": "V2EX",
+      "age": "comment"
+    },
+    {
+      "key": "c:V2EX开发者与需求社区(实时API):18437887",
+      "first_at": "2026-12-30T08:04:00+00:00",
+      "platform": "V2EX",
+      "age": "comment"
+    },
+    {
+      "key": "c:V2EX开发者与需求社区(实时API):18438206",
+      "first_at": "2026-12-30T08:04:00+00:00",
+      "platform": "V2EX",
+      "age": "comment"
+    },
+    {
+      "key": "c:V2EX开发者与需求社区(实时API):18438356",
+      "first_at": "2026-12-30T08:04:00+00:00",
+      "platform": "V2EX",
+      "age": "comment"
+    },
+    {
+      "key": "c:V2EX开发者与需求社区(实时API):18438382",
+      "first_at": "2026-12-30T08:04:00+00:00",
+      "platform": "V2EX",
+      "age": "comment"
+    },
+    {
+      "key": "c:V2EX开发者与需求社区(实时API):18438490",
+      "first_at": "2026-12-30T08:04:00+00:00",
+      "platform": "V2EX",
+      "age": "comment"
+    },
+    {
+      "key": "c:V2EX开发者与需求社区(实时API):18438519",
+      "first_at": "2026-12-30T08:04:00+00:00",
+      "platform": "V2EX",
+      "age": "comment"
+    },
+    {
+      "key": "c:V2EX开发者与需求社区(实时API):18438523",
+      "first_at": "2026-12-30T08:04:00+00:00",
+      "platform": "V2EX",
+      "age": "comment"
+    },
+    {
+      "key": "c:V2EX开发者与需求社区(实时API):18438546",
+      "first_at": "2026-12-30T08:04:00+00:00",
+      "platform": "V2EX",
+      "age": "comment"
+    },
+    {
+      "key": "c:V2EX开发者与需求社区(实时API):18438557",
+      "first_at": "2026-12-30T08:04:00+00:00",
+      "platform": "V2EX",
+      "age": "comment"
+    },
+    {
+      "key": "c:V2EX开发者与需求社区(实时API):18438591",
+      "first_at": "2026-12-30T08:04:00+00:00",
+      "platform": "V2EX",
+      "age": "comment"
+    },
+    {
+      "key": "c:V2EX开发者与需求社区(实时API):18438632",
+      "first_at": "2026-12-30T08:04:00+00:00",
+      "platform": "V2EX",
+      "age": "comment"
+    },
+    {
+      "key": "c:V2EX开发者与需求社区(实时API):18438670",
+      "first_at": "2026-12-30T08:04:00+00:00",
+      "platform": "V2EX",
+      "age": "comment"
+    },
+    {
+      "key": "c:V2EX开发者与需求社区(实时API):18438673",
+      "first_at": "2026-12-30T08:04:00+00:00",
+      "platform": "V2EX",
+      "age": "comment"
+    },
+    {
+      "key": "c:V2EX开发者与需求社区(实时API):18438717",
+      "first_at": "2026-12-30T08:04:00+00:00",
+      "platform": "V2EX",
+      "age": "comment"
+    },
+    {
+      "key": "c:V2EX开发者与需求社区(实时API):18438718",
+      "first_at": "2026-12-30T08:04:00+00:00",
+      "platform": "V2EX",
+      "age": "comment"
+    },
+    {
+      "key": "c:V2EX开发者与需求社区(实时API):18438744",
+      "first_at": "2026-12-30T08:04:00+00:00",
+      "platform": "V2EX",
+      "age": "comment"
+    },
+    {
+      "key": "c:V2EX开发者与需求社区(实时API):18438888",
+      "first_at": "2026-12-30T08:04:00+00:00",
+      "platform": "V2EX",
+      "age": "comment"
+    },
+    {
+      "key": "c:V2EX开发者与需求社区(实时API):18438987",
+      "first_at": "2026-12-30T08:04:00+00:00",
+      "platform": "V2EX",
+      "age": "comment"
+    },
+    {
+      "key": "c:V2EX开发者与需求社区(实时API):18439063",
+      "first_at": "2026-12-30T08:04:00+00:00",
+      "platform": "V2EX",
+      "age": "comment"
+    },
+    {
+      "key": "c:V2EX开发者与需求社区(实时API):18439070",
+      "first_at": "2026-12-30T08:04:00+00:00",
+      "platform": "V2EX",
+      "age": "comment"
+    },
+    {
+      "key": "c:V2EX开发者与需求社区(实时API):18439072",
+      "first_at": "2026-12-30T08:04:00+00:00",
+      "platform": "V2EX",
+      "age": "comment"
+    },
+    {
+      "key": "c:V2EX开发者与需求社区(实时API):18439089",
+      "first_at": "2026-12-30T08:04:00+00:00",
+      "platform": "V2EX",
+      "age": "comment"
+    },
+    {
+      "key": "c:V2EX开发者与需求社区(实时API):18439125",
+      "first_at": "2026-12-30T08:04:00+00:00",
+      "platform": "V2EX",
+      "age": "comment"
+    },
+    {
+      "key": "c:V2EX开发者与需求社区(实时API):18439126",
+      "first_at": "2026-12-30T08:04:00+00:00",
+      "platform": "V2EX",
+      "age": "comment"
+    },
+    {
+      "key": "c:V2EX开发者与需求社区(实时API):18439139",
+      "first_at": "2026-12-30T08:04:00+00:00",
+      "platform": "V2EX",
+      "age": "comment"
+    },
+    {
+      "key": "c:V2EX开发者与需求社区(实时API):18439186",
+      "first_at": "2026-12-30T08:04:00+00:00",
+      "platform": "V2EX",
+      "age": "comment"
+    },
+    {
+      "key": "c:V2EX开发者与需求社区(实时API):18439250",
+      "first_at": "2026-12-30T08:04:00+00:00",
+      "platform": "V2EX",
+      "age": "comment"
+    },
+    {
+      "key": "c:V2EX开发者与需求社区(实时API):18439253",
+      "first_at": "2026-12-30T08:04:00+00:00",
+      "platform": "V2EX",
+      "age": "comment"
+    },
+    {
+      "key": "c:V2EX开发者与需求社区(实时API):18439395",
+      "first_at": "2026-12-30T08:04:00+00:00",
+      "platform": "V2EX",
+      "age": "comment"
+    },
+    {
+      "key": "c:V2EX开发者与需求社区(实时API):18439483",
+      "first_at": "2026-12-30T08:04:00+00:00",
+      "platform": "V2EX",
+      "age": "comment"
+    },
+    {
+      "key": "c:V2EX开发者与需求社区(实时API):18439510",
+      "first_at": "2026-12-30T08:04:00+00:00",
+      "platform": "V2EX",
+      "age": "comment"
+    },
+    {
+      "key": "c:V2EX开发者与需求社区(实时API):18439534",
+      "first_at": "2026-12-30T08:04:00+00:00",
+      "platform": "V2EX",
+      "age": "comment"
+    },
+    {
+      "key": "c:V2EX开发者与需求社区(实时API):18439588",
+      "first_at": "2026-12-30T08:04:00+00:00",
+      "platform": "V2EX",
+      "age": "comment"
+    },
+    {
+      "key": "c:V2EX开发者与需求社区(实时API):18439589",
+      "first_at": "2026-12-30T08:04:00+00:00",
+      "platform": "V2EX",
+      "age": "comment"
+    },
+    {
+      "key": "c:V2EX开发者与需求社区(实时API):18439637",
+      "first_at": "2026-12-30T08:04:00+00:00",
+      "platform": "V2EX",
+      "age": "comment"
+    },
+    {
+      "key": "c:V2EX开发者与需求社区(实时API):18439732",
+      "first_at": "2026-12-30T08:04:00+00:00",
+      "platform": "V2EX",
+      "age": "comment"
+    },
+    {
+      "key": "c:V2EX开发者与需求社区(实时API):18439756",
+      "first_at": "2026-12-30T08:04:00+00:00",
+      "platform": "V2EX",
+      "age": "comment"
+    },
+    {
+      "key": "c:V2EX开发者与需求社区(实时API):18439784",
+      "first_at": "2026-12-30T08:04:00+00:00",
+      "platform": "V2EX",
+      "age": "comment"
+    },
+    {
+      "key": "c:V2EX开发者与需求社区(实时API):18439872",
+      "first_at": "2026-12-30T08:04:00+00:00",
+      "platform": "V2EX",
+      "age": "comment"
+    },
+    {
+      "key": "c:V2EX开发者与需求社区(实时API):18439934",
+      "first_at": "2026-12-30T08:04:00+00:00",
+      "platform": "V2EX",
+      "age": "comment"
+    },
+    {
+      "key": "c:V2EX开发者与需求社区(实时API):18439951",
+      "first_at": "2026-12-30T08:04:00+00:00",
+      "platform": "V2EX",
+      "age": "comment"
+    },
+    {
+      "key": "c:V2EX开发者与需求社区(实时API):18439953",
+      "first_at": "2026-12-30T08:04:00+00:00",
+      "platform": "V2EX",
+      "age": "comment"
+    },
+    {
+      "key": "c:V2EX开发者与需求社区(实时API):18440025",
+      "first_at": "2026-12-30T08:04:00+00:00",
+      "platform": "V2EX",
+      "age": "comment"
+    },
+    {
+      "key": "c:V2EX开发者与需求社区(实时API):18440091",
+      "first_at": "2026-12-30T08:04:00+00:00",
+      "platform": "V2EX",
+      "age": "comment"
+    },
+    {
+      "key": "c:V2EX开发者与需求社区(实时API):18440117",
+      "first_at": "2026-12-30T08:04:00+00:00",
+      "platform": "V2EX",
+      "age": "comment"
+    },
+    {
+      "key": "c:V2EX开发者与需求社区(实时API):18440133",
+      "first_at": "2026-12-30T08:04:00+00:00",
+      "platform": "V2EX",
+      "age": "comment"
+    },
+    {
+      "key": "s:18919",
+      "first_at": "2026-12-30T08:04:00+00:00",
+      "platform": "V2EX",
+      "age": "24h",
+      "evidence": "context",
+      "topic": "ai",
+      "rule_ids": [
+        "compute-cost",
+        "setup-topic"
+      ],
+      "text_id": "683afe71cfabc954f8fda30acfeaf6e84ccbb7c077070b36379c049f1ec1e4ff"
+    },
+    {
+      "key": "s:18920",
+      "first_at": "2026-12-30T08:04:00+00:00",
+      "platform": "V2EX",
+      "age": "24h",
+      "evidence": "eligible",
+      "topic": "unclassified",
+      "rule_ids": [
+        "ask-buy"
+      ]
+    },
+    {
+      "key": "s:18921",
+      "first_at": "2026-12-30T08:04:00+00:00",
+      "platform": "V2EX",
+      "age": "24h",
+      "evidence": "context",
+      "topic": "network",
+      "rule_ids": [
+        "compute-cost"
+      ],
+      "text_id": "93f42f768919b9a4254c31bc99ab85d6509199f87d81f50e38c452f565d3cec9"
+    },
+    {
+      "key": "s:18922",
+      "first_at": "2026-12-30T08:04:00+00:00",
+      "platform": "V2EX",
+      "age": "24h",
+      "evidence": "context",
+      "topic": "unclassified",
+      "rule_ids": [
+        "payment-topic"
+      ],
+      "text_id": "a39db6512f72ebcd78afe30b17d6003bc301a23fc524ca06d613e829a71a727a"
+    },
+    {
+      "key": "s:18923",
+      "first_at": "2026-12-30T08:04:00+00:00",
+      "platform": "V2EX",
+      "age": "24h",
+      "evidence": "eligible",
+      "topic": "developer",
+      "rule_ids": [
+        "setup-topic",
+        "use-feedback"
+      ],
+      "text_id": "6a7831ca1bcbe8faeef523154fb1f6fcec7a5243eb18ae117d36802f21d62af9"
+    },
+    {
+      "key": "s:18924",
+      "first_at": "2026-12-30T08:04:03+00:00",
+      "platform": "微信公众号",
+      "age": "72h",
+      "evidence": "context",
+      "topic": "general_tools",
+      "rule_ids": []
+    },
+    {
+      "key": "s:18925",
+      "first_at": "2026-12-30T08:04:03+00:00",
+      "platform": "微信公众号",
+      "age": "72h",
+      "evidence": "context",
+      "topic": "ai",
+      "rule_ids": [],
+      "text_id": "40f91e6986e43d933ea76ff16dcfce64a2da74ff240be63c83847f29bfccdda4"
+    },
+    {
+      "key": "c:Google Play:113b15a8-a27b-4cd2-a738-318af5b9064b",
+      "first_at": "2026-12-30T08:04:08+00:00",
+      "platform": "Google Play",
+      "age": "comment"
+    },
+    {
+      "key": "s:18926",
+      "first_at": "2026-12-30T08:04:08+00:00",
+      "platform": "Google Play",
+      "age": "excluded"
+    },
+    {
+      "key": "s:18927",
+      "first_at": "2026-12-30T08:04:09+00:00",
+      "platform": "Hacker News",
+      "age": "24h",
+      "evidence": "eligible",
+      "topic": "general_tools",
+      "rule_ids": [
+        "en-tool-search"
+      ],
+      "text_id": "0f6ee6143576820aad163b7d7511fe78b2233a92c9d6c5c0a44ee555ea04835e"
+    },
+    {
+      "key": "s:18928",
+      "first_at": "2026-12-30T08:04:09+00:00",
+      "platform": "Hacker News",
+      "age": "24h",
+      "evidence": "context",
+      "topic": "general_tools",
+      "rule_ids": [],
+      "text_id": "1210ea3550e10405df56ee1c31ba72c8b6559ae204bc858cdd5fe078dc676240"
+    },
+    {
+      "key": "s:18929",
+      "first_at": "2026-12-30T08:04:09+00:00",
+      "platform": "Hacker News",
+      "age": "24h",
+      "evidence": "context",
+      "topic": "unclassified",
+      "rule_ids": [],
+      "text_id": "777cf7587bf7884b1f549bb6ce3b9ec8c286cf606d453bc4dc75232a42587e05"
+    },
+    {
+      "key": "s:18930",
+      "first_at": "2026-12-30T08:04:09+00:00",
+      "platform": "Hacker News",
+      "age": "24h",
+      "evidence": "eligible",
+      "topic": "ai",
+      "rule_ids": [
+        "en-replacement",
+        "en-tool-search"
+      ],
+      "text_id": "67687a6822b916f36956687e286c54f18be3dfbed05a7dda92714cfbf3a843bf"
+    },
+    {
+      "key": "s:18931",
+      "first_at": "2026-12-30T08:04:09+00:00",
+      "platform": "Hacker News",
+      "age": "24h",
+      "evidence": "context",
+      "topic": "unclassified",
+      "rule_ids": []
+    },
+    {
+      "key": "s:18932",
+      "first_at": "2026-12-30T08:04:09+00:00",
+      "platform": "Hacker News",
+      "age": "24h",
+      "evidence": "context",
+      "topic": "unclassified",
+      "rule_ids": [],
+      "text_id": "49ee5b170138845146a367f8a4a765e7fb8f92c494c8122b0ed24b391b9b9065"
+    },
+    {
+      "key": "s:18933",
+      "first_at": "2026-12-30T08:04:09+00:00",
+      "platform": "Hacker News",
+      "age": "24h",
+      "evidence": "context",
+      "topic": "unclassified",
+      "rule_ids": [],
+      "text_id": "eb41e15bbb93a1682b00b1b05ad84a0cda8faf351dba7e5bd6c8d3337bc4bcaa"
+    },
+    {
+      "key": "s:18934",
+      "first_at": "2026-12-30T08:04:09+00:00",
+      "platform": "Hacker News",
+      "age": "24h",
+      "evidence": "context",
+      "topic": "general_tools",
+      "rule_ids": [],
+      "text_id": "d7ebf287d5255a9392f58aaef9376fad5eb2b99d3c3b365b4698bad0c9e26585"
+    },
+    {
+      "key": "s:18935",
+      "first_at": "2026-12-30T08:04:09+00:00",
+      "platform": "Hacker News",
+      "age": "24h",
+      "evidence": "context",
+      "topic": "documents",
+      "rule_ids": [],
+      "text_id": "e99c8a9e1dcce88f983c3dacea2f82d1f530d567fd88a98232ae42e2b6ef7ea8"
+    },
+    {
+      "key": "s:18936",
+      "first_at": "2026-12-30T08:04:09+00:00",
+      "platform": "Hacker News",
+      "age": "24h",
+      "evidence": "context",
+      "topic": "general_tools",
+      "rule_ids": [],
+      "text_id": "50f2d8969ed74efd84dfc48509e8565f4e954998812d09085c04a113461b6845"
+    },
+    {
+      "key": "s:18937",
+      "first_at": "2026-12-30T08:04:09+00:00",
+      "platform": "Hacker News",
+      "age": "24h",
+      "evidence": "context",
+      "topic": "general_tools",
+      "rule_ids": [],
+      "text_id": "a17dbdf9a8992873e7694135389a5a7976b3a38bb013a31b9975c4b498502f55"
+    },
+    {
+      "key": "s:18938",
+      "first_at": "2026-12-30T08:04:09+00:00",
+      "platform": "Hacker News",
+      "age": "24h",
+      "evidence": "context",
+      "topic": "developer",
+      "rule_ids": [],
+      "text_id": "6246f22616fe38abd51ff3d3ca59ed8f700a44e72e33ef7ab3f091c972f9210a"
+    },
+    {
+      "key": "s:18939",
+      "first_at": "2026-12-30T08:04:09+00:00",
+      "platform": "Hacker News",
+      "age": "24h",
+      "evidence": "context",
+      "topic": "ai",
+      "rule_ids": []
+    },
+    {
+      "key": "s:18940",
+      "first_at": "2026-12-30T08:04:09+00:00",
+      "platform": "Hacker News",
+      "age": "24h",
+      "evidence": "context",
+      "topic": "unclassified",
+      "rule_ids": [],
+      "text_id": "74413a965eeb022a772f5ed5f15621f6dffe7e274fe048524fca9c8708981ba5"
+    },
+    {
+      "key": "s:18941",
+      "first_at": "2026-12-30T08:04:09+00:00",
+      "platform": "Hacker News",
+      "age": "24h",
+      "evidence": "context",
+      "topic": "unclassified",
+      "rule_ids": [],
+      "text_id": "45b1dbde0184a9e591f4b3db003d0dd6f1c86a9efc15a9571a98225ce67e319a"
+    },
+    {
+      "key": "s:18942",
+      "first_at": "2026-12-30T08:04:09+00:00",
+      "platform": "Hacker News",
+      "age": "24h",
+      "evidence": "eligible",
+      "topic": "general_tools",
+      "rule_ids": [
+        "en-replacement",
+        "en-tool-search"
+      ],
+      "text_id": "642daaf7ad595a13163735e6c1d8712d7afaed36b6f77c1a8c571296adb9d179"
+    },
+    {
+      "key": "s:18943",
+      "first_at": "2026-12-30T08:04:09+00:00",
+      "platform": "Hacker News",
+      "age": "24h",
+      "evidence": "context",
+      "topic": "network",
+      "rule_ids": [],
+      "text_id": "ac274a6063a27bcf545d43638f334a7bc5cd23d262f17fcbd66d44c9c6c5b318"
+    },
+    {
+      "key": "s:18944",
+      "first_at": "2026-12-30T08:04:09+00:00",
+      "platform": "Hacker News",
+      "age": "24h",
+      "evidence": "context",
+      "topic": "ai",
+      "rule_ids": [],
+      "text_id": "f406dfa8c100829ab6c7e956e36d70565aea8d2c245d32a94e51db32cfd44bea"
+    },
+    {
+      "key": "s:18945",
+      "first_at": "2026-12-30T08:04:09+00:00",
+      "platform": "Hacker News",
+      "age": "24h",
+      "evidence": "context",
+      "topic": "developer",
+      "rule_ids": [],
+      "text_id": "2422b79bf63ba752b93954b41b0782863e181e6c6e7401deac954813afcafe3a"
+    },
+    {
+      "key": "s:18946",
+      "first_at": "2026-12-30T08:04:09+00:00",
+      "platform": "Hacker News",
+      "age": "24h",
+      "evidence": "context",
+      "topic": "developer",
+      "rule_ids": [],
+      "text_id": "bcacdb540ebdbd889bec6a8498b7c3676b188e274877613f106f74d759f16032"
+    },
+    {
+      "key": "s:18947",
+      "first_at": "2026-12-30T08:04:09+00:00",
+      "platform": "Hacker News",
+      "age": "24h",
+      "evidence": "context",
+      "topic": "ai",
+      "rule_ids": [],
+      "text_id": "25aab5ce11da563e5791d9965616147de3045bc33662ac05e5470923a24cdf2b"
+    },
+    {
+      "key": "s:18948",
+      "first_at": "2026-12-30T08:04:09+00:00",
+      "platform": "Hacker News",
+      "age": "24h",
+      "evidence": "eligible",
+      "topic": "general_tools",
+      "rule_ids": [
+        "compute-cost",
+        "en-tool-search",
+        "setup-topic"
+      ],
+      "text_id": "1663764e52710e2ad2256b05f25645f5bdc2debace92de6b6761ad54a51625e0"
+    },
+    {
+      "key": "s:18949",
+      "first_at": "2026-12-30T08:04:09+00:00",
+      "platform": "Hacker News",
+      "age": "24h",
+      "evidence": "context",
+      "topic": "ai",
+      "rule_ids": [
+        "setup-topic"
+      ],
+      "text_id": "754f98b8f7b0a95b19302bc66e8a2516f2c84ddcb74c33a9d3dd24764e3218fe"
+    },
+    {
+      "key": "s:18950",
+      "first_at": "2026-12-30T08:04:09+00:00",
+      "platform": "Hacker News",
+      "age": "72h",
+      "evidence": "eligible",
+      "topic": "general_tools",
+      "rule_ids": [
+        "en-tool-search"
+      ],
+      "text_id": "f9f5b0f65489333e30e7f7c12eb0f6b28a557bd6c4cbe3a54195eec315754e5e"
+    },
+    {
+      "key": "s:18951",
+      "first_at": "2026-12-30T08:04:09+00:00",
+      "platform": "Hacker News",
+      "age": "72h",
+      "evidence": "context",
+      "topic": "unclassified",
+      "rule_ids": []
+    },
+    {
+      "key": "s:18952",
+      "first_at": "2026-12-30T08:04:09+00:00",
+      "platform": "Hacker News",
+      "age": "72h",
+      "evidence": "context",
+      "topic": "developer",
+      "rule_ids": [],
+      "text_id": "12e2f0a42d220e9735f6bfffa02adb154fb58bd628891d9b3429425ae5c7ee9c"
+    },
+    {
+      "key": "s:18953",
+      "first_at": "2026-12-30T08:04:09+00:00",
+      "platform": "Hacker News",
+      "age": "72h",
+      "evidence": "context",
+      "topic": "general_tools",
+      "rule_ids": [
+        "setup-topic"
+      ],
+      "text_id": "1f8f7fc32b34726cdadc84af26ce1749203b0c76aa93c4d5e515f0116f2c2663"
+    },
+    {
+      "key": "s:18954",
+      "first_at": "2026-12-30T08:04:09+00:00",
+      "platform": "Hacker News",
+      "age": "72h",
+      "evidence": "context",
+      "topic": "general_tools",
+      "rule_ids": [],
+      "text_id": "d4d40cfca9948a388df753198240c3fa3dfd77388e7b98bfdd6ad6d2a6214a3a"
+    },
+    {
+      "key": "s:18955",
+      "first_at": "2026-12-30T08:04:09+00:00",
+      "platform": "Hacker News",
+      "age": "72h",
+      "evidence": "context",
+      "topic": "developer",
+      "rule_ids": [],
+      "text_id": "ba864ab1a8eec0308053eef3f40b31fe36f94e4953702c3b58f47be193fa18e6"
+    },
+    {
+      "key": "s:18956",
+      "first_at": "2026-12-30T08:04:09+00:00",
+      "platform": "Hacker News",
+      "age": "72h",
+      "evidence": "context",
+      "topic": "ai",
+      "rule_ids": [
+        "setup-topic"
+      ],
+      "text_id": "6e2bc892e0d5a68a37a8bb5184286f7ca9958791601e12023482b755d0958609"
+    },
+    {
+      "key": "s:18957",
+      "first_at": "2026-12-30T08:04:09+00:00",
+      "platform": "Hacker News",
+      "age": "72h",
+      "evidence": "context",
+      "topic": "general_tools",
+      "rule_ids": []
+    },
+    {
+      "key": "s:18958",
+      "first_at": "2026-12-30T08:04:09+00:00",
+      "platform": "Hacker News",
+      "age": "72h",
+      "evidence": "eligible",
+      "topic": "general_tools",
+      "rule_ids": [
+        "en-tool-search"
+      ],
+      "text_id": "0d19d68101a685686444a5616ab3bf9e3cf7372bad7e2284ef32d938e3dbd73f"
+    },
+    {
+      "key": "s:18959",
+      "first_at": "2026-12-30T08:04:09+00:00",
+      "platform": "Hacker News",
+      "age": "72h",
+      "evidence": "eligible",
+      "topic": "ai",
+      "rule_ids": [
+        "en-tool-search"
+      ],
+      "text_id": "4964c7689f28071ab37a1cbb9e1adbc22282940f6e99e5581443f4fb0797f6b0"
+    },
+    {
+      "key": "s:18960",
+      "first_at": "2026-12-30T08:04:09+00:00",
+      "platform": "Hacker News",
+      "age": "72h",
+      "evidence": "context",
+      "topic": "ai",
+      "rule_ids": [
+        "setup-topic"
+      ],
+      "text_id": "96c220fa170c0768b1dbaf4510152ef85a6262a5632b8f0dc3be0024c8e1be43"
+    },
+    {
+      "key": "s:18961",
+      "first_at": "2026-12-30T08:04:11+00:00",
+      "platform": "Bitwarden 社区",
+      "age": "24h",
+      "evidence": "eligible",
+      "topic": "accounts",
+      "rule_ids": [
+        "community-regression"
+      ],
+      "text_id": "1833fcba0b5d33130220f342c3515e97e9f629c3477e3b11ee656517e671f777"
+    },
+    {
+      "key": "s:18962",
+      "first_at": "2026-12-30T08:04:11+00:00",
+      "platform": "Bitwarden 社区",
+      "age": "24h",
+      "evidence": "eligible",
+      "topic": "accounts",
+      "rule_ids": [
+        "community-regression"
+      ],
+      "text_id": "7603794f7233515e32f13f21fcf2f6913c20fd606ba595cddf1a4ba23f2d536e"
+    },
+    {
+      "key": "s:18963",
+      "first_at": "2026-12-30T08:04:11+00:00",
+      "platform": "Bitwarden 社区",
+      "age": "72h",
+      "evidence": "eligible",
+      "topic": "accounts",
+      "rule_ids": [
+        "community-wish"
+      ],
+      "text_id": "6e14e65d7353cbf200baa2a66dcff5e3815fb72877dffe4ddc3c7dc6c62f69f0"
+    },
+    {
+      "key": "s:18964",
+      "first_at": "2026-12-30T08:04:11+00:00",
+      "platform": "Bitwarden 社区",
+      "age": "72h",
+      "evidence": "eligible",
+      "topic": "accounts",
+      "rule_ids": [
+        "community-howto"
+      ],
+      "text_id": "4875ed6531e8a848dbea2c42de53d40bb5ca3ad9a3dfd6d72b9236121f48452c"
+    },
+    {
+      "key": "s:18965",
+      "first_at": "2026-12-30T08:04:11+00:00",
+      "platform": "Bitwarden 社区",
+      "age": "72h",
+      "evidence": "eligible",
+      "topic": "accounts",
+      "rule_ids": [
+        "community-wish"
+      ],
+      "text_id": "d3fbc83942d71b574bae07e6dcaa90e074d0b4e88a95abf3127b282719afdb98"
+    },
+    {
+      "key": "c:Hacker News:51115776",
+      "first_at": "2026-12-30T08:04:13+00:00",
+      "platform": "Hacker News",
+      "age": "comment"
+    },
+    {
+      "key": "c:Bitwarden 社区:246434",
+      "first_at": "2026-12-30T08:04:17+00:00",
+      "platform": "Bitwarden 社区",
+      "age": "comment"
+    },
+    {
+      "key": "c:Bitwarden 社区:246436",
+      "first_at": "2026-12-30T08:04:17+00:00",
+      "platform": "Bitwarden 社区",
+      "age": "comment"
+    },
+    {
+      "key": "c:Bitwarden 社区:246439",
+      "first_at": "2026-12-30T08:04:17+00:00",
+      "platform": "Bitwarden 社区",
+      "age": "comment"
+    },
+    {
+      "key": "c:Bitwarden 社区:246484",
+      "first_at": "2026-12-30T08:04:17+00:00",
+      "platform": "Bitwarden 社区",
+      "age": "comment"
+    },
+    {
+      "key": "s:18966",
+      "first_at": "2026-12-30T08:04:19+00:00",
+      "platform": "微信公众号",
+      "age": "72h",
+      "evidence": "context",
+      "topic": "ai",
+      "rule_ids": []
+    },
+    {
+      "key": "s:18967",
+      "first_at": "2026-12-30T08:04:19+00:00",
+      "platform": "微信公众号",
+      "age": "72h",
+      "evidence": "context",
+      "topic": "ai",
+      "rule_ids": [
+        "setup-topic"
+      ]
+    },
+    {
+      "key": "s:18968",
+      "first_at": "2026-12-30T08:04:19+00:00",
+      "platform": "微信公众号",
+      "age": "72h",
+      "evidence": "context",
+      "topic": "ai",
+      "rule_ids": []
+    },
+    {
+      "key": "s:18969",
+      "first_at": "2026-12-30T08:04:19+00:00",
+      "platform": "微信公众号",
+      "age": "24h",
+      "evidence": "context",
+      "topic": "general_tools",
+      "rule_ids": [],
+      "text_id": "948c39a7c4c38280f38ff6b2d0422245a1a995b1c26efc8e03e1b86cb6ee3130"
+    },
+    {
+      "key": "s:18970",
+      "first_at": "2026-12-30T08:04:20+00:00",
+      "platform": "Google Play",
+      "age": "excluded"
+    },
+    {
+      "key": "c:Hacker News:51114590",
+      "first_at": "2026-12-30T08:04:20+00:00",
+      "platform": "Hacker News",
+      "age": "comment"
+    },
+    {
+      "key": "c:Hacker News:51114639",
+      "first_at": "2026-12-30T08:04:20+00:00",
+      "platform": "Hacker News",
+      "age": "comment"
+    },
+    {
+      "key": "c:Hacker News:51114662",
+      "first_at": "2026-12-30T08:04:20+00:00",
+      "platform": "Hacker News",
+      "age": "comment"
+    },
+    {
+      "key": "c:Hacker News:51114668",
+      "first_at": "2026-12-30T08:04:20+00:00",
+      "platform": "Hacker News",
+      "age": "comment"
+    },
+    {
+      "key": "c:Hacker News:51114721",
+      "first_at": "2026-12-30T08:04:20+00:00",
+      "platform": "Hacker News",
+      "age": "comment"
+    },
+    {
+      "key": "c:Hacker News:51114751",
+      "first_at": "2026-12-30T08:04:20+00:00",
+      "platform": "Hacker News",
+      "age": "comment"
+    },
+    {
+      "key": "c:Hacker News:51115175",
+      "first_at": "2026-12-30T08:04:20+00:00",
+      "platform": "Hacker News",
+      "age": "comment"
+    },
+    {
+      "key": "c:Hacker News:51115570",
+      "first_at": "2026-12-30T08:04:20+00:00",
+      "platform": "Hacker News",
+      "age": "comment"
+    },
+    {
+      "key": "c:Hacker News:51112727",
+      "first_at": "2026-12-30T08:04:30+00:00",
+      "platform": "Hacker News",
+      "age": "comment"
+    },
+    {
+      "key": "c:Hacker News:51112912",
+      "first_at": "2026-12-30T08:04:30+00:00",
+      "platform": "Hacker News",
+      "age": "comment"
+    },
+    {
+      "key": "s:18971",
+      "first_at": "2026-12-30T08:04:32+00:00",
+      "platform": "Google Play",
+      "age": "excluded"
+    },
+    {
+      "key": "s:18972",
+      "first_at": "2026-12-30T08:04:33+00:00",
+      "platform": "n8n 社区",
+      "age": "24h",
+      "evidence": "eligible",
+      "topic": "general_tools",
+      "rule_ids": [
+        "en-tool-search"
+      ],
+      "text_id": "bb18061e31504afba3223fd3aca20282c0da6ddac4f40ad72364eec7b9b53860"
+    },
+    {
+      "key": "s:18973",
+      "first_at": "2026-12-30T08:04:33+00:00",
+      "platform": "n8n 社区",
+      "age": "24h",
+      "evidence": "eligible",
+      "topic": "ai",
+      "rule_ids": [
+        "en-replacement",
+        "setup-topic"
+      ],
+      "text_id": "31b1276727efc201d86a395e8fdc6760da31a78990039c6f5ebe7805bcd8c422"
+    },
+    {
+      "key": "s:18974",
+      "first_at": "2026-12-30T08:04:33+00:00",
+      "platform": "n8n 社区",
+      "age": "24h",
+      "evidence": "eligible",
+      "topic": "developer",
+      "rule_ids": [
+        "community-howto"
+      ],
+      "text_id": "b9529e0e7268d3a227ffe369a646df1e7891bad51b492d3b6d1b368293e3d72d"
+    },
+    {
+      "key": "s:18975",
+      "first_at": "2026-12-30T08:04:35+00:00",
+      "platform": "微信公众号",
+      "age": "72h",
+      "evidence": "context",
+      "topic": "general_tools",
+      "rule_ids": []
+    },
+    {
+      "key": "s:18976",
+      "first_at": "2026-12-30T08:04:35+00:00",
+      "platform": "微信公众号",
+      "age": "72h",
+      "evidence": "context",
+      "topic": "general_tools",
+      "rule_ids": []
+    },
+    {
+      "key": "c:n8n 社区:635724",
+      "first_at": "2026-12-30T08:04:36+00:00",
+      "platform": "n8n 社区",
+      "age": "comment"
+    },
+    {
+      "key": "c:n8n 社区:635789",
+      "first_at": "2026-12-30T08:04:36+00:00",
+      "platform": "n8n 社区",
+      "age": "comment"
+    },
+    {
+      "key": "c:n8n 社区:636026",
+      "first_at": "2026-12-30T08:04:36+00:00",
+      "platform": "n8n 社区",
+      "age": "comment"
+    },
+    {
+      "key": "c:n8n 社区:636096",
+      "first_at": "2026-12-30T08:04:36+00:00",
+      "platform": "n8n 社区",
+      "age": "comment"
+    },
+    {
+      "key": "c:n8n 社区:636211",
+      "first_at": "2026-12-30T08:04:36+00:00",
+      "platform": "n8n 社区",
+      "age": "comment"
+    },
+    {
+      "key": "c:n8n 社区:636257",
+      "first_at": "2026-12-30T08:04:36+00:00",
+      "platform": "n8n 社区",
+      "age": "comment"
+    },
+    {
+      "key": "s:18977",
+      "first_at": "2026-12-30T08:04:39+00:00",
+      "platform": "微信公众号",
+      "age": "72h",
+      "evidence": "context",
+      "topic": "ai",
+      "rule_ids": [],
+      "text_id": "f319c273673b4c4989445863c18a48ca4ba8329c8d703b38059df2bf015d3585"
+    },
+    {
+      "key": "s:18978",
+      "first_at": "2026-12-30T08:04:39+00:00",
+      "platform": "微信公众号",
+      "age": "24h",
+      "evidence": "context",
+      "topic": "developer",
+      "rule_ids": []
+    },
+    {
+      "key": "c:n8n 社区:635589",
+      "first_at": "2026-12-30T08:04:40+00:00",
+      "platform": "n8n 社区",
+      "age": "comment"
+    },
+    {
+      "key": "c:n8n 社区:635594",
+      "first_at": "2026-12-30T08:04:40+00:00",
+      "platform": "n8n 社区",
+      "age": "comment"
+    },
+    {
+      "key": "c:n8n 社区:635695",
+      "first_at": "2026-12-30T08:04:40+00:00",
+      "platform": "n8n 社区",
+      "age": "comment"
+    },
+    {
+      "key": "c:n8n 社区:635821",
+      "first_at": "2026-12-30T08:04:40+00:00",
+      "platform": "n8n 社区",
+      "age": "comment"
+    },
+    {
+      "key": "c:n8n 社区:635856",
+      "first_at": "2026-12-30T08:04:40+00:00",
+      "platform": "n8n 社区",
+      "age": "comment"
+    },
+    {
+      "key": "s:18979",
+      "first_at": "2026-12-30T08:04:42+00:00",
+      "platform": "Stack Overflow",
+      "age": "24h",
+      "evidence": "context",
+      "topic": "developer",
+      "rule_ids": []
+    },
+    {
+      "key": "s:18980",
+      "first_at": "2026-12-30T08:04:42+00:00",
+      "platform": "Stack Overflow",
+      "age": "72h",
+      "evidence": "eligible",
+      "topic": "documents",
+      "rule_ids": [
+        "en-howto"
+      ]
+    },
+    {
+      "key": "s:18981",
+      "first_at": "2026-12-30T08:04:42+00:00",
+      "platform": "Stack Overflow",
+      "age": "72h",
+      "evidence": "context",
+      "topic": "developer",
+      "rule_ids": []
+    },
+    {
+      "key": "s:18982",
+      "first_at": "2026-12-30T08:04:42+00:00",
+      "platform": "Bambu Lab 社区",
+      "age": "24h",
+      "evidence": "eligible",
+      "topic": "robotics",
+      "rule_ids": [
+        "community-regression"
+      ],
+      "text_id": "4d2254503fdf24af0bae389f2725516e58b8220998a2bb5b46170334b520784a"
+    },
+    {
+      "key": "s:18983",
+      "first_at": "2026-12-30T08:04:42+00:00",
+      "platform": "Bambu Lab 社区",
+      "age": "24h",
+      "evidence": "eligible",
+      "topic": "robotics",
+      "rule_ids": [
+        "community-wish"
+      ],
+      "text_id": "4bc070fdb7fc6fc900cb0856f6efba9660bb7a6422682d30cc314e1c20b88bce"
+    },
+    {
+      "key": "s:18984",
+      "first_at": "2026-12-30T08:04:42+00:00",
+      "platform": "Bambu Lab 社区",
+      "age": "24h",
+      "evidence": "eligible",
+      "topic": "robotics",
+      "rule_ids": [
+        "community-failed-action"
+      ],
+      "text_id": "941dadbd8baeaa318f4f1508ddf72bffe7f71e15c8d4ce39db7945d9e0659efc"
+    },
+    {
+      "key": "s:18985",
+      "first_at": "2026-12-30T08:04:42+00:00",
+      "platform": "Bambu Lab 社区",
+      "age": "24h",
+      "evidence": "eligible",
+      "topic": "robotics",
+      "rule_ids": [
+        "community-howto"
+      ],
+      "text_id": "7160cc75def00553371ec83fb307b0f854d38941285a4eecc3e4a2f8bb1ddfec"
+    },
+    {
+      "key": "s:18986",
+      "first_at": "2026-12-30T08:04:42+00:00",
+      "platform": "Bambu Lab 社区",
+      "age": "24h",
+      "evidence": "eligible",
+      "topic": "robotics",
+      "rule_ids": [
+        "community-regression"
+      ],
+      "text_id": "b1486e51d29f0c24fb8f7f6db4d4d5a87355a2301762caf051d238c6ef2bda8b"
+    },
+    {
+      "key": "c:n8n 社区:635339",
+      "first_at": "2026-12-30T08:04:42+00:00",
+      "platform": "n8n 社区",
+      "age": "comment"
+    },
+    {
+      "key": "c:n8n 社区:635375",
+      "first_at": "2026-12-30T08:04:42+00:00",
+      "platform": "n8n 社区",
+      "age": "comment"
+    },
+    {
+      "key": "c:n8n 社区:635855",
+      "first_at": "2026-12-30T08:04:42+00:00",
+      "platform": "n8n 社区",
+      "age": "comment"
+    },
+    {
+      "key": "c:n8n 社区:635865",
+      "first_at": "2026-12-30T08:04:42+00:00",
+      "platform": "n8n 社区",
+      "age": "comment"
+    },
+    {
+      "key": "c:n8n 社区:635870",
+      "first_at": "2026-12-30T08:04:42+00:00",
+      "platform": "n8n 社区",
+      "age": "comment"
+    },
+    {
+      "key": "c:n8n 社区:635894",
+      "first_at": "2026-12-30T08:04:42+00:00",
+      "platform": "n8n 社区",
+      "age": "comment"
+    },
+    {
+      "key": "c:n8n 社区:635933",
+      "first_at": "2026-12-30T08:04:42+00:00",
+      "platform": "n8n 社区",
+      "age": "comment"
+    },
+    {
+      "key": "s:18987",
+      "first_at": "2026-12-30T08:04:43+00:00",
+      "platform": "微信公众号",
+      "age": "24h",
+      "evidence": "context",
+      "topic": "ai",
+      "rule_ids": [
+        "setup-topic"
+      ]
+    },
+    {
+      "key": "c:Bambu Lab 社区:764791",
+      "first_at": "2026-12-30T08:04:45+00:00",
+      "platform": "Bambu Lab 社区",
+      "age": "comment"
+    },
+    {
+      "key": "c:Bambu Lab 社区:764802",
+      "first_at": "2026-12-30T08:04:45+00:00",
+      "platform": "Bambu Lab 社区",
+      "age": "comment"
+    },
+    {
+      "key": "c:Bambu Lab 社区:764807",
+      "first_at": "2026-12-30T08:04:45+00:00",
+      "platform": "Bambu Lab 社区",
+      "age": "comment"
+    },
+    {
+      "key": "s:18988",
+      "first_at": "2026-12-30T08:04:48+00:00",
+      "platform": "Anki 社区",
+      "age": "24h",
+      "evidence": "eligible",
+      "topic": "education",
+      "rule_ids": [
+        "community-regression"
+      ],
+      "text_id": "a4e50bd48430978eae6d18f7ed76fb0774ca90839932d95f360a33570509a824"
+    },
+    {
+      "key": "s:18989",
+      "first_at": "2026-12-30T08:04:48+00:00",
+      "platform": "Anki 社区",
+      "age": "24h",
+      "evidence": "eligible",
+      "topic": "education",
+      "rule_ids": [
+        "community-failed-action",
+        "en-action-failure",
+        "en-workflow-request"
+      ],
+      "text_id": "9c7d28ffaf9ca020644c55f970f70af5afb69be896c12c1bfbf988c227a7e4fa"
+    },
+    {
+      "key": "s:18990",
+      "first_at": "2026-12-30T08:04:48+00:00",
+      "platform": "Anki 社区",
+      "age": "24h",
+      "evidence": "eligible",
+      "topic": "education",
+      "rule_ids": [
+        "community-howto"
+      ],
+      "text_id": "152c316eff72274664af81c0a89009806fee0755db4dea81bea11c61cf8b42ed"
+    },
+    {
+      "key": "s:18991",
+      "first_at": "2026-12-30T08:04:48+00:00",
+      "platform": "Anki 社区",
+      "age": "72h",
+      "evidence": "eligible",
+      "topic": "education",
+      "rule_ids": [
+        "community-howto"
+      ],
+      "text_id": "a68bd60925d183d75ea72d2e7877304122af1b9c3c315a38787c253e7ee00f1f"
+    },
+    {
+      "key": "c:n8n 社区:634817",
+      "first_at": "2026-12-30T08:04:48+00:00",
+      "platform": "n8n 社区",
+      "age": "comment"
+    },
+    {
+      "key": "c:n8n 社区:635270",
+      "first_at": "2026-12-30T08:04:48+00:00",
+      "platform": "n8n 社区",
+      "age": "comment"
+    },
+    {
+      "key": "c:n8n 社区:635528",
+      "first_at": "2026-12-30T08:04:48+00:00",
+      "platform": "n8n 社区",
+      "age": "comment"
+    },
+    {
+      "key": "c:Bambu Lab 社区:764729",
+      "first_at": "2026-12-30T08:04:48+00:00",
+      "platform": "Bambu Lab 社区",
+      "age": "comment"
+    },
+    {
+      "key": "c:Bambu Lab 社区:764742",
+      "first_at": "2026-12-30T08:04:48+00:00",
+      "platform": "Bambu Lab 社区",
+      "age": "comment"
+    },
+    {
+      "key": "c:Bambu Lab 社区:764749",
+      "first_at": "2026-12-30T08:04:48+00:00",
+      "platform": "Bambu Lab 社区",
+      "age": "comment"
+    },
+    {
+      "key": "c:Bambu Lab 社区:764752",
+      "first_at": "2026-12-30T08:04:48+00:00",
+      "platform": "Bambu Lab 社区",
+      "age": "comment"
+    },
+    {
+      "key": "c:Bambu Lab 社区:764758",
+      "first_at": "2026-12-30T08:04:48+00:00",
+      "platform": "Bambu Lab 社区",
+      "age": "comment"
+    },
+    {
+      "key": "c:Bambu Lab 社区:764761",
+      "first_at": "2026-12-30T08:04:48+00:00",
+      "platform": "Bambu Lab 社区",
+      "age": "comment"
+    },
+    {
+      "key": "c:Bambu Lab 社区:764766",
+      "first_at": "2026-12-30T08:04:48+00:00",
+      "platform": "Bambu Lab 社区",
+      "age": "comment"
+    },
+    {
+      "key": "c:Bambu Lab 社区:764783",
+      "first_at": "2026-12-30T08:04:51+00:00",
+      "platform": "Bambu Lab 社区",
+      "age": "comment"
+    },
+    {
+      "key": "c:Bambu Lab 社区:764797",
+      "first_at": "2026-12-30T08:04:51+00:00",
+      "platform": "Bambu Lab 社区",
+      "age": "comment"
+    },
+    {
+      "key": "c:Bambu Lab 社区:764819",
+      "first_at": "2026-12-30T08:04:51+00:00",
+      "platform": "Bambu Lab 社区",
+      "age": "comment"
+    },
+    {
+      "key": "c:Anki 社区:209342",
+      "first_at": "2026-12-30T08:04:54+00:00",
+      "platform": "Anki 社区",
+      "age": "comment"
+    },
+    {
+      "key": "c:Bambu Lab 社区:764708",
+      "first_at": "2026-12-30T08:04:54+00:00",
+      "platform": "Bambu Lab 社区",
+      "age": "comment"
+    },
+    {
+      "key": "c:Bambu Lab 社区:764757",
+      "first_at": "2026-12-30T08:04:54+00:00",
+      "platform": "Bambu Lab 社区",
+      "age": "comment"
+    },
+    {
+      "key": "c:Bambu Lab 社区:764775",
+      "first_at": "2026-12-30T08:04:54+00:00",
+      "platform": "Bambu Lab 社区",
+      "age": "comment"
+    },
+    {
+      "key": "c:Anki 社区:209308",
+      "first_at": "2026-12-30T08:04:57+00:00",
+      "platform": "Anki 社区",
+      "age": "comment"
+    },
+    {
+      "key": "c:Anki 社区:209312",
+      "first_at": "2026-12-30T08:04:57+00:00",
+      "platform": "Anki 社区",
+      "age": "comment"
+    },
+    {
+      "key": "c:Anki 社区:209313",
+      "first_at": "2026-12-30T08:04:57+00:00",
+      "platform": "Anki 社区",
+      "age": "comment"
+    },
+    {
+      "key": "c:Anki 社区:209314",
+      "first_at": "2026-12-30T08:04:57+00:00",
+      "platform": "Anki 社区",
+      "age": "comment"
+    },
+    {
+      "key": "c:Anki 社区:209317",
+      "first_at": "2026-12-30T08:04:57+00:00",
+      "platform": "Anki 社区",
+      "age": "comment"
+    },
+    {
+      "key": "c:Anki 社区:209286",
+      "first_at": "2026-12-30T08:05:00+00:00",
+      "platform": "Anki 社区",
+      "age": "comment"
+    },
+    {
+      "key": "c:Bambu Lab 社区:764180",
+      "first_at": "2026-12-30T08:05:00+00:00",
+      "platform": "Bambu Lab 社区",
+      "age": "comment"
+    },
+    {
+      "key": "c:Bambu Lab 社区:764188",
+      "first_at": "2026-12-30T08:05:00+00:00",
+      "platform": "Bambu Lab 社区",
+      "age": "comment"
+    },
+    {
+      "key": "c:Bambu Lab 社区:764194",
+      "first_at": "2026-12-30T08:05:00+00:00",
+      "platform": "Bambu Lab 社区",
+      "age": "comment"
+    },
+    {
+      "key": "c:Bambu Lab 社区:764216",
+      "first_at": "2026-12-30T08:05:00+00:00",
+      "platform": "Bambu Lab 社区",
+      "age": "comment"
+    },
+    {
+      "key": "s:18992",
+      "first_at": "2026-12-30T08:05:02+00:00",
+      "platform": "Google Play",
+      "age": "excluded"
+    },
+    {
+      "key": "c:Google Play:4611bef3-1611-48e6-8bad-639ff936adbf",
+      "first_at": "2026-12-30T08:05:02+00:00",
+      "platform": "Google Play",
+      "age": "comment"
+    },
+    {
+      "key": "c:Anki 社区:209281",
+      "first_at": "2026-12-30T08:05:03+00:00",
+      "platform": "Anki 社区",
+      "age": "comment"
+    },
+    {
+      "key": "s:18993",
+      "first_at": "2026-12-30T08:05:06+00:00",
+      "platform": "Cursor 社区",
+      "age": "24h",
+      "evidence": "eligible",
+      "topic": "developer",
+      "rule_ids": [
+        "community-report"
+      ],
+      "text_id": "a832eddbb8a4a1cb773588543360c6dd376568f88db41648467c190d247b438b"
+    },
+    {
+      "key": "s:18994",
+      "first_at": "2026-12-30T08:05:06+00:00",
+      "platform": "Cursor 社区",
+      "age": "24h",
+      "evidence": "eligible",
+      "topic": "general_tools",
+      "rule_ids": [
+        "community-wish"
+      ],
+      "text_id": "e45667c85dfb199b92d066e89639f148e6ba375b38b9fda13c3871d97a6f3064"
+    },
+    {
+      "key": "s:18995",
+      "first_at": "2026-12-30T08:05:06+00:00",
+      "platform": "Cursor 社区",
+      "age": "24h",
+      "evidence": "eligible",
+      "topic": "ai",
+      "rule_ids": [
+        "community-regression",
+        "en-tool-search"
+      ],
+      "text_id": "9854eca70cefcb5b148aaaf44a15d68ec0a69e4ce53b3758c6bc6c5a3d93677b"
+    },
+    {
+      "key": "s:18996",
+      "first_at": "2026-12-30T08:05:06+00:00",
+      "platform": "Cursor 社区",
+      "age": "24h",
+      "evidence": "eligible",
+      "topic": "ai",
+      "rule_ids": [
+        "en-replacement"
+      ],
+      "text_id": "adf99d91c53d94a12e179c01562c2311a91bb5b7c86d74802180fcc2a69716d7"
+    },
+    {
+      "key": "s:18997",
+      "first_at": "2026-12-30T08:05:06+00:00",
+      "platform": "Cursor 社区",
+      "age": "24h",
+      "evidence": "eligible",
+      "topic": "developer",
+      "rule_ids": [
+        "community-wish"
+      ],
+      "text_id": "0a2757503c2b7a1439ee024ec25fce19c0f25c873453ac0b8eed40a3c66be757"
+    },
+    {
+      "key": "s:18998",
+      "first_at": "2026-12-30T08:05:06+00:00",
+      "platform": "Cursor 社区",
+      "age": "24h",
+      "evidence": "eligible",
+      "topic": "ai",
+      "rule_ids": [
+        "community-report"
+      ],
+      "text_id": "5d654216da3717570c775435c6de22df479b19f81ef56e762e6b8562500a320c"
+    },
+    {
+      "key": "s:18999",
+      "first_at": "2026-12-30T08:05:06+00:00",
+      "platform": "Cursor 社区",
+      "age": "24h",
+      "evidence": "eligible",
+      "topic": "ai",
+      "rule_ids": [
+        "community-regression",
+        "community-report"
+      ],
+      "text_id": "b7580af5f0a0673f4a8bfe899e3518f276e3e33578a40a4b1c29798aebad3800"
+    },
+    {
+      "key": "s:19000",
+      "first_at": "2026-12-30T08:05:06+00:00",
+      "platform": "Cursor 社区",
+      "age": "24h",
+      "evidence": "eligible",
+      "topic": "ai",
+      "rule_ids": [
+        "community-report"
+      ],
+      "text_id": "4bb0027828df5fe54b8f35d449a4e3d8b2bb039529092ed08bfaf98209a6a676"
+    },
+    {
+      "key": "s:19001",
+      "first_at": "2026-12-30T08:05:06+00:00",
+      "platform": "Cursor 社区",
+      "age": "24h",
+      "evidence": "eligible",
+      "topic": "ai",
+      "rule_ids": [
+        "community-failed-action",
+        "community-regression",
+        "community-report"
+      ],
+      "text_id": "f45f3d3accea1ac0417d1b6ea77d78a247e4978fd673f2344bc3118b03b43d50"
+    },
+    {
+      "key": "s:19002",
+      "first_at": "2026-12-30T08:05:06+00:00",
+      "platform": "Cursor 社区",
+      "age": "24h",
+      "evidence": "eligible",
+      "topic": "ai",
+      "rule_ids": [
+        "community-regression",
+        "community-report"
+      ],
+      "text_id": "4946c747e88c21c8519becd6831392ad3ab0188f0c587f0139c0dd9f32fde8d4"
+    },
+    {
+      "key": "s:19003",
+      "first_at": "2026-12-30T08:05:06+00:00",
+      "platform": "Cursor 社区",
+      "age": "24h",
+      "evidence": "eligible",
+      "topic": "ai",
+      "rule_ids": [
+        "community-wish"
+      ],
+      "text_id": "e0cea8e70775ad5cfce4180ffb3f7d4a3bcdae3e7cc1491fdb3065f2bd3bd029"
+    },
+    {
+      "key": "s:19004",
+      "first_at": "2026-12-30T08:05:06+00:00",
+      "platform": "Cursor 社区",
+      "age": "24h",
+      "evidence": "eligible",
+      "topic": "ai",
+      "rule_ids": [
+        "community-report"
+      ],
+      "text_id": "bebb4b666977fdb1d6af68f182c543d9e7b4abea10662b6fa4301039ea3d84c1"
+    },
+    {
+      "key": "s:19005",
+      "first_at": "2026-12-30T08:05:06+00:00",
+      "platform": "Cursor 社区",
+      "age": "24h",
+      "evidence": "eligible",
+      "topic": "ai",
+      "rule_ids": [
+        "community-report"
+      ],
+      "text_id": "54cace71a0ca25899de8895edd6c77d471a15965ca8d1b03dd860366faef2b88"
+    },
+    {
+      "key": "s:19006",
+      "first_at": "2026-12-30T08:05:06+00:00",
+      "platform": "Cursor 社区",
+      "age": "24h",
+      "evidence": "eligible",
+      "topic": "ai",
+      "rule_ids": [
+        "community-regression",
+        "community-report"
+      ],
+      "text_id": "0ae0b1a0e7aa6501b120525db288f1f35a3a05864e97e60286d606e331f21cba"
+    },
+    {
+      "key": "s:19007",
+      "first_at": "2026-12-30T08:05:06+00:00",
+      "platform": "Cursor 社区",
+      "age": "24h",
+      "evidence": "eligible",
+      "topic": "developer",
+      "rule_ids": [
+        "community-report"
+      ],
+      "text_id": "c31608de0dcf17411a70264c6ffaf6e1eedbdb88b9a2a4f5d09ab619f6eb1092"
+    },
+    {
+      "key": "s:19008",
+      "first_at": "2026-12-30T08:05:06+00:00",
+      "platform": "Cursor 社区",
+      "age": "24h",
+      "evidence": "eligible",
+      "topic": "ai",
+      "rule_ids": [
+        "community-failed-action",
+        "community-howto"
+      ],
+      "text_id": "f3e381a7b9733ecdb921486180eaef5f88a152441602eba857cb48935781396f"
+    },
+    {
+      "key": "s:19009",
+      "first_at": "2026-12-30T08:05:06+00:00",
+      "platform": "Cursor 社区",
+      "age": "24h",
+      "evidence": "eligible",
+      "topic": "ai",
+      "rule_ids": [
+        "community-report"
+      ],
+      "text_id": "3317679b91c43da4e38bc24f8959ac4e82b4a492d50396d2aa455649c6c04edf"
+    },
+    {
+      "key": "s:19010",
+      "first_at": "2026-12-30T08:05:06+00:00",
+      "platform": "Cursor 社区",
+      "age": "72h",
+      "evidence": "eligible",
+      "topic": "ai",
+      "rule_ids": [
+        "community-regression",
+        "community-report"
+      ],
+      "text_id": "cdac932124dded5b0044c950d4f0fc24caa7f2e643850f4ed2de7f2bfd252672"
+    },
+    {
+      "key": "s:19011",
+      "first_at": "2026-12-30T08:05:06+00:00",
+      "platform": "Cursor 社区",
+      "age": "72h",
+      "evidence": "eligible",
+      "topic": "ai",
+      "rule_ids": [
+        "community-regression"
+      ],
+      "text_id": "d94fd8d233699e6e1667f538270ba07dc650e68c0316be50422b1ab0d1a86c6d"
+    },
+    {
+      "key": "s:19012",
+      "first_at": "2026-12-30T08:05:06+00:00",
+      "platform": "Cursor 社区",
+      "age": "72h",
+      "evidence": "eligible",
+      "topic": "ai",
+      "rule_ids": [
+        "community-report"
+      ],
+      "text_id": "f3595dc291b5820fff131952a64e279ab050498f868e6276f0e3b934be28b38e"
+    },
+    {
+      "key": "s:19013",
+      "first_at": "2026-12-30T08:05:06+00:00",
+      "platform": "Cursor 社区",
+      "age": "72h",
+      "evidence": "eligible",
+      "topic": "ai",
+      "rule_ids": [
+        "community-regression"
+      ],
+      "text_id": "07797f872e0c4414ca93fecd428829bf676b9b3b65778fd373f45dbc1f46f11a"
+    },
+    {
+      "key": "c:Bambu Lab 社区:764789",
+      "first_at": "2026-12-30T08:05:06+00:00",
+      "platform": "Bambu Lab 社区",
+      "age": "comment"
+    },
+    {
+      "key": "s:19014",
+      "first_at": "2026-12-30T08:05:07+00:00",
+      "platform": "微信公众号",
+      "age": "72h",
+      "evidence": "context",
+      "topic": "media",
+      "rule_ids": []
+    },
+    {
+      "key": "s:19015",
+      "first_at": "2026-12-30T08:05:07+00:00",
+      "platform": "微信公众号",
+      "age": "72h",
+      "evidence": "context",
+      "topic": "ai",
+      "rule_ids": [
+        "compute-cost"
+      ],
+      "text_id": "1e78ffac9fa299bcbed085de6b082ef101055af69ac285495d1d2a1142246897"
+    },
+    {
+      "key": "s:19016",
+      "first_at": "2026-12-30T08:05:13+00:00",
+      "platform": "Ubuntu 社区",
+      "age": "24h",
+      "evidence": "eligible",
+      "topic": "general_tools",
+      "rule_ids": [
+        "community-report"
+      ],
+      "text_id": "43f8cc5af390223057eea90e21f61dc20e5e117476fe42ef76b61608eaa5be30"
+    },
+    {
+      "key": "s:19017",
+      "first_at": "2026-12-30T08:05:13+00:00",
+      "platform": "Ubuntu 社区",
+      "age": "72h",
+      "evidence": "eligible",
+      "topic": "it_services",
+      "rule_ids": [
+        "community-wish"
+      ],
+      "text_id": "038a763400b6a189b87a60036d0d58c7657a8a980ba7a10bdc4ec3ecbcaf5b9c"
+    },
+    {
+      "key": "s:19018",
+      "first_at": "2026-12-30T08:05:15+00:00",
+      "platform": "微信公众号",
+      "age": "72h",
+      "evidence": "context",
+      "topic": "robotics",
+      "rule_ids": []
+    },
+    {
+      "key": "c:Ubuntu 社区:242259",
+      "first_at": "2026-12-30T08:05:16+00:00",
+      "platform": "Ubuntu 社区",
+      "age": "comment"
+    },
+    {
+      "key": "c:Ubuntu 社区:242271",
+      "first_at": "2026-12-30T08:05:16+00:00",
+      "platform": "Ubuntu 社区",
+      "age": "comment"
+    },
+    {
+      "key": "c:Ubuntu 社区:242302",
+      "first_at": "2026-12-30T08:05:16+00:00",
+      "platform": "Ubuntu 社区",
+      "age": "comment"
+    },
+    {
+      "key": "s:19019",
+      "first_at": "2026-12-30T08:05:19+00:00",
+      "platform": "微信公众号",
+      "age": "72h",
+      "evidence": "context",
+      "topic": "ai",
+      "rule_ids": []
+    },
+    {
+      "key": "c:Ubuntu 社区:242200",
+      "first_at": "2026-12-30T08:05:19+00:00",
+      "platform": "Ubuntu 社区",
+      "age": "comment"
+    },
+    {
+      "key": "c:Ubuntu 社区:242203",
+      "first_at": "2026-12-30T08:05:19+00:00",
+      "platform": "Ubuntu 社区",
+      "age": "comment"
+    },
+    {
+      "key": "c:Ubuntu 社区:242204",
+      "first_at": "2026-12-30T08:05:19+00:00",
+      "platform": "Ubuntu 社区",
+      "age": "comment"
+    },
+    {
+      "key": "c:Ubuntu 社区:242236",
+      "first_at": "2026-12-30T08:05:19+00:00",
+      "platform": "Ubuntu 社区",
+      "age": "comment"
+    },
+    {
+      "key": "c:Google Play:0a241066-b6d9-4a2e-87fc-a0e61adb96aa",
+      "first_at": "2026-12-30T08:05:20+00:00",
+      "platform": "Google Play",
+      "age": "comment"
+    },
+    {
+      "key": "s:19020",
+      "first_at": "2026-12-30T08:05:20+00:00",
+      "platform": "Google Play",
+      "age": "excluded"
+    },
+    {
+      "key": "s:19021",
+      "first_at": "2026-12-30T08:05:23+00:00",
+      "platform": "微信公众号",
+      "age": "24h",
+      "evidence": "context",
+      "topic": "ai",
+      "rule_ids": []
+    },
+    {
+      "key": "s:19022",
+      "first_at": "2026-12-30T08:05:23+00:00",
+      "platform": "微信公众号",
+      "age": "24h",
+      "evidence": "context",
+      "topic": "general_tools",
+      "rule_ids": [
+        "ask-feature"
+      ]
+    },
+    {
+      "key": "c:Ubuntu 社区:242243",
+      "first_at": "2026-12-30T08:05:25+00:00",
+      "platform": "Ubuntu 社区",
+      "age": "comment"
+    },
+    {
+      "key": "c:Ubuntu 社区:242267",
+      "first_at": "2026-12-30T08:05:25+00:00",
+      "platform": "Ubuntu 社区",
+      "age": "comment"
+    },
+    {
+      "key": "c:Ubuntu 社区:242268",
+      "first_at": "2026-12-30T08:05:25+00:00",
+      "platform": "Ubuntu 社区",
+      "age": "comment"
+    },
+    {
+      "key": "c:Ubuntu 社区:242269",
+      "first_at": "2026-12-30T08:05:25+00:00",
+      "platform": "Ubuntu 社区",
+      "age": "comment"
+    },
+    {
+      "key": "c:Ubuntu 社区:242276",
+      "first_at": "2026-12-30T08:05:25+00:00",
+      "platform": "Ubuntu 社区",
+      "age": "comment"
+    },
+    {
+      "key": "s:19023",
+      "first_at": "2026-12-30T08:05:27+00:00",
+      "platform": "微信公众号",
+      "age": "72h",
+      "evidence": "context",
+      "topic": "developer",
+      "rule_ids": [
+        "setup-topic"
+      ]
+    },
+    {
+      "key": "s:19024",
+      "first_at": "2026-12-30T08:05:31+00:00",
+      "platform": "微信公众号",
+      "age": "72h",
+      "evidence": "context",
+      "topic": "developer",
+      "rule_ids": []
+    },
+    {
+      "key": "s:19025",
+      "first_at": "2026-12-30T08:05:31+00:00",
+      "platform": "微信公众号",
+      "age": "72h",
+      "evidence": "context",
+      "topic": "media",
+      "rule_ids": [
+        "setup-topic"
+      ]
+    },
+    {
+      "key": "s:19026",
+      "first_at": "2026-12-30T08:05:31+00:00",
+      "platform": "Krita 社区",
+      "age": "24h",
+      "evidence": "eligible",
+      "topic": "photos",
+      "rule_ids": [
+        "community-wish"
+      ],
+      "text_id": "55d5512ead9db50925cd9fc3ffeabef6501455e6f09309bd648ed3d92463bf85"
+    },
+    {
+      "key": "s:19027",
+      "first_at": "2026-12-30T08:05:31+00:00",
+      "platform": "Krita 社区",
+      "age": "24h",
+      "evidence": "eligible",
+      "topic": "photos",
+      "rule_ids": [
+        "community-failed-action"
+      ],
+      "text_id": "34c57037b887098eceae75806278c211e29c6b4d4b137d592ea80c6d5893c54e"
+    },
+    {
+      "key": "c:EndeavourOS 社区:781882",
+      "first_at": "2026-12-30T08:05:32+00:00",
+      "platform": "EndeavourOS 社区",
+      "age": "comment"
+    },
+    {
+      "key": "c:EndeavourOS 社区:781940",
+      "first_at": "2026-12-30T08:05:32+00:00",
+      "platform": "EndeavourOS 社区",
+      "age": "comment"
+    },
+    {
+      "key": "c:EndeavourOS 社区:781941",
+      "first_at": "2026-12-30T08:05:32+00:00",
+      "platform": "EndeavourOS 社区",
+      "age": "comment"
+    },
+    {
+      "key": "c:EndeavourOS 社区:781942",
+      "first_at": "2026-12-30T08:05:32+00:00",
+      "platform": "EndeavourOS 社区",
+      "age": "comment"
+    },
+    {
+      "key": "c:EndeavourOS 社区:781948",
+      "first_at": "2026-12-30T08:05:32+00:00",
+      "platform": "EndeavourOS 社区",
+      "age": "comment"
+    },
+    {
+      "key": "c:EndeavourOS 社区:782021",
+      "first_at": "2026-12-30T08:05:32+00:00",
+      "platform": "EndeavourOS 社区",
+      "age": "comment"
+    },
+    {
+      "key": "c:EndeavourOS 社区:782051",
+      "first_at": "2026-12-30T08:05:32+00:00",
+      "platform": "EndeavourOS 社区",
+      "age": "comment"
+    },
+    {
+      "key": "c:Krita 社区:658483",
+      "first_at": "2026-12-30T08:05:34+00:00",
+      "platform": "Krita 社区",
+      "age": "comment"
+    },
+    {
+      "key": "s:19028",
+      "first_at": "2026-12-30T08:05:36+00:00",
+      "platform": "Nextcloud 社区",
+      "age": "24h",
+      "evidence": "eligible",
+      "topic": "general_tools",
+      "rule_ids": [
+        "community-failed-action",
+        "community-wish"
+      ],
+      "text_id": "a67865bb11f1df7695bf4d53598ff71108e195d01b3ca43581c2d1ec2bf58975"
+    },
+    {
+      "key": "s:19029",
+      "first_at": "2026-12-30T08:05:36+00:00",
+      "platform": "Nextcloud 社区",
+      "age": "24h",
+      "evidence": "eligible",
+      "topic": "general_tools",
+      "rule_ids": [
+        "community-failed-action"
+      ],
+      "text_id": "a7845058ad36bbd058fa854fde7ba8515c3ce4fe5e161144860f96795ebd6b96"
+    },
+    {
+      "key": "c:Krita 社区:658084",
+      "first_at": "2026-12-30T08:05:37+00:00",
+      "platform": "Krita 社区",
+      "age": "comment"
+    },
+    {
+      "key": "c:Krita 社区:658450",
+      "first_at": "2026-12-30T08:05:37+00:00",
+      "platform": "Krita 社区",
+      "age": "comment"
+    },
+    {
+      "key": "s:19030",
+      "first_at": "2026-12-30T08:05:38+00:00",
+      "platform": "Google Play",
+      "age": "excluded"
+    },
+    {
+      "key": "c:Google Play:241983f2-6074-4faa-9cb5-f488e6f88e8b",
+      "first_at": "2026-12-30T08:05:38+00:00",
+      "platform": "Google Play",
+      "age": "comment"
+    },
+    {
+      "key": "c:Nextcloud 社区:743299",
+      "first_at": "2026-12-30T08:05:41+00:00",
+      "platform": "Nextcloud 社区",
+      "age": "comment"
+    },
+    {
+      "key": "s:19031",
+      "first_at": "2026-12-30T08:05:43+00:00",
+      "platform": "微信公众号",
+      "age": "24h",
+      "evidence": "context",
+      "topic": "ai",
+      "rule_ids": []
+    },
+    {
+      "key": "s:19032",
+      "first_at": "2026-12-30T08:05:43+00:00",
+      "platform": "微信公众号",
+      "age": "24h",
+      "evidence": "context",
+      "topic": "ai",
+      "rule_ids": []
+    },
+    {
+      "key": "c:Nextcloud 社区:743264",
+      "first_at": "2026-12-30T08:05:44+00:00",
+      "platform": "Nextcloud 社区",
+      "age": "comment"
+    },
+    {
+      "key": "c:Nextcloud 社区:743266",
+      "first_at": "2026-12-30T08:05:44+00:00",
+      "platform": "Nextcloud 社区",
+      "age": "comment"
+    },
+    {
+      "key": "c:Nextcloud 社区:743310",
+      "first_at": "2026-12-30T08:05:44+00:00",
+      "platform": "Nextcloud 社区",
+      "age": "comment"
+    },
+    {
+      "key": "c:Nextcloud 社区:743315",
+      "first_at": "2026-12-30T08:05:44+00:00",
+      "platform": "Nextcloud 社区",
+      "age": "comment"
+    },
+    {
+      "key": "s:19033",
+      "first_at": "2026-12-30T08:05:47+00:00",
+      "platform": "微信公众号",
+      "age": "72h",
+      "evidence": "context",
+      "topic": "developer",
+      "rule_ids": [
+        "setup-topic"
+      ]
+    },
+    {
+      "key": "s:19034",
+      "first_at": "2026-12-30T08:05:47+00:00",
+      "platform": "微信公众号",
+      "age": "72h",
+      "evidence": "context",
+      "topic": "ai",
+      "rule_ids": []
+    },
+    {
+      "key": "s:19035",
+      "first_at": "2026-12-30T08:05:47+00:00",
+      "platform": "微信公众号",
+      "age": "72h",
+      "evidence": "context",
+      "topic": "media",
+      "rule_ids": []
+    },
+    {
+      "key": "s:19036",
+      "first_at": "2026-12-30T08:05:47+00:00",
+      "platform": "Elastic 社区",
+      "age": "72h",
+      "evidence": "eligible",
+      "topic": "developer",
+      "rule_ids": [
+        "community-failed-action"
+      ],
+      "text_id": "70882fe8d7ecc8f06e7aae034e88e5118e90a84a02666cc0ac63f117481cc9dc"
+    },
+    {
+      "key": "c:LibreOffice 社区:552619",
+      "first_at": "2026-12-30T08:05:47+00:00",
+      "platform": "LibreOffice 社区",
+      "age": "comment"
+    },
+    {
+      "key": "c:Elastic 社区:1464314",
+      "first_at": "2026-12-30T08:05:50+00:00",
+      "platform": "Elastic 社区",
+      "age": "comment"
+    },
+    {
+      "key": "c:Elastic 社区:1464315",
+      "first_at": "2026-12-30T08:05:50+00:00",
+      "platform": "Elastic 社区",
+      "age": "comment"
+    },
+    {
+      "key": "s:19037",
+      "first_at": "2026-12-30T08:05:50+00:00",
+      "platform": "Google Play",
+      "age": "excluded"
+    },
+    {
+      "key": "s:19038",
+      "first_at": "2026-12-30T08:05:51+00:00",
+      "platform": "openHAB 社区",
+      "age": "24h",
+      "evidence": "eligible",
+      "topic": "robotics",
+      "rule_ids": [
+        "community-howto"
+      ],
+      "text_id": "f2788e2ed413a3f3a5c7a6a1e7dfce99b63a5b2528ec2f619cc0158c447889d1"
+    },
+    {
+      "key": "s:19039",
+      "first_at": "2026-12-30T08:05:51+00:00",
+      "platform": "openHAB 社区",
+      "age": "24h",
+      "evidence": "eligible",
+      "topic": "developer",
+      "rule_ids": [
+        "community-regression"
+      ],
+      "text_id": "84f2a031082b42cd7ae0f5754cc6278d321f1641511ee3bf4535533569df7995"
+    },
+    {
+      "key": "s:19040",
+      "first_at": "2026-12-30T08:05:51+00:00",
+      "platform": "openHAB 社区",
+      "age": "24h",
+      "evidence": "eligible",
+      "topic": "robotics",
+      "rule_ids": [
+        "community-wish"
+      ],
+      "text_id": "52c45bd2cc2d85b80f847168df264872ce81776c4a3462be6f6cd757f8c298a9"
+    },
+    {
+      "key": "s:19041",
+      "first_at": "2026-12-30T08:05:51+00:00",
+      "platform": "openHAB 社区",
+      "age": "24h",
+      "evidence": "eligible",
+      "topic": "robotics",
+      "rule_ids": [
+        "community-howto"
+      ],
+      "text_id": "0f1e0cd29638a431dadce1561041941beadb8f7bb259b5bd265013726bd736b6"
+    },
+    {
+      "key": "s:19042",
+      "first_at": "2026-12-30T08:05:52+00:00",
+      "platform": "Zorin OS 社区",
+      "age": "24h",
+      "evidence": "eligible",
+      "topic": "general_tools",
+      "rule_ids": [
+        "community-failed-action",
+        "community-howto"
+      ],
+      "text_id": "6cee7f514315a226dd908c04e62154018d7148d2cb2a3aeb2b1b246b2d70121d"
+    },
+    {
+      "key": "s:19043",
+      "first_at": "2026-12-30T08:05:52+00:00",
+      "platform": "Zorin OS 社区",
+      "age": "24h",
+      "evidence": "eligible",
+      "topic": "general_tools",
+      "rule_ids": [
+        "en-tool-search"
+      ],
+      "text_id": "af5a3010db22d290cb07b43e27265fbe47ca3bb2cd4fd7f3293191374bd64081"
+    },
+    {
+      "key": "s:19044",
+      "first_at": "2026-12-30T08:05:52+00:00",
+      "platform": "Zorin OS 社区",
+      "age": "24h",
+      "evidence": "eligible",
+      "topic": "general_tools",
+      "rule_ids": [
+        "community-howto"
+      ],
+      "text_id": "05de7e4c730358498f9126fd1573520b6580401df65d799dbc7c70c78176bc48"
+    },
+    {
+      "key": "s:19045",
+      "first_at": "2026-12-30T08:05:52+00:00",
+      "platform": "Zorin OS 社区",
+      "age": "72h",
+      "evidence": "eligible",
+      "topic": "general_tools",
+      "rule_ids": [
+        "community-howto"
+      ],
+      "text_id": "e8b4ed80321f66b413e0770089242e892587607c514f9d8daa2837d6983c17c1"
+    },
+    {
+      "key": "c:openHAB 社区:986092",
+      "first_at": "2026-12-30T08:05:54+00:00",
+      "platform": "openHAB 社区",
+      "age": "comment"
+    },
+    {
+      "key": "c:openHAB 社区:986093",
+      "first_at": "2026-12-30T08:05:54+00:00",
+      "platform": "openHAB 社区",
+      "age": "comment"
+    },
+    {
+      "key": "c:openHAB 社区:986095",
+      "first_at": "2026-12-30T08:05:54+00:00",
+      "platform": "openHAB 社区",
+      "age": "comment"
+    },
+    {
+      "key": "c:openHAB 社区:986098",
+      "first_at": "2026-12-30T08:05:54+00:00",
+      "platform": "openHAB 社区",
+      "age": "comment"
+    },
+    {
+      "key": "s:19046",
+      "first_at": "2026-12-30T08:05:55+00:00",
+      "platform": "微信公众号",
+      "age": "72h",
+      "evidence": "context",
+      "topic": "developer",
+      "rule_ids": []
+    },
+    {
+      "key": "s:19047",
+      "first_at": "2026-12-30T08:05:55+00:00",
+      "platform": "微信公众号",
+      "age": "72h",
+      "evidence": "context",
+      "topic": "media",
+      "rule_ids": [],
+      "text_id": "6ebeb32bde50e16beea045af65b90cf3bf79664ad98c06bf122804d7594fb546"
+    },
+    {
+      "key": "c:Zorin OS 社区:377464",
+      "first_at": "2026-12-30T08:05:55+00:00",
+      "platform": "Zorin OS 社区",
+      "age": "comment"
+    },
+    {
+      "key": "c:Zorin OS 社区:377477",
+      "first_at": "2026-12-30T08:05:55+00:00",
+      "platform": "Zorin OS 社区",
+      "age": "comment"
+    },
+    {
+      "key": "c:Zorin OS 社区:377478",
+      "first_at": "2026-12-30T08:05:55+00:00",
+      "platform": "Zorin OS 社区",
+      "age": "comment"
+    },
+    {
+      "key": "c:Zorin OS 社区:377480",
+      "first_at": "2026-12-30T08:05:55+00:00",
+      "platform": "Zorin OS 社区",
+      "age": "comment"
+    },
+    {
+      "key": "c:Zorin OS 社区:377512",
+      "first_at": "2026-12-30T08:05:55+00:00",
+      "platform": "Zorin OS 社区",
+      "age": "comment"
+    },
+    {
+      "key": "c:Zorin OS 社区:377546",
+      "first_at": "2026-12-30T08:05:55+00:00",
+      "platform": "Zorin OS 社区",
+      "age": "comment"
+    },
+    {
+      "key": "c:Zorin OS 社区:377590",
+      "first_at": "2026-12-30T08:05:55+00:00",
+      "platform": "Zorin OS 社区",
+      "age": "comment"
+    },
+    {
+      "key": "c:Zorin OS 社区:377592",
+      "first_at": "2026-12-30T08:05:55+00:00",
+      "platform": "Zorin OS 社区",
+      "age": "comment"
+    },
+    {
+      "key": "c:Zorin OS 社区:377402",
+      "first_at": "2026-12-30T08:05:57+00:00",
+      "platform": "Zorin OS 社区",
+      "age": "comment"
+    },
+    {
+      "key": "c:openHAB 社区:986084",
+      "first_at": "2026-12-30T08:05:57+00:00",
+      "platform": "openHAB 社区",
+      "age": "comment"
+    },
+    {
+      "key": "c:openHAB 社区:986123",
+      "first_at": "2026-12-30T08:05:57+00:00",
+      "platform": "openHAB 社区",
+      "age": "comment"
+    },
+    {
+      "key": "c:openHAB 社区:986153",
+      "first_at": "2026-12-30T08:05:57+00:00",
+      "platform": "openHAB 社区",
+      "age": "comment"
+    },
+    {
+      "key": "c:openHAB 社区:986167",
+      "first_at": "2026-12-30T08:05:57+00:00",
+      "platform": "openHAB 社区",
+      "age": "comment"
+    },
+    {
+      "key": "c:openHAB 社区:986177",
+      "first_at": "2026-12-30T08:05:57+00:00",
+      "platform": "openHAB 社区",
+      "age": "comment"
+    },
+    {
+      "key": "c:Zorin OS 社区:377379",
+      "first_at": "2026-12-30T08:06:00+00:00",
+      "platform": "Zorin OS 社区",
+      "age": "comment"
+    },
+    {
+      "key": "c:Zorin OS 社区:377401",
+      "first_at": "2026-12-30T08:06:00+00:00",
+      "platform": "Zorin OS 社区",
+      "age": "comment"
+    },
+    {
+      "key": "c:Zorin OS 社区:377418",
+      "first_at": "2026-12-30T08:06:00+00:00",
+      "platform": "Zorin OS 社区",
+      "age": "comment"
+    },
+    {
+      "key": "c:openHAB 社区:986027",
+      "first_at": "2026-12-30T08:06:00+00:00",
+      "platform": "openHAB 社区",
+      "age": "comment"
+    },
+    {
+      "key": "c:openHAB 社区:986028",
+      "first_at": "2026-12-30T08:06:00+00:00",
+      "platform": "openHAB 社区",
+      "age": "comment"
+    },
+    {
+      "key": "c:openHAB 社区:986030",
+      "first_at": "2026-12-30T08:06:00+00:00",
+      "platform": "openHAB 社区",
+      "age": "comment"
+    },
+    {
+      "key": "c:openHAB 社区:986032",
+      "first_at": "2026-12-30T08:06:00+00:00",
+      "platform": "openHAB 社区",
+      "age": "comment"
+    },
+    {
+      "key": "c:openHAB 社区:986035",
+      "first_at": "2026-12-30T08:06:00+00:00",
+      "platform": "openHAB 社区",
+      "age": "comment"
+    },
+    {
+      "key": "c:openHAB 社区:986037",
+      "first_at": "2026-12-30T08:06:00+00:00",
+      "platform": "openHAB 社区",
+      "age": "comment"
+    },
+    {
+      "key": "c:openHAB 社区:986038",
+      "first_at": "2026-12-30T08:06:00+00:00",
+      "platform": "openHAB 社区",
+      "age": "comment"
+    },
+    {
+      "key": "c:openHAB 社区:986039",
+      "first_at": "2026-12-30T08:06:00+00:00",
+      "platform": "openHAB 社区",
+      "age": "comment"
+    },
+    {
+      "key": "c:openHAB 社区:986041",
+      "first_at": "2026-12-30T08:06:00+00:00",
+      "platform": "openHAB 社区",
+      "age": "comment"
+    },
+    {
+      "key": "c:openHAB 社区:986042",
+      "first_at": "2026-12-30T08:06:00+00:00",
+      "platform": "openHAB 社区",
+      "age": "comment"
+    },
+    {
+      "key": "c:openHAB 社区:986060",
+      "first_at": "2026-12-30T08:06:00+00:00",
+      "platform": "openHAB 社区",
+      "age": "comment"
+    },
+    {
+      "key": "c:openHAB 社区:986070",
+      "first_at": "2026-12-30T08:06:00+00:00",
+      "platform": "openHAB 社区",
+      "age": "comment"
+    },
+    {
+      "key": "c:openHAB 社区:986072",
+      "first_at": "2026-12-30T08:06:00+00:00",
+      "platform": "openHAB 社区",
+      "age": "comment"
+    },
+    {
+      "key": "c:openHAB 社区:986073",
+      "first_at": "2026-12-30T08:06:00+00:00",
+      "platform": "openHAB 社区",
+      "age": "comment"
+    },
+    {
+      "key": "c:openHAB 社区:986074",
+      "first_at": "2026-12-30T08:06:00+00:00",
+      "platform": "openHAB 社区",
+      "age": "comment"
+    },
+    {
+      "key": "c:openHAB 社区:986076",
+      "first_at": "2026-12-30T08:06:00+00:00",
+      "platform": "openHAB 社区",
+      "age": "comment"
+    },
+    {
+      "key": "c:openHAB 社区:986077",
+      "first_at": "2026-12-30T08:06:00+00:00",
+      "platform": "openHAB 社区",
+      "age": "comment"
+    },
+    {
+      "key": "c:openHAB 社区:986078",
+      "first_at": "2026-12-30T08:06:00+00:00",
+      "platform": "openHAB 社区",
+      "age": "comment"
+    },
+    {
+      "key": "c:openHAB 社区:986090",
+      "first_at": "2026-12-30T08:06:00+00:00",
+      "platform": "openHAB 社区",
+      "age": "comment"
+    },
+    {
+      "key": "s:19048",
+      "first_at": "2026-12-30T08:06:02+00:00",
+      "platform": "Google Play",
+      "age": "excluded"
+    },
+    {
+      "key": "s:19049",
+      "first_at": "2026-12-30T08:06:03+00:00",
+      "platform": "微信公众号",
+      "age": "72h",
+      "evidence": "context",
+      "topic": "media",
+      "rule_ids": []
+    },
+    {
+      "key": "c:Zorin OS 社区:377336",
+      "first_at": "2026-12-30T08:06:03+00:00",
+      "platform": "Zorin OS 社区",
+      "age": "comment"
+    },
+    {
+      "key": "c:Zorin OS 社区:377338",
+      "first_at": "2026-12-30T08:06:03+00:00",
+      "platform": "Zorin OS 社区",
+      "age": "comment"
+    },
+    {
+      "key": "c:Zorin OS 社区:377417",
+      "first_at": "2026-12-30T08:06:03+00:00",
+      "platform": "Zorin OS 社区",
+      "age": "comment"
+    },
+    {
+      "key": "c:Zorin OS 社区:377492",
+      "first_at": "2026-12-30T08:06:03+00:00",
+      "platform": "Zorin OS 社区",
+      "age": "comment"
+    },
+    {
+      "key": "c:Zorin OS 社区:377515",
+      "first_at": "2026-12-30T08:06:03+00:00",
+      "platform": "Zorin OS 社区",
+      "age": "comment"
+    },
+    {
+      "key": "c:Zorin OS 社区:377528",
+      "first_at": "2026-12-30T08:06:03+00:00",
+      "platform": "Zorin OS 社区",
+      "age": "comment"
+    },
+    {
+      "key": "c:openHAB 社区:986017",
+      "first_at": "2026-12-30T08:06:03+00:00",
+      "platform": "openHAB 社区",
+      "age": "comment"
+    },
+    {
+      "key": "s:19050",
+      "first_at": "2026-12-30T08:06:06+00:00",
+      "platform": "Plex 社区",
+      "age": "24h",
+      "evidence": "eligible",
+      "topic": "general_tools",
+      "rule_ids": [
+        "community-report"
+      ],
+      "text_id": "e2192a32a00ec367e5c671f2bd87632bab11fe53be6c56cede4a6e7937915671"
+    },
+    {
+      "key": "s:19051",
+      "first_at": "2026-12-30T08:06:06+00:00",
+      "platform": "Plex 社区",
+      "age": "24h",
+      "evidence": "eligible",
+      "topic": "general_tools",
+      "rule_ids": [
+        "community-howto"
+      ],
+      "text_id": "248a34a516b1c2a0e8ef42354d176c698c17203a50cfa9f9431e9e23e9c2abb2"
+    },
+    {
+      "key": "s:19052",
+      "first_at": "2026-12-30T08:06:06+00:00",
+      "platform": "Plex 社区",
+      "age": "24h",
+      "evidence": "eligible",
+      "topic": "media",
+      "rule_ids": [
+        "community-wish",
+        "en-tool-search"
+      ],
+      "text_id": "0a370d2ce6d21f43ef89c0ae9b03fc6b0e8da0f7b031240c7034d206cf235022"
+    },
+    {
+      "key": "s:19053",
+      "first_at": "2026-12-30T08:06:06+00:00",
+      "platform": "Plex 社区",
+      "age": "24h",
+      "evidence": "eligible",
+      "topic": "general_tools",
+      "rule_ids": [
+        "community-wish"
+      ],
+      "text_id": "18b760deadf36e1b36a0f6a6183c1666dc453cc14139621f10e0ef05857c87d3"
+    },
+    {
+      "key": "s:19054",
+      "first_at": "2026-12-30T08:06:06+00:00",
+      "platform": "Plex 社区",
+      "age": "24h",
+      "evidence": "eligible",
+      "topic": "media",
+      "rule_ids": [
+        "community-report"
+      ],
+      "text_id": "63dfa03af3c7860289a6b3374d5128089ff1fbec429bdbfc5fa171aa843c94f3"
+    },
+    {
+      "key": "s:19055",
+      "first_at": "2026-12-30T08:06:06+00:00",
+      "platform": "Plex 社区",
+      "age": "24h",
+      "evidence": "eligible",
+      "topic": "media",
+      "rule_ids": [
+        "community-howto"
+      ],
+      "text_id": "80b91e8cbec6a87e5fbc4db335f8bf06db356f0a602bfa2353d1708a25c78744"
+    },
+    {
+      "key": "s:19056",
+      "first_at": "2026-12-30T08:06:06+00:00",
+      "platform": "Plex 社区",
+      "age": "24h",
+      "evidence": "eligible",
+      "topic": "media",
+      "rule_ids": [
+        "en-tool-search"
+      ],
+      "text_id": "8e3a191bafb7b2b4d70fe104adcd693fde645ec5510b4385eb62ab1c2890726e"
+    },
+    {
+      "key": "s:19057",
+      "first_at": "2026-12-30T08:06:06+00:00",
+      "platform": "Plex 社区",
+      "age": "24h",
+      "evidence": "eligible",
+      "topic": "general_tools",
+      "rule_ids": [
+        "community-wish"
+      ],
+      "text_id": "833fd5d915c7e3bd12af2213095adeca59f07efea4ab6378d34b558ff1dc55b1"
+    },
+    {
+      "key": "s:19058",
+      "first_at": "2026-12-30T08:06:06+00:00",
+      "platform": "Plex 社区",
+      "age": "24h",
+      "evidence": "eligible",
+      "topic": "media",
+      "rule_ids": [
+        "community-failed-action",
+        "community-report",
+        "en-tool-search"
+      ],
+      "text_id": "5f199954eea1961a5417ab5761c9473ac7dc3676dfdfdc24c00d57d2c2a114a1"
+    },
+    {
+      "key": "c:openHAB 社区:985963",
+      "first_at": "2026-12-30T08:06:06+00:00",
+      "platform": "openHAB 社区",
+      "age": "comment"
+    },
+    {
+      "key": "c:openHAB 社区:986036",
+      "first_at": "2026-12-30T08:06:06+00:00",
+      "platform": "openHAB 社区",
+      "age": "comment"
+    },
+    {
+      "key": "c:Plex 社区:3934576",
+      "first_at": "2026-12-30T08:06:12+00:00",
+      "platform": "Plex 社区",
+      "age": "comment"
+    },
+    {
+      "key": "s:19059",
+      "first_at": "2026-12-30T08:06:14+00:00",
+      "platform": "Arduino 社区",
+      "age": "24h",
+      "evidence": "eligible",
+      "topic": "robotics",
+      "rule_ids": [
+        "community-howto"
+      ],
+      "text_id": "c508c2cc553ba1d6d2c8da7710ee8971167cb3caf8c38c81db779b9ab9f1167d"
+    },
+    {
+      "key": "s:19060",
+      "first_at": "2026-12-30T08:06:14+00:00",
+      "platform": "Arduino 社区",
+      "age": "72h",
+      "evidence": "eligible",
+      "topic": "robotics",
+      "rule_ids": [
+        "community-regression"
+      ],
+      "text_id": "b01708fc9b51d260434509e8bbdeac4b2984c91216055bf9404a8c45eacab426"
+    },
+    {
+      "key": "s:19061",
+      "first_at": "2026-12-30T08:06:14+00:00",
+      "platform": "Arduino 社区",
+      "age": "72h",
+      "evidence": "eligible",
+      "topic": "robotics",
+      "rule_ids": [
+        "community-howto"
+      ],
+      "text_id": "50fba2b028162a5b37beab267c16177e8c228f01c234b97785a468f292f333bb"
+    },
+    {
+      "key": "s:19062",
+      "first_at": "2026-12-30T08:06:14+00:00",
+      "platform": "Arduino 社区",
+      "age": "72h",
+      "evidence": "eligible",
+      "topic": "robotics",
+      "rule_ids": [
+        "community-wish"
+      ],
+      "text_id": "5b87cf59675f47ce6cc72cb360f5eb56b05ff468cc1afe66be29e0fed3a29582"
+    },
+    {
+      "key": "c:Arduino 社区:8534544",
+      "first_at": "2026-12-30T08:06:14+00:00",
+      "platform": "Arduino 社区",
+      "age": "comment"
+    },
+    {
+      "key": "c:Arduino 社区:8534547",
+      "first_at": "2026-12-30T08:06:14+00:00",
+      "platform": "Arduino 社区",
+      "age": "comment"
+    },
+    {
+      "key": "c:Arduino 社区:8534556",
+      "first_at": "2026-12-30T08:06:14+00:00",
+      "platform": "Arduino 社区",
+      "age": "comment"
+    },
+    {
+      "key": "c:Arduino 社区:8534560",
+      "first_at": "2026-12-30T08:06:14+00:00",
+      "platform": "Arduino 社区",
+      "age": "comment"
+    },
+    {
+      "key": "c:Arduino 社区:8534567",
+      "first_at": "2026-12-30T08:06:14+00:00",
+      "platform": "Arduino 社区",
+      "age": "comment"
+    },
+    {
+      "key": "c:Arduino 社区:8534573",
+      "first_at": "2026-12-30T08:06:14+00:00",
+      "platform": "Arduino 社区",
+      "age": "comment"
+    },
+    {
+      "key": "c:Arduino 社区:8534574",
+      "first_at": "2026-12-30T08:06:14+00:00",
+      "platform": "Arduino 社区",
+      "age": "comment"
+    },
+    {
+      "key": "c:Arduino 社区:8534577",
+      "first_at": "2026-12-30T08:06:14+00:00",
+      "platform": "Arduino 社区",
+      "age": "comment"
+    },
+    {
+      "key": "c:Arduino 社区:8534615",
+      "first_at": "2026-12-30T08:06:14+00:00",
+      "platform": "Arduino 社区",
+      "age": "comment"
+    },
+    {
+      "key": "c:Arduino 社区:8534626",
+      "first_at": "2026-12-30T08:06:14+00:00",
+      "platform": "Arduino 社区",
+      "age": "comment"
+    },
+    {
+      "key": "c:Arduino 社区:8534630",
+      "first_at": "2026-12-30T08:06:14+00:00",
+      "platform": "Arduino 社区",
+      "age": "comment"
+    },
+    {
+      "key": "c:Arduino 社区:8534631",
+      "first_at": "2026-12-30T08:06:14+00:00",
+      "platform": "Arduino 社区",
+      "age": "comment"
+    },
+    {
+      "key": "s:19063",
+      "first_at": "2026-12-30T08:06:15+00:00",
+      "platform": "微信公众号",
+      "age": "72h",
+      "evidence": "context",
+      "topic": "ai",
+      "rule_ids": [
+        "setup-topic"
+      ]
+    },
+    {
+      "key": "s:19064",
+      "first_at": "2026-12-30T08:06:15+00:00",
+      "platform": "微信公众号",
+      "age": "72h",
+      "evidence": "context",
+      "topic": "ai",
+      "rule_ids": [
+        "use-feedback"
+      ]
+    },
+    {
+      "key": "c:Plex 社区:3934518",
+      "first_at": "2026-12-30T08:06:15+00:00",
+      "platform": "Plex 社区",
+      "age": "comment"
+    },
+    {
+      "key": "c:Plex 社区:3934535",
+      "first_at": "2026-12-30T08:06:15+00:00",
+      "platform": "Plex 社区",
+      "age": "comment"
+    },
+    {
+      "key": "c:Plex 社区:3934537",
+      "first_at": "2026-12-30T08:06:15+00:00",
+      "platform": "Plex 社区",
+      "age": "comment"
+    },
+    {
+      "key": "c:Plex 社区:3934538",
+      "first_at": "2026-12-30T08:06:15+00:00",
+      "platform": "Plex 社区",
+      "age": "comment"
+    },
+    {
+      "key": "c:Arduino 社区:8534227",
+      "first_at": "2026-12-30T08:06:17+00:00",
+      "platform": "Arduino 社区",
+      "age": "comment"
+    },
+    {
+      "key": "c:Arduino 社区:8534230",
+      "first_at": "2026-12-30T08:06:17+00:00",
+      "platform": "Arduino 社区",
+      "age": "comment"
+    },
+    {
+      "key": "s:19065",
+      "first_at": "2026-12-30T08:06:19+00:00",
+      "platform": "微信公众号",
+      "age": "24h",
+      "evidence": "context",
+      "topic": "ai",
+      "rule_ids": []
+    },
+    {
+      "key": "s:19066",
+      "first_at": "2026-12-30T08:06:20+00:00",
+      "platform": "Google Play",
+      "age": "excluded"
+    },
+    {
+      "key": "c:Google Play:68e73a63-8495-47a9-931b-209818fa9874",
+      "first_at": "2026-12-30T08:06:20+00:00",
+      "platform": "Google Play",
+      "age": "comment"
+    },
+    {
+      "key": "c:Google Play:e30f77da-eabc-494b-975f-401248a85b67",
+      "first_at": "2026-12-30T08:06:20+00:00",
+      "platform": "Google Play",
+      "age": "comment"
+    },
+    {
+      "key": "c:Plex 社区:3934506",
+      "first_at": "2026-12-30T08:06:21+00:00",
+      "platform": "Plex 社区",
+      "age": "comment"
+    },
+    {
+      "key": "c:Arduino 社区:8534253",
+      "first_at": "2026-12-30T08:06:21+00:00",
+      "platform": "Arduino 社区",
+      "age": "comment"
+    },
+    {
+      "key": "c:Arduino 社区:8534296",
+      "first_at": "2026-12-30T08:06:21+00:00",
+      "platform": "Arduino 社区",
+      "age": "comment"
+    },
+    {
+      "key": "c:Arduino 社区:8534337",
+      "first_at": "2026-12-30T08:06:21+00:00",
+      "platform": "Arduino 社区",
+      "age": "comment"
+    },
+    {
+      "key": "c:Arduino 社区:8534554",
+      "first_at": "2026-12-30T08:06:21+00:00",
+      "platform": "Arduino 社区",
+      "age": "comment"
+    },
+    {
+      "key": "c:Arduino 社区:8534635",
+      "first_at": "2026-12-30T08:06:21+00:00",
+      "platform": "Arduino 社区",
+      "age": "comment"
+    },
+    {
+      "key": "c:Arduino 社区:8534636",
+      "first_at": "2026-12-30T08:06:21+00:00",
+      "platform": "Arduino 社区",
+      "age": "comment"
+    },
+    {
+      "key": "c:Arduino 社区:8534637",
+      "first_at": "2026-12-30T08:06:21+00:00",
+      "platform": "Arduino 社区",
+      "age": "comment"
+    },
+    {
+      "key": "c:Arduino 社区:8534638",
+      "first_at": "2026-12-30T08:06:21+00:00",
+      "platform": "Arduino 社区",
+      "age": "comment"
+    },
+    {
+      "key": "c:Arduino 社区:8534640",
+      "first_at": "2026-12-30T08:06:21+00:00",
+      "platform": "Arduino 社区",
+      "age": "comment"
+    },
+    {
+      "key": "c:Arduino 社区:8534643",
+      "first_at": "2026-12-30T08:06:21+00:00",
+      "platform": "Arduino 社区",
+      "age": "comment"
+    },
+    {
+      "key": "c:Arduino 社区:8534645",
+      "first_at": "2026-12-30T08:06:21+00:00",
+      "platform": "Arduino 社区",
+      "age": "comment"
+    },
+    {
+      "key": "c:Arduino 社区:8534689",
+      "first_at": "2026-12-30T08:06:21+00:00",
+      "platform": "Arduino 社区",
+      "age": "comment"
+    },
+    {
+      "key": "s:19067",
+      "first_at": "2026-12-30T08:06:23+00:00",
+      "platform": "微信公众号",
+      "age": "72h",
+      "evidence": "context",
+      "topic": "ai",
+      "rule_ids": [
+        "setup-topic"
+      ]
+    },
+    {
+      "key": "c:Arduino 社区:8534097",
+      "first_at": "2026-12-30T08:06:23+00:00",
+      "platform": "Arduino 社区",
+      "age": "comment"
+    },
+    {
+      "key": "c:Arduino 社区:8534130",
+      "first_at": "2026-12-30T08:06:23+00:00",
+      "platform": "Arduino 社区",
+      "age": "comment"
+    },
+    {
+      "key": "c:Arduino 社区:8534132",
+      "first_at": "2026-12-30T08:06:23+00:00",
+      "platform": "Arduino 社区",
+      "age": "comment"
+    },
+    {
+      "key": "c:Arduino 社区:8534134",
+      "first_at": "2026-12-30T08:06:23+00:00",
+      "platform": "Arduino 社区",
+      "age": "comment"
+    },
+    {
+      "key": "c:Arduino 社区:8534135",
+      "first_at": "2026-12-30T08:06:23+00:00",
+      "platform": "Arduino 社区",
+      "age": "comment"
+    },
+    {
+      "key": "c:Arduino 社区:8534139",
+      "first_at": "2026-12-30T08:06:23+00:00",
+      "platform": "Arduino 社区",
+      "age": "comment"
+    },
+    {
+      "key": "c:Arduino 社区:8534162",
+      "first_at": "2026-12-30T08:06:23+00:00",
+      "platform": "Arduino 社区",
+      "age": "comment"
+    },
+    {
+      "key": "c:Arduino 社区:8534164",
+      "first_at": "2026-12-30T08:06:23+00:00",
+      "platform": "Arduino 社区",
+      "age": "comment"
+    },
+    {
+      "key": "c:Arduino 社区:8534165",
+      "first_at": "2026-12-30T08:06:23+00:00",
+      "platform": "Arduino 社区",
+      "age": "comment"
+    },
+    {
+      "key": "c:Arduino 社区:8534166",
+      "first_at": "2026-12-30T08:06:23+00:00",
+      "platform": "Arduino 社区",
+      "age": "comment"
+    },
+    {
+      "key": "c:Arduino 社区:8534167",
+      "first_at": "2026-12-30T08:06:23+00:00",
+      "platform": "Arduino 社区",
+      "age": "comment"
+    },
+    {
+      "key": "c:Arduino 社区:8534256",
+      "first_at": "2026-12-30T08:06:23+00:00",
+      "platform": "Arduino 社区",
+      "age": "comment"
+    },
+    {
+      "key": "c:Arduino 社区:8534257",
+      "first_at": "2026-12-30T08:06:23+00:00",
+      "platform": "Arduino 社区",
+      "age": "comment"
+    },
+    {
+      "key": "c:Arduino 社区:8534453",
+      "first_at": "2026-12-30T08:06:23+00:00",
+      "platform": "Arduino 社区",
+      "age": "comment"
+    },
+    {
+      "key": "c:Arduino 社区:8534466",
+      "first_at": "2026-12-30T08:06:23+00:00",
+      "platform": "Arduino 社区",
+      "age": "comment"
+    },
+    {
+      "key": "c:Arduino 社区:8534471",
+      "first_at": "2026-12-30T08:06:23+00:00",
+      "platform": "Arduino 社区",
+      "age": "comment"
+    },
+    {
+      "key": "c:Arduino 社区:8534474",
+      "first_at": "2026-12-30T08:06:23+00:00",
+      "platform": "Arduino 社区",
+      "age": "comment"
+    },
+    {
+      "key": "c:Arduino 社区:8534475",
+      "first_at": "2026-12-30T08:06:23+00:00",
+      "platform": "Arduino 社区",
+      "age": "comment"
+    },
+    {
+      "key": "c:Plex 社区:3934481",
+      "first_at": "2026-12-30T08:06:24+00:00",
+      "platform": "Plex 社区",
+      "age": "comment"
+    },
+    {
+      "key": "c:Arduino 社区:8534080",
+      "first_at": "2026-12-30T08:06:26+00:00",
+      "platform": "Arduino 社区",
+      "age": "comment"
+    },
+    {
+      "key": "c:Arduino 社区:8534218",
+      "first_at": "2026-12-30T08:06:26+00:00",
+      "platform": "Arduino 社区",
+      "age": "comment"
+    },
+    {
+      "key": "c:Plex 社区:3934486",
+      "first_at": "2026-12-30T08:06:27+00:00",
+      "platform": "Plex 社区",
+      "age": "comment"
+    },
+    {
+      "key": "c:Arduino 社区:8534086",
+      "first_at": "2026-12-30T08:06:29+00:00",
+      "platform": "Arduino 社区",
+      "age": "comment"
+    },
+    {
+      "key": "c:Arduino 社区:8534100",
+      "first_at": "2026-12-30T08:06:29+00:00",
+      "platform": "Arduino 社区",
+      "age": "comment"
+    },
+    {
+      "key": "c:Arduino 社区:8534106",
+      "first_at": "2026-12-30T08:06:29+00:00",
+      "platform": "Arduino 社区",
+      "age": "comment"
+    },
+    {
+      "key": "s:19068",
+      "first_at": "2026-12-30T08:06:32+00:00",
+      "platform": "Google Play",
+      "age": "excluded"
+    },
+    {
+      "key": "s:19069",
+      "first_at": "2026-12-30T08:06:50+00:00",
+      "platform": "Google Play",
+      "age": "excluded"
+    },
+    {
+      "key": "c:Google Play:c3832082-bcc5-4934-8d48-7f6f2e2f97a9",
+      "first_at": "2026-12-30T08:06:50+00:00",
+      "platform": "Google Play",
+      "age": "comment"
+    },
+    {
+      "key": "s:19070",
+      "first_at": "2026-12-30T08:07:15+00:00",
+      "platform": "微信公众号",
+      "age": "72h",
+      "evidence": "context",
+      "topic": "media",
+      "rule_ids": []
+    },
+    {
+      "key": "s:19071",
+      "first_at": "2026-12-30T08:07:15+00:00",
+      "platform": "微信公众号",
+      "age": "72h",
+      "evidence": "context",
+      "topic": "ai",
+      "rule_ids": []
+    },
+    {
+      "key": "s:19072",
+      "first_at": "2026-12-30T08:07:15+00:00",
+      "platform": "微信公众号",
+      "age": "24h",
+      "evidence": "context",
+      "topic": "ai",
+      "rule_ids": []
+    },
+    {
+      "key": "s:19073",
+      "first_at": "2026-12-30T08:07:19+00:00",
+      "platform": "微信公众号",
+      "age": "72h",
+      "evidence": "context",
+      "topic": "ai",
+      "rule_ids": [
+        "setup-topic"
+      ]
+    },
+    {
+      "key": "s:19074",
+      "first_at": "2026-12-30T08:07:23+00:00",
+      "platform": "微信公众号",
+      "age": "72h",
+      "evidence": "context",
+      "topic": "ai",
+      "rule_ids": []
+    },
+    {
+      "key": "s:19075",
+      "first_at": "2026-12-30T08:07:35+00:00",
+      "platform": "V2EX",
+      "age": "24h",
+      "evidence": "eligible",
+      "topic": "ai",
+      "rule_ids": [
+        "report-fault"
+      ]
+    },
+    {
+      "key": "s:19076",
+      "first_at": "2026-12-30T08:07:35+00:00",
+      "platform": "V2EX",
+      "age": "24h",
+      "evidence": "eligible",
+      "topic": "ai",
+      "rule_ids": [
+        "payment-topic",
+        "setup-topic",
+        "use-feedback"
+      ],
+      "text_id": "80cbdca55c83ad42bab76fc03c99aebabc23ae14383b18c8d253e90730f01e68"
+    },
+    {
+      "key": "s:19077",
+      "first_at": "2026-12-30T08:07:35+00:00",
+      "platform": "V2EX",
+      "age": "72h",
+      "evidence": "eligible",
+      "topic": "developer",
+      "rule_ids": [
+        "use-feedback"
+      ]
+    },
+    {
+      "key": "s:19078",
+      "first_at": "2026-12-30T08:07:35+00:00",
+      "platform": "V2EX",
+      "age": "24h",
+      "evidence": "eligible",
+      "topic": "unclassified",
+      "rule_ids": [
+        "use-feedback"
+      ]
+    },
+    {
+      "key": "s:19079",
+      "first_at": "2026-12-30T08:07:35+00:00",
+      "platform": "V2EX",
+      "age": "24h",
+      "evidence": "eligible",
+      "topic": "general_tools",
+      "rule_ids": [
+        "ask-price"
+      ],
+      "text_id": "59d71563dfe653374f309ace3b4db9aca539c8643db06191923864a5dbb3e9fd"
+    },
+    {
+      "key": "s:19080",
+      "first_at": "2026-12-30T08:07:35+00:00",
+      "platform": "V2EX",
+      "age": "72h",
+      "evidence": "eligible",
+      "topic": "developer",
+      "rule_ids": [
+        "forum-find-workflow",
+        "setup-topic"
+      ],
+      "text_id": "b4300da633ad756b5991aa231f8ea201abfbdc9440f6e530f212209be5dc0552"
+    },
+    {
+      "key": "s:19081",
+      "first_at": "2026-12-30T08:07:35+00:00",
+      "platform": "V2EX",
+      "age": "24h",
+      "evidence": "eligible",
+      "topic": "network",
+      "rule_ids": [
+        "use-feedback"
+      ],
+      "text_id": "3d62e2c2a3b954af4a296062a1e7619665a05a1f902f8757feeba8c44ce37eb2"
+    },
+    {
+      "key": "s:19082",
+      "first_at": "2026-12-30T08:07:35+00:00",
+      "platform": "V2EX",
+      "age": "72h",
+      "evidence": "eligible",
+      "topic": "unclassified",
+      "rule_ids": [
+        "report-fault"
+      ],
+      "text_id": "0ae6cc117b51013b2ffbe0d048be62eb292d403469385312610cbb5c3812e3f2"
+    },
+    {
+      "key": "s:19083",
+      "first_at": "2026-12-30T08:07:35+00:00",
+      "platform": "V2EX",
+      "age": "24h",
+      "evidence": "eligible",
+      "topic": "unclassified",
+      "rule_ids": [
+        "ask-buy"
+      ]
+    },
+    {
+      "key": "s:19084",
+      "first_at": "2026-12-30T08:07:35+00:00",
+      "platform": "V2EX",
+      "age": "24h",
+      "evidence": "eligible",
+      "topic": "unclassified",
+      "rule_ids": [
+        "ask-recommendation",
+        "compute-cost"
+      ],
+      "text_id": "d4254159179e381a9e945ef611be492e5b8c98929348b1325a89214ad189b5e5"
+    },
+    {
+      "key": "s:19085",
+      "first_at": "2026-12-30T08:07:35+00:00",
+      "platform": "V2EX",
+      "age": "24h",
+      "evidence": "eligible",
+      "topic": "beauty",
+      "rule_ids": [
+        "ask-recommendation"
+      ]
+    },
+    {
+      "key": "s:19086",
+      "first_at": "2026-12-30T08:07:35+00:00",
+      "platform": "V2EX",
+      "age": "24h",
+      "evidence": "eligible",
+      "topic": "ai",
+      "rule_ids": [
+        "ask-recommendation",
+        "setup-topic"
+      ],
+      "text_id": "27f54ed728d26c2623499df2963cbd939d8ec9358176f94098bce60b47dba91d"
+    },
+    {
+      "key": "s:19087",
+      "first_at": "2026-12-30T08:07:35+00:00",
+      "platform": "V2EX",
+      "age": "72h",
+      "evidence": "eligible",
+      "topic": "documents",
+      "rule_ids": [
+        "ask-recommendation"
+      ]
+    },
+    {
+      "key": "s:19088",
+      "first_at": "2026-12-30T08:07:35+00:00",
+      "platform": "V2EX",
+      "age": "24h",
+      "evidence": "eligible",
+      "topic": "unclassified",
+      "rule_ids": [
+        "ask-alternative"
+      ],
+      "text_id": "a872f8dff0c8e30396df0745a4727dc7a34705e2bf82cde71be2cc678fc8bced"
+    },
+    {
+      "key": "s:19089",
+      "first_at": "2026-12-30T08:07:35+00:00",
+      "platform": "V2EX",
+      "age": "24h",
+      "evidence": "eligible",
+      "topic": "general_tools",
+      "rule_ids": [
+        "ask-recommendation",
+        "compute-cost"
+      ],
+      "text_id": "5b97a934db2ef3df7b4e368c15e25c727bc74ed0ea81c40579d79e5010ce50e9"
+    },
+    {
+      "key": "s:19090",
+      "first_at": "2026-12-30T08:07:35+00:00",
+      "platform": "V2EX",
+      "age": "24h",
+      "evidence": "eligible",
+      "topic": "ai",
+      "rule_ids": [
+        "report-fault",
+        "use-feedback"
+      ],
+      "text_id": "991fd0c006eaa2fd1af8d02e1aaca0403aea6bb3a7199884187cab9ca6c7a841"
+    },
+    {
+      "key": "s:19091",
+      "first_at": "2026-12-30T08:07:35+00:00",
+      "platform": "V2EX",
+      "age": "24h",
+      "evidence": "eligible",
+      "topic": "unclassified",
+      "rule_ids": [
+        "request-feature"
+      ]
+    },
+    {
+      "key": "s:19092",
+      "first_at": "2026-12-30T08:07:35+00:00",
+      "platform": "V2EX",
+      "age": "72h",
+      "evidence": "eligible",
+      "topic": "ai",
+      "rule_ids": [
+        "ask-recommendation",
+        "compute-cost",
+        "use-feedback"
+      ],
+      "text_id": "4467569daa88e91733472dfa21f088581c8b76ba36dffe7f421b220957cb5ec9"
+    },
+    {
+      "key": "s:19093",
+      "first_at": "2026-12-30T08:07:35+00:00",
+      "platform": "V2EX",
+      "age": "24h",
+      "evidence": "eligible",
+      "topic": "unclassified",
+      "rule_ids": [
+        "ask-feature"
+      ]
+    },
+    {
+      "key": "s:19094",
+      "first_at": "2026-12-30T08:07:35+00:00",
+      "platform": "V2EX",
+      "age": "72h",
+      "evidence": "eligible",
+      "topic": "media",
+      "rule_ids": [
+        "report-fault"
+      ],
+      "text_id": "4f7178df88d9c658aa48ae9de1127fc6cbc44b0ecaa1f95e0529291cde4517bf"
+    },
+    {
+      "key": "s:19095",
+      "first_at": "2026-12-30T08:07:35+00:00",
+      "platform": "V2EX",
+      "age": "24h",
+      "evidence": "eligible",
+      "topic": "unclassified",
+      "rule_ids": [
+        "forum-find-workflow"
+      ]
+    },
+    {
+      "key": "s:19096",
+      "first_at": "2026-12-30T08:07:35+00:00",
+      "platform": "V2EX",
+      "age": "24h",
+      "evidence": "eligible",
+      "topic": "ai",
+      "rule_ids": [
+        "ask-recommendation"
+      ],
+      "text_id": "259e3ea1b089b9a2aeefd23d02e92e5ee39e641f7bab778d1002c17b7034db4c"
+    },
+    {
+      "key": "s:19097",
+      "first_at": "2026-12-30T08:07:35+00:00",
+      "platform": "V2EX",
+      "age": "72h",
+      "evidence": "eligible",
+      "topic": "unclassified",
+      "rule_ids": [
+        "ask-buy"
+      ]
+    },
+    {
+      "key": "s:19098",
+      "first_at": "2026-12-30T08:07:35+00:00",
+      "platform": "V2EX",
+      "age": "72h",
+      "evidence": "eligible",
+      "topic": "robotics",
+      "rule_ids": [
+        "ask-recommendation"
+      ]
+    },
+    {
+      "key": "s:19099",
+      "first_at": "2026-12-30T08:07:35+00:00",
+      "platform": "V2EX",
+      "age": "72h",
+      "evidence": "eligible",
+      "topic": "unclassified",
+      "rule_ids": [
+        "ask-recommendation",
+        "use-feedback"
+      ]
+    },
+    {
+      "key": "s:19100",
+      "first_at": "2026-12-30T08:07:35+00:00",
+      "platform": "V2EX",
+      "age": "72h",
+      "evidence": "eligible",
+      "topic": "unclassified",
+      "rule_ids": [
+        "ask-recommendation"
+      ]
+    },
+    {
+      "key": "s:19101",
+      "first_at": "2026-12-30T08:07:35+00:00",
+      "platform": "V2EX",
+      "age": "72h",
+      "evidence": "eligible",
+      "topic": "apparel",
+      "rule_ids": [
+        "ask-buy",
+        "ask-recommendation"
+      ]
+    },
+    {
+      "key": "s:19102",
+      "first_at": "2026-12-30T08:07:35+00:00",
+      "platform": "V2EX",
+      "age": "72h",
+      "evidence": "eligible",
+      "topic": "unclassified",
+      "rule_ids": [
+        "ask-alternative"
+      ]
+    },
+    {
+      "key": "s:19103",
+      "first_at": "2026-12-30T08:07:35+00:00",
+      "platform": "V2EX",
+      "age": "24h",
+      "evidence": "eligible",
+      "topic": "general_tools",
+      "rule_ids": [
+        "compute-cost",
+        "use-feedback"
+      ],
+      "text_id": "14dd0ceebf7e55739722c3391721030f7c12d06ea362e6d107858fbebb5f52ed"
+    },
+    {
+      "key": "s:19104",
+      "first_at": "2026-12-30T08:07:35+00:00",
+      "platform": "V2EX",
+      "age": "24h",
+      "evidence": "eligible",
+      "topic": "general_tools",
+      "rule_ids": [
+        "ask-feature"
+      ],
+      "text_id": "8cda9bd5863f6b9299f7c9bb55db08672bfc1d0ddffe2e34c422e3436c802304"
+    },
+    {
+      "key": "s:19105",
+      "first_at": "2026-12-30T08:07:35+00:00",
+      "platform": "V2EX",
+      "age": "24h",
+      "evidence": "eligible",
+      "topic": "developer",
+      "rule_ids": [
+        "use-feedback"
+      ],
+      "text_id": "da75c6db6ca89bb00fba23b64fe511e197e8531569543c2d523d48a5eac7bfd3"
+    },
+    {
+      "key": "s:19106",
+      "first_at": "2026-12-30T08:07:35+00:00",
+      "platform": "V2EX",
+      "age": "24h",
+      "evidence": "eligible",
+      "topic": "unclassified",
+      "rule_ids": [
+        "ask-feature",
+        "report-fault"
+      ],
+      "text_id": "bd337b18964e54098252ca7d2101e9438ca10cae0adbe7ae4cbe13bba5618968"
+    },
+    {
+      "key": "s:19107",
+      "first_at": "2026-12-30T08:07:35+00:00",
+      "platform": "V2EX",
+      "age": "72h",
+      "evidence": "eligible",
+      "topic": "media",
+      "rule_ids": [
+        "alternative-topic",
+        "forum-find-workflow",
+        "setup-topic"
+      ]
+    }
+  ],
+  "public": true,
+  "failed_steps": [],
+  "wechat": {
+    "valid": 47,
+    "within_24h": 11,
+    "previous_48h": 36,
+    "subscribed": 76,
+    "directories": 14,
+    "history_enriched": 1,
+    "enriched": 0,
+    "pending": 65,
+    "ignored_headlines": 5,
+    "rejected": {
+      "outside_window": 715,
+      "invalid": 4,
+      "irrelevant": 62,
+      "insufficient_detail": 1,
+      "no_action": 18,
+      "duplicate_passage": 1,
+      "already_collected": 2
+    }
+  },
+  "quality": {
+    "GitHub": {
+      "context": 4,
+      "unclassified": 0
+    },
+    "B站": {
+      "context": 2,
+      "unclassified": 0
+    },
+    "微信公众号": {
+      "context": 47,
+      "unclassified": 0
+    },
+    "小众软件论坛": {
+      "context": 2,
+      "unclassified": 1,
+      "excluded": 2
+    },
+    "V2EX": {
+      "context": 8,
+      "unclassified": 16,
+      "eligible": 36
+    },
+    "Hacker News": {
+      "eligible": 7,
+      "unclassified": 7,
+      "context": 27
+    },
+    "Bitwarden 社区": {
+      "eligible": 5,
+      "unclassified": 0
+    },
+    "n8n 社区": {
+      "eligible": 3,
+      "unclassified": 0
+    },
+    "Stack Overflow": {
+      "context": 2,
+      "unclassified": 0,
+      "eligible": 1
+    },
+    "Bambu Lab 社区": {
+      "eligible": 5,
+      "unclassified": 0
+    },
+    "Anki 社区": {
+      "eligible": 4,
+      "unclassified": 0
+    },
+    "Cursor 社区": {
+      "eligible": 21,
+      "unclassified": 0
+    },
+    "Ubuntu 社区": {
+      "eligible": 2,
+      "unclassified": 0
+    },
+    "Krita 社区": {
+      "eligible": 2,
+      "unclassified": 0
+    },
+    "Nextcloud 社区": {
+      "eligible": 2,
+      "unclassified": 0
+    },
+    "Elastic 社区": {
+      "eligible": 1,
+      "unclassified": 0
+    },
+    "openHAB 社区": {
+      "eligible": 4,
+      "unclassified": 0
+    },
+    "Zorin OS 社区": {
+      "eligible": 4,
+      "unclassified": 0
+    },
+    "Plex 社区": {
+      "eligible": 9,
+      "unclassified": 0
+    },
+    "Arduino 社区": {
+      "eligible": 4,
+      "unclassified": 0
+    }
+  },
+  "evidence_rules": "0.3.6.6",
+  "classification_rules": "0.3.6.7",
+  "completed_steps": [
+    "auto_discover_ideas.py",
+    "collect-product-feedback",
+    "frontier_events.py",
+    "update-market"
+  ]
+}
