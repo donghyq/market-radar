@@ -94,7 +94,8 @@ class WeChatSearchTests(unittest.TestCase):
 
     def test_daily_receipt_excludes_passage_lost_before_cleaning(self):
         from collection_metrics import inserted_items
-        self.collect(item())
+        with patch.object(radar_cli, "observed_now", return_value=market_now().isoformat()):
+            self.collect(item())
         self.assertEqual(inserted_items(self.conn, True)[0]["age"], "24h")
         self.conn.execute("UPDATE raw_signals SET content=''")
         self.assertEqual(inserted_items(self.conn, True)[0]["age"], "excluded")

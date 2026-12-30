@@ -203,6 +203,26 @@ def wechat_summary(items, coverage, discovery):
                 rejected=rejected)
 
 
+def write_market_summary(report, alerts, destination):
+    timings = report.get("timings", {})
+    with open(destination, "a", encoding="utf-8") as stream:
+        print("### 市场采集耗时", file=stream)
+        print(f"本轮公共订阅 {len(report.get('assigned_feeds', []))} 个，补采 {len(report.get('retry_feeds', []))} 个。\n",
+              file=stream)
+        pages = report.get("sources", {}).get("App Store", {}).get("pagination")
+        if pages:
+            print(f"App Store 广搜读取 {pages['pages_read']} 页评价，{pages['overlap_stops']} 个应用命中已入库记录，"
+                  f"{pages['cutoff_stops']} 个应用到达时间边界。\n", file=stream)
+        print("| 渠道或步骤 | 耗时（秒） | 执行情况 |\n|---|---:|---|", file=stream)
+        for name, row in sorted(timings.items(), key=lambda pair: -pair[1]["seconds"]):
+            status = {"resumed": "断点恢复", "completed": "已执行"}.get(row["status"], row["status"])
+            print(f"| {name} | {row['seconds']:.2f} | {status} |", file=stream)
+        if alerts:
+            print("\n#### 来源异常", file=stream)
+            for alert in alerts:
+                print(f"- {alert}", file=stream)
+
+
 def finish_batch(conn, root, *, public):
     if not batch_id():
         return
@@ -235,7 +255,8 @@ def finish_batch(conn, root, *, public):
             quality[source][item["age"]] += 1
     valid = sum(i["age"] in ("24h", "72h") for i in items)
     comments = sum(i["age"] == "comment" for i in items)
-    coverage = json.loads(market.read_text(encoding="utf-8"))["sources"] if market.exists() else {}
+    market_report = json.loads(market.read_text(encoding="utf-8")) if market.exists() else {}
+    coverage = market_report.get("sources", {})
     success = any(v.get("review_feeds_read") or v.get("new_signals") or v.get("successful_requests")
                   for v in coverage.values())
     failed_steps = json.loads(os.getenv("MR_FAILED_STEPS", "[]"))
@@ -250,6 +271,8 @@ def finish_batch(conn, root, *, public):
             failures.add(detail["status"])
         if detail.get("comment_error"):
             failures.add(detail["comment_error"])
+        if detail.get("reply_status"):
+            failures.add(detail["reply_status"])
         if failures:
             alerts.append(f"{name} · {', '.join(sorted(failures))}")
     discovery = folder / "discovery.json"
@@ -300,6 +323,8 @@ def finish_batch(conn, root, *, public):
     status.update(day=today.isoformat(), signals=latest["signals"], comments=latest["comments"],
                   remaining={kind: coverage_gaps(root, today, kind) for kind in ("signals", "comments")})
     write_json(root / "data/collection_status.json", status)
+    if os.getenv("GITHUB_STEP_SUMMARY"):
+        write_market_summary(market_report, status["alerts"], os.environ["GITHUB_STEP_SUMMARY"])
     print(f"[批次 {batch_id()}] 新动态 {valid}，公开评论 {comments}，部分完成 {status['partial']}")
 
 

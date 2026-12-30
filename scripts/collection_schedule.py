@@ -39,10 +39,50 @@ def window_targets(items, source, now):
         return items
     day = now.astimezone(MARKET_TIMEZONE).date()
     random.Random(f"order:{day}:{source}").shuffle(items)
-    sizes = portions(len(items), day, source)
     index = SLOTS.index(slot)
-    start = sum(sizes[:index])
-    return items[start:start + sizes[index]]
+
+    def selected(pool, key):
+        sizes = portions(len(pool), day, key)
+        # Keep expensive public queues within two targets of each other, without
+        # changing the day's targets or the independent authenticated hourly plan.
+        if source in ("app-store", "google-play", "wechat-accounts"):
+            while max(sizes) - min(sizes) > 2:
+                largest, smallest = sizes.index(max(sizes)), sizes.index(min(sizes))
+                sizes[largest] -= 1
+                sizes[smallest] += 1
+        start = sum(sizes[:index])
+        return pool[start:start + sizes[index]]
+
+    if source == "wechat-accounts":
+        # Each provider has its own pacing. Balance them separately, keeping the shuffled order.
+        providers = {}
+        for position, account in enumerate(items):
+            providers.setdefault(account.get("provider", "xlab"), []).append(position)
+        positions = [i for host, pool in providers.items() for i in selected(pool, f"{source}:{host}")]
+        return [items[i] for i in sorted(positions)]
+    return selected(items, source)
+
+
+def scheduled_feeds(root, feeds, gaps, now):
+    """Keep the rotation intact. Only retry earlier transient failures, once per day."""
+    assigned = window_targets(feeds, "public-feeds", now)
+    slot = os.getenv("RADAR_SLOT")
+    if slot not in SLOTS:
+        return assigned, []
+    day = now.astimezone(MARKET_TIMEZONE).date().isoformat()
+    attempts = {}
+    for path in (Path(root) / "data/coverage" / day / "runs").glob("*/market.json"):
+        report = json.loads(path.read_text(encoding="utf-8"))
+        if report.get("batch_id") == os.getenv("MR_BATCH_ID") or report.get("scheduled") not in SLOTS:
+            continue
+        for name, detail in report["sources"].items():
+            if name in feeds:
+                attempts.setdefault(name, []).append(detail.get("status"))
+    transient = {"timeout", "network", "http_500", "http_502", "http_503", "http_504"}
+    eligible = [name for name, states in attempts.items()
+                if name not in assigned and gaps.get(name) and len(states) == 1 and states[0] in transient]
+    retries = sorted(eligible, key=lambda name: (-gaps[name], name))[:3]
+    return assigned, retries
 
 
 def login_limits(root):

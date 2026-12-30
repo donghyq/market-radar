@@ -167,8 +167,14 @@ def insert_signal(
     title = title[:200]
     origin = signal_origin(channel, source_url[:500])
     signal_id = signal_id if type(signal_id) is int and signal_id > 0 else None
-    if duplicate_legacy_review(conn, channel, source_url, content):
-        return False
+    if channel.startswith("AppStore中国区差评"):
+        # Routine subprocesses restore the same archive. Check the indexed identity
+        # before comparing a historical review with the entire comments table.
+        if conn.execute("SELECT 1 FROM raw_signals WHERE channel=? AND title=? AND author_or_app=?",
+                        (channel, title, author)).fetchone():
+            return False
+        if duplicate_legacy_review(conn, channel, source_url, content):
+            return False
     cur = conn.cursor()
     # Skip known duplicates before SQLite allocates an AUTOINCREMENT value.
     cur.execute(
@@ -309,12 +315,14 @@ def save_appstore_feedback(conn, app, category, term, reviews, *, include_commen
     return (int(added), comments) if include_comment_count else int(added)
 
 
-def fetch_appstore_reviews(app_id, *, page_limit=6, review_sample=sample_public_reviews, strict=False):
+def fetch_appstore_reviews(app_id, *, page_limit=6, review_sample=sample_public_reviews, strict=False, cursor=None):
     """Read a bounded window from the latest public review feed."""
     reviews = {}
     cutoff = market_now() - datetime.timedelta(hours=DAILY_REVIEW_WINDOW_HOURS)
     for page in range(1, page_limit + 1):
         if source_paused(BASE_WORKSPACE, "App Store"):
+            if cursor:
+                cursor.valid = False
             break
         rss_url = f"https://itunes.apple.com/cn/rss/customerreviews/page={page}/id={app_id}/sortby=mostrecent/json"
         request = urllib.request.Request(rss_url, headers={"User-Agent": USER_AGENT})
@@ -322,6 +330,8 @@ def fetch_appstore_reviews(app_id, *, page_limit=6, review_sample=sample_public_
             with urllib.request.urlopen(request, timeout=8) as response:
                 entries = (json.load(response).get("feed") or {}).get("entry") or []
         except HTTPError as exc:
+            if cursor:
+                cursor.valid = False
             if exc.code in (401, 403, 429):
                 pause_source(BASE_WORKSPACE, "App Store", f"http_{exc.code}")
             if not reviews and (strict or exc.code in (401, 403, 429)):
@@ -329,6 +339,8 @@ def fetch_appstore_reviews(app_id, *, page_limit=6, review_sample=sample_public_
             print(f"[WARN] App Store 评价分页结束 ({app_id}, HTTP {exc.code})")
             break
         except (OSError, ValueError):
+            if cursor:
+                cursor.valid = False
             if strict and not reviews:
                 raise
             print(f"[WARN] App Store 评价页未获取 ({app_id}, 第 {page} 页)")
@@ -340,12 +352,14 @@ def fetch_appstore_reviews(app_id, *, page_limit=6, review_sample=sample_public_
             rating = (entry.get("im:rating") or {}).get("label")
             if rating in ("1", "2", "3", "4", "5") and (comment := appstore_review_comment(entry, app_id)):
                 reviews.setdefault(comment["comment_id"], comment)
+        page_rows = list(reviews.values())[previous_count:]
+        if cursor and cursor.page(page_rows, len(entries)):
+            break
         if len(reviews) == previous_count or len(entries) < 50:
             break
         # The public feed is newest first. Keep paging while the current page
         # still contains recent records, subject to the existing request ceiling.
         if strict and page_limit == APPSTORE_DAILY_REVIEW_PAGES:
-            page_rows = list(reviews.values())[previous_count:]
             stamps = [source_time(row.get("commented_at", "")) for row in page_rows]
             if all(precision == "timestamp" and datetime.datetime.fromisoformat(ts) < cutoff
                    for ts, precision in stamps):
@@ -365,7 +379,8 @@ def appstore_candidates(apps):
 
 
 def collect_appstore(conn: sqlite3.Connection, custom_queries: Optional[List[Tuple[str, str]]] = None,
-                     *, fetch_reviews=fetch_appstore_reviews, exclude_reviews=(), include_comment_count=False):
+                     *, fetch_reviews=fetch_appstore_reviews, exclude_reviews=(), include_comment_count=False,
+                     history=None):
     """Collect Chinese App Store listings and reviews from their public feeds."""
     queries = custom_queries or [
         ("教培与督学工具", "错题 试卷"),
@@ -392,13 +407,20 @@ def collect_appstore(conn: sqlite3.Connection, custom_queries: Optional[List[Tup
                     continue
                 seen.add(track_id)
                 reviews = []
+                cursor = None
                 if track_id not in exclude_reviews and not reviews_blocked and not source_paused(BASE_WORKSPACE, "App Store"):
                     try:
-                        reviews = fetch_reviews(track_id)
+                        cursor = history.start(track_id) if history else None
+                        reviews = fetch_reviews(track_id, cursor=cursor) if cursor else fetch_reviews(track_id)
                     except (OSError, ValueError) as exc:
+                        cursor = None
                         print(f"[WARN] App Store 评价未获取 ({track_id}): {exc}")
                         reviews_blocked = isinstance(exc, HTTPError) and exc.code in (401, 403, 429)
-                signals, comments = save_appstore_feedback(conn, app, category, term, reviews, include_comment_count=True)
+                # Release SQLite's writer lock before fetching the next review page.
+                with conn:
+                    signals, comments = save_appstore_feedback(conn, app, category, term, reviews, include_comment_count=True)
+                if cursor:
+                    cursor.committed()
                 added += signals
                 comments_added += comments
         except HTTPError as exc:
@@ -830,11 +852,12 @@ def main() -> None:
         print(f"[产品反响] {totals}，获取版本公告 {len(releases)} 条")
         return int(bool(totals["failures"]))
 
+    failed_sources = []
     if args.action in ("update-market", "collect"):
         from discovery_scanner import collect_discovery
 
         c_csv = ingest_inbox_csv(conn)
-        added = collect_discovery(conn, exclude_registered_reviews=args.daily_sample)
+        added = collect_discovery(conn, exclude_registered_reviews=args.daily_sample, failures=failed_sources)
         if args.action == "collect":
             archive_comments(conn, BASE_WORKSPACE)
         print(f"[COLLECT] 本地导表={c_csv}，各渠道新增信号: {added}")
@@ -848,6 +871,11 @@ def main() -> None:
     if args.action in ("update-market", "evaluate"):
         opp_cnt = evaluate_opportunities(conn)
         print(f"[EVALUATE] 已评估并更新立项卡: {opp_cnt} 个")
+
+    if failed_sources:
+        print("[WARN] 未完成市场来源 " + "、".join(sorted(failed_sources)), flush=True)
+        # run_radar may publish a partial batch only after cleaning and archiving.
+        return 3 if args.action == "update-market" else 1
 
     if args.action == "export":
         from export_dashboard import export_all

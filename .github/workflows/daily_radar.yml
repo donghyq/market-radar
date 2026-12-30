@@ -24,7 +24,7 @@ concurrency:
 jobs:
   collect-and-publish:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 60
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -39,11 +39,25 @@ jobs:
           git config user.name "market-radar-bot"
           git config user.email "bot@market-radar.local"
           bash scripts/prepare_routine_branch.sh
+          echo "RADAR_TREE=$(git rev-parse 'HEAD^{tree}')" >> "$GITHUB_ENV"
 
       - name: Set up Python 3.11
         uses: actions/setup-python@v5
         with:
           python-version: '3.11'
+
+      - name: Find an interrupted attempt for this run and identical source tree
+        if: github.run_attempt != '1'
+        id: recovery
+        uses: actions/cache/restore@v5
+        with:
+          path: .market-radar/recovery
+          key: routine-v1-${{ github.run_id }}-${{ env.RADAR_TREE }}-${{ github.run_attempt }}
+          restore-keys: routine-v1-${{ github.run_id }}-${{ env.RADAR_TREE }}-
+
+      - name: Restore public records and completed sources
+        if: steps.recovery.outputs.cache-matched-key != ''
+        run: python3 scripts/collection_checkpoint.py restore
 
       - name: Restore institution request budgets
         id: institution-budget
@@ -54,7 +68,11 @@ jobs:
           restore-keys: institution-http-v1-${{ github.ref_name }}-
 
       - name: Run incremental collection, cleaning, archive and dashboard build
+        id: collect
+        # Leave time for either verification and publication or a recoverable snapshot.
+        timeout-minutes: 42
         env:
+          PYTHONUNBUFFERED: '1'
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           MARKET_RADAR_SEC_CONTACT: ${{ vars.MARKET_RADAR_SEC_CONTACT }}
           RADAR_RUN_ID: actions-${{ github.run_id }}
@@ -70,7 +88,24 @@ jobs:
           if [[ "$scope" == "run-all" ]]; then
             python3 -m pip install --only-binary=:all: -r requirements-issuer.txt || echo "::warning::PDF reader unavailable"
           fi
-          python3 run_radar.py "$scope" --allow-partial --publish-comments
+          timeout --kill-after=20s 40m python3 run_radar.py "$scope" --allow-partial --publish-comments
+
+      - name: Prepare a public checkpoint after interruption
+        if: failure() && steps.collect.outcome == 'failure'
+        id: snapshot
+        run: python3 scripts/collection_checkpoint.py save
+
+      - name: Keep the failed attempt for a rerun on a new runner
+        if: failure() && steps.snapshot.outcome == 'success' && hashFiles('.market-radar/recovery/state.json') != ''
+        uses: actions/cache/save@v5
+        with:
+          path: .market-radar/recovery
+          key: routine-v1-${{ github.run_id }}-${{ env.RADAR_TREE }}-${{ github.run_attempt }}
+
+      - name: Verify batch and dashboard before publication
+        env:
+          RADAR_RUN_ID: actions-${{ github.run_id }}
+        run: |
           python3 scripts/verify_ci.py --max-docs-kb 1500
           python3 scripts/check_collection.py --run-id "$RADAR_RUN_ID"
           python3 scripts/collection_metrics.py >> "$GITHUB_STEP_SUMMARY"

@@ -6,6 +6,7 @@ from urllib.parse import urlencode
 
 from collection_audit import write_collection_coverage, pause_source, source_paused
 from collection_schedule import window_targets
+from collectors.appstore_pages import scheduled_history
 from collectors.public_institutions import fetch
 from evidence.user_comments import (
     DAILY_REVIEW_WINDOW_HOURS, sample_daily_reviews, sample_public_reviews,
@@ -106,6 +107,7 @@ def page_reviews(app_id):
 def collect_feedback(conn, root, *, daily=None, read=read_app, reviews=None):
     from radar_cli import APPSTORE_DAILY_REVIEW_PAGES, fetch_appstore_reviews, save_appstore_feedback
 
+    history = scheduled_history(root, conn, daily) if daily and reviews is None else None
     reviews = reviews or fetch_appstore_reviews
     rules = product_manifest(root)
     profiles = enterprise_profiles(root)
@@ -119,20 +121,22 @@ def collect_feedback(conn, root, *, daily=None, read=read_app, reviews=None):
 
     def read_product(product):
         app = read(product)
+        cursor = history.start(product["app_id"]) if history else None
         try:
-            visible = reviews(product["app_id"], page_limit=pages, strict=True, review_sample=list)
+            options = {"cursor": cursor} if cursor else {}
+            visible = reviews(product["app_id"], page_limit=pages, strict=True, review_sample=list, **options)
             if not daily and not visible:
                 visible = page_reviews(product["app_id"])
-            return app, visible, None
+            return app, visible, None, cursor
         except (OSError, ValueError, KeyError, TypeError) as exc:
-            return app, [], exc
+            return app, [], exc, None
 
     for product in products:
         if source_paused(root, "App Store"):
             coverage.append(dict(product=product["id"], catalog_status="cooldown", review_status="not_checked"))
             continue
         try:
-            app, visible, review_error = read_product(product)
+            app, visible, review_error, cursor = read_product(product)
         except (OSError, ValueError, KeyError, TypeError) as exc:
             if getattr(exc, "code", None) in (401, 403, 429):
                 pause_source(root, "App Store", "http_" + str(exc.code))
@@ -177,12 +181,17 @@ def collect_feedback(conn, root, *, daily=None, read=read_app, reviews=None):
             totals["signals"] += added
             totals["comments"] += comments_added
             totals["products"] += 1
+        if cursor:
+            cursor.committed()
         coverage.append(dict(product=product["id"], catalog_status="read", review_status=status,
                              added_comments=comments_added, **details))
     if daily:
+        if history:
+            history.save()
         as_of = daily.astimezone(MARKET_TIMEZONE)
         write_collection_coverage(root, "product-feedback", {
             "source": "App Store", "review_pages": pages, "assigned_targets": len(products),
+            "pagination": history.stats if history else {},
             "review_window_hours": DAILY_REVIEW_WINDOW_HOURS,
             "review_window_end": as_of.isoformat(timespec="seconds"),
             "reviews_per_source_day": None, "targets": coverage,
