@@ -3,6 +3,7 @@ import datetime as dt
 import json
 import os
 import re
+from time import monotonic
 from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 
@@ -83,10 +84,11 @@ def collect_discussions(conn, gaps, sample, *, fetch=fetch_json):
     slot = now.date().toordinal()*3 + (0 if now.hour < 13 else 1 if now.hour < 17 else 2)
     result = {}
     for platform in sorted(("Hacker News", "GitHub", "Stack Overflow"), key=lambda s: -gaps[s]):
+        started = monotonic()
         github = platform == "GitHub"
         if github and source_paused(radar_cli.BASE_WORKSPACE, "GitHub"):
             result[platform] = dict(requests=0, successful_requests=0, new_signals=0, review_rows_added=0,
-                                    status="cooldown")
+                                    status="cooldown", seconds=0)
             continue
         stack = platform == "Stack Overflow"
         term = TOPICS[slot % len(TOPICS)]
@@ -110,6 +112,7 @@ def collect_discussions(conn, gaps, sample, *, fetch=fetch_json):
             report["parsed"] = len(rows)
         except (OSError, ValueError, KeyError, TypeError) as exc:
             report["status"] = error_code(exc)
+            report["seconds"] = round(monotonic() - started, 2)
             continue
         threads = []
         for row in rows:
@@ -165,4 +168,5 @@ def collect_discussions(conn, gaps, sample, *, fetch=fetch_json):
             except (OSError, ValueError, KeyError, TypeError) as exc:
                 report["comment_error"] = error_code(exc)
                 break
+        report["seconds"] = round(monotonic() - started, 2)
     return result

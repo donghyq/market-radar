@@ -6,6 +6,7 @@ import xml.etree.ElementTree as ET
 from datetime import datetime, timedelta
 from email.utils import parsedate_to_datetime
 from html.parser import HTMLParser
+from time import monotonic
 from urllib.parse import parse_qs, urlencode, urlsplit, urlunsplit
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 
@@ -282,8 +283,10 @@ def restore_original(conn, item, url, page, title, published, *, summary=""):
     return "history_enriched" if result.rowcount else "already_collected"
 
 
-def collect_public_feeds(conn, feeds, gaps, *, fetch=fetch_public, v2ex_tabs=(), directories=None, forum_replies=False):
-    now, result, originals = market_now(), {}, set()
+def collect_public_feeds(conn, feeds, gaps, *, fetch=fetch_public, v2ex_tabs=(), directories=None,
+                         forum_replies=False, originals=None, feeds_only=False, directory_result=None):
+    now, result = market_now(), {}
+    originals = set() if originals is None else originals
     for name in sorted(feeds, key=lambda key: -gaps.get(key, 0)):
         url, _ = FEEDS[name]
         report = result[name] = dict(requests=1, successful_requests=0, new_signals=0, review_rows_added=0)
@@ -307,7 +310,10 @@ def collect_public_feeds(conn, feeds, gaps, *, fetch=fetch_public, v2ex_tabs=(),
             report["status"] = error_code(exc)
             if name in COMMUNITIES and forum_replies and getattr(exc, "code", None) in (401, 403, 429):
                 pause_source(radar_cli.BASE_WORKSPACE, name, report["status"], retry_seconds=86400)
+    if feeds_only:
+        return result
     for tab in v2ex_tabs:
+        started = monotonic()
         if tab not in V2EX_TABS:
             raise ValueError("未知的 V2EX 订阅源")
         report = result["V2EX " + tab] = dict(requests=1, successful_requests=0, new_signals=0, review_rows_added=0)
@@ -317,13 +323,20 @@ def collect_public_feeds(conn, feeds, gaps, *, fetch=fetch_public, v2ex_tabs=(),
             report["status"] = error_code(exc)
             if getattr(exc, "code", None) in (401, 403, 429):
                 break
+        finally:
+            report["seconds"] = round(monotonic() - started, 2)
     queue = {}
     root = radar_cli.BASE_WORKSPACE
-    if directories is not None:
+    if directory_result is not None:
+        queue, result["微信公众号目录"] = directory_result
+    elif directories is not None:
+        started = monotonic()
         queue, result["微信公众号目录"] = wechat_directory.collect(root, directories, now, conn=conn)
+        result["微信公众号目录"]["seconds"] = round(monotonic() - started, 2)
     slot = now.date().toordinal() * 3 + int(now.hour >= 13) + int(now.hour >= 17)
     history = historical_originals(conn, slot, 10) if directories else {}
     if queue or history or (originals and gaps.get("微信公众号")):
+        started = monotonic()
         report = result["微信公众号原文"] = dict(requests=0, successful_requests=0, new_signals=0,
                                               review_rows_added=0, targets=[])
         report["discovered"] = len(originals | queue.keys())
@@ -387,6 +400,7 @@ def collect_public_feeds(conn, feeds, gaps, *, fetch=fetch_public, v2ex_tabs=(),
                 if restricted or code in (401, 403, 429):
                     pause_source(root, "微信公众号原文", reason, retry_seconds=86400)
                     break
+        report["seconds"] = round(monotonic() - started, 2)
     if directories is not None:
         wechat_directory.save_queue(root, queue, result["微信公众号目录"], now)
     return result

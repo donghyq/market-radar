@@ -74,13 +74,17 @@ def error_code(exc):
     return "parse_error"
 
 
+def init_additions(conn):
+    conn.execute("""CREATE TABLE IF NOT EXISTS collection_additions (
+        batch TEXT, kind TEXT, item TEXT, channel TEXT, first_at TEXT NOT NULL,
+        PRIMARY KEY(batch, kind, item, channel)) WITHOUT ROWID""")
+
+
 def record_insert(conn, kind, key, channel, first_at):
     """Record only actual INSERTs, in the same transaction. Never advance on refresh."""
     if not batch_id():
         return
-    conn.execute("""CREATE TABLE IF NOT EXISTS collection_additions (
-        batch TEXT, kind TEXT, item TEXT, channel TEXT, first_at TEXT NOT NULL,
-        PRIMARY KEY(batch, kind, item, channel)) WITHOUT ROWID""")
+    init_additions(conn)
     conn.execute("INSERT OR IGNORE INTO collection_additions VALUES(?,?,?,?,?)",
                  (batch_id(), kind, str(key), channel, first_at))
 

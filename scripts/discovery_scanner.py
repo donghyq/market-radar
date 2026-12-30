@@ -17,11 +17,14 @@ from urllib.error import HTTPError
 import radar_cli
 from collection_audit import batch_id, write_collection_coverage, error_code
 from collection_metrics import coverage_gaps
-from collection_schedule import SLOTS, window_targets
+from collection_schedule import SLOTS, scheduled_feeds, window_targets
+from market_tasks import MarketTasks
+from collectors import wechat_directory
 from collectors.public_discussions import collect_discussions
 from collectors.public_feeds import collect_public_feeds
 from collectors.wechat_search import collect_subscriptions, subscription_queries
 from collectors.appinn_collector import collect_appinn
+from collectors.appstore_pages import scheduled_history
 from collectors.consumer_sources import PRODUCT, collect_jd, collect_notion, collect_steam, consumer_queries, fetch_steam_reviews
 from collectors.product_feedback import product_manifest
 from collectors.public_app_stores import collect_google_play, collect_taptap
@@ -39,7 +42,8 @@ SSL_CTX = ssl._create_unverified_context()
 UA = radar_cli.USER_AGENT
 
 
-def scan_broad_appstore(conn: sqlite3.Connection, *, review_sample=None, exclude_reviews=(), include_comment_count=False):
+def scan_broad_appstore(conn: sqlite3.Connection, *, review_sample=None, exclude_reviews=(), include_comment_count=False,
+                        page_stats=None):
     broad_queries = [(f"{PRODUCT} / {category}", term) for category, term in consumer_queries()["appstore"]]
     broad_queries = window_targets(broad_queries, "app-store", market_now())
     if not broad_queries:
@@ -48,8 +52,15 @@ def scan_broad_appstore(conn: sqlite3.Connection, *, review_sample=None, exclude
         return radar_cli.collect_appstore(conn, custom_queries=broad_queries, include_comment_count=include_comment_count)
     fetch_reviews = partial(radar_cli.fetch_appstore_reviews, page_limit=radar_cli.APPSTORE_DAILY_REVIEW_PAGES,
                             review_sample=review_sample, strict=True)
-    return radar_cli.collect_appstore(conn, custom_queries=broad_queries, fetch_reviews=fetch_reviews,
-                                     exclude_reviews=exclude_reviews, include_comment_count=include_comment_count)
+    history = scheduled_history(BASE_DIR, conn, market_now())
+    result = radar_cli.collect_appstore(conn, custom_queries=broad_queries, fetch_reviews=fetch_reviews,
+                                       exclude_reviews=exclude_reviews, include_comment_count=include_comment_count,
+                                       history=history)
+    if history:
+        history.save()
+        if page_stats is not None:
+            page_stats.update(history.stats)
+    return result
 
 
 def scan_broad_wechat_and_web(conn: sqlite3.Connection, *, audit=None) -> int:
@@ -112,6 +123,8 @@ def scan_v2ex_pain_points(conn: sqlite3.Connection, *, review_sample=None, inclu
                     source_published_at=published,
                     published_time_source="v2ex_topic_created",
                 )
+                # Reply requests can be slow. Never hold a write lock across one.
+                conn.commit()
                 topic_id = it.get("id")
                 if replies and topic_id and topic_id not in seen_replies and len(seen_replies) < 16:
                     seen_replies.add(topic_id)
@@ -125,23 +138,28 @@ def scan_v2ex_pain_points(conn: sqlite3.Connection, *, review_sample=None, inclu
     return (added, comments_added) if include_comment_count else added
 
 
-def collect_discovery(conn, *, exclude_registered_reviews=False):
+def collect_discovery(conn, *, exclude_registered_reviews=False, failures=None):
     config = consumer_queries()
     as_of = market_now()
-    coverage = {}
     light = os.getenv("MR_SCOPE") == "market"
     scheduled = os.getenv("RADAR_SLOT") in SLOTS
     gaps = coverage_gaps(BASE_DIR, as_of.date()) if batch_id() else {}
     comment_gaps = coverage_gaps(BASE_DIR, as_of.date(), "comments") if batch_id() else {}
-    checks = {source: [] for source in ("Google Play", "TapTap", "Steam", "微信公众号检索", "V2EX", "小众软件论坛")}
     slot = (as_of.date().toordinal() * 3 + (0 if as_of.hour < 13 else 1 if as_of.hour < 17 else 2)) if batch_id() else 0
+    registered = {str(p["app_id"]) for p in product_manifest(BASE_DIR)["products"] if p.get("app_id")} if exclude_registered_reviews else set()
+    runner = MarketTasks(conn, as_of)
+    groups = []
 
-    def sampler(source):
+    def targets(key, name=None):
+        items = config.get(key, [])
+        return window_targets(items.items() if isinstance(items, dict) else items, name or key.replace("_", "-"), as_of)
+
+    def sampler(db, coverage, source):
         counts = coverage.setdefault(source, Counter(review_feeds_read=0, review_feeds_with_rows=0, review_rows_seen=0,
                                                      review_rows_in_window=0, review_rows_after_dedup=0, review_rows_sampled=0))
 
         def sample(rows):
-            selected, feed_counts = sample_daily_reviews(conn, rows, as_of=as_of)
+            selected, feed_counts = sample_daily_reviews(db, rows, as_of=as_of)
             counts["review_feeds_read"] += 1
             counts["review_feeds_with_rows"] += bool(feed_counts["review_rows_seen"])
             counts.update(feed_counts)
@@ -149,80 +167,129 @@ def collect_discovery(conn, *, exclude_registered_reviews=False):
 
         return sample
 
-    registered = {str(p["app_id"]) for p in product_manifest(BASE_DIR)["products"] if p.get("app_id")} if exclude_registered_reviews else set()
-    added = {}
+    def source(name, collect, *, audit=False, pages=False):
+        def run(db):
+            coverage, checks = {}, []
+            kwargs = {"audit": checks} if audit else {}
+            if name == "App Store" and scheduled:
+                kwargs["page_stats"] = {}
+            if name != "微信公众号检索":
+                kwargs["review_sample"] = sampler(db, coverage, name)
+            result = collect(db, **kwargs)
+            if pages:
+                signals = reviews = 0
+                for added, saved in result:
+                    signals += added
+                    reviews += saved
+            elif name == "微信公众号检索":
+                signals, reviews = result, 0
+            else:
+                signals, reviews = result
+            detail = dict(coverage.get(name, {}), new_signals=signals, review_rows_added=reviews)
+            if kwargs.get("page_stats"):
+                detail["pagination"] = kwargs["page_stats"]
+            if audit and batch_id():
+                detail.update(targets=checks, requests=sum(t.get("pages", 1) for t in checks
+                              if t["status"] not in ("skipped", "cooldown")),
+                              successful_requests=sum(t.get("successful_pages", t["status"] in ("read", "empty"))
+                                                      for t in checks))
+            return dict(sources={name: detail})
+        return name, run
+
+    def subscriptions(db):
+        accounts = targets("wechat_accounts")
+        report = collect_subscriptions(db, accounts, subscription_queries(BASE_DIR, config))
+        report["configured_targets"] = len(config["wechat_accounts"])
+        return dict(sources={"微信公众号订阅": report})
+
+    def discussions(db):
+        counts = {}
+        reports = collect_discussions(db, gaps, partial(sampler, db, counts))
+        return dict(sources={name: {**counts.get(name, {}), **report} for name, report in reports.items()})
+
+    def one_feed(name, db):
+        links = set()
+        reports = collect_public_feeds(db, [name], feed_gaps, forum_replies=True, originals=links, feeds_only=True)
+        return dict(sources=reports, originals=sorted(links))
+
+    wechat = [source("微信公众号检索", scan_broad_wechat_and_web, audit=True)]
+    if config.get("wechat_accounts"):
+        wechat.append(("微信公众号订阅", subscriptions))
+    groups.append(wechat)
+    groups.append([source("Google Play", lambda db, **kw: collect_google_play(
+        db, targets("google_play"), supplement=bool(comment_gaps.get("Google Play")), root=BASE_DIR, **kw),
+        audit=True, pages=True)])
     if not light or scheduled:
-        added["App Store"] = scan_broad_appstore(conn, review_sample=sampler("App Store"), exclude_reviews=registered,
-                                                  include_comment_count=True)
-    added["微信公众号检索"] = (scan_broad_wechat_and_web(conn, audit=checks["微信公众号检索"]), 0)
-    if accounts := config.get("wechat_accounts"):
-        assigned = window_targets(accounts, "wechat-accounts", as_of)
-        # Search all terms locally. Only network requests are divided between windows.
-        report = collect_subscriptions(conn, assigned, subscription_queries(BASE_DIR, config))
-        coverage["微信公众号订阅"] = dict(report, configured_targets=len(accounts))
-        added["微信公众号订阅"] = report["new_signals"], 0
-    for label, results in (
-        ("Google Play", collect_google_play(conn, window_targets(config.get("google_play", []), "google-play", as_of),
-                                             review_sample=sampler("Google Play"), audit=checks["Google Play"],
-                                             supplement=bool(comment_gaps.get("Google Play")), root=BASE_DIR)),
-        ("TapTap", collect_taptap(conn, window_targets(config.get("taptap", []), "taptap", as_of), review_sample=sampler("TapTap"), audit=checks["TapTap"])),
-        ("Steam", collect_steam(conn, window_targets(config["steam"], "steam", as_of), review_pages=3, review_sample=sampler("Steam"), offset=slot,
-                                focus=dict(window_targets(config.get("steam_focus", {}).items(), "steam-focus", as_of)), audit=checks["Steam"])),
-        ("Notion 模板", collect_notion(conn, [] if light else config["notion"], review_sample=sampler("Notion 模板"))),
-        ("京东服务", collect_jd(conn, [] if light else config["jd"])),
-    ):
-        signals_added = reviews_added = 0
-        for signals, reviews in results:
-            signals_added += signals
-            reviews_added += reviews
-        added[label] = signals_added, reviews_added
-        print(f"[DISCOVERY] {label}: 新增信号={signals_added}，新增评价={reviews_added}")
-    topics, replies = collect_appinn(conn, limit=4,
-                                     daily=bool(batch_id()), root=BASE_DIR, review_sample=sampler("小众软件论坛"),
-                                     audit=checks["小众软件论坛"])
-    added["小众软件论坛"] = topics, replies
-    print(f"[DISCOVERY] 小众软件论坛: 新增主帖={topics}，新增回帖={replies}")
-    added["V2EX"] = scan_v2ex_pain_points(conn,
-                                          review_sample=sampler("V2EX"), include_comment_count=True, audit=checks["V2EX"])
+        groups.append([source("App Store", partial(scan_broad_appstore, exclude_reviews=registered,
+                                                    include_comment_count=True))])
+    groups.extend([
+        [source("Steam", lambda db, **kw: collect_steam(db, targets("steam"), review_pages=3, offset=slot,
+                                                      focus=dict(targets("steam_focus")), **kw), audit=True, pages=True)],
+        [source("TapTap", lambda db, **kw: collect_taptap(db, targets("taptap"), **kw), audit=True, pages=True)],
+        [source("小众软件论坛", partial(collect_appinn, limit=4, daily=bool(batch_id()), root=BASE_DIR), audit=True)],
+        [source("V2EX", partial(scan_v2ex_pain_points, include_comment_count=True), audit=True)],
+        [source("Notion 模板", lambda db, **kw: collect_notion(db, [] if light else config["notion"], **kw), pages=True)],
+        [source("京东服务", lambda db, **kw: collect_jd(db, [] if light else config["jd"]), pages=True)],
+    ])
+    assigned, retries = [], []
     if batch_id():
-        feeds = config.get("public_feeds", [])
-        assigned = window_targets(feeds, "public-feeds", as_of)
+        directories = targets("wechat_directories") if config.get("wechat_directories") else None
+        if directories is not None:
+            def read_directories(db):
+                queue, report = wechat_directory.collect(BASE_DIR, directories, as_of, conn=db)
+                return dict(sources={"微信公众号目录": report}, queue=queue)
+
+            groups.insert(3, [("微信公众号目录", read_directories)])
+        groups.append([("公开讨论", discussions)])
         feed_gaps = {**gaps, "小众软件": gaps.get("小众软件论坛", 0)}
-        active = [name for name in feeds if name in assigned or feed_gaps.get(name)]
+        assigned, retries = scheduled_feeds(BASE_DIR, config.get("public_feeds", []), feed_gaps, as_of)
+        for name in sorted(assigned + retries, key=lambda key: -feed_gaps.get(key, 0)):
+            groups.append([(name, partial(one_feed, name))])
+
+    results = runner.run(groups)
+    coverage = {name: detail for result in results.values() for name, detail in result["sources"].items()}
+    if batch_id():
+        # Original articles and V2EX supplements must see completed subscriptions and topics.
+        links = {link for result in results.values() for link in result.get("originals", [])}
         tabs = config.get("v2ex_feeds", [])
-        if any(row.get("status") in ("http_401", "http_403", "http_429") for row in checks["V2EX"]):
+        if any(row["status"] in ("http_401", "http_403", "http_429") for row in coverage["V2EX"].get("targets", [])):
             tabs = []
         elif not gaps["V2EX"]:
-            tabs = window_targets(tabs, "v2ex-feeds", as_of)
-        directories = config.get("wechat_directories", {})
-        assigned_directories = window_targets(directories.items(), "wechat-directories", as_of) if directories else None
-        discussions = collect_public_feeds(conn, active, feed_gaps, v2ex_tabs=tabs,
-                                           directories=assigned_directories, forum_replies=True)
-        discussions.update(collect_discussions(conn, gaps, sampler))
-        for name, details in discussions.items():
-            coverage[name] = {**coverage.get(name, {}), **details}
-            added[name] = (details["new_signals"], details["review_rows_added"])
-        for name, entries in checks.items():
-            coverage[name] = dict(coverage.get(name, {}), targets=entries, requests=sum(
-                t.get("pages", 1) for t in entries if t["status"] not in ("skipped", "cooldown")),
-                successful_requests=sum(t.get("successful_pages", t["status"] in ("read", "empty")) for t in entries))
-    for source, key in (("Google Play", "google_play"), ("TapTap", "taptap"), ("Notion 模板", "notion")):
-        coverage[source]["configured_targets"] = len(config.get(key, ()))
+            tabs = targets("v2ex_feeds")
+        prepared = results.get("微信公众号目录", {})
+        directory_result = (prepared["queue"], coverage["微信公众号目录"]) if "queue" in prepared else None
+
+        def follow_up(db):
+            return dict(sources=collect_public_feeds(db, [], feed_gaps, v2ex_tabs=tabs,
+                                                     directories=directories if directory_result else None,
+                                                     directory_result=directory_result,
+                                                     forum_replies=True, originals=links))
+
+        for result in runner.run([[("公众号原文及 V2EX 订阅", follow_up)]]).values():
+            coverage.update(result["sources"])
+    for name, key in (("Google Play", "google_play"), ("TapTap", "taptap"), ("Notion 模板", "notion")):
+        coverage[name]["configured_targets"] = len(config.get(key, ()))
     write_collection_coverage(BASE_DIR, "market", {
         "assigned_targets": {
-            name: len(window_targets(config.get(key, []), name, as_of))
+            name: len(targets(key, name))
             for key, name in (("appstore", "app-store"), ("google_play", "google-play"), ("taptap", "taptap"),
                               ("steam", "steam"), ("steam_focus", "steam-focus"), ("wechat", "wechat"))
             if name != "app-store" or scheduled or not light
         },
+        "scheduled": os.getenv("RADAR_SLOT", "manual"),
+        "assigned_feeds": assigned, "retry_feeds": retries,
+        "timings": runner.timings, "failed_sources": sorted(runner.failed),
         "review_window_hours": DAILY_REVIEW_WINDOW_HOURS,
-        "review_window_end": as_of.isoformat(timespec="seconds"),
+        "review_window_end": as_of.isoformat(),
         "reviews_per_source_day": None,
         "registered_app_reviews_collected_separately": len(registered),
-        "sources": {source: {**coverage.get(source, {}), "new_signals": signals, "review_rows_added": reviews}
-                    for source, (signals, reviews) in added.items()},
+        "sources": coverage,
     }, day=as_of.date())
-    return {source: signals for source, (signals, _) in added.items()}
+    if failures is not None:
+        failures.extend(runner.failed)
+    elif runner.failed:
+        raise RuntimeError("市场来源未完成 " + "、".join(runner.failed))
+    return {source: details["new_signals"] for source, details in coverage.items()}
 
 
 def collect_known_consumer_reviews(conn, *, sources=None):

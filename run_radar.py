@@ -13,6 +13,7 @@ import json
 import pathlib
 import re
 import threading
+import time
 import subprocess
 import sys
 import webbrowser
@@ -25,8 +26,13 @@ PY = sys.executable
 
 def run_script(script_name: str, extra_args=None) -> int:
     cmd = [PY, "-X", "utf8", str(SCRIPTS / script_name)] + (extra_args or [])
-    print("\n>>> 执行:", " ".join(cmd))
-    return subprocess.run(cmd, cwd=str(ROOT)).returncode
+    print("\n>>> 执行:", " ".join(cmd), flush=True)
+    started = time.monotonic()
+    code = subprocess.run(cmd, cwd=str(ROOT)).returncode
+    if os.getenv("MR_BATCH_ID"):
+        stage = extra_args[0] if extra_args else script_name
+        print(f"[采集步骤] {stage} {time.monotonic() - started:.2f}s exit={code}", flush=True)
+    return code
 
 
 def ensure_playwright():
@@ -77,6 +83,13 @@ class BatchProgress:
                 elif not state.get("failed_steps") and not self.path.exists():
                     self.complete = True
 
+    def save(self):
+        self.path.parent.mkdir(parents=True, exist_ok=True)
+        state = dict(self.meta, started=os.environ["MR_WINDOW_END"], completed_steps=sorted(self.done))
+        temp = self.path.with_suffix(".tmp")
+        temp.write_text(json.dumps(state), encoding="utf-8")
+        temp.replace(self.path)
+
     def run(self, name, args=None):
         step = name if not args else args[0]
         if step in self.done:
@@ -87,11 +100,7 @@ class BatchProgress:
                 self.failed[step] = code
             else:
                 self.done.add(step)
-            self.path.parent.mkdir(parents=True, exist_ok=True)
-            state = dict(self.meta, started=os.environ["MR_WINDOW_END"], completed_steps=sorted(self.done))
-            temp = self.path.with_suffix(".tmp")
-            temp.write_text(json.dumps(state), encoding="utf-8")
-            temp.replace(self.path)
+            self.save()
         return code
 
 
@@ -133,6 +142,9 @@ def _collect(daily, history, allow_partial, publish_comments, market_only, progr
         restore_status = run_script("radar_cli.py", ["restore-published-comments"])
         if restore_status:
             return restore_status
+    if progress:
+        # Preserve the original sampling window even if the first source is interrupted.
+        progress.save()
     with ThreadPoolExecutor(max_workers=4) as pool:
         tasks = [] if market_only else [pool.submit(run, "collect_institutions.py", [domain] + (["--history"] if history else [])) for domain in ("policy", "enterprise")]
         if market_only:
@@ -146,6 +158,11 @@ def _collect(daily, history, allow_partial, publish_comments, market_only, progr
                 pool.submit(collect_market, run),
             ))
         statuses = [task.result() for task in tasks]
+    if progress and publish_comments and "update-market" in progress.failed:
+        # Exit 3 means individual sources failed but radar_cli finished the archive.
+        # An interrupted writer must leave the batch open for checkpoint recovery.
+        if progress.failed["update-market"] != 3:
+            return progress.failed["update-market"]
     scheduled_feedback = daily and os.getenv("RADAR_SLOT") in ("20 1 * * *", "20 6 * * *")
     if not history and (not market_only or scheduled_feedback):
         product_args = ["collect-product-feedback"] + (["--daily-sample"] if daily else [])
