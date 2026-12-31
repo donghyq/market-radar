@@ -1,12 +1,12 @@
 {
   "day": "2026-12-31",
-  "observed_at": "2026-12-31T08:02:29+00:00",
+  "observed_at": "2026-12-31T14:38:39+00:00",
   "sources": {
     "GitHub": [
       {
         "status": "read",
         "parsed": 30,
-        "new_signals": 1
+        "new_signals": 0
       },
       {
         "status": "read",
@@ -18,14 +18,20 @@
       {
         "status": "read",
         "parsed": 20,
+        "comments": 9,
+        "new_signals": 8
+      },
+      {
+        "status": "read",
+        "parsed": 9,
         "comments": 0,
         "new_signals": 0
       },
       {
         "status": "read",
-        "parsed": 16,
+        "parsed": 20,
         "comments": 0,
-        "new_signals": 1
+        "new_signals": 0
       }
     ],
     "微信公众号检索": [
@@ -34,7 +40,7 @@
       }
     ]
   },
-  "new_signals": 2,
-  "batch_id": "actions-52927917308",
-  "window_end": "2026-12-31T16:02:23+08:00"
+  "new_signals": 8,
+  "batch_id": "actions-52983240801",
+  "window_end": "2026-12-31T22:38:30+08:00"
 }

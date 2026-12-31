@@ -1,52 +1,49 @@
 {
   "day": "2026-12-31",
-  "observed_at": "2026-12-31T08:07:45+00:00",
+  "observed_at": "2026-12-31T14:43:35+00:00",
   "source": "App Store",
   "review_pages": 6,
-  "assigned_targets": 3,
+  "assigned_targets": 2,
   "pagination": {
-    "pages_read": 3,
+    "pages_read": 7,
     "overlap_stops": 0,
-    "cutoff_stops": 0
+    "cutoff_stops": 1
   },
   "review_window_hours": 72,
-  "review_window_end": "2026-12-31T16:02:23+08:00",
+  "review_window_end": "2026-12-31T22:38:30+08:00",
   "reviews_per_source_day": null,
   "targets": [
     {
-      "product": "duolingo-ios",
+      "product": "deepseek-ios",
       "catalog_status": "read",
-      "review_status": "empty_feed",
-      "added_comments": 0,
-      "visible_reviews": 0,
-      "reviews_in_window": 0,
-      "reviews_after_dedup": 0,
-      "sampled_reviews": 0,
-      "visible_by_source_day": {}
+      "review_status": "sampled",
+      "added_comments": 31,
+      "visible_reviews": 50,
+      "reviews_in_window": 31,
+      "reviews_after_dedup": 31,
+      "sampled_reviews": 31,
+      "visible_by_source_day": {
+        "2026-12-30": 9,
+        "2026-12-29": 21,
+        "2026-12-28": 14,
+        "2026-12-27": 6
+      }
     },
     {
-      "product": "bilibili-ios",
+      "product": "doubao-ios",
       "catalog_status": "read",
-      "review_status": "empty_feed",
-      "added_comments": 0,
-      "visible_reviews": 0,
-      "reviews_in_window": 0,
-      "reviews_after_dedup": 0,
-      "sampled_reviews": 0,
-      "visible_by_source_day": {}
-    },
-    {
-      "product": "netease-cloudmusic-ios",
-      "catalog_status": "read",
-      "review_status": "empty_feed",
-      "added_comments": 0,
-      "visible_reviews": 0,
-      "reviews_in_window": 0,
-      "reviews_after_dedup": 0,
-      "sampled_reviews": 0,
-      "visible_by_source_day": {}
+      "review_status": "sampled",
+      "added_comments": 300,
+      "visible_reviews": 300,
+      "reviews_in_window": 300,
+      "reviews_after_dedup": 300,
+      "sampled_reviews": 300,
+      "visible_by_source_day": {
+        "2026-12-30": 117,
+        "2026-12-29": 183
+      }
     }
   ],
-  "batch_id": "actions-52927917308",
-  "window_end": "2026-12-31T16:02:23+08:00"
+  "batch_id": "actions-52983240801",
+  "window_end": "2026-12-31T22:38:30+08:00"
 }
