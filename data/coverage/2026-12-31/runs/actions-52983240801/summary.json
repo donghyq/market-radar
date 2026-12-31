@@ -1,0 +1,4394 @@
+{
+  "batch_id": "actions-52983240801",
+  "scope": "market",
+  "started": "2026-12-31T22:38:30+08:00",
+  "checked": "2026-12-31T14:43:40+00:00",
+  "new_signals": 103,
+  "new_comments": 515,
+  "success": "2026-12-31T14:43:40+00:00",
+  "changed": "2026-12-31T14:43:40+00:00",
+  "partial": true,
+  "scheduled": "20 6 * * *",
+  "alerts": [
+    "V2EX · http_404",
+    "微信公众号原文 · restricted",
+    "微信公众号检索 · cooldown"
+  ],
+  "next_due": "2027-01-01T10:50:00+08:00",
+  "items": [
+    {
+      "key": "s:19560",
+      "first_at": "2026-12-31T14:38:35+00:00",
+      "platform": "B站",
+      "age": "24h",
+      "evidence": "context",
+      "topic": "general_tools",
+      "rule_ids": [
+        "payment-topic"
+      ]
+    },
+    {
+      "key": "s:19561",
+      "first_at": "2026-12-31T14:38:35+00:00",
+      "platform": "B站",
+      "age": "24h",
+      "evidence": "context",
+      "topic": "general_tools",
+      "rule_ids": []
+    },
+    {
+      "key": "s:19562",
+      "first_at": "2026-12-31T14:38:35+00:00",
+      "platform": "B站",
+      "age": "24h",
+      "evidence": "context",
+      "topic": "ai",
+      "rule_ids": []
+    },
+    {
+      "key": "s:19563",
+      "first_at": "2026-12-31T14:38:35+00:00",
+      "platform": "B站",
+      "age": "24h",
+      "evidence": "context",
+      "topic": "ai",
+      "rule_ids": [
+        "payment-topic"
+      ]
+    },
+    {
+      "key": "c:B站:328632948864",
+      "first_at": "2026-12-31T14:38:35+00:00",
+      "platform": "B站",
+      "age": "comment"
+    },
+    {
+      "key": "c:B站:328633052112",
+      "first_at": "2026-12-31T14:38:35+00:00",
+      "platform": "B站",
+      "age": "comment"
+    },
+    {
+      "key": "s:19564",
+      "first_at": "2026-12-31T14:38:36+00:00",
+      "platform": "B站",
+      "age": "72h",
+      "evidence": "context",
+      "topic": "ai",
+      "rule_ids": [
+        "payment-topic"
+      ]
+    },
+    {
+      "key": "c:B站:324732450529",
+      "first_at": "2026-12-31T14:38:36+00:00",
+      "platform": "B站",
+      "age": "comment"
+    },
+    {
+      "key": "c:B站:328561477984",
+      "first_at": "2026-12-31T14:38:36+00:00",
+      "platform": "B站",
+      "age": "comment"
+    },
+    {
+      "key": "c:B站:328572007600",
+      "first_at": "2026-12-31T14:38:36+00:00",
+      "platform": "B站",
+      "age": "comment"
+    },
+    {
+      "key": "c:B站:328575791936",
+      "first_at": "2026-12-31T14:38:36+00:00",
+      "platform": "B站",
+      "age": "comment"
+    },
+    {
+      "key": "s:19565",
+      "first_at": "2026-12-31T14:38:37+00:00",
+      "platform": "B站",
+      "age": "72h",
+      "evidence": "context",
+      "topic": "ai",
+      "rule_ids": []
+    },
+    {
+      "key": "s:19566",
+      "first_at": "2026-12-31T14:38:37+00:00",
+      "platform": "B站",
+      "age": "72h",
+      "evidence": "context",
+      "topic": "ai",
+      "rule_ids": [],
+      "text_id": "c9dda893cf526fa1f958634671c82d3e78e156e98916d5b4d438f06c81a27b6c"
+    },
+    {
+      "key": "s:19567",
+      "first_at": "2026-12-31T14:38:37+00:00",
+      "platform": "B站",
+      "age": "72h",
+      "evidence": "context",
+      "topic": "ai",
+      "rule_ids": []
+    },
+    {
+      "key": "c:B站:324688371841",
+      "first_at": "2026-12-31T14:38:37+00:00",
+      "platform": "B站",
+      "age": "comment"
+    },
+    {
+      "key": "c:B站:324708064593",
+      "first_at": "2026-12-31T14:38:37+00:00",
+      "platform": "B站",
+      "age": "comment"
+    },
+    {
+      "key": "c:B站:328572385184",
+      "first_at": "2026-12-31T14:38:37+00:00",
+      "platform": "B站",
+      "age": "comment"
+    },
+    {
+      "key": "s:19568",
+      "first_at": "2026-12-31T14:38:59+00:00",
+      "platform": "微信公众号",
+      "age": "72h",
+      "evidence": "context",
+      "topic": "ai",
+      "rule_ids": []
+    },
+    {
+      "key": "s:19569",
+      "first_at": "2026-12-31T14:38:59+00:00",
+      "platform": "微信公众号",
+      "age": "72h",
+      "evidence": "context",
+      "topic": "ai",
+      "rule_ids": []
+    },
+    {
+      "key": "s:19570",
+      "first_at": "2026-12-31T14:38:59+00:00",
+      "platform": "微信公众号",
+      "age": "72h",
+      "evidence": "context",
+      "topic": "developer",
+      "rule_ids": []
+    },
+    {
+      "key": "c:App Store:14971601346",
+      "first_at": "2026-12-31T14:39:01+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "s:19571",
+      "first_at": "2026-12-31T14:39:03+00:00",
+      "platform": "微信公众号",
+      "age": "72h",
+      "evidence": "context",
+      "topic": "developer",
+      "rule_ids": []
+    },
+    {
+      "key": "c:App Store:14970232847",
+      "first_at": "2026-12-31T14:39:04+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14972100569",
+      "first_at": "2026-12-31T14:39:05+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14972266883",
+      "first_at": "2026-12-31T14:39:05+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14972300217",
+      "first_at": "2026-12-31T14:39:05+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14972482308",
+      "first_at": "2026-12-31T14:39:05+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14972765959",
+      "first_at": "2026-12-31T14:39:05+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14973085852",
+      "first_at": "2026-12-31T14:39:05+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14973244817",
+      "first_at": "2026-12-31T14:39:05+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14973639476",
+      "first_at": "2026-12-31T14:39:05+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14975829036",
+      "first_at": "2026-12-31T14:39:05+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14975839013",
+      "first_at": "2026-12-31T14:39:05+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14975853124",
+      "first_at": "2026-12-31T14:39:05+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14976295962",
+      "first_at": "2026-12-31T14:39:05+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14976625486",
+      "first_at": "2026-12-31T14:39:05+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14976852961",
+      "first_at": "2026-12-31T14:39:05+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14976903400",
+      "first_at": "2026-12-31T14:39:05+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14977053048",
+      "first_at": "2026-12-31T14:39:05+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14977059435",
+      "first_at": "2026-12-31T14:39:05+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "s:19572",
+      "first_at": "2026-12-31T14:39:07+00:00",
+      "platform": "微信公众号",
+      "age": "72h",
+      "evidence": "context",
+      "topic": "ai",
+      "rule_ids": []
+    },
+    {
+      "key": "s:19573",
+      "first_at": "2026-12-31T14:39:07+00:00",
+      "platform": "微信公众号",
+      "age": "24h",
+      "evidence": "context",
+      "topic": "ai",
+      "rule_ids": [
+        "setup-topic"
+      ]
+    },
+    {
+      "key": "s:19574",
+      "first_at": "2026-12-31T14:39:07+00:00",
+      "platform": "微信公众号",
+      "age": "72h",
+      "evidence": "context",
+      "topic": "ai",
+      "rule_ids": []
+    },
+    {
+      "key": "s:19575",
+      "first_at": "2026-12-31T14:39:07+00:00",
+      "platform": "微信公众号",
+      "age": "72h",
+      "evidence": "context",
+      "topic": "media",
+      "rule_ids": []
+    },
+    {
+      "key": "s:19576",
+      "first_at": "2026-12-31T14:39:09+00:00",
+      "platform": "App Store",
+      "age": "excluded"
+    },
+    {
+      "key": "c:App Store:14972276706",
+      "first_at": "2026-12-31T14:39:10+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "s:19577",
+      "first_at": "2026-12-31T14:39:11+00:00",
+      "platform": "微信公众号",
+      "age": "72h",
+      "evidence": "context",
+      "topic": "developer",
+      "rule_ids": []
+    },
+    {
+      "key": "c:App Store:14973075688",
+      "first_at": "2026-12-31T14:39:12+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "s:19578",
+      "first_at": "2026-12-31T14:39:13+00:00",
+      "platform": "App Store",
+      "age": "excluded"
+    },
+    {
+      "key": "c:App Store:14971711043",
+      "first_at": "2026-12-31T14:39:14+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14972539008",
+      "first_at": "2026-12-31T14:39:14+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14973314050",
+      "first_at": "2026-12-31T14:39:14+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14976590701",
+      "first_at": "2026-12-31T14:39:14+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:Google Play:b717a1af-d073-448b-9c39-179a0b6c6102",
+      "first_at": "2026-12-31T14:39:14+00:00",
+      "platform": "Google Play",
+      "age": "comment"
+    },
+    {
+      "key": "c:Google Play:d93e6c8a-d9fa-44df-b9eb-2d8a9ee8a22d",
+      "first_at": "2026-12-31T14:39:14+00:00",
+      "platform": "Google Play",
+      "age": "comment"
+    },
+    {
+      "key": "c:Google Play:e95a8705-c569-4fd4-afbe-52a3387d32aa",
+      "first_at": "2026-12-31T14:39:14+00:00",
+      "platform": "Google Play",
+      "age": "comment"
+    },
+    {
+      "key": "s:19579",
+      "first_at": "2026-12-31T14:39:15+00:00",
+      "platform": "微信公众号",
+      "age": "72h",
+      "evidence": "context",
+      "topic": "general_tools",
+      "rule_ids": [],
+      "text_id": "58117ba2712a25f1edbae85c05485c011df6d770184148794e04abd5f2f7c6f5"
+    },
+    {
+      "key": "s:19580",
+      "first_at": "2026-12-31T14:39:15+00:00",
+      "platform": "微信公众号",
+      "age": "72h",
+      "evidence": "context",
+      "topic": "ai",
+      "rule_ids": []
+    },
+    {
+      "key": "s:19581",
+      "first_at": "2026-12-31T14:39:15+00:00",
+      "platform": "微信公众号",
+      "age": "72h",
+      "evidence": "context",
+      "topic": "ai",
+      "rule_ids": [
+        "compute-cost"
+      ]
+    },
+    {
+      "key": "s:19582",
+      "first_at": "2026-12-31T14:39:15+00:00",
+      "platform": "微信公众号",
+      "age": "24h",
+      "evidence": "context",
+      "topic": "network",
+      "rule_ids": [
+        "education-topic"
+      ]
+    },
+    {
+      "key": "c:App Store:14971813089",
+      "first_at": "2026-12-31T14:39:16+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14973443926",
+      "first_at": "2026-12-31T14:39:18+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "s:19583",
+      "first_at": "2026-12-31T14:39:21+00:00",
+      "platform": "Steam",
+      "age": "excluded"
+    },
+    {
+      "key": "s:19584",
+      "first_at": "2026-12-31T14:39:21+00:00",
+      "platform": "Steam",
+      "age": "excluded"
+    },
+    {
+      "key": "s:19585",
+      "first_at": "2026-12-31T14:39:23+00:00",
+      "platform": "微信公众号",
+      "age": "72h",
+      "evidence": "context",
+      "topic": "developer",
+      "rule_ids": []
+    },
+    {
+      "key": "s:19586",
+      "first_at": "2026-12-31T14:39:23+00:00",
+      "platform": "微信公众号",
+      "age": "72h",
+      "evidence": "context",
+      "topic": "media",
+      "rule_ids": []
+    },
+    {
+      "key": "c:TapTap:51844279",
+      "first_at": "2026-12-31T14:39:28+00:00",
+      "platform": "TapTap",
+      "age": "comment"
+    },
+    {
+      "key": "c:TapTap:51845567",
+      "first_at": "2026-12-31T14:39:28+00:00",
+      "platform": "TapTap",
+      "age": "comment"
+    },
+    {
+      "key": "c:TapTap:51847647",
+      "first_at": "2026-12-31T14:39:28+00:00",
+      "platform": "TapTap",
+      "age": "comment"
+    },
+    {
+      "key": "c:TapTap:51849655",
+      "first_at": "2026-12-31T14:39:28+00:00",
+      "platform": "TapTap",
+      "age": "comment"
+    },
+    {
+      "key": "c:TapTap:51849840",
+      "first_at": "2026-12-31T14:39:28+00:00",
+      "platform": "TapTap",
+      "age": "comment"
+    },
+    {
+      "key": "c:TapTap:51850084",
+      "first_at": "2026-12-31T14:39:28+00:00",
+      "platform": "TapTap",
+      "age": "comment"
+    },
+    {
+      "key": "c:TapTap:51858204",
+      "first_at": "2026-12-31T14:39:28+00:00",
+      "platform": "TapTap",
+      "age": "comment"
+    },
+    {
+      "key": "c:TapTap:51858669",
+      "first_at": "2026-12-31T14:39:28+00:00",
+      "platform": "TapTap",
+      "age": "comment"
+    },
+    {
+      "key": "c:TapTap:51859063",
+      "first_at": "2026-12-31T14:39:28+00:00",
+      "platform": "TapTap",
+      "age": "comment"
+    },
+    {
+      "key": "c:TapTap:51859725",
+      "first_at": "2026-12-31T14:39:28+00:00",
+      "platform": "TapTap",
+      "age": "comment"
+    },
+    {
+      "key": "c:V2EX开发者与需求社区(实时API):18445300",
+      "first_at": "2026-12-31T14:39:29+00:00",
+      "platform": "V2EX",
+      "age": "comment"
+    },
+    {
+      "key": "c:V2EX开发者与需求社区(实时API):18445308",
+      "first_at": "2026-12-31T14:39:29+00:00",
+      "platform": "V2EX",
+      "age": "comment"
+    },
+    {
+      "key": "c:V2EX开发者与需求社区(实时API):18445374",
+      "first_at": "2026-12-31T14:39:29+00:00",
+      "platform": "V2EX",
+      "age": "comment"
+    },
+    {
+      "key": "s:19587",
+      "first_at": "2026-12-31T14:39:29+00:00",
+      "platform": "V2EX",
+      "age": "24h",
+      "evidence": "eligible",
+      "topic": "network",
+      "rule_ids": [
+        "request-feature",
+        "setup-topic"
+      ],
+      "text_id": "c2b8e2a11c9ffa59d7966cadd20a443468e1470d45a4d2bbfbdece15098a0e22"
+    },
+    {
+      "key": "s:19588",
+      "first_at": "2026-12-31T14:39:29+00:00",
+      "platform": "V2EX",
+      "age": "24h",
+      "evidence": "eligible",
+      "topic": "media",
+      "rule_ids": [
+        "report-fault"
+      ],
+      "text_id": "80b8c748a4e93360d78eba7af5ea0d1d8ae670b88a2ce679053b56801cc2a00a"
+    },
+    {
+      "key": "s:19589",
+      "first_at": "2026-12-31T14:39:29+00:00",
+      "platform": "V2EX",
+      "age": "24h",
+      "evidence": "context",
+      "topic": "network",
+      "rule_ids": [
+        "setup-topic"
+      ],
+      "text_id": "e40ecb2acabc566e93b75c6a610a9837a0a0c50eb6238a50f1515d2293afaba9"
+    },
+    {
+      "key": "s:19590",
+      "first_at": "2026-12-31T14:39:29+00:00",
+      "platform": "V2EX",
+      "age": "24h",
+      "evidence": "context",
+      "topic": "network",
+      "rule_ids": [],
+      "text_id": "4a2915fdfd74b911fa882aa57d87454f789adef6b58c439766372d85bb84d23c"
+    },
+    {
+      "key": "s:19591",
+      "first_at": "2026-12-31T14:39:29+00:00",
+      "platform": "V2EX",
+      "age": "24h",
+      "evidence": "context",
+      "topic": "games",
+      "rule_ids": [
+        "education-topic"
+      ],
+      "text_id": "85ae683b24a2a813a41ad04461f464e9498cd60ede1bffd1764d02222c9d1074"
+    },
+    {
+      "key": "s:19592",
+      "first_at": "2026-12-31T14:39:29+00:00",
+      "platform": "V2EX",
+      "age": "24h",
+      "evidence": "context",
+      "topic": "developer",
+      "rule_ids": [
+        "setup-topic"
+      ],
+      "text_id": "c620e719f2424da04eff11e2cd8da8335406e861338ff944c06634376ab5315e"
+    },
+    {
+      "key": "c:V2EX开发者与需求社区(实时API):18444593",
+      "first_at": "2026-12-31T14:39:30+00:00",
+      "platform": "V2EX",
+      "age": "comment"
+    },
+    {
+      "key": "c:V2EX开发者与需求社区(实时API):18444759",
+      "first_at": "2026-12-31T14:39:30+00:00",
+      "platform": "V2EX",
+      "age": "comment"
+    },
+    {
+      "key": "c:V2EX开发者与需求社区(实时API):18444994",
+      "first_at": "2026-12-31T14:39:30+00:00",
+      "platform": "V2EX",
+      "age": "comment"
+    },
+    {
+      "key": "c:V2EX开发者与需求社区(实时API):18445018",
+      "first_at": "2026-12-31T14:39:30+00:00",
+      "platform": "V2EX",
+      "age": "comment"
+    },
+    {
+      "key": "c:V2EX开发者与需求社区(实时API):18445162",
+      "first_at": "2026-12-31T14:39:30+00:00",
+      "platform": "V2EX",
+      "age": "comment"
+    },
+    {
+      "key": "s:19593",
+      "first_at": "2026-12-31T14:39:32+00:00",
+      "platform": "Stack Overflow",
+      "age": "24h",
+      "evidence": "context",
+      "topic": "general_tools",
+      "rule_ids": []
+    },
+    {
+      "key": "s:19594",
+      "first_at": "2026-12-31T14:39:33+00:00",
+      "platform": "Hacker News",
+      "age": "24h",
+      "evidence": "context",
+      "topic": "unclassified",
+      "rule_ids": [],
+      "text_id": "16c4cf677e5e9a5a5eb1f1b8d2da7a4f14cc375026fc809a0f5ae2aa6ecc0805"
+    },
+    {
+      "key": "s:19595",
+      "first_at": "2026-12-31T14:39:33+00:00",
+      "platform": "Hacker News",
+      "age": "24h",
+      "evidence": "context",
+      "topic": "communication",
+      "rule_ids": [
+        "compute-cost"
+      ],
+      "text_id": "e9a15ddbbd3a8be511a1ad87135329f044a1689bdf8b90497a4e2fc266899a80"
+    },
+    {
+      "key": "c:Hacker News:51130192",
+      "first_at": "2026-12-31T14:39:33+00:00",
+      "platform": "Hacker News",
+      "age": "comment"
+    },
+    {
+      "key": "c:Hacker News:51130362",
+      "first_at": "2026-12-31T14:39:33+00:00",
+      "platform": "Hacker News",
+      "age": "comment"
+    },
+    {
+      "key": "c:Hacker News:51130663",
+      "first_at": "2026-12-31T14:39:33+00:00",
+      "platform": "Hacker News",
+      "age": "comment"
+    },
+    {
+      "key": "c:Hacker News:51130775",
+      "first_at": "2026-12-31T14:39:33+00:00",
+      "platform": "Hacker News",
+      "age": "comment"
+    },
+    {
+      "key": "c:Hacker News:51132320",
+      "first_at": "2026-12-31T14:39:33+00:00",
+      "platform": "Hacker News",
+      "age": "comment"
+    },
+    {
+      "key": "c:Hacker News:51132994",
+      "first_at": "2026-12-31T14:39:33+00:00",
+      "platform": "Hacker News",
+      "age": "comment"
+    },
+    {
+      "key": "c:Hacker News:51132996",
+      "first_at": "2026-12-31T14:39:33+00:00",
+      "platform": "Hacker News",
+      "age": "comment"
+    },
+    {
+      "key": "c:Hacker News:51133237",
+      "first_at": "2026-12-31T14:39:33+00:00",
+      "platform": "Hacker News",
+      "age": "comment"
+    },
+    {
+      "key": "c:Hacker News:51130061",
+      "first_at": "2026-12-31T14:39:34+00:00",
+      "platform": "Hacker News",
+      "age": "comment"
+    },
+    {
+      "key": "c:Hacker News:51130067",
+      "first_at": "2026-12-31T14:39:34+00:00",
+      "platform": "Hacker News",
+      "age": "comment"
+    },
+    {
+      "key": "c:Hacker News:51130105",
+      "first_at": "2026-12-31T14:39:34+00:00",
+      "platform": "Hacker News",
+      "age": "comment"
+    },
+    {
+      "key": "c:Hacker News:51130160",
+      "first_at": "2026-12-31T14:39:34+00:00",
+      "platform": "Hacker News",
+      "age": "comment"
+    },
+    {
+      "key": "c:Hacker News:51130452",
+      "first_at": "2026-12-31T14:39:34+00:00",
+      "platform": "Hacker News",
+      "age": "comment"
+    },
+    {
+      "key": "c:Hacker News:51130462",
+      "first_at": "2026-12-31T14:39:34+00:00",
+      "platform": "Hacker News",
+      "age": "comment"
+    },
+    {
+      "key": "c:Hacker News:51130978",
+      "first_at": "2026-12-31T14:39:34+00:00",
+      "platform": "Hacker News",
+      "age": "comment"
+    },
+    {
+      "key": "c:Hacker News:51130999",
+      "first_at": "2026-12-31T14:39:34+00:00",
+      "platform": "Hacker News",
+      "age": "comment"
+    },
+    {
+      "key": "c:Hacker News:51131022",
+      "first_at": "2026-12-31T14:39:34+00:00",
+      "platform": "Hacker News",
+      "age": "comment"
+    },
+    {
+      "key": "c:Hacker News:51131039",
+      "first_at": "2026-12-31T14:39:34+00:00",
+      "platform": "Hacker News",
+      "age": "comment"
+    },
+    {
+      "key": "c:Hacker News:51131341",
+      "first_at": "2026-12-31T14:39:34+00:00",
+      "platform": "Hacker News",
+      "age": "comment"
+    },
+    {
+      "key": "c:Hacker News:51131376",
+      "first_at": "2026-12-31T14:39:34+00:00",
+      "platform": "Hacker News",
+      "age": "comment"
+    },
+    {
+      "key": "c:Hacker News:51131604",
+      "first_at": "2026-12-31T14:39:34+00:00",
+      "platform": "Hacker News",
+      "age": "comment"
+    },
+    {
+      "key": "c:Hacker News:51131716",
+      "first_at": "2026-12-31T14:39:34+00:00",
+      "platform": "Hacker News",
+      "age": "comment"
+    },
+    {
+      "key": "c:Hacker News:51132058",
+      "first_at": "2026-12-31T14:39:34+00:00",
+      "platform": "Hacker News",
+      "age": "comment"
+    },
+    {
+      "key": "c:Hacker News:51132093",
+      "first_at": "2026-12-31T14:39:34+00:00",
+      "platform": "Hacker News",
+      "age": "comment"
+    },
+    {
+      "key": "c:Hacker News:51132156",
+      "first_at": "2026-12-31T14:39:34+00:00",
+      "platform": "Hacker News",
+      "age": "comment"
+    },
+    {
+      "key": "c:Hacker News:51132211",
+      "first_at": "2026-12-31T14:39:34+00:00",
+      "platform": "Hacker News",
+      "age": "comment"
+    },
+    {
+      "key": "c:Hacker News:51132498",
+      "first_at": "2026-12-31T14:39:34+00:00",
+      "platform": "Hacker News",
+      "age": "comment"
+    },
+    {
+      "key": "c:Hacker News:51132972",
+      "first_at": "2026-12-31T14:39:34+00:00",
+      "platform": "Hacker News",
+      "age": "comment"
+    },
+    {
+      "key": "s:19596",
+      "first_at": "2026-12-31T14:39:35+00:00",
+      "platform": "微信公众号",
+      "age": "72h",
+      "evidence": "context",
+      "topic": "ai",
+      "rule_ids": []
+    },
+    {
+      "key": "c:Hacker News:51130280",
+      "first_at": "2026-12-31T14:39:35+00:00",
+      "platform": "Hacker News",
+      "age": "comment"
+    },
+    {
+      "key": "s:19597",
+      "first_at": "2026-12-31T14:39:36+00:00",
+      "platform": "小众软件论坛",
+      "age": "excluded",
+      "evidence": "promotional",
+      "topic": "documents",
+      "rule_ids": [
+        "report-fault",
+        "self-promotion"
+      ],
+      "text_id": "e9b1985da9b9e40921b31cc4a9a7ce46053caa84773674a25d95e71a28f74ed2"
+    },
+    {
+      "key": "s:19598",
+      "first_at": "2026-12-31T14:39:37+00:00",
+      "platform": "Anki 社区",
+      "age": "24h",
+      "evidence": "eligible",
+      "topic": "education",
+      "rule_ids": [
+        "community-regression"
+      ],
+      "text_id": "2543883873c4f6d0e91beae95c64644a2424670e7d1869f61410d12cfc62a9cd"
+    },
+    {
+      "key": "s:19599",
+      "first_at": "2026-12-31T14:39:37+00:00",
+      "platform": "Anki 社区",
+      "age": "24h",
+      "evidence": "eligible",
+      "topic": "education",
+      "rule_ids": [
+        "community-regression"
+      ],
+      "text_id": "19ba5315b54aa774389b73572788d28c2dd21e006117142c942387e911303b29"
+    },
+    {
+      "key": "s:19600",
+      "first_at": "2026-12-31T14:39:37+00:00",
+      "platform": "Anki 社区",
+      "age": "72h",
+      "evidence": "eligible",
+      "topic": "education",
+      "rule_ids": [
+        "en-action-failure"
+      ],
+      "text_id": "2db371bef1e0bea1bacde1fca73ba2ec5fea8df77e6df75b022129a3fd9b80c7"
+    },
+    {
+      "key": "s:19601",
+      "first_at": "2026-12-31T14:39:39+00:00",
+      "platform": "微信公众号",
+      "age": "72h",
+      "evidence": "context",
+      "topic": "general_tools",
+      "rule_ids": []
+    },
+    {
+      "key": "s:19602",
+      "first_at": "2026-12-31T14:39:39+00:00",
+      "platform": "微信公众号",
+      "age": "72h",
+      "evidence": "context",
+      "topic": "general_tools",
+      "rule_ids": []
+    },
+    {
+      "key": "s:19603",
+      "first_at": "2026-12-31T14:39:40+00:00",
+      "platform": "小众软件论坛",
+      "age": "excluded",
+      "evidence": "promotional",
+      "topic": "developer",
+      "rule_ids": [
+        "ask-feature",
+        "ask-price",
+        "payment-topic",
+        "self-promotion",
+        "use-feedback"
+      ],
+      "text_id": "6e5216d6399d403456e9a52236c50320c6474e3dbf00d183b2c68226b146673d"
+    },
+    {
+      "key": "c:Anki 社区:209424",
+      "first_at": "2026-12-31T14:39:40+00:00",
+      "platform": "Anki 社区",
+      "age": "comment"
+    },
+    {
+      "key": "c:Anki 社区:209434",
+      "first_at": "2026-12-31T14:39:43+00:00",
+      "platform": "Anki 社区",
+      "age": "comment"
+    },
+    {
+      "key": "s:19604",
+      "first_at": "2026-12-31T14:39:44+00:00",
+      "platform": "小众软件论坛",
+      "age": "excluded",
+      "evidence": "promotional",
+      "topic": "general_tools",
+      "rule_ids": [
+        "self-promotion",
+        "setup-topic"
+      ],
+      "text_id": "77bc9aee5607ad351391695345c9311839db070d589641e7117a04b63e918096"
+    },
+    {
+      "key": "c:Anki 社区:209382",
+      "first_at": "2026-12-31T14:39:46+00:00",
+      "platform": "Anki 社区",
+      "age": "comment"
+    },
+    {
+      "key": "s:19605",
+      "first_at": "2026-12-31T14:39:48+00:00",
+      "platform": "小众软件论坛",
+      "age": "24h",
+      "evidence": "context",
+      "topic": "general_tools",
+      "rule_ids": [],
+      "text_id": "c893e9bbe187623ea777d1e6e95a0c7e58406bf590a37bd103b037dc37c3c01f"
+    },
+    {
+      "key": "c:小众软件论坛:373054",
+      "first_at": "2026-12-31T14:39:48+00:00",
+      "platform": "小众软件论坛",
+      "age": "comment"
+    },
+    {
+      "key": "s:19606",
+      "first_at": "2026-12-31T14:39:49+00:00",
+      "platform": "Rust 社区",
+      "age": "24h",
+      "evidence": "eligible",
+      "topic": "developer",
+      "rule_ids": [
+        "community-howto",
+        "compute-cost"
+      ],
+      "text_id": "56fb61c7993f20d3d7dbd7b0227604898a11392fae277ba96068eb977bdc7ad8"
+    },
+    {
+      "key": "s:19607",
+      "first_at": "2026-12-31T14:39:49+00:00",
+      "platform": "Rust 社区",
+      "age": "24h",
+      "evidence": "eligible",
+      "topic": "general_tools",
+      "rule_ids": [
+        "community-howto"
+      ],
+      "text_id": "1238f927d102ef163421cdacb9b3f6bb0aec60b2e1374b60745e406278993048"
+    },
+    {
+      "key": "s:19608",
+      "first_at": "2026-12-31T14:39:49+00:00",
+      "platform": "Rust 社区",
+      "age": "24h",
+      "evidence": "eligible",
+      "topic": "developer",
+      "rule_ids": [
+        "community-wish"
+      ],
+      "text_id": "ef6e785ecb6ea736c0f21a710998c384aedce83436f5147e9fd620bbf2c0af88"
+    },
+    {
+      "key": "c:Rust 社区:587148",
+      "first_at": "2026-12-31T14:39:52+00:00",
+      "platform": "Rust 社区",
+      "age": "comment"
+    },
+    {
+      "key": "c:Rust 社区:587149",
+      "first_at": "2026-12-31T14:39:52+00:00",
+      "platform": "Rust 社区",
+      "age": "comment"
+    },
+    {
+      "key": "c:Rust 社区:587167",
+      "first_at": "2026-12-31T14:39:52+00:00",
+      "platform": "Rust 社区",
+      "age": "comment"
+    },
+    {
+      "key": "c:Anki 社区:209458",
+      "first_at": "2026-12-31T14:39:55+00:00",
+      "platform": "Anki 社区",
+      "age": "comment"
+    },
+    {
+      "key": "c:Rust 社区:587115",
+      "first_at": "2026-12-31T14:39:58+00:00",
+      "platform": "Rust 社区",
+      "age": "comment"
+    },
+    {
+      "key": "c:Rust 社区:587117",
+      "first_at": "2026-12-31T14:39:58+00:00",
+      "platform": "Rust 社区",
+      "age": "comment"
+    },
+    {
+      "key": "c:Rust 社区:587136",
+      "first_at": "2026-12-31T14:39:58+00:00",
+      "platform": "Rust 社区",
+      "age": "comment"
+    },
+    {
+      "key": "c:Rust 社区:587153",
+      "first_at": "2026-12-31T14:39:58+00:00",
+      "platform": "Rust 社区",
+      "age": "comment"
+    },
+    {
+      "key": "s:19609",
+      "first_at": "2026-12-31T14:39:59+00:00",
+      "platform": "Ubuntu 社区",
+      "age": "24h",
+      "evidence": "eligible",
+      "topic": "general_tools",
+      "rule_ids": [
+        "community-failed-action"
+      ],
+      "text_id": "f428c8ee045c1abd893f8aaa4e4a30074472bf64566d8966688f5f2470669c34"
+    },
+    {
+      "key": "c:Ubuntu 社区:242404",
+      "first_at": "2026-12-31T14:40:02+00:00",
+      "platform": "Ubuntu 社区",
+      "age": "comment"
+    },
+    {
+      "key": "c:Ubuntu 社区:242405",
+      "first_at": "2026-12-31T14:40:02+00:00",
+      "platform": "Ubuntu 社区",
+      "age": "comment"
+    },
+    {
+      "key": "c:Ubuntu 社区:242406",
+      "first_at": "2026-12-31T14:40:02+00:00",
+      "platform": "Ubuntu 社区",
+      "age": "comment"
+    },
+    {
+      "key": "c:Ubuntu 社区:242410",
+      "first_at": "2026-12-31T14:40:02+00:00",
+      "platform": "Ubuntu 社区",
+      "age": "comment"
+    },
+    {
+      "key": "c:Ubuntu 社区:242412",
+      "first_at": "2026-12-31T14:40:02+00:00",
+      "platform": "Ubuntu 社区",
+      "age": "comment"
+    },
+    {
+      "key": "c:Ubuntu 社区:242414",
+      "first_at": "2026-12-31T14:40:02+00:00",
+      "platform": "Ubuntu 社区",
+      "age": "comment"
+    },
+    {
+      "key": "c:Ubuntu 社区:242417",
+      "first_at": "2026-12-31T14:40:02+00:00",
+      "platform": "Ubuntu 社区",
+      "age": "comment"
+    },
+    {
+      "key": "c:Ubuntu 社区:242433",
+      "first_at": "2026-12-31T14:40:02+00:00",
+      "platform": "Ubuntu 社区",
+      "age": "comment"
+    },
+    {
+      "key": "c:Ubuntu 社区:242436",
+      "first_at": "2026-12-31T14:40:02+00:00",
+      "platform": "Ubuntu 社区",
+      "age": "comment"
+    },
+    {
+      "key": "c:Rust 社区:587129",
+      "first_at": "2026-12-31T14:40:04+00:00",
+      "platform": "Rust 社区",
+      "age": "comment"
+    },
+    {
+      "key": "c:Rust 社区:587160",
+      "first_at": "2026-12-31T14:40:04+00:00",
+      "platform": "Rust 社区",
+      "age": "comment"
+    },
+    {
+      "key": "s:19610",
+      "first_at": "2026-12-31T14:40:08+00:00",
+      "platform": "openHAB 社区",
+      "age": "72h",
+      "evidence": "eligible",
+      "topic": "robotics",
+      "rule_ids": [
+        "en-tool-search"
+      ],
+      "text_id": "d0c7ce0cb60d64e5597cdbddf79b436064a833e5794be43dc8cb0f8e0f4ffc63"
+    },
+    {
+      "key": "s:19611",
+      "first_at": "2026-12-31T14:40:08+00:00",
+      "platform": "openHAB 社区",
+      "age": "72h",
+      "evidence": "eligible",
+      "topic": "robotics",
+      "rule_ids": [
+        "community-failed-action"
+      ],
+      "text_id": "eaa3ddf32028bb1f420ce3ed63a25375d167e417f7b583bf185b9e7e8d874e50"
+    },
+    {
+      "key": "s:19612",
+      "first_at": "2026-12-31T14:40:09+00:00",
+      "platform": "Bambu Lab 社区",
+      "age": "24h",
+      "evidence": "eligible",
+      "topic": "robotics",
+      "rule_ids": [
+        "community-failed-action",
+        "community-howto"
+      ],
+      "text_id": "018877ef4d1241270e3df782332e5eac7a327e707afc151cd563a01ef2bbe9a2"
+    },
+    {
+      "key": "s:19613",
+      "first_at": "2026-12-31T14:40:09+00:00",
+      "platform": "Bambu Lab 社区",
+      "age": "24h",
+      "evidence": "eligible",
+      "topic": "robotics",
+      "rule_ids": [
+        "community-howto"
+      ],
+      "text_id": "56b97101d244f2f683b1aa03eaaa59495d503a065db1b0adb5f54e284a6b7bd4"
+    },
+    {
+      "key": "s:19614",
+      "first_at": "2026-12-31T14:40:09+00:00",
+      "platform": "Bambu Lab 社区",
+      "age": "24h",
+      "evidence": "eligible",
+      "topic": "robotics",
+      "rule_ids": [
+        "community-howto"
+      ],
+      "text_id": "e72d7f3693d905498a31e953bc99b6b6c3244e92f60373d724dbbb444a8de9d3"
+    },
+    {
+      "key": "c:Bambu Lab 社区:765229",
+      "first_at": "2026-12-31T14:40:11+00:00",
+      "platform": "Bambu Lab 社区",
+      "age": "comment"
+    },
+    {
+      "key": "c:Bambu Lab 社区:765253",
+      "first_at": "2026-12-31T14:40:11+00:00",
+      "platform": "Bambu Lab 社区",
+      "age": "comment"
+    },
+    {
+      "key": "c:Bambu Lab 社区:765256",
+      "first_at": "2026-12-31T14:40:11+00:00",
+      "platform": "Bambu Lab 社区",
+      "age": "comment"
+    },
+    {
+      "key": "c:Bambu Lab 社区:765259",
+      "first_at": "2026-12-31T14:40:11+00:00",
+      "platform": "Bambu Lab 社区",
+      "age": "comment"
+    },
+    {
+      "key": "c:Bambu Lab 社区:765286",
+      "first_at": "2026-12-31T14:40:11+00:00",
+      "platform": "Bambu Lab 社区",
+      "age": "comment"
+    },
+    {
+      "key": "c:Bambu Lab 社区:765049",
+      "first_at": "2026-12-31T14:40:14+00:00",
+      "platform": "Bambu Lab 社区",
+      "age": "comment"
+    },
+    {
+      "key": "c:Bambu Lab 社区:765071",
+      "first_at": "2026-12-31T14:40:14+00:00",
+      "platform": "Bambu Lab 社区",
+      "age": "comment"
+    },
+    {
+      "key": "c:Bambu Lab 社区:765073",
+      "first_at": "2026-12-31T14:40:14+00:00",
+      "platform": "Bambu Lab 社区",
+      "age": "comment"
+    },
+    {
+      "key": "c:Bambu Lab 社区:765074",
+      "first_at": "2026-12-31T14:40:14+00:00",
+      "platform": "Bambu Lab 社区",
+      "age": "comment"
+    },
+    {
+      "key": "c:Bambu Lab 社区:765100",
+      "first_at": "2026-12-31T14:40:14+00:00",
+      "platform": "Bambu Lab 社区",
+      "age": "comment"
+    },
+    {
+      "key": "c:Bambu Lab 社区:765106",
+      "first_at": "2026-12-31T14:40:14+00:00",
+      "platform": "Bambu Lab 社区",
+      "age": "comment"
+    },
+    {
+      "key": "c:Bambu Lab 社区:765134",
+      "first_at": "2026-12-31T14:40:14+00:00",
+      "platform": "Bambu Lab 社区",
+      "age": "comment"
+    },
+    {
+      "key": "c:Bambu Lab 社区:765137",
+      "first_at": "2026-12-31T14:40:14+00:00",
+      "platform": "Bambu Lab 社区",
+      "age": "comment"
+    },
+    {
+      "key": "c:Bambu Lab 社区:765138",
+      "first_at": "2026-12-31T14:40:14+00:00",
+      "platform": "Bambu Lab 社区",
+      "age": "comment"
+    },
+    {
+      "key": "c:Bambu Lab 社区:765139",
+      "first_at": "2026-12-31T14:40:14+00:00",
+      "platform": "Bambu Lab 社区",
+      "age": "comment"
+    },
+    {
+      "key": "c:Bambu Lab 社区:765140",
+      "first_at": "2026-12-31T14:40:14+00:00",
+      "platform": "Bambu Lab 社区",
+      "age": "comment"
+    },
+    {
+      "key": "c:Bambu Lab 社区:765141",
+      "first_at": "2026-12-31T14:40:14+00:00",
+      "platform": "Bambu Lab 社区",
+      "age": "comment"
+    },
+    {
+      "key": "c:Bambu Lab 社区:765142",
+      "first_at": "2026-12-31T14:40:14+00:00",
+      "platform": "Bambu Lab 社区",
+      "age": "comment"
+    },
+    {
+      "key": "c:Bambu Lab 社区:765317",
+      "first_at": "2026-12-31T14:40:14+00:00",
+      "platform": "Bambu Lab 社区",
+      "age": "comment"
+    },
+    {
+      "key": "s:19615",
+      "first_at": "2026-12-31T14:40:15+00:00",
+      "platform": "微信公众号",
+      "age": "72h",
+      "evidence": "context",
+      "topic": "ai",
+      "rule_ids": [
+        "setup-topic"
+      ],
+      "text_id": "0a07a601e249f39f6149799526940e730b5de654ea43ccff2136ae5883db581d"
+    },
+    {
+      "key": "c:Bambu Lab 社区:765258",
+      "first_at": "2026-12-31T14:40:17+00:00",
+      "platform": "Bambu Lab 社区",
+      "age": "comment"
+    },
+    {
+      "key": "s:19616",
+      "first_at": "2026-12-31T14:40:19+00:00",
+      "platform": "微信公众号",
+      "age": "72h",
+      "evidence": "context",
+      "topic": "ai",
+      "rule_ids": [
+        "compute-cost"
+      ]
+    },
+    {
+      "key": "s:19617",
+      "first_at": "2026-12-31T14:40:19+00:00",
+      "platform": "微信公众号",
+      "age": "24h",
+      "evidence": "context",
+      "topic": "developer",
+      "rule_ids": []
+    },
+    {
+      "key": "c:openHAB 社区:986187",
+      "first_at": "2026-12-31T14:40:19+00:00",
+      "platform": "openHAB 社区",
+      "age": "comment"
+    },
+    {
+      "key": "c:openHAB 社区:986191",
+      "first_at": "2026-12-31T14:40:19+00:00",
+      "platform": "openHAB 社区",
+      "age": "comment"
+    },
+    {
+      "key": "c:openHAB 社区:986272",
+      "first_at": "2026-12-31T14:40:19+00:00",
+      "platform": "openHAB 社区",
+      "age": "comment"
+    },
+    {
+      "key": "c:Bambu Lab 社区:764947",
+      "first_at": "2026-12-31T14:40:20+00:00",
+      "platform": "Bambu Lab 社区",
+      "age": "comment"
+    },
+    {
+      "key": "c:Bambu Lab 社区:764959",
+      "first_at": "2026-12-31T14:40:20+00:00",
+      "platform": "Bambu Lab 社区",
+      "age": "comment"
+    },
+    {
+      "key": "c:Bambu Lab 社区:764963",
+      "first_at": "2026-12-31T14:40:20+00:00",
+      "platform": "Bambu Lab 社区",
+      "age": "comment"
+    },
+    {
+      "key": "c:Bambu Lab 社区:765087",
+      "first_at": "2026-12-31T14:40:20+00:00",
+      "platform": "Bambu Lab 社区",
+      "age": "comment"
+    },
+    {
+      "key": "c:Google Play:cc71c12b-da59-4936-89b7-679c5aa2904e",
+      "first_at": "2026-12-31T14:40:20+00:00",
+      "platform": "Google Play",
+      "age": "comment"
+    },
+    {
+      "key": "s:19618",
+      "first_at": "2026-12-31T14:40:23+00:00",
+      "platform": "微信公众号",
+      "age": "72h",
+      "evidence": "context",
+      "topic": "network",
+      "rule_ids": [
+        "payment-topic"
+      ]
+    },
+    {
+      "key": "s:19619",
+      "first_at": "2026-12-31T14:40:23+00:00",
+      "platform": "微信公众号",
+      "age": "72h",
+      "evidence": "context",
+      "topic": "ai",
+      "rule_ids": []
+    },
+    {
+      "key": "s:19620",
+      "first_at": "2026-12-31T14:40:27+00:00",
+      "platform": "Manjaro 社区",
+      "age": "24h",
+      "evidence": "eligible",
+      "topic": "general_tools",
+      "rule_ids": [
+        "community-regression"
+      ],
+      "text_id": "ef42b3ae78f51842abeca6093de05ddd4c05e33520651852a41df3ed9ae8fc4b"
+    },
+    {
+      "key": "s:19621",
+      "first_at": "2026-12-31T14:40:27+00:00",
+      "platform": "Manjaro 社区",
+      "age": "24h",
+      "evidence": "eligible",
+      "topic": "general_tools",
+      "rule_ids": [
+        "community-regression"
+      ],
+      "text_id": "d956516a05c84454fbe0e246761e953b4ff14f5ac2e20a9af3c7a5cceaffe622"
+    },
+    {
+      "key": "s:19622",
+      "first_at": "2026-12-31T14:40:27+00:00",
+      "platform": "Manjaro 社区",
+      "age": "24h",
+      "evidence": "eligible",
+      "topic": "general_tools",
+      "rule_ids": [
+        "community-regression"
+      ],
+      "text_id": "23c33f47a40916a5affc6d963252d302c4a8ae47e4d2a71aaf1e2fb7ba4de7ea"
+    },
+    {
+      "key": "s:19623",
+      "first_at": "2026-12-31T14:40:27+00:00",
+      "platform": "Manjaro 社区",
+      "age": "72h",
+      "evidence": "eligible",
+      "topic": "general_tools",
+      "rule_ids": [
+        "community-wish"
+      ],
+      "text_id": "f6b30325729ba9267e4923cefc34d8693753cf1527e28e896bd0f8bf1d096c2b"
+    },
+    {
+      "key": "s:19624",
+      "first_at": "2026-12-31T14:40:27+00:00",
+      "platform": "Manjaro 社区",
+      "age": "72h",
+      "evidence": "eligible",
+      "topic": "general_tools",
+      "rule_ids": [
+        "en-replacement"
+      ],
+      "text_id": "7937d825a847c674426f07a9475a4c0ad50d1e0b371799d1c631cc6a941aa8d1"
+    },
+    {
+      "key": "c:Manjaro 社区:890254",
+      "first_at": "2026-12-31T14:40:29+00:00",
+      "platform": "Manjaro 社区",
+      "age": "comment"
+    },
+    {
+      "key": "c:Manjaro 社区:890258",
+      "first_at": "2026-12-31T14:40:29+00:00",
+      "platform": "Manjaro 社区",
+      "age": "comment"
+    },
+    {
+      "key": "c:Manjaro 社区:890278",
+      "first_at": "2026-12-31T14:40:29+00:00",
+      "platform": "Manjaro 社区",
+      "age": "comment"
+    },
+    {
+      "key": "c:Manjaro 社区:890282",
+      "first_at": "2026-12-31T14:40:29+00:00",
+      "platform": "Manjaro 社区",
+      "age": "comment"
+    },
+    {
+      "key": "c:Bambu Lab 社区:764905",
+      "first_at": "2026-12-31T14:40:30+00:00",
+      "platform": "Bambu Lab 社区",
+      "age": "comment"
+    },
+    {
+      "key": "c:Bambu Lab 社区:764955",
+      "first_at": "2026-12-31T14:40:30+00:00",
+      "platform": "Bambu Lab 社区",
+      "age": "comment"
+    },
+    {
+      "key": "c:Bambu Lab 社区:764989",
+      "first_at": "2026-12-31T14:40:30+00:00",
+      "platform": "Bambu Lab 社区",
+      "age": "comment"
+    },
+    {
+      "key": "c:Bambu Lab 社区:765001",
+      "first_at": "2026-12-31T14:40:30+00:00",
+      "platform": "Bambu Lab 社区",
+      "age": "comment"
+    },
+    {
+      "key": "c:Bambu Lab 社区:765016",
+      "first_at": "2026-12-31T14:40:30+00:00",
+      "platform": "Bambu Lab 社区",
+      "age": "comment"
+    },
+    {
+      "key": "s:19625",
+      "first_at": "2026-12-31T14:40:31+00:00",
+      "platform": "微信公众号",
+      "age": "72h",
+      "evidence": "context",
+      "topic": "ai",
+      "rule_ids": []
+    },
+    {
+      "key": "c:Bambu Lab 社区:765021",
+      "first_at": "2026-12-31T14:40:32+00:00",
+      "platform": "Bambu Lab 社区",
+      "age": "comment"
+    },
+    {
+      "key": "c:Bambu Lab 社区:765092",
+      "first_at": "2026-12-31T14:40:32+00:00",
+      "platform": "Bambu Lab 社区",
+      "age": "comment"
+    },
+    {
+      "key": "c:Bambu Lab 社区:765098",
+      "first_at": "2026-12-31T14:40:32+00:00",
+      "platform": "Bambu Lab 社区",
+      "age": "comment"
+    },
+    {
+      "key": "s:19626",
+      "first_at": "2026-12-31T14:40:34+00:00",
+      "platform": "Nextcloud 社区",
+      "age": "24h",
+      "evidence": "eligible",
+      "topic": "general_tools",
+      "rule_ids": [
+        "community-wish"
+      ],
+      "text_id": "94404306f99e7a480f6dc815e55373e814c1beeecba9b8cd0f59b0d9f2b29cf0"
+    },
+    {
+      "key": "s:19627",
+      "first_at": "2026-12-31T14:40:34+00:00",
+      "platform": "Nextcloud 社区",
+      "age": "72h",
+      "evidence": "eligible",
+      "topic": "general_tools",
+      "rule_ids": [
+        "community-wish"
+      ],
+      "text_id": "91132abf2685dfde36e9959bfd00299a42814fa929dd1177d9007f11ab057130"
+    },
+    {
+      "key": "c:Manjaro 社区:890196",
+      "first_at": "2026-12-31T14:40:35+00:00",
+      "platform": "Manjaro 社区",
+      "age": "comment"
+    },
+    {
+      "key": "c:Manjaro 社区:890201",
+      "first_at": "2026-12-31T14:40:35+00:00",
+      "platform": "Manjaro 社区",
+      "age": "comment"
+    },
+    {
+      "key": "c:Manjaro 社区:890202",
+      "first_at": "2026-12-31T14:40:35+00:00",
+      "platform": "Manjaro 社区",
+      "age": "comment"
+    },
+    {
+      "key": "c:Manjaro 社区:890242",
+      "first_at": "2026-12-31T14:40:35+00:00",
+      "platform": "Manjaro 社区",
+      "age": "comment"
+    },
+    {
+      "key": "c:Manjaro 社区:890244",
+      "first_at": "2026-12-31T14:40:35+00:00",
+      "platform": "Manjaro 社区",
+      "age": "comment"
+    },
+    {
+      "key": "c:Nextcloud 社区:743361",
+      "first_at": "2026-12-31T14:40:39+00:00",
+      "platform": "Nextcloud 社区",
+      "age": "comment"
+    },
+    {
+      "key": "c:Nextcloud 社区:743367",
+      "first_at": "2026-12-31T14:40:39+00:00",
+      "platform": "Nextcloud 社区",
+      "age": "comment"
+    },
+    {
+      "key": "c:Nextcloud 社区:743373",
+      "first_at": "2026-12-31T14:40:39+00:00",
+      "platform": "Nextcloud 社区",
+      "age": "comment"
+    },
+    {
+      "key": "c:Nextcloud 社区:743380",
+      "first_at": "2026-12-31T14:40:39+00:00",
+      "platform": "Nextcloud 社区",
+      "age": "comment"
+    },
+    {
+      "key": "c:Nextcloud 社区:743381",
+      "first_at": "2026-12-31T14:40:39+00:00",
+      "platform": "Nextcloud 社区",
+      "age": "comment"
+    },
+    {
+      "key": "c:Nextcloud 社区:743382",
+      "first_at": "2026-12-31T14:40:39+00:00",
+      "platform": "Nextcloud 社区",
+      "age": "comment"
+    },
+    {
+      "key": "c:Nextcloud 社区:743386",
+      "first_at": "2026-12-31T14:40:39+00:00",
+      "platform": "Nextcloud 社区",
+      "age": "comment"
+    },
+    {
+      "key": "c:Nextcloud 社区:743389",
+      "first_at": "2026-12-31T14:40:39+00:00",
+      "platform": "Nextcloud 社区",
+      "age": "comment"
+    },
+    {
+      "key": "c:Nextcloud 社区:743390",
+      "first_at": "2026-12-31T14:40:39+00:00",
+      "platform": "Nextcloud 社区",
+      "age": "comment"
+    },
+    {
+      "key": "c:Nextcloud 社区:743395",
+      "first_at": "2026-12-31T14:40:39+00:00",
+      "platform": "Nextcloud 社区",
+      "age": "comment"
+    },
+    {
+      "key": "c:Nextcloud 社区:743397",
+      "first_at": "2026-12-31T14:40:39+00:00",
+      "platform": "Nextcloud 社区",
+      "age": "comment"
+    },
+    {
+      "key": "c:Manjaro 社区:890167",
+      "first_at": "2026-12-31T14:40:41+00:00",
+      "platform": "Manjaro 社区",
+      "age": "comment"
+    },
+    {
+      "key": "c:Manjaro 社区:890220",
+      "first_at": "2026-12-31T14:40:41+00:00",
+      "platform": "Manjaro 社区",
+      "age": "comment"
+    },
+    {
+      "key": "c:Manjaro 社区:890226",
+      "first_at": "2026-12-31T14:40:41+00:00",
+      "platform": "Manjaro 社区",
+      "age": "comment"
+    },
+    {
+      "key": "s:19628",
+      "first_at": "2026-12-31T14:40:46+00:00",
+      "platform": "Audacity 社区",
+      "age": "24h",
+      "evidence": "eligible",
+      "topic": "media",
+      "rule_ids": [
+        "community-regression"
+      ],
+      "text_id": "b0e8db222ed1792202b9f7a621fc6fadbbef8b4fd409c5ac3276a8fc2669a609"
+    },
+    {
+      "key": "s:19629",
+      "first_at": "2026-12-31T14:40:48+00:00",
+      "platform": "Cursor 社区",
+      "age": "24h",
+      "evidence": "eligible",
+      "topic": "ai",
+      "rule_ids": [
+        "community-regression"
+      ],
+      "text_id": "4bf3a33ab6eab46c300c9e5e498188c11f28963208d5a130370ced6e37402d82"
+    },
+    {
+      "key": "s:19630",
+      "first_at": "2026-12-31T14:40:48+00:00",
+      "platform": "Cursor 社区",
+      "age": "24h",
+      "evidence": "eligible",
+      "topic": "ai",
+      "rule_ids": [
+        "community-regression",
+        "community-wish"
+      ],
+      "text_id": "8083a9b6db72d8082c7836fb2885567fa925948685ff45668bffd31e459587b4"
+    },
+    {
+      "key": "s:19631",
+      "first_at": "2026-12-31T14:40:48+00:00",
+      "platform": "Cursor 社区",
+      "age": "24h",
+      "evidence": "eligible",
+      "topic": "ai",
+      "rule_ids": [
+        "community-failed-action",
+        "community-report"
+      ],
+      "text_id": "4f66b4cd1137540a8e56e956bfb837e0360ffb643ecb669527a5fb2f39ea6e06"
+    },
+    {
+      "key": "s:19632",
+      "first_at": "2026-12-31T14:40:48+00:00",
+      "platform": "Cursor 社区",
+      "age": "24h",
+      "evidence": "eligible",
+      "topic": "ai",
+      "rule_ids": [
+        "community-regression"
+      ],
+      "text_id": "110a61ebb831616fd9605919ad6bde12306971bdda1655cac8cc43249c9a7fec"
+    },
+    {
+      "key": "s:19633",
+      "first_at": "2026-12-31T14:40:48+00:00",
+      "platform": "Cursor 社区",
+      "age": "24h",
+      "evidence": "eligible",
+      "topic": "ai",
+      "rule_ids": [
+        "community-report"
+      ],
+      "text_id": "5a923aaa79810f41bc61989369d13dcd9f9708deeb4b6a359e6b55d075b7cc6e"
+    },
+    {
+      "key": "s:19634",
+      "first_at": "2026-12-31T14:40:48+00:00",
+      "platform": "Cursor 社区",
+      "age": "24h",
+      "evidence": "eligible",
+      "topic": "developer",
+      "rule_ids": [
+        "community-report"
+      ],
+      "text_id": "6d3b2ad651d5eeb297c9b1f9530ba538fca38cafac7ac567be0f2e1352471ae8"
+    },
+    {
+      "key": "s:19635",
+      "first_at": "2026-12-31T14:40:48+00:00",
+      "platform": "Cursor 社区",
+      "age": "24h",
+      "evidence": "eligible",
+      "topic": "developer",
+      "rule_ids": [
+        "community-wish",
+        "en-workflow-request"
+      ],
+      "text_id": "1b5950e7273544a82fa48531c3e607be9e486bbbf03985c724fd6505d3b524a2"
+    },
+    {
+      "key": "s:19636",
+      "first_at": "2026-12-31T14:40:48+00:00",
+      "platform": "Cursor 社区",
+      "age": "24h",
+      "evidence": "eligible",
+      "topic": "ai",
+      "rule_ids": [
+        "community-report"
+      ],
+      "text_id": "1138bba824d2a9724a3b2b252c03137cf2d6500ed7d69a22a3acb280e088b9bd"
+    },
+    {
+      "key": "s:19637",
+      "first_at": "2026-12-31T14:40:48+00:00",
+      "platform": "Cursor 社区",
+      "age": "72h",
+      "evidence": "eligible",
+      "topic": "general_tools",
+      "rule_ids": [
+        "community-report"
+      ],
+      "text_id": "680576292d5b606efcc894656e71a4c52e1b92cf88b06746d989c995470d9e4a"
+    },
+    {
+      "key": "s:19638",
+      "first_at": "2026-12-31T14:40:48+00:00",
+      "platform": "Cursor 社区",
+      "age": "72h",
+      "evidence": "eligible",
+      "topic": "developer",
+      "rule_ids": [
+        "en-tool-search"
+      ],
+      "text_id": "bbd2b32e18b5d5d9c7670f1bfc74c9a6e0a6639db6b57a62a1d67ba8fb7471c5"
+    },
+    {
+      "key": "s:19639",
+      "first_at": "2026-12-31T14:40:48+00:00",
+      "platform": "Cursor 社区",
+      "age": "72h",
+      "evidence": "eligible",
+      "topic": "ai",
+      "rule_ids": [
+        "community-howto"
+      ],
+      "text_id": "a459438e60f134ad92726e5194ec05f86e5af01cf99797bfea348773a2d47a7d"
+    },
+    {
+      "key": "s:19640",
+      "first_at": "2026-12-31T14:40:48+00:00",
+      "platform": "Cursor 社区",
+      "age": "72h",
+      "evidence": "eligible",
+      "topic": "ai",
+      "rule_ids": [
+        "community-regression",
+        "community-report"
+      ],
+      "text_id": "032a82ddf4506aaa2645b8ff42f9cdfc5ae0a16dae0712afc8d05b334a9bdd69"
+    },
+    {
+      "key": "c:Audacity 社区:518093",
+      "first_at": "2026-12-31T14:40:52+00:00",
+      "platform": "Audacity 社区",
+      "age": "comment"
+    },
+    {
+      "key": "s:19641",
+      "first_at": "2026-12-31T14:40:53+00:00",
+      "platform": "KDE 社区",
+      "age": "24h",
+      "evidence": "eligible",
+      "topic": "general_tools",
+      "rule_ids": [
+        "community-failed-action"
+      ],
+      "text_id": "a3a7c2bf66123604223661f6d30ec795a924fc59382ab1809d22c95ccdf6f125"
+    },
+    {
+      "key": "s:19642",
+      "first_at": "2026-12-31T14:40:53+00:00",
+      "platform": "KDE 社区",
+      "age": "24h",
+      "evidence": "eligible",
+      "topic": "general_tools",
+      "rule_ids": [
+        "community-regression"
+      ],
+      "text_id": "ba23aad38b4d2e74d328df21e464a1594333add887f4cdebf4ebd5bb8a71328e"
+    },
+    {
+      "key": "s:19643",
+      "first_at": "2026-12-31T14:40:53+00:00",
+      "platform": "KDE 社区",
+      "age": "24h",
+      "evidence": "eligible",
+      "topic": "general_tools",
+      "rule_ids": [
+        "community-failed-action",
+        "community-howto"
+      ],
+      "text_id": "73c590e9b6978d19cae8348b74e85b275eb700ad872a3b477f3671ef5fb31ff4"
+    },
+    {
+      "key": "s:19644",
+      "first_at": "2026-12-31T14:40:53+00:00",
+      "platform": "KDE 社区",
+      "age": "72h",
+      "evidence": "eligible",
+      "topic": "general_tools",
+      "rule_ids": [
+        "community-failed-action"
+      ],
+      "text_id": "6f992519c38d62715a87af01eab7f60397f4447e5228ce802664fd1cc9f859a2"
+    },
+    {
+      "key": "s:19645",
+      "first_at": "2026-12-31T14:40:53+00:00",
+      "platform": "KDE 社区",
+      "age": "72h",
+      "evidence": "eligible",
+      "topic": "general_tools",
+      "rule_ids": [
+        "community-howto",
+        "community-wish"
+      ],
+      "text_id": "d4542e7db86158bcf7ee56d50a0a9a02ab67c535ea7e6634c5c354b47996d110"
+    },
+    {
+      "key": "s:19646",
+      "first_at": "2026-12-31T14:40:53+00:00",
+      "platform": "KDE 社区",
+      "age": "72h",
+      "evidence": "eligible",
+      "topic": "it_services",
+      "rule_ids": [
+        "community-regression"
+      ],
+      "text_id": "bbacb247d0e6023c512b93b766407d130aa76cf110dc866024992e964dbd679d"
+    },
+    {
+      "key": "s:19647",
+      "first_at": "2026-12-31T14:40:53+00:00",
+      "platform": "KDE 社区",
+      "age": "72h",
+      "evidence": "eligible",
+      "topic": "general_tools",
+      "rule_ids": [
+        "community-report"
+      ],
+      "text_id": "77207ea2d490f83462e1e8b4c72685a676aecbd59e816fd53dca317be1d5e9d2"
+    },
+    {
+      "key": "c:KDE 社区:170959",
+      "first_at": "2026-12-31T14:40:55+00:00",
+      "platform": "KDE 社区",
+      "age": "comment"
+    },
+    {
+      "key": "c:KDE 社区:171010",
+      "first_at": "2026-12-31T14:40:55+00:00",
+      "platform": "KDE 社区",
+      "age": "comment"
+    },
+    {
+      "key": "c:Cursor 社区:572567",
+      "first_at": "2026-12-31T14:40:56+00:00",
+      "platform": "Cursor 社区",
+      "age": "comment"
+    },
+    {
+      "key": "c:KDE 社区:171017",
+      "first_at": "2026-12-31T14:40:58+00:00",
+      "platform": "KDE 社区",
+      "age": "comment"
+    },
+    {
+      "key": "s:19648",
+      "first_at": "2026-12-31T14:40:59+00:00",
+      "platform": "微信公众号",
+      "age": "72h",
+      "evidence": "context",
+      "topic": "ai",
+      "rule_ids": [
+        "setup-topic"
+      ]
+    },
+    {
+      "key": "c:Cursor 社区:572529",
+      "first_at": "2026-12-31T14:40:59+00:00",
+      "platform": "Cursor 社区",
+      "age": "comment"
+    },
+    {
+      "key": "c:KDE 社区:170935",
+      "first_at": "2026-12-31T14:41:01+00:00",
+      "platform": "KDE 社区",
+      "age": "comment"
+    },
+    {
+      "key": "c:KDE 社区:170985",
+      "first_at": "2026-12-31T14:41:01+00:00",
+      "platform": "KDE 社区",
+      "age": "comment"
+    },
+    {
+      "key": "c:Cursor 社区:572520",
+      "first_at": "2026-12-31T14:41:02+00:00",
+      "platform": "Cursor 社区",
+      "age": "comment"
+    },
+    {
+      "key": "c:KDE 社区:170919",
+      "first_at": "2026-12-31T14:41:04+00:00",
+      "platform": "KDE 社区",
+      "age": "comment"
+    },
+    {
+      "key": "c:Cursor 社区:572492",
+      "first_at": "2026-12-31T14:41:05+00:00",
+      "platform": "Cursor 社区",
+      "age": "comment"
+    },
+    {
+      "key": "c:Cursor 社区:572497",
+      "first_at": "2026-12-31T14:41:08+00:00",
+      "platform": "Cursor 社区",
+      "age": "comment"
+    },
+    {
+      "key": "c:KDE 社区:170984",
+      "first_at": "2026-12-31T14:41:10+00:00",
+      "platform": "KDE 社区",
+      "age": "comment"
+    },
+    {
+      "key": "s:19649",
+      "first_at": "2026-12-31T14:41:11+00:00",
+      "platform": "微信公众号",
+      "age": "72h",
+      "evidence": "context",
+      "topic": "ai",
+      "rule_ids": [
+        "setup-topic"
+      ]
+    },
+    {
+      "key": "c:Cursor 社区:572404",
+      "first_at": "2026-12-31T14:41:11+00:00",
+      "platform": "Cursor 社区",
+      "age": "comment"
+    },
+    {
+      "key": "c:Cursor 社区:572571",
+      "first_at": "2026-12-31T14:41:11+00:00",
+      "platform": "Cursor 社区",
+      "age": "comment"
+    },
+    {
+      "key": "s:19650",
+      "first_at": "2026-12-31T14:41:12+00:00",
+      "platform": "小众软件论坛",
+      "age": "24h",
+      "evidence": "context",
+      "topic": "general_tools",
+      "rule_ids": [],
+      "text_id": "478b28c37b637ca81fbc0101022da29c42ae0a2d4b56fa8946685102b7bf2690"
+    },
+    {
+      "key": "s:19651",
+      "first_at": "2026-12-31T14:41:12+00:00",
+      "platform": "小众软件论坛",
+      "age": "24h",
+      "evidence": "context",
+      "topic": "developer",
+      "rule_ids": [
+        "compute-cost"
+      ],
+      "text_id": "1bcd999119d6ab24ae88ccd423a06d52877c3f607d8c4280c10009a095eb59c7"
+    },
+    {
+      "key": "c:KDE 社区:170906",
+      "first_at": "2026-12-31T14:41:13+00:00",
+      "platform": "KDE 社区",
+      "age": "comment"
+    },
+    {
+      "key": "s:19652",
+      "first_at": "2026-12-31T14:41:23+00:00",
+      "platform": "微信公众号",
+      "age": "72h",
+      "evidence": "context",
+      "topic": "media",
+      "rule_ids": []
+    },
+    {
+      "key": "s:19653",
+      "first_at": "2026-12-31T14:41:47+00:00",
+      "platform": "微信公众号",
+      "age": "24h",
+      "evidence": "context",
+      "topic": "ai",
+      "rule_ids": []
+    },
+    {
+      "key": "s:19654",
+      "first_at": "2026-12-31T14:41:51+00:00",
+      "platform": "微信公众号",
+      "age": "72h",
+      "evidence": "context",
+      "topic": "media",
+      "rule_ids": []
+    },
+    {
+      "key": "s:19655",
+      "first_at": "2026-12-31T14:41:54+00:00",
+      "platform": "微信公众号",
+      "age": "72h",
+      "evidence": "context",
+      "topic": "ai",
+      "rule_ids": []
+    },
+    {
+      "key": "s:19656",
+      "first_at": "2026-12-31T14:42:31+00:00",
+      "platform": "微信公众号",
+      "age": "72h",
+      "evidence": "context",
+      "topic": "media",
+      "rule_ids": []
+    },
+    {
+      "key": "s:19657",
+      "first_at": "2026-12-31T14:42:31+00:00",
+      "platform": "微信公众号",
+      "age": "24h",
+      "evidence": "context",
+      "topic": "ai",
+      "rule_ids": []
+    },
+    {
+      "key": "s:19658",
+      "first_at": "2026-12-31T14:42:31+00:00",
+      "platform": "微信公众号",
+      "age": "72h",
+      "evidence": "context",
+      "topic": "developer",
+      "rule_ids": []
+    },
+    {
+      "key": "s:19659",
+      "first_at": "2026-12-31T14:42:31+00:00",
+      "platform": "微信公众号",
+      "age": "24h",
+      "evidence": "context",
+      "topic": "ai",
+      "rule_ids": []
+    },
+    {
+      "key": "s:19660",
+      "first_at": "2026-12-31T14:42:31+00:00",
+      "platform": "微信公众号",
+      "age": "24h",
+      "evidence": "context",
+      "topic": "ai",
+      "rule_ids": []
+    },
+    {
+      "key": "s:19661",
+      "first_at": "2026-12-31T14:42:31+00:00",
+      "platform": "微信公众号",
+      "age": "72h",
+      "evidence": "context",
+      "topic": "developer",
+      "rule_ids": []
+    },
+    {
+      "key": "s:19662",
+      "first_at": "2026-12-31T14:42:31+00:00",
+      "platform": "微信公众号",
+      "age": "72h",
+      "evidence": "context",
+      "topic": "ai",
+      "rule_ids": []
+    },
+    {
+      "key": "s:19663",
+      "first_at": "2026-12-31T14:42:45+00:00",
+      "platform": "Google Play",
+      "age": "excluded"
+    },
+    {
+      "key": "s:19664",
+      "first_at": "2026-12-31T14:42:47+00:00",
+      "platform": "微信公众号",
+      "age": "72h",
+      "evidence": "context",
+      "topic": "ai",
+      "rule_ids": [
+        "compute-cost"
+      ]
+    },
+    {
+      "key": "s:19665",
+      "first_at": "2026-12-31T14:42:51+00:00",
+      "platform": "微信公众号",
+      "age": "72h",
+      "evidence": "context",
+      "topic": "media",
+      "rule_ids": []
+    },
+    {
+      "key": "s:19666",
+      "first_at": "2026-12-31T14:42:59+00:00",
+      "platform": "微信公众号",
+      "age": "72h",
+      "evidence": "context",
+      "topic": "ai",
+      "rule_ids": []
+    },
+    {
+      "key": "s:19667",
+      "first_at": "2026-12-31T14:43:03+00:00",
+      "platform": "微信公众号",
+      "age": "72h",
+      "evidence": "context",
+      "topic": "ai",
+      "rule_ids": []
+    },
+    {
+      "key": "s:19668",
+      "first_at": "2026-12-31T14:43:22+00:00",
+      "platform": "微信公众号",
+      "age": "72h",
+      "evidence": "context",
+      "topic": "robotics",
+      "rule_ids": [
+        "setup-topic"
+      ]
+    },
+    {
+      "key": "s:19669",
+      "first_at": "2026-12-31T14:43:22+00:00",
+      "platform": "V2EX",
+      "age": "24h",
+      "evidence": "eligible",
+      "topic": "ecommerce",
+      "rule_ids": [
+        "ask-recommendation"
+      ]
+    },
+    {
+      "key": "s:19670",
+      "first_at": "2026-12-31T14:43:22+00:00",
+      "platform": "V2EX",
+      "age": "24h",
+      "evidence": "eligible",
+      "topic": "developer",
+      "rule_ids": [
+        "ask-recommendation",
+        "payment-topic",
+        "use-feedback"
+      ],
+      "text_id": "e7bd2625d54f07824c8e7f2972b61bf71c0e7116c7d0c2d234b88538ce474ee2"
+    },
+    {
+      "key": "c:App Store:14969579295",
+      "first_at": "2026-12-31T14:43:31+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14970009741",
+      "first_at": "2026-12-31T14:43:31+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14970484341",
+      "first_at": "2026-12-31T14:43:31+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14971488789",
+      "first_at": "2026-12-31T14:43:31+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14972418356",
+      "first_at": "2026-12-31T14:43:31+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14972483748",
+      "first_at": "2026-12-31T14:43:31+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14972485461",
+      "first_at": "2026-12-31T14:43:31+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14972486697",
+      "first_at": "2026-12-31T14:43:31+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14972504209",
+      "first_at": "2026-12-31T14:43:31+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14972530404",
+      "first_at": "2026-12-31T14:43:31+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14972685872",
+      "first_at": "2026-12-31T14:43:31+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14972709239",
+      "first_at": "2026-12-31T14:43:31+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14972994783",
+      "first_at": "2026-12-31T14:43:31+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14973180491",
+      "first_at": "2026-12-31T14:43:31+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14973211070",
+      "first_at": "2026-12-31T14:43:31+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14973212626",
+      "first_at": "2026-12-31T14:43:31+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14973301734",
+      "first_at": "2026-12-31T14:43:31+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14973325490",
+      "first_at": "2026-12-31T14:43:31+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14973435969",
+      "first_at": "2026-12-31T14:43:31+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14973480487",
+      "first_at": "2026-12-31T14:43:31+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14973735603",
+      "first_at": "2026-12-31T14:43:31+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14974011778",
+      "first_at": "2026-12-31T14:43:31+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14974254876",
+      "first_at": "2026-12-31T14:43:31+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14974455733",
+      "first_at": "2026-12-31T14:43:31+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14974554373",
+      "first_at": "2026-12-31T14:43:31+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14974841907",
+      "first_at": "2026-12-31T14:43:31+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14975582070",
+      "first_at": "2026-12-31T14:43:31+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14975934082",
+      "first_at": "2026-12-31T14:43:31+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14976448928",
+      "first_at": "2026-12-31T14:43:31+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14976835191",
+      "first_at": "2026-12-31T14:43:31+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14977079016",
+      "first_at": "2026-12-31T14:43:31+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14972667857",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14972673867",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14972674535",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14972742017",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14972745605",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14972755975",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14972759426",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14972775809",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14972801222",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14972809543",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14972811786",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14972815222",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14972823623",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14972827249",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14972829972",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14972831046",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14972833188",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14972837702",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14972856348",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14972873422",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14972880540",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14972918965",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14972931010",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14972932356",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14972954786",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14972968507",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14972969883",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14972974190",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14972988849",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14973011909",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14973020922",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14973024319",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14973027539",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14973031526",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14973033049",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14973038626",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14973040022",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14973046625",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14973047730",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14973054264",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14973057483",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14973058336",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14973070265",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14973071274",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14973093234",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14973101387",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14973103717",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14973104345",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14973107823",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14973119283",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14973127827",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14973133233",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14973143771",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14973144878",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14973145144",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14973146322",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14973161053",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14973162135",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14973162862",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14973175393",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14973190255",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14973190509",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14973194339",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14973195819",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14973199399",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14973200785",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14973208904",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14973209877",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14973212340",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14973224885",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14973231018",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14973237850",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14973239176",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14973247984",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14973252222",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14973253778",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14973255516",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14973258548",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14973259902",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14973262389",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14973262828",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14973270697",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14973279362",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14973280002",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14973283839",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14973290196",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14973292720",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14973297337",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14973300375",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14973304329",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14973305181",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14973305766",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14973305916",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14973315837",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14973322109",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14973322785",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14973327769",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14973338418",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14973343016",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14973345359",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14973364699",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14973365630",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14973366046",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14973373091",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14973375475",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14973380950",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14973386826",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14973388198",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14973390593",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14973392260",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14973398354",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14973398819",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14973400278",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14973418915",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14973420253",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14973436550",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14973447763",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14973447868",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14973448543",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14973448945",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14973452639",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14973457061",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14973461022",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14973474272",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14973479395",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14973483294",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14973484226",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14973486260",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14973486455",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14973487354",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14973488750",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14973488939",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14973497189",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14973498400",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14973513734",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14973525625",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14973531047",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14973534327",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14973537876",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14973543986",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14973554252",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14973560807",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14973572360",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14973584868",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14973586003",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14973593314",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14973605223",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14973618533",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14973635622",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14973635778",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14973672600",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14973695642",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14973695734",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14973728324",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14973761468",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14973796120",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14973799677",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14973807973",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14973812315",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14973840089",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14973840162",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14973842559",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14973859209",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14973892763",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14973893128",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14973925549",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14973930700",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14973931975",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14973947516",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14973965803",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14973973339",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14973974906",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14973997769",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14974011293",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14974094350",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14974094822",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14974096797",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14974140186",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14974157133",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14974189028",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14974200809",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14974233903",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14974235741",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14974290803",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14974297896",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14974311119",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14974320911",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14974390364",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14974481716",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14974495219",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14974571433",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14974726019",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14974779682",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14974783775",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14974784868",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14974883443",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14974994305",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14975026396",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14975104597",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14975126032",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14975130024",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14975179616",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14975230830",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14975270633",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14975361679",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14975382105",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14975406413",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14975473622",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14975479146",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14975496440",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14975525731",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14975532234",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14975556926",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14975595023",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14975644341",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14975662713",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14975664250",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14975678655",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14975721933",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14975724942",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14975750563",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14975759469",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14975760382",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14975772952",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14975777989",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14975795112",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14975802850",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14975870141",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14975873030",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14975889082",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14975894180",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14975900035",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14975900665",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14975961260",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14975992300",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14976001766",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14976014688",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14976036908",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14976089764",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14976105785",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14976140784",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14976160615",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14976176691",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14976192410",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14976219786",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14976257099",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14976261472",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14976315724",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14976324129",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14976341431",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14976352223",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14976406187",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14976410460",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14976411032",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14976416910",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14976419027",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14976434447",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14976439118",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14976444850",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14976481602",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14976492243",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14976510166",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14976513818",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14976520947",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14976520988",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14976541284",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14976572683",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14976599208",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14976642893",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14976646790",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14976647002",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14976657579",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14976658096",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14976674128",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14976683069",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14976713979",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14976717840",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14976764825",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14976806940",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14976854256",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14976869274",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14976911817",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14976937455",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14976938960",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14976960675",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14976981980",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14976999077",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14977029979",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14977032025",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14977035971",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14977038032",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14977043285",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14977046339",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14977048064",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14977052580",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14977063534",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14977096546",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14977105521",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14977116227",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    },
+    {
+      "key": "c:App Store:14977117595",
+      "first_at": "2026-12-31T14:43:35+00:00",
+      "platform": "App Store",
+      "age": "comment"
+    }
+  ],
+  "public": true,
+  "failed_steps": [],
+  "wechat": {
+    "valid": 42,
+    "within_24h": 7,
+    "previous_48h": 35,
+    "subscribed": 77,
+    "directories": 11,
+    "history_enriched": 0,
+    "enriched": 0,
+    "pending": 109,
+    "ignored_headlines": 2,
+    "rejected": {
+      "outside_window": 741,
+      "invalid": 2,
+      "irrelevant": 58,
+      "insufficient_detail": 3,
+      "no_action": 12,
+      "duplicate_title": 2,
+      "duplicate_passage": 3,
+      "already_collected": 16
+    }
+  },
+  "quality": {
+    "B站": {
+      "context": 8,
+      "unclassified": 0
+    },
+    "微信公众号": {
+      "context": 42,
+      "unclassified": 0
+    },
+    "V2EX": {
+      "eligible": 4,
+      "unclassified": 0,
+      "context": 4
+    },
+    "Stack Overflow": {
+      "context": 1,
+      "unclassified": 0
+    },
+    "Hacker News": {
+      "context": 2,
+      "unclassified": 1
+    },
+    "小众软件论坛": {
+      "excluded": 3,
+      "context": 3,
+      "unclassified": 0
+    },
+    "Anki 社区": {
+      "eligible": 3,
+      "unclassified": 0
+    },
+    "Rust 社区": {
+      "eligible": 3,
+      "unclassified": 0
+    },
+    "Ubuntu 社区": {
+      "eligible": 1,
+      "unclassified": 0
+    },
+    "openHAB 社区": {
+      "eligible": 2,
+      "unclassified": 0
+    },
+    "Bambu Lab 社区": {
+      "eligible": 3,
+      "unclassified": 0
+    },
+    "Manjaro 社区": {
+      "eligible": 5,
+      "unclassified": 0
+    },
+    "Nextcloud 社区": {
+      "eligible": 2,
+      "unclassified": 0
+    },
+    "Audacity 社区": {
+      "eligible": 1,
+      "unclassified": 0
+    },
+    "Cursor 社区": {
+      "eligible": 12,
+      "unclassified": 0
+    },
+    "KDE 社区": {
+      "eligible": 7,
+      "unclassified": 0
+    }
+  },
+  "evidence_rules": "0.3.6.6",
+  "classification_rules": "0.3.6.7",
+  "completed_steps": [
+    "auto_discover_ideas.py",
+    "collect-product-feedback",
+    "update-market"
+  ]
+}

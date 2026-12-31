@@ -1,9 +1,9 @@
 {
   "date": "2026-12-31",
-  "updated_at": "2026-12-31 08:07:47",
-  "total_signals": 8049,
-  "valid_signals": 7383,
+  "updated_at": "2026-12-31 14:43:36",
+  "total_signals": 8160,
+  "valid_signals": 7490,
   "wechat_pending": 648,
-  "noise_signals": 18,
-  "batch_id": "actions-52927917308"
+  "noise_signals": 22,
+  "batch_id": "actions-52983240801"
 }

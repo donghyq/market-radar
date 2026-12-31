@@ -1,6 +1,6 @@
 {
   "day": "2026-12-31",
-  "observed_at": "2026-12-31T08:07:29+00:00",
+  "observed_at": "2026-12-31T14:43:24+00:00",
   "articles": {
     "https://mp.weixin.qq.com/s/zoz5RSlvArQXbHUylqjhUA": {
       "account": "智能体AI",
@@ -401,8 +401,153 @@
       "account": "爱范儿",
       "title": "2027年国补最全解读：买手机的抓紧，买车的再等等！",
       "seen": "2026-12-31T16:02:23+08:00"
+    },
+    "https://mp.weixin.qq.com/s/2qxHy4Kt-rIz0w9yktEL7w": {
+      "account": "DeepTech深科技",
+      "title": "继星链之后，马斯克又要搞“月链”了，605颗卫星连接地球和月球",
+      "seen": "2026-12-31T22:38:30+08:00"
+    },
+    "https://mp.weixin.qq.com/s/cd5QBvnrOXbQOi0vkZYbmA": {
+      "account": "DeepTech深科技",
+      "title": "斯坦福中国籍博士生制出宽仅6纳米的新型导线，有望突破芯片铜线瓶颈",
+      "seen": "2026-12-31T22:38:30+08:00"
+    },
+    "https://mp.weixin.qq.com/s/Kbf03zJ-NG6seda47Ws3gw": {
+      "account": "DeepTech深科技",
+      "title": "两周重建并开源22种计算生物学核心方法，Claude Science 主导者把..",
+      "seen": "2026-12-31T22:38:30+08:00"
+    },
+    "https://mp.weixin.qq.com/s/XTt6_VbeahOGDMqcRPrStQ": {
+      "account": "DeepTech深科技",
+      "title": "Gemini 4被偷了，谷歌披露重大安全事件：独立测试环境失守，两款...",
+      "seen": "2026-12-31T22:38:30+08:00"
+    },
+    "https://mp.weixin.qq.com/s/mMTMxuuNyJ3PhrEdPH1Mlg": {
+      "account": "DeepTech深科技",
+      "title": "AI设计出了一批蛋白质，有望用于修复骨骼和制造芯片",
+      "seen": "2026-12-31T22:38:30+08:00"
+    },
+    "https://mp.weixin.qq.com/s/OHawU8ICJgt-bUhewXUixA": {
+      "account": "科技美学",
+      "title": "魅族3000万定制4英寸小方屏！这次你买吗？",
+      "seen": "2026-12-31T22:38:30+08:00"
+    },
+    "https://mp.weixin.qq.com/s/L0a6mJq8Pk8yJiF-gjlVfQ": {
+      "account": "科技美学",
+      "title": "53.99万起，腾势Z正式上市",
+      "seen": "2026-12-31T22:38:30+08:00"
+    },
+    "https://mp.weixin.qq.com/s/eJykP5x9GCziwyQv3NWVbQ": {
+      "account": "科技美学",
+      "title": "阿维塔T09盲订开启，2027年一季度上市",
+      "seen": "2026-12-31T22:38:30+08:00"
+    },
+    "https://mp.weixin.qq.com/s/ILbAIdp_OierFdeceDi71g": {
+      "account": "科技美学",
+      "title": "下周亮相",
+      "seen": "2026-12-31T22:38:30+08:00"
+    },
+    "https://mp.weixin.qq.com/s/KYFmOVB7UfhB7Lb_Fw7aRg": {
+      "account": "AI前线",
+      "title": "突发！谷歌两款Gemini 4模型代码被盗，FBI介入调查！",
+      "seen": "2026-12-31T22:38:30+08:00"
+    },
+    "https://mp.weixin.qq.com/s/6X2znWKN-CbRklf2smMVjw": {
+      "account": "AI前线",
+      "title": "Anthropic 工程负责人警告：大模型每升级一次，就有一批创业公司消失",
+      "seen": "2026-12-31T22:38:30+08:00"
+    },
+    "https://mp.weixin.qq.com/s/q2_O1Pt-_grT5hfelQGdZg": {
+      "account": "科技区角",
+      "title": "给GPU降温，数据中心为什么用上了45C的温水?",
+      "seen": "2026-12-31T22:38:30+08:00"
+    },
+    "https://mp.weixin.qq.com/s/DH4-kIitvBEAudHLbNubLg": {
+      "account": "白鲸出海",
+      "title": "最缺素材的电商行业，还没吃上AI视频红利?",
+      "seen": "2026-12-31T22:38:30+08:00"
+    },
+    "https://mp.weixin.qq.com/s/eH6Pc0B03imZJ4dDnO6q4A": {
+      "account": "白鲸出海",
+      "title": "O0后华人做AI陪伴，公司ARR超1亿美金",
+      "seen": "2026-12-31T22:38:30+08:00"
+    },
+    "https://mp.weixin.qq.com/s/HDBm9p-T8GTBPblkZ3-lpA": {
+      "account": "白鲸出海",
+      "title": "混合休闲赛道抄作业抄出40倍增长，「Moon Active」给我们打样了",
+      "seen": "2026-12-31T22:38:30+08:00"
+    },
+    "https://mp.weixin.qq.com/s/uAbVkKc2kC7DAyjQ_MWNGQ": {
+      "account": "白鲸出海",
+      "title": "手游最差一年？仅剩益智游戏扛大旗",
+      "seen": "2026-12-31T22:38:30+08:00"
+    },
+    "https://mp.weixin.qq.com/s/hO-3q7LR_pF8MTBOxlR5jQ": {
+      "account": "腾讯CDC体验设计",
+      "title": "AIGC应用实践Ⅰ30秒生成可视化用户旅程地图&精益画布",
+      "seen": "2026-12-31T22:38:30+08:00"
+    },
+    "https://mp.weixin.qq.com/s/DEKsMZ4z1i99aJ7wMnBj3w": {
+      "account": "皓思维度-AI视野",
+      "title": "皓思AI重磅访谈Ⅰ黄仁勋谈租芯片，奥特曼呼吁设AI监管机构",
+      "seen": "2026-12-31T22:38:30+08:00"
+    },
+    "https://mp.weixin.qq.com/s/wb6DIof1fl20MsjLiOcqBQ": {
+      "account": "皓思维度-AI视野",
+      "title": "资，钱押在「AI已经收上租」的...",
+      "seen": "2026-12-31T22:38:30+08:00"
+    },
+    "https://mp.weixin.qq.com/s/j6h1AO1uImDXQPHJDb459A": {
+      "account": "InfoQ",
+      "title": "Coding Agent跨界杀疯了：OpenAl华人研究员用一行代码攻克灵巧...",
+      "seen": "2026-12-31T22:38:30+08:00"
+    },
+    "https://mp.weixin.qq.com/s/ENd_ecFRzLD8jmoBY9o7BA": {
+      "account": "InfoQ",
+      "title": "走出Agent 试点之后，企业Al 正在换一种活法",
+      "seen": "2026-12-31T22:38:30+08:00"
+    },
+    "https://mp.weixin.qq.com/s/2mwxYMn48auj15lShDsGFg": {
+      "account": "InfoQ",
+      "title": "把百万上下文显存压到几十 MiB?HorizonKV 在 MLX 与 yLLM 上实测",
+      "seen": "2026-12-31T22:38:30+08:00"
+    },
+    "https://mp.weixin.qq.com/s/GnqiTOSJOAu1S8wHViyGew": {
+      "account": "InfoQ",
+      "title": "鸿智数创陈奇的年度观察|从模型竞速到场景落地，2027 年具身智能...",
+      "seen": "2026-12-31T22:38:30+08:00"
+    },
+    "https://mp.weixin.qq.com/s/H9sDqDr0UXhBaUO24UQY_w": {
+      "account": "APPSO",
+      "title": "边看、边听、边说，还能边干活，实时交互AI又有了新玩法|实测面...",
+      "seen": "2026-12-31T22:38:30+08:00"
+    },
+    "https://mp.weixin.qq.com/s/7VUjJHGD_KYYgbhn-eNnZg": {
+      "account": "APPSO",
+      "title": "AI学术打假时代来了，连诺奖得主都被公开处刑",
+      "seen": "2026-12-31T22:38:30+08:00"
+    },
+    "https://mp.weixin.qq.com/s/WUwsABnHCppJgVs-qQS-iA": {
+      "account": "APPSO",
+      "title": "真闹心！最强Gemini 被「零元购」了，2026年AI圈迎来荒诞收尾",
+      "seen": "2026-12-31T22:38:30+08:00"
+    },
+    "https://mp.weixin.qq.com/s/mvcWF4y0sJV4JYmBwPXwjA": {
+      "account": "少数派",
+      "title": "回望2026的相册，最动人的，原来是寻常小事",
+      "seen": "2026-12-31T22:38:30+08:00"
+    },
+    "https://mp.weixin.qq.com/s/V_Lt3DqHUaShTg4HmHN5ZQ": {
+      "account": "少数派",
+      "title": "跨年来贵阳阿云朵仓，领暖手水獭包！",
+      "seen": "2026-12-31T22:38:30+08:00"
+    },
+    "https://mp.weixin.qq.com/s/J4Np7KfEUqHlOsvbuZrIAw": {
+      "account": "少数派",
+      "title": "来了！少数派《明日公园》播客特辑上线",
+      "seen": "2026-12-31T22:38:30+08:00"
     }
   },
-  "batch_id": "actions-52927917308",
-  "window_end": "2026-12-31T16:02:23+08:00"
+  "batch_id": "actions-52983240801",
+  "window_end": "2026-12-31T22:38:30+08:00"
 }
