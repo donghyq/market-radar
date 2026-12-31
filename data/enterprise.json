@@ -947,6 +947,51 @@
         }
       },
       {
+        "source_url": "https://apps.apple.com/cn/app/id590338362",
+        "source_id": "appstore-590338362-9.6.52",
+        "title": "网易云音乐 · 9.6.52",
+        "publisher": "App Store 应用目录",
+        "entity": "网易",
+        "region": "中国",
+        "category": "",
+        "published_at": "2026-12-30",
+        "observed_at": "2026-12-31T08:07:48+00:00",
+        "summary": "==内容版图，持续扩充==\n\n华晨宇新歌抢先预约！全新数字单曲「不奉陪」将于12月22日14:07开启预售！\n李宇春新歌「向野」上线，曾与你共赏的风景，在我的心里已是旷野。\nAThree新专「1,2,3」上线，用说唱回望过去，如今想要的还一样吗？\nPSY.P全新专辑「被救赎 SAVED」上线，一场关于救赎的内心独白。\n在冬天听见春的消息！米津玄师新歌「春が灯り」上线。\n\n== 近期更新 ==\n\n【昵称样式】多彩昵称，自由搭配，从个人主页到评论区，每一次亮相都出彩！\n\n使用中遇到任何问题，请通过左侧边栏-“我的客服”进行反馈。",
+        "status": "版本已发布",
+        "reference_date": "",
+        "source_topic": "应用商店版本发布",
+        "industry": "互联网平台与数字内容",
+        "classification": {
+          "rule_version": "0.3.2.8",
+          "partition": "domestic",
+          "countries": [
+            "CN"
+          ],
+          "places": [],
+          "jurisdiction": "",
+          "matches": [
+            {
+              "rule": "region.name",
+              "evidence": "中国"
+            },
+            {
+              "rule": "industry.enterprise_directory",
+              "evidence": "互联网平台与数字内容"
+            },
+            {
+              "rule": "category.product-store-release",
+              "evidence": "App Store 应用目录 · 应用商店版本发布"
+            }
+          ],
+          "industry": "互联网平台与数字内容",
+          "category": "产品发布",
+          "orientation": [],
+          "policy_actions": [],
+          "event_types": [],
+          "case_stages": []
+        }
+      },
+      {
         "source_url": "https://apps.apple.com/cn/app/id6459478672",
         "source_id": "appstore-6459478672-16.0.0",
         "title": "豆包 · 16.0.0",
@@ -2261,6 +2306,51 @@
         "category": "",
         "published_at": "2026-12-29",
         "observed_at": "2026-12-30T14:28:10+00:00",
+        "summary": "-我们优化了此版本的使用体验，然后吃了一串山楂奶皮子麻糍巧克力黄油薄脆糖葫芦~",
+        "status": "版本已发布",
+        "reference_date": "",
+        "source_topic": "应用商店版本发布",
+        "industry": "互联网平台与数字内容",
+        "classification": {
+          "rule_version": "0.3.2.8",
+          "partition": "domestic",
+          "countries": [
+            "CN"
+          ],
+          "places": [],
+          "jurisdiction": "",
+          "matches": [
+            {
+              "rule": "region.name",
+              "evidence": "中国"
+            },
+            {
+              "rule": "industry.enterprise_directory",
+              "evidence": "互联网平台与数字内容"
+            },
+            {
+              "rule": "category.product-store-release",
+              "evidence": "App Store 应用目录 · 应用商店版本发布"
+            }
+          ],
+          "industry": "互联网平台与数字内容",
+          "category": "产品发布",
+          "orientation": [],
+          "policy_actions": [],
+          "event_types": [],
+          "case_stages": []
+        }
+      },
+      {
+        "source_url": "https://apps.apple.com/cn/app/id736536022",
+        "source_id": "appstore-736536022-9.26.0",
+        "title": "哔哩哔哩 · 9.26.0",
+        "publisher": "App Store 应用目录",
+        "entity": "哔哩哔哩",
+        "region": "中国",
+        "category": "",
+        "published_at": "2026-12-31",
+        "observed_at": "2026-12-31T08:07:48+00:00",
         "summary": "-我们优化了此版本的使用体验，然后吃了一串山楂奶皮子麻糍巧克力黄油薄脆糖葫芦~",
         "status": "版本已发布",
         "reference_date": "",
@@ -126937,7 +127027,7 @@
         "region": "美国",
         "category": "",
         "published_at": "2026-12-17",
-        "observed_at": "2026-12-30T09:07:46+00:00",
+        "observed_at": "2026-12-31T08:07:48+00:00",
         "summary": "【沪语课程重磅发布】朋友，多邻国沪语课程上线啦！50个单元，从衣食住行的日常会话，到藏在街头巷尾的上海腔调，带你边学边逛，听懂上海，也试着用沪语聊上海。课程【首次】加入对话练习，让你在真实感更强的语境中练习开口。上多邻国学沪语，老灵额！",
         "status": "版本已发布",
         "reference_date": "",

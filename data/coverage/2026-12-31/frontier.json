@@ -1,6 +1,6 @@
 {
   "day": "2026-12-31",
-  "observed_at": "2026-12-30T17:23:08+00:00",
+  "observed_at": "2026-12-31T08:02:49+00:00",
   "sources": {
     "OpenAI": {
       "status": "read",
@@ -26,7 +26,7 @@
     },
     "HN DeepMind": {
       "status": "read",
-      "parsed": 7,
+      "parsed": 5,
       "rows": 2
     },
     "HN DeepSeek": {
@@ -36,8 +36,8 @@
     },
     "HN computer use": {
       "status": "read",
-      "parsed": 3,
-      "rows": 1
+      "parsed": 5,
+      "rows": 2
     },
     "HN coding agent": {
       "status": "read",
@@ -47,9 +47,9 @@
   },
   "successful_requests": 9,
   "selected": 16,
-  "candidates": 140,
+  "candidates": 141,
   "retained": 0,
-  "latest_published": "2026-12-28",
+  "latest_published": "2026-12-29",
   "analysis": {
     "configured": false,
     "new": 0,
@@ -57,6 +57,6 @@
     "rules": 16,
     "fallback": 0
   },
-  "batch_id": "actions-52801538344",
-  "window_end": "2026-12-31T01:23:03+08:00"
+  "batch_id": "actions-52927917308",
+  "window_end": "2026-12-31T16:02:23+08:00"
 }
