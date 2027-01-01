@@ -1,6 +1,6 @@
 {
   "day": "2027-01-01",
-  "observed_at": "2027-01-01T08:39:38+00:00",
+  "observed_at": "2027-01-01T15:06:07+00:00",
   "articles": {
     "https://mp.weixin.qq.com/s/zoz5RSlvArQXbHUylqjhUA": {
       "account": "智能体AI",
@@ -641,8 +641,128 @@
       "account": "爱范儿",
       "title": "华为今年营收预计破万亿/微信聊天记录云备份曝光/超1.8万个GitHub...",
       "seen": "2027-01-01T16:34:39+08:00"
+    },
+    "https://mp.weixin.qq.com/s/nW0lx_yph03QwHrBaqJ6Mg": {
+      "account": "InfoQ",
+      "title": "让Agent住进操作系统，龙蜥想清楚了两件事",
+      "seen": "2027-01-01T23:01:07+08:00"
+    },
+    "https://mp.weixin.qq.com/s/Klpa9lHobJjntio9IxqkWA": {
+      "account": "InfoQ",
+      "title": "以 Agentic Infra 技术实践支撑词元工厂持续演进",
+      "seen": "2027-01-01T23:01:07+08:00"
+    },
+    "https://mp.weixin.qq.com/s/ALP_L1OZFduSfS0v0OEL_A": {
+      "account": "InfoQ",
+      "title": "邀您参与：2026WorkBuddy企业版年度评选！IQ推荐",
+      "seen": "2027-01-01T23:01:07+08:00"
+    },
+    "https://mp.weixin.qq.com/s/5Q1M_mFPqdpM3oKNndkVLQ": {
+      "account": "InfoQ",
+      "title": "一个Agent跑通之后，企业靠什么把智能变成生产力?",
+      "seen": "2027-01-01T23:01:07+08:00"
+    },
+    "https://mp.weixin.qq.com/s/g7D1KixGBZFahOf55iQsag": {
+      "account": "InfoQ",
+      "title": "Anthropic岁末大乱斗：Amodei年终宣言“废如话”，开发者困境明年继续",
+      "seen": "2027-01-01T23:01:07+08:00"
+    },
+    "https://mp.weixin.qq.com/s/DBhOYGdG_Dqm-_uhpyY8jQ": {
+      "account": "青柠学术",
+      "title": "AI构建知网(CNKI)检索式！|鲸吞消化，蚕织成篇",
+      "seen": "2027-01-01T23:01:07+08:00"
+    },
+    "https://mp.weixin.qq.com/s/f6T8eq3FffX7teY-ID5GHg": {
+      "account": "海外独角兽",
+      "title": "2027Al Best Ideas：奇点前夜的24条预测",
+      "seen": "2027-01-01T23:01:07+08:00"
+    },
+    "https://mp.weixin.qq.com/s/zdEoY7Kdywa80P4A9JsY3w": {
+      "account": "APPSO",
+      "title": "刚刚，APPSO发布「睡觉大模型」Sleeper 2，首次支持人类离线Ⅰ…..",
+      "seen": "2027-01-01T23:01:07+08:00"
+    },
+    "https://mp.weixin.qq.com/s/O3iLmk40Nq-yzyARLECtsg": {
+      "account": "APPSO",
+      "title": "实测MAGI-2.5：连创意都省了，我让AI自己当导演拍了部跨年动画",
+      "seen": "2027-01-01T23:01:07+08:00"
+    },
+    "https://mp.weixin.qq.com/s/UChB3tRiquZiIz7aVbcKJw": {
+      "account": "APPSO",
+      "title": "数学界等了60年的「大一统」，要被 1800 万行 AI 代码拿下了?",
+      "seen": "2027-01-01T23:01:07+08:00"
+    },
+    "https://mp.weixin.qq.com/s/pgoQ4PvJls27BZD1T1CpUg": {
+      "account": "APPSO",
+      "title": "中兴透露正推进新豆包手机/微信聊天记录云备份功能曝光/Claude遭1.8...",
+      "seen": "2027-01-01T23:01:07+08:00"
+    },
+    "https://mp.weixin.qq.com/s/B-lUFGgbP1Bi6FnTgwXOxA": {
+      "account": "腾讯科技",
+      "title": "数学家夏志宏：AI时代，数学没有死",
+      "seen": "2027-01-01T23:01:07+08:00"
+    },
+    "https://mp.weixin.qq.com/s/UxBxHlpnfhzTNG84eZkJHg": {
+      "account": "腾讯科技",
+      "title": "2027年，谁来证明下一个“黎曼猜想\"?",
+      "seen": "2027-01-01T23:01:07+08:00"
+    },
+    "https://mp.weixin.qq.com/s/veIXPetS8BuIye4DpRKSrg": {
+      "account": "腾讯科技",
+      "title": "转折与分化：AI走到十字路口",
+      "seen": "2027-01-01T23:01:07+08:00"
+    },
+    "https://mp.weixin.qq.com/s/wgcaAzUEvaExEWp6AkEu-A": {
+      "account": "TAPTAP发现好游戏",
+      "title": "动漫里的“2027年”就要来了，当年陪你看动漫的人还在吗？",
+      "seen": "2027-01-01T23:01:07+08:00"
+    },
+    "https://mp.weixin.qq.com/s/Fl4CxaKZy6WoM1JoZ-fcYw": {
+      "account": "白鲸出海",
+      "title": "2026年AI游戏投资复盘|游戏会活下来，做游戏的公司呢？",
+      "seen": "2027-01-01T23:01:07+08:00"
+    },
+    "https://mp.weixin.qq.com/s/_h-fEPZCV3aCWnTgstd7-A": {
+      "account": "白鲸出海",
+      "title": "移动端月流水跳升至3000万+，「快手」打了一场翻身仗?",
+      "seen": "2027-01-01T23:01:07+08:00"
+    },
+    "https://mp.weixin.qq.com/s/cuGm-yL9yxYoWPJPm0Zqfg": {
+      "account": "白鲸出海",
+      "title": "「RingConn」年入近15亿，收入翻倍，智能戒指市场爆发",
+      "seen": "2027-01-01T23:01:07+08:00"
+    },
+    "https://mp.weixin.qq.com/s/wJjqvcLXDykS7j4u-9q_4g": {
+      "account": "白鲸出海",
+      "title": "字节辟谣“SeedanceARR达45亿美元”的传闻，国产智能戒指「RingCo...",
+      "seen": "2027-01-01T23:01:07+08:00"
+    },
+    "https://mp.weixin.qq.com/s/55vmMZKUKK7tfg2mmqz0AQ": {
+      "account": "白鲸出海",
+      "title": "AI 3D生成高速增长，登顶出海网站流量总榜",
+      "seen": "2027-01-01T23:01:07+08:00"
+    },
+    "https://mp.weixin.qq.com/s/QZdxm4qa97PUuif93aV7Ng": {
+      "account": "AI前线",
+      "title": "OpenAl翁家翌炮轰具身圈：训神经网络的都是“骗钱公司”?",
+      "seen": "2027-01-01T23:01:07+08:00"
+    },
+    "https://mp.weixin.qq.com/s/_biOyOcQLYbX3J0h0H3e-g": {
+      "account": "智能体AI",
+      "title": "企业AI 完整技术架构",
+      "seen": "2027-01-01T23:01:07+08:00"
+    },
+    "https://mp.weixin.qq.com/s/Jx-rUrxr77xzFmJ7G6ODJg": {
+      "account": "智能体AI",
+      "title": "万字拆解GraphHarness：如何用Deep Agents Harness 打造多模...",
+      "seen": "2027-01-01T23:01:07+08:00"
+    },
+    "https://mp.weixin.qq.com/s/_TfjcSWan3PW7NUz24lIFg": {
+      "account": "智能体AI",
+      "title": "一文搞懂企业级 Al Agent 完整技术架构",
+      "seen": "2027-01-01T23:01:07+08:00"
     }
   },
-  "batch_id": "actions-53113754489",
-  "window_end": "2027-01-01T16:34:39+08:00"
+  "batch_id": "actions-53155494152",
+  "window_end": "2027-01-01T23:01:07+08:00"
 }
