@@ -1,7 +1,7 @@
 {
   "ref_date": "2027-01-01",
   "freshness_breakdown": {
-    "7d_hot": 655,
+    "7d_hot": 704,
     "30d_active": 163,
     "90d_recent": 1100,
     "180d_halfyear": 330,
@@ -11,8 +11,8 @@
   "audience_personas": [
     {
       "audience": "大众效率与副业人群",
-      "total": 490,
-      "fresh_30d": 428,
+      "total": 519,
+      "fresh_30d": 457,
       "stale_cnt": 3,
       "pay_habit": "关注实用工具与性价比",
       "price_band": "19.9~99 元",
@@ -20,8 +20,8 @@
     },
     {
       "audience": "极客与AI/硬件开发者",
-      "total": 413,
-      "fresh_30d": 258,
+      "total": 432,
+      "fresh_30d": 277,
       "stale_cnt": 4,
       "pay_habit": "愿为免配环境整合包、校准固件与节省折腾时间买单",
       "price_band": "99~399 元 镜像/买断包",
@@ -65,8 +65,8 @@
     },
     {
       "audience": "电商与跨境卖家",
-      "total": 290,
-      "fresh_30d": 4,
+      "total": 291,
+      "fresh_30d": 5,
       "stale_cnt": 13,
       "pay_habit": "按 ROI 算账，凡能防违规封店、提效测款均爽快付费",
       "price_band": "39~299 元/月 订阅制",
@@ -92,9 +92,9 @@
     }
   ],
   "signal_layer_breakdown": {
-    "demand": 2412,
-    "catalog": 3774,
-    "context": 1439,
+    "demand": 2461,
+    "catalog": 3778,
+    "context": 1478,
     "wechat_pending": 648
   }
 }

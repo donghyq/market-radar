@@ -1,20 +1,20 @@
 {
   "day": "2027-01-01",
-  "observed_at": "2027-01-01T08:39:49+00:00",
+  "observed_at": "2027-01-01T15:06:21+00:00",
   "source": "App Store",
   "review_pages": 6,
-  "assigned_targets": 2,
+  "assigned_targets": 3,
   "pagination": {
-    "pages_read": 2,
+    "pages_read": 5,
     "overlap_stops": 0,
-    "cutoff_stops": 0
+    "cutoff_stops": 2
   },
   "review_window_hours": 72,
-  "review_window_end": "2027-01-01T16:34:39+08:00",
+  "review_window_end": "2027-01-01T23:01:07+08:00",
   "reviews_per_source_day": null,
   "targets": [
     {
-      "product": "qwen-ios",
+      "product": "netease-cloudmusic-ios",
       "catalog_status": "read",
       "review_status": "empty_feed",
       "added_comments": 0,
@@ -25,17 +25,37 @@
       "visible_by_source_day": {}
     },
     {
-      "product": "wechat-ios",
+      "product": "duolingo-ios",
       "catalog_status": "read",
-      "review_status": "empty_feed",
-      "added_comments": 0,
-      "visible_reviews": 0,
-      "reviews_in_window": 0,
-      "reviews_after_dedup": 0,
-      "sampled_reviews": 0,
-      "visible_by_source_day": {}
+      "review_status": "sampled",
+      "added_comments": 101,
+      "visible_reviews": 150,
+      "reviews_in_window": 101,
+      "reviews_after_dedup": 101,
+      "sampled_reviews": 101,
+      "visible_by_source_day": {
+        "2026-12-31": 24,
+        "2026-12-30": 74,
+        "2026-12-29": 52
+      }
+    },
+    {
+      "product": "deepseek-ios",
+      "catalog_status": "read",
+      "review_status": "sampled",
+      "added_comments": 10,
+      "visible_reviews": 50,
+      "reviews_in_window": 19,
+      "reviews_after_dedup": 10,
+      "sampled_reviews": 10,
+      "visible_by_source_day": {
+        "2026-12-31": 2,
+        "2026-12-30": 17,
+        "2026-12-29": 21,
+        "2026-12-28": 10
+      }
     }
   ],
-  "batch_id": "actions-53113754489",
-  "window_end": "2027-01-01T16:34:39+08:00"
+  "batch_id": "actions-53155494152",
+  "window_end": "2027-01-01T23:01:07+08:00"
 }
