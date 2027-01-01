@@ -1,0 +1,43 @@
+{
+  "day": "2027-01-01",
+  "observed_at": "2027-01-01T08:34:48+00:00",
+  "sources": {
+    "GitHub": [
+      {
+        "status": "read",
+        "parsed": 30,
+        "new_signals": 0
+      },
+      {
+        "status": "read",
+        "parsed": 30,
+        "new_signals": 0
+      }
+    ],
+    "B站": [
+      {
+        "status": "read",
+        "parsed": 20,
+        "comments": 0,
+        "new_signals": 0
+      },
+      {
+        "status": "read",
+        "parsed": 20,
+        "comments": 1,
+        "new_signals": 3
+      }
+    ],
+    "微信公众号检索": [
+      {
+        "status": "restricted",
+        "query": "Steam 桌面挂机 桌宠 销量 独立开发",
+        "category": "独立游戏与桌面宠物",
+        "new_signals": 0
+      }
+    ]
+  },
+  "new_signals": 3,
+  "batch_id": "actions-53113754489",
+  "window_end": "2027-01-01T16:34:39+08:00"
+}

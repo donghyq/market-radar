@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated_at": "2027-01-01T01:36:08+08:00",
+  "generated_at": "2027-01-01T16:34:39+08:00",
   "sources": [
     "OpenAI",
     "Google DeepMind",
@@ -9,20 +9,39 @@
   ],
   "items": [
     {
+      "id": "5ad9c8e16bd3",
+      "source": "Hugging Face 官方博客",
+      "source_type": "official_rss",
+      "title": "Agentic Resource Discovery 1.0 and Banyan: Connecting Agents to the World's Open Data",
+      "summary_raw": "",
+      "url": "https://huggingface.co/blog/agentic-resource-discovery",
+      "published_at": "2026-12-30",
+      "age_days": 2,
+      "points": 0,
+      "comments": 0,
+      "analysis": {
+        "zh_title": "Agentic Resource Discovery 1.0 and Banyan: Connecting Agents to the World's Open Data",
+        "summary": "Agentic Resource Discovery 1.0 and Banyan: Connecting Agents to the World's Open Data",
+        "impact_tag": "利好主线",
+        "team_note": "验证了 Agent 协作、状态感知或端侧陪伴趋势，可直接反哺团队桌面陪伴与工作流方向。",
+        "mode": "rule"
+      }
+    },
+    {
       "id": "29fab4f810db",
       "source": "Hacker News 高赞主贴",
       "source_type": "hn_story",
       "title": "Show HN: Trapman – Endless honeypot maze for AI attack agents like ARTEX",
-      "summary_raw": "HN 198 赞 / 55 条讨论",
+      "summary_raw": "HN 202 赞 / 60 条讨论",
       "url": "https://github.com/colombo-77/trapman",
       "hn_url": "https://news.ycombinator.com/item?id=51102137",
       "published_at": "2026-12-29",
       "age_days": 3,
-      "points": 198,
-      "comments": 55,
+      "points": 202,
+      "comments": 60,
       "analysis": {
         "zh_title": "Show HN: Trapman – Endless honeypot maze for AI attack agents like ARTEX",
-        "summary": "HN 198 赞 / 55 条讨论",
+        "summary": "HN 202 赞 / 60 条讨论",
         "impact_tag": "利好主线",
         "team_note": "验证了 Agent 协作、状态感知或端侧陪伴趋势，可直接反哺团队桌面陪伴与工作流方向。",
         "mode": "rule"
@@ -67,39 +86,20 @@
       }
     },
     {
-      "id": "6576477da317",
-      "source": "Hugging Face 官方博客",
-      "source_type": "official_rss",
-      "title": "Up to 4.5x faster LFM3 on laptops and phones with DFlash2 drafters",
-      "summary_raw": "",
-      "url": "https://huggingface.co/blog/LiquidAI/lfm3-dflash2",
-      "published_at": "2026-12-21",
-      "age_days": 11,
-      "points": 0,
-      "comments": 0,
-      "analysis": {
-        "zh_title": "Up to 4.5x faster LFM3 on laptops and phones with DFlash2 drafters",
-        "summary": "Up to 4.5x faster LFM3 on laptops and phones with DFlash2 drafters",
-        "impact_tag": "行业风向",
-        "team_note": "关注后续开源复刻与社区痛点，看是否会拉低某类应用的研发或算力成本。",
-        "mode": "rule"
-      }
-    },
-    {
       "id": "5837efec41d7",
       "source": "Hacker News 高赞主贴",
       "source_type": "hn_story",
       "title": "Anthropic engineer confirms putting a trojan in Claude Desktop",
-      "summary_raw": "HN 3091 赞 / 813 条讨论",
+      "summary_raw": "HN 3098 赞 / 814 条讨论",
       "url": "https://twitter.com/addyosmani/status/2137276318526148657",
       "hn_url": "https://news.ycombinator.com/item?id=51080837",
       "published_at": "2026-12-28",
       "age_days": 4,
-      "points": 3091,
-      "comments": 813,
+      "points": 3098,
+      "comments": 814,
       "analysis": {
         "zh_title": "Anthropic engineer confirms putting a trojan in Claude Desktop",
-        "summary": "HN 3091 赞 / 813 条讨论",
+        "summary": "HN 3098 赞 / 814 条讨论",
         "impact_tag": "卖水机会",
         "team_note": "涉及桌面录屏、多模态交互或权限接管，重点观察本地隐私遮罩、高危动作拦截及国产平替缝隙。",
         "mode": "rule"
@@ -125,21 +125,21 @@
       }
     },
     {
-      "id": "d7185ea5b9e1",
+      "id": "6576477da317",
       "source": "Hugging Face 官方博客",
       "source_type": "official_rss",
-      "title": "From Prompt to Action: Agentic Control of Microduck in Isaac Sim and Jetson Orin Nano",
+      "title": "Up to 4.5x faster LFM3 on laptops and phones with DFlash2 drafters",
       "summary_raw": "",
-      "url": "https://huggingface.co/blog/nvidia/from-prompt-to-action-agentic-control-of-microduck",
+      "url": "https://huggingface.co/blog/LiquidAI/lfm3-dflash2",
       "published_at": "2026-12-21",
       "age_days": 11,
       "points": 0,
       "comments": 0,
       "analysis": {
-        "zh_title": "From Prompt to Action: Agentic Control of Microduck in Isaac Sim and Jetson Orin Nano",
-        "summary": "From Prompt to Action: Agentic Control of Microduck in Isaac Sim and Jetson Orin Nano",
-        "impact_tag": "利好主线",
-        "team_note": "验证了 Agent 协作、状态感知或端侧陪伴趋势，可直接反哺团队桌面陪伴与工作流方向。",
+        "zh_title": "Up to 4.5x faster LFM3 on laptops and phones with DFlash2 drafters",
+        "summary": "Up to 4.5x faster LFM3 on laptops and phones with DFlash2 drafters",
+        "impact_tag": "行业风向",
+        "team_note": "关注后续开源复刻与社区痛点，看是否会拉低某类应用的研发或算力成本。",
         "mode": "rule"
       }
     },
@@ -167,16 +167,16 @@
       "source": "Hacker News 高赞主贴",
       "source_type": "hn_story",
       "title": "Anthropic is stealing researchers' work and banning their accounts?",
-      "summary_raw": "HN 2073 赞 / 595 条讨论",
+      "summary_raw": "HN 2075 赞 / 596 条讨论",
       "url": "https://twitter.com/centendwiz/status/2137249654743941211",
       "hn_url": "https://news.ycombinator.com/item?id=51086611",
       "published_at": "2026-12-28",
       "age_days": 4,
-      "points": 2073,
-      "comments": 595,
+      "points": 2075,
+      "comments": 596,
       "analysis": {
         "zh_title": "Anthropic is stealing researchers' work and banning their accounts?",
-        "summary": "HN 2073 赞 / 595 条讨论",
+        "summary": "HN 2075 赞 / 596 条讨论",
         "impact_tag": "行业风向",
         "team_note": "关注后续开源复刻与社区痛点，看是否会拉低某类应用的研发或算力成本。",
         "mode": "rule"
@@ -202,19 +202,19 @@
       }
     },
     {
-      "id": "2bce7c1a0227",
+      "id": "d7185ea5b9e1",
       "source": "Hugging Face 官方博客",
       "source_type": "official_rss",
-      "title": "The finest Qwen4 harness adapters: a single LoRA adapter for efficient agentic coding at every reasoning level",
+      "title": "From Prompt to Action: Agentic Control of Microduck in Isaac Sim and Jetson Orin Nano",
       "summary_raw": "",
-      "url": "https://huggingface.co/blog/qwen4-harness-adapters",
-      "published_at": "2026-12-18",
-      "age_days": 14,
+      "url": "https://huggingface.co/blog/nvidia/from-prompt-to-action-agentic-control-of-microduck",
+      "published_at": "2026-12-21",
+      "age_days": 11,
       "points": 0,
       "comments": 0,
       "analysis": {
-        "zh_title": "The finest Qwen4 harness adapters: a single LoRA adapter for efficient agentic coding at every reasoning level",
-        "summary": "The finest Qwen4 harness adapters: a single LoRA adapter for efficient agentic coding at every reasoning level",
+        "zh_title": "From Prompt to Action: Agentic Control of Microduck in Isaac Sim and Jetson Orin Nano",
+        "summary": "From Prompt to Action: Agentic Control of Microduck in Isaac Sim and Jetson Orin Nano",
         "impact_tag": "利好主线",
         "team_note": "验证了 Agent 协作、状态感知或端侧陪伴趋势，可直接反哺团队桌面陪伴与工作流方向。",
         "mode": "rule"
@@ -244,16 +244,16 @@
       "source": "Hacker News 高赞主贴",
       "source_type": "hn_story",
       "title": "The Mind of a DeepSeek Engineer",
-      "summary_raw": "HN 908 赞 / 431 条讨论",
+      "summary_raw": "HN 913 赞 / 431 条讨论",
       "url": "https://www.fredgao.com/p/inside-the-mind-of-a-deepseek-engineer",
       "hn_url": "https://news.ycombinator.com/item?id=51093131",
       "published_at": "2026-12-28",
       "age_days": 4,
-      "points": 908,
+      "points": 913,
       "comments": 431,
       "analysis": {
         "zh_title": "The Mind of a DeepSeek Engineer",
-        "summary": "HN 908 赞 / 431 条讨论",
+        "summary": "HN 913 赞 / 431 条讨论",
         "impact_tag": "行业风向",
         "team_note": "关注后续开源复刻与社区痛点，看是否会拉低某类应用的研发或算力成本。",
         "mode": "rule"
@@ -279,21 +279,21 @@
       }
     },
     {
-      "id": "826ff95d406e",
+      "id": "2bce7c1a0227",
       "source": "Hugging Face 官方博客",
       "source_type": "official_rss",
-      "title": "Adding segmentation and text-free pointing to vLLM for Molmo 3",
+      "title": "The finest Qwen4 harness adapters: a single LoRA adapter for efficient agentic coding at every reasoning level",
       "summary_raw": "",
-      "url": "https://huggingface.co/blog/allenai/molmo3-vllm",
-      "published_at": "2026-12-17",
-      "age_days": 15,
+      "url": "https://huggingface.co/blog/qwen4-harness-adapters",
+      "published_at": "2026-12-18",
+      "age_days": 14,
       "points": 0,
       "comments": 0,
       "analysis": {
-        "zh_title": "Adding segmentation and text-free pointing to vLLM for Molmo 3",
-        "summary": "Adding segmentation and text-free pointing to vLLM for Molmo 3",
-        "impact_tag": "正面冲击",
-        "team_note": "头部厂商重磅模型或产品发布，先判断是否存在地区/价格/隐私门槛，避免与其核心能力正面撞车。",
+        "zh_title": "The finest Qwen4 harness adapters: a single LoRA adapter for efficient agentic coding at every reasoning level",
+        "summary": "The finest Qwen4 harness adapters: a single LoRA adapter for efficient agentic coding at every reasoning level",
+        "impact_tag": "利好主线",
+        "team_note": "验证了 Agent 协作、状态感知或端侧陪伴趋势，可直接反哺团队桌面陪伴与工作流方向。",
         "mode": "rule"
       }
     },

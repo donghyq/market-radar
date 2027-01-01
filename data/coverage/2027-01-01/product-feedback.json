@@ -1,64 +1,41 @@
 {
   "day": "2027-01-01",
-  "observed_at": "2026-12-31T17:41:41+00:00",
+  "observed_at": "2027-01-01T08:39:49+00:00",
   "source": "App Store",
   "review_pages": 6,
-  "assigned_targets": 3,
+  "assigned_targets": 2,
   "pagination": {
-    "pages_read": 4,
-    "overlap_stops": 1,
-    "cutoff_stops": 2
+    "pages_read": 2,
+    "overlap_stops": 0,
+    "cutoff_stops": 0
   },
   "review_window_hours": 72,
-  "review_window_end": "2027-01-01T01:36:08+08:00",
+  "review_window_end": "2027-01-01T16:34:39+08:00",
   "reviews_per_source_day": null,
   "targets": [
     {
-      "product": "doubao-study-ios",
+      "product": "qwen-ios",
       "catalog_status": "read",
-      "review_status": "sampled",
-      "added_comments": 6,
-      "visible_reviews": 50,
-      "reviews_in_window": 23,
-      "reviews_after_dedup": 6,
-      "sampled_reviews": 6,
-      "visible_by_source_day": {
-        "2026-12-30": 1,
-        "2026-12-29": 22,
-        "2026-12-28": 19,
-        "2026-12-27": 8
-      }
-    },
-    {
-      "product": "bilibili-ios",
-      "catalog_status": "read",
-      "review_status": "sampled",
-      "added_comments": 40,
-      "visible_reviews": 100,
-      "reviews_in_window": 50,
-      "reviews_after_dedup": 40,
-      "sampled_reviews": 40,
-      "visible_by_source_day": {
-        "2026-12-30": 20,
-        "2026-12-29": 32,
-        "2026-12-28": 29,
-        "2026-12-27": 19
-      }
-    },
-    {
-      "product": "doubao-ios",
-      "catalog_status": "read",
-      "review_status": "already_collected",
+      "review_status": "empty_feed",
       "added_comments": 0,
-      "visible_reviews": 50,
-      "reviews_in_window": 50,
+      "visible_reviews": 0,
+      "reviews_in_window": 0,
       "reviews_after_dedup": 0,
       "sampled_reviews": 0,
-      "visible_by_source_day": {
-        "2026-12-30": 50
-      }
+      "visible_by_source_day": {}
+    },
+    {
+      "product": "wechat-ios",
+      "catalog_status": "read",
+      "review_status": "empty_feed",
+      "added_comments": 0,
+      "visible_reviews": 0,
+      "reviews_in_window": 0,
+      "reviews_after_dedup": 0,
+      "sampled_reviews": 0,
+      "visible_by_source_day": {}
     }
   ],
-  "batch_id": "actions-53009544443",
-  "window_end": "2027-01-01T01:36:08+08:00"
+  "batch_id": "actions-53113754489",
+  "window_end": "2027-01-01T16:34:39+08:00"
 }
