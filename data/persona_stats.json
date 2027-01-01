@@ -1,27 +1,27 @@
 {
-  "ref_date": "2027-01-01",
+  "ref_date": "2027-01-02",
   "freshness_breakdown": {
-    "7d_hot": 704,
-    "30d_active": 163,
-    "90d_recent": 1100,
+    "7d_hot": 723,
+    "30d_active": 161,
+    "90d_recent": 1107,
     "180d_halfyear": 330,
-    "stale_archive": 164,
+    "stale_archive": 169,
     "recent_unverified": 0
   },
   "audience_personas": [
     {
       "audience": "大众效率与副业人群",
-      "total": 519,
-      "fresh_30d": 457,
-      "stale_cnt": 3,
+      "total": 535,
+      "fresh_30d": 472,
+      "stale_cnt": 4,
       "pay_habit": "关注实用工具与性价比",
       "price_band": "19.9~99 元",
       "channels": "小红书 / 闲鱼 / B站"
     },
     {
       "audience": "极客与AI/硬件开发者",
-      "total": 432,
-      "fresh_30d": 277,
+      "total": 443,
+      "fresh_30d": 279,
       "stale_cnt": 4,
       "pay_habit": "愿为免配环境整合包、校准固件与节省折腾时间买单",
       "price_band": "99~399 元 镜像/买断包",
@@ -30,7 +30,7 @@
     {
       "audience": "年轻玩家与桌宠受众",
       "total": 305,
-      "fresh_30d": 90,
+      "fresh_30d": 88,
       "stale_cnt": 36,
       "pay_habit": "为情绪陪伴、摸鱼解压与捏 OC 外观冲动付费，适合全球买断+DLC",
       "price_band": "18~29 元 Steam 本体 + 6~12 元 DLC",
@@ -38,9 +38,9 @@
     },
     {
       "audience": "B端企业与招投标专员",
-      "total": 244,
-      "fresh_30d": 20,
-      "stale_cnt": 27,
+      "total": 246,
+      "fresh_30d": 22,
+      "stale_cnt": 30,
       "pay_habit": "防损失驱动（防废标/防泄密），客单价高且年卡续费稳，重视本地隐私",
       "price_band": "49 元/次 或 699~1980 元/年",
       "channels": "招投标社群、工程造价论坛、闲鱼企业代查服务"
@@ -58,7 +58,7 @@
       "audience": "备考学生与K12家长",
       "total": 253,
       "fresh_30d": 7,
-      "stale_cnt": 39,
+      "stale_cnt": 40,
       "pay_habit": "焦虑驱动型即时付费，先款后货零账期，极重打印排版体验",
       "price_band": "9.9~49.9 元 单次定制/打印包",
       "channels": "闲鱼搜索、小红书备考/鸡娃笔记、家长微信群"
@@ -92,9 +92,9 @@
     }
   ],
   "signal_layer_breakdown": {
-    "demand": 2461,
-    "catalog": 3778,
-    "context": 1478,
+    "demand": 2490,
+    "catalog": 3784,
+    "context": 1486,
     "wechat_pending": 648
   }
 }

@@ -1,0 +1,30 @@
+{
+  "signals": {
+    "微信公众号": 8,
+    "V2EX": 11,
+    "Hacker News": 2,
+    "LibreOffice 社区": 1,
+    "EndeavourOS 社区": 1,
+    "Rust 社区": 2,
+    "OpenWrt 社区": 1,
+    "Obsidian 社区": 11
+  },
+  "comments": {
+    "App Store": 388,
+    "Google Play": 3,
+    "Steam": 13,
+    "TapTap": 6,
+    "V2EX": 10,
+    "小众软件论坛": 16,
+    "Hacker News": 49,
+    "Elastic 社区": 1,
+    "LibreOffice 社区": 1,
+    "EndeavourOS 社区": 8,
+    "Rust 社区": 2,
+    "Obsidian 社区": 4
+  },
+  "fresh": 32,
+  "batches": [
+    "actions-53175762352"
+  ]
+}

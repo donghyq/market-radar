@@ -1,0 +1,1859 @@
+{
+  "day": "2027-01-02",
+  "observed_at": "2027-01-01T17:54:25+00:00",
+  "assigned_targets": {
+    "app-store": 15,
+    "google-play": 18,
+    "taptap": 4,
+    "steam": 2,
+    "steam-focus": 2,
+    "wechat": 12
+  },
+  "scheduled": "0 10 * * *",
+  "assigned_feeds": [
+    "Rust 社区",
+    "Obsidian 社区",
+    "开源中国",
+    "Elastic 社区",
+    "Home Assistant 社区",
+    "Nextcloud 社区",
+    "LibreOffice 社区",
+    "Jupyter 社区",
+    "量子位",
+    "OpenWrt 社区",
+    "Processing 社区",
+    "EndeavourOS 社区",
+    "GNOME 社区"
+  ],
+  "retry_feeds": [],
+  "timings": {
+    "微信公众号检索": {
+      "seconds": 0.08,
+      "status": "completed"
+    },
+    "App Store": {
+      "seconds": 25.51,
+      "status": "completed"
+    },
+    "Steam": {
+      "seconds": 3.48,
+      "status": "completed"
+    },
+    "微信公众号目录": {
+      "seconds": 33.55,
+      "status": "completed"
+    },
+    "TapTap": {
+      "seconds": 7.35,
+      "status": "completed"
+    },
+    "V2EX": {
+      "seconds": 1.26,
+      "status": "completed"
+    },
+    "Notion 模板": {
+      "seconds": 3.99,
+      "status": "completed"
+    },
+    "京东服务": {
+      "seconds": 6.3,
+      "status": "completed"
+    },
+    "GitHub": {
+      "seconds": 0.27,
+      "status": "completed"
+    },
+    "Stack Overflow": {
+      "seconds": 0.17,
+      "status": "completed"
+    },
+    "Hacker News": {
+      "seconds": 4.9,
+      "status": "completed"
+    },
+    "小众软件论坛": {
+      "seconds": 20.39,
+      "status": "completed"
+    },
+    "LibreOffice 社区": {
+      "seconds": 3.67,
+      "status": "completed"
+    },
+    "Jupyter 社区": {
+      "seconds": 0.5,
+      "status": "completed"
+    },
+    "Elastic 社区": {
+      "seconds": 6.1,
+      "status": "completed"
+    },
+    "Processing 社区": {
+      "seconds": 0.52,
+      "status": "completed"
+    },
+    "量子位": {
+      "seconds": 11.05,
+      "status": "completed"
+    },
+    "GNOME 社区": {
+      "seconds": 0.45,
+      "status": "completed"
+    },
+    "EndeavourOS 社区": {
+      "seconds": 12.97,
+      "status": "completed"
+    },
+    "Nextcloud 社区": {
+      "seconds": 12.94,
+      "status": "completed"
+    },
+    "Home Assistant 社区": {
+      "seconds": 0.0,
+      "status": "completed"
+    },
+    "Rust 社区": {
+      "seconds": 18.1,
+      "status": "completed"
+    },
+    "OpenWrt 社区": {
+      "seconds": 24.89,
+      "status": "completed"
+    },
+    "Obsidian 社区": {
+      "seconds": 24.24,
+      "status": "completed"
+    },
+    "开源中国": {
+      "seconds": 2.34,
+      "status": "completed"
+    },
+    "Google Play": {
+      "seconds": 247.61,
+      "status": "completed"
+    },
+    "微信公众号订阅": {
+      "seconds": 266.57,
+      "status": "completed"
+    },
+    "V2EX tech": {
+      "seconds": 0.06,
+      "status": "completed"
+    },
+    "V2EX qna": {
+      "seconds": 0.08,
+      "status": "completed"
+    },
+    "V2EX creative": {
+      "seconds": 0.11,
+      "status": "completed"
+    },
+    "微信公众号原文": {
+      "seconds": 0.31,
+      "status": "completed"
+    }
+  },
+  "failed_sources": [],
+  "review_window_hours": 72,
+  "review_window_end": "2027-01-02T01:49:22+08:00",
+  "reviews_per_source_day": null,
+  "registered_app_reviews_collected_separately": 8,
+  "sources": {
+    "微信公众号检索": {
+      "new_signals": 0,
+      "review_rows_added": 0,
+      "targets": [
+        {
+          "status": "cooldown"
+        }
+      ],
+      "requests": 0,
+      "successful_requests": 0
+    },
+    "微信公众号订阅": {
+      "targets": [
+        {
+          "account": "机器之心",
+          "provider": "xlab",
+          "status": "read",
+          "parsed": 20,
+          "in_window": 8,
+          "query_hits": {},
+          "irrelevant": 4,
+          "outside_window": 12,
+          "already_collected": 4
+        },
+        {
+          "account": "美团技术团队",
+          "provider": "xlab",
+          "status": "read",
+          "parsed": 20,
+          "in_window": 0,
+          "query_hits": {},
+          "outside_window": 20
+        },
+        {
+          "account": "腾讯技术工程",
+          "provider": "xlab",
+          "status": "read",
+          "parsed": 20,
+          "in_window": 1,
+          "query_hits": {},
+          "outside_window": 19,
+          "already_collected": 1
+        },
+        {
+          "account": "晚点LatePost",
+          "provider": "bestblogs",
+          "status": "read",
+          "parsed": 10,
+          "in_window": 4,
+          "query_hits": {
+            "Claude Code": 1
+          },
+          "outside_window": 6,
+          "already_collected": 2,
+          "irrelevant": 2
+        },
+        {
+          "account": "AIBase基地",
+          "provider": "bestblogs",
+          "status": "read",
+          "parsed": 10,
+          "in_window": 2,
+          "query_hits": {},
+          "irrelevant": 2,
+          "outside_window": 8
+        },
+        {
+          "account": "飞书",
+          "provider": "bestblogs",
+          "status": "read",
+          "parsed": 10,
+          "in_window": 0,
+          "query_hits": {},
+          "outside_window": 10
+        },
+        {
+          "account": "路由器评测",
+          "provider": "xlab",
+          "status": "read",
+          "parsed": 20,
+          "in_window": 1,
+          "query_hits": {},
+          "outside_window": 19,
+          "irrelevant": 1
+        },
+        {
+          "account": "大模型AI之旅",
+          "provider": "bestblogs",
+          "status": "read",
+          "parsed": 10,
+          "in_window": 1,
+          "query_hits": {
+            "Agent 工具": 1
+          },
+          "outside_window": 9,
+          "with_excerpt": 1,
+          "new_signals": 1
+        },
+        {
+          "account": "稀土掘金技术社区",
+          "provider": "bestblogs",
+          "status": "read",
+          "parsed": 10,
+          "in_window": 2,
+          "query_hits": {},
+          "outside_window": 8,
+          "already_collected": 1,
+          "irrelevant": 1
+        },
+        {
+          "account": "差评X.PIN",
+          "provider": "xlab",
+          "status": "read",
+          "parsed": 20,
+          "in_window": 12,
+          "query_hits": {},
+          "irrelevant": 10,
+          "outside_window": 8,
+          "with_excerpt": 2,
+          "new_signals": 2
+        },
+        {
+          "account": "京东零售技术",
+          "provider": "bestblogs",
+          "status": "read",
+          "parsed": 10,
+          "in_window": 0,
+          "query_hits": {},
+          "outside_window": 10
+        },
+        {
+          "account": "千问大模型",
+          "provider": "bestblogs",
+          "status": "read",
+          "parsed": 10,
+          "in_window": 2,
+          "query_hits": {},
+          "outside_window": 8,
+          "already_collected": 2
+        },
+        {
+          "account": "Datawhale",
+          "provider": "xlab",
+          "status": "read",
+          "parsed": 20,
+          "in_window": 4,
+          "query_hits": {
+            "Agent 工具": 1
+          },
+          "outside_window": 16,
+          "already_collected": 4
+        },
+        {
+          "account": "袋鼠帝",
+          "provider": "bestblogs",
+          "status": "read",
+          "parsed": 10,
+          "in_window": 2,
+          "query_hits": {
+            "Agent 自动化": 1
+          },
+          "outside_window": 8,
+          "already_collected": 1,
+          "with_excerpt": 1,
+          "new_signals": 1
+        },
+        {
+          "account": "量子位",
+          "provider": "xlab",
+          "status": "read",
+          "parsed": 20,
+          "in_window": 12,
+          "query_hits": {
+            "智能体 开发": 1
+          },
+          "irrelevant": 6,
+          "outside_window": 8,
+          "duplicate_title": 1,
+          "already_collected": 5
+        },
+        {
+          "account": "百度Geek说",
+          "provider": "bestblogs",
+          "status": "read",
+          "parsed": 10,
+          "in_window": 0,
+          "query_hits": {},
+          "outside_window": 10
+        },
+        {
+          "account": "一泽Eze",
+          "provider": "bestblogs",
+          "status": "read",
+          "parsed": 10,
+          "in_window": 2,
+          "query_hits": {},
+          "outside_window": 8,
+          "no_action": 1,
+          "already_collected": 1
+        },
+        {
+          "account": "晚点AI",
+          "provider": "bestblogs",
+          "status": "read",
+          "parsed": 10,
+          "in_window": 1,
+          "query_hits": {},
+          "outside_window": 9,
+          "irrelevant": 1
+        },
+        {
+          "account": "站酷",
+          "provider": "bestblogs",
+          "status": "read",
+          "parsed": 10,
+          "in_window": 4,
+          "query_hits": {
+            "AI 工作流": 1,
+            "智能眼镜 翻译": 1
+          },
+          "outside_window": 6,
+          "already_collected": 1,
+          "no_action": 1,
+          "irrelevant": 2
+        },
+        {
+          "account": "vivo互联网技术",
+          "provider": "bestblogs",
+          "status": "read",
+          "parsed": 10,
+          "in_window": 0,
+          "query_hits": {},
+          "outside_window": 10
+        },
+        {
+          "account": "阶跃StepFun",
+          "provider": "bestblogs",
+          "status": "read",
+          "parsed": 10,
+          "in_window": 0,
+          "query_hits": {},
+          "outside_window": 10
+        },
+        {
+          "account": "王吉伟",
+          "provider": "bestblogs",
+          "status": "read",
+          "parsed": 10,
+          "in_window": 1,
+          "query_hits": {
+            "Agent 自动化": 1
+          },
+          "outside_window": 9,
+          "duplicate_passage": 1
+        },
+        {
+          "account": "玄姐聊AGI",
+          "provider": "bestblogs",
+          "status": "read",
+          "parsed": 10,
+          "in_window": 3,
+          "query_hits": {
+            "Agent 工具": 1
+          },
+          "outside_window": 7,
+          "already_collected": 2,
+          "with_excerpt": 1,
+          "new_signals": 1
+        },
+        {
+          "account": "有新Newin",
+          "provider": "bestblogs",
+          "status": "read",
+          "parsed": 10,
+          "in_window": 2,
+          "query_hits": {
+            "AI 工作流": 1
+          },
+          "outside_window": 8,
+          "already_collected": 1,
+          "no_action": 1
+        },
+        {
+          "account": "携程技术",
+          "provider": "bestblogs",
+          "status": "read",
+          "parsed": 10,
+          "in_window": 0,
+          "query_hits": {},
+          "outside_window": 10
+        },
+        {
+          "account": "大淘宝技术",
+          "provider": "bestblogs",
+          "status": "read",
+          "parsed": 10,
+          "in_window": 1,
+          "query_hits": {
+            "AI 工作流": 1
+          },
+          "outside_window": 9,
+          "already_collected": 1
+        },
+        {
+          "account": "AI炼金术",
+          "provider": "bestblogs",
+          "status": "read",
+          "parsed": 10,
+          "in_window": 0,
+          "query_hits": {},
+          "outside_window": 10
+        },
+        {
+          "account": "见实",
+          "provider": "bestblogs",
+          "status": "read",
+          "parsed": 10,
+          "in_window": 2,
+          "query_hits": {
+            "AI 工作流": 2
+          },
+          "outside_window": 8,
+          "already_collected": 2
+        },
+        {
+          "account": "钉钉",
+          "provider": "bestblogs",
+          "status": "read",
+          "parsed": 10,
+          "in_window": 0,
+          "query_hits": {},
+          "outside_window": 10
+        },
+        {
+          "account": "51CTO技术栈",
+          "provider": "bestblogs",
+          "status": "read",
+          "parsed": 10,
+          "in_window": 2,
+          "query_hits": {},
+          "outside_window": 8,
+          "already_collected": 2
+        },
+        {
+          "account": "产品犬舍",
+          "provider": "bestblogs",
+          "status": "read",
+          "parsed": 10,
+          "in_window": 0,
+          "query_hits": {},
+          "outside_window": 10
+        },
+        {
+          "account": "逛逛GitHub",
+          "provider": "bestblogs",
+          "status": "read",
+          "parsed": 10,
+          "in_window": 1,
+          "query_hits": {},
+          "outside_window": 9,
+          "already_collected": 1
+        },
+        {
+          "account": "AI异类弗兰克",
+          "provider": "bestblogs",
+          "status": "read",
+          "parsed": 10,
+          "in_window": 3,
+          "query_hits": {
+            "Agent 自动化": 1,
+            "Claude Code": 1
+          },
+          "outside_window": 7,
+          "already_collected": 3
+        },
+        {
+          "account": "浅黑科技",
+          "provider": "xlab",
+          "status": "read",
+          "parsed": 20,
+          "in_window": 0,
+          "query_hits": {},
+          "outside_window": 19,
+          "invalid": 1
+        },
+        {
+          "account": "魔搭ModelScope社区",
+          "provider": "bestblogs",
+          "status": "read",
+          "parsed": 10,
+          "in_window": 1,
+          "query_hits": {
+            "智能体 开发": 1
+          },
+          "outside_window": 9,
+          "with_excerpt": 1,
+          "new_signals": 1
+        },
+        {
+          "account": "企业AI白夜行",
+          "provider": "bestblogs",
+          "status": "read",
+          "parsed": 10,
+          "in_window": 2,
+          "query_hits": {},
+          "outside_window": 8,
+          "irrelevant": 2
+        },
+        {
+          "account": "花叔",
+          "provider": "bestblogs",
+          "status": "read",
+          "parsed": 10,
+          "in_window": 0,
+          "query_hits": {},
+          "outside_window": 9,
+          "invalid": 1
+        },
+        {
+          "account": "AI测试团子",
+          "provider": "bestblogs",
+          "status": "read",
+          "parsed": 10,
+          "in_window": 0,
+          "query_hits": {},
+          "outside_window": 10
+        },
+        {
+          "account": "数字生命卡兹克",
+          "provider": "bestblogs",
+          "status": "read",
+          "parsed": 10,
+          "in_window": 1,
+          "query_hits": {
+            "AI 工作流": 1
+          },
+          "outside_window": 9,
+          "already_collected": 1
+        },
+        {
+          "account": "月之暗面 Kimi",
+          "provider": "bestblogs",
+          "status": "read",
+          "parsed": 10,
+          "in_window": 1,
+          "query_hits": {},
+          "outside_window": 9,
+          "already_collected": 1
+        },
+        {
+          "account": "沃垠AI",
+          "provider": "bestblogs",
+          "status": "read",
+          "parsed": 10,
+          "in_window": 2,
+          "query_hits": {},
+          "outside_window": 8,
+          "irrelevant": 1,
+          "with_excerpt": 1,
+          "new_signals": 1
+        },
+        {
+          "account": "DeepSeek",
+          "provider": "bestblogs",
+          "status": "read",
+          "parsed": 10,
+          "in_window": 0,
+          "query_hits": {},
+          "outside_window": 10
+        },
+        {
+          "account": "通往AGI之路",
+          "provider": "bestblogs",
+          "status": "read",
+          "parsed": 10,
+          "in_window": 3,
+          "query_hits": {},
+          "irrelevant": 2,
+          "outside_window": 7,
+          "already_collected": 1
+        },
+        {
+          "account": "网易科技",
+          "provider": "bestblogs",
+          "status": "read",
+          "parsed": 10,
+          "in_window": 2,
+          "query_hits": {},
+          "outside_window": 8,
+          "duplicate_passage": 2
+        },
+        {
+          "account": "全国量子技术标委会",
+          "provider": "bestblogs",
+          "status": "read",
+          "parsed": 10,
+          "in_window": 0,
+          "query_hits": {},
+          "outside_window": 10
+        },
+        {
+          "account": "DeepSeek Harness 团队",
+          "provider": "bestblogs",
+          "status": "read",
+          "parsed": 9,
+          "in_window": 0,
+          "query_hits": {},
+          "outside_window": 9
+        },
+        {
+          "account": "快手技术",
+          "provider": "bestblogs",
+          "status": "read",
+          "parsed": 10,
+          "in_window": 0,
+          "query_hits": {},
+          "outside_window": 10
+        },
+        {
+          "account": "elsewhere别处发生",
+          "provider": "bestblogs",
+          "status": "read",
+          "parsed": 10,
+          "in_window": 2,
+          "query_hits": {},
+          "outside_window": 8,
+          "irrelevant": 1,
+          "already_collected": 1
+        },
+        {
+          "account": "PaperWeekly",
+          "provider": "xlab",
+          "status": "read",
+          "parsed": 20,
+          "in_window": 1,
+          "query_hits": {},
+          "outside_window": 19,
+          "irrelevant": 1
+        },
+        {
+          "account": "InfoQ",
+          "provider": "bestblogs",
+          "status": "read",
+          "parsed": 10,
+          "in_window": 6,
+          "query_hits": {
+            "Agent 工具": 1,
+            "智能体 开发": 1,
+            "AI 工作流": 1
+          },
+          "outside_window": 4,
+          "already_collected": 5,
+          "no_action": 1
+        },
+        {
+          "account": "AgenticHub",
+          "provider": "bestblogs",
+          "status": "read",
+          "parsed": 10,
+          "in_window": 8,
+          "query_hits": {},
+          "outside_window": 2,
+          "irrelevant": 3,
+          "already_collected": 1,
+          "no_action": 3,
+          "new_signals": 1
+        },
+        {
+          "account": "刘小排r",
+          "provider": "bestblogs",
+          "status": "read",
+          "parsed": 10,
+          "in_window": 2,
+          "query_hits": {},
+          "outside_window": 8,
+          "no_action": 1,
+          "irrelevant": 1
+        },
+        {
+          "account": "极客BIM设计工坊",
+          "provider": "bestblogs",
+          "status": "read",
+          "parsed": 10,
+          "in_window": 2,
+          "query_hits": {},
+          "irrelevant": 1,
+          "outside_window": 8,
+          "already_collected": 1
+        },
+        {
+          "account": "Dify",
+          "provider": "bestblogs",
+          "status": "read",
+          "parsed": 10,
+          "in_window": 0,
+          "query_hits": {},
+          "outside_window": 10
+        },
+        {
+          "account": "PaperAgent",
+          "provider": "bestblogs",
+          "status": "read",
+          "parsed": 10,
+          "in_window": 3,
+          "query_hits": {},
+          "outside_window": 7,
+          "already_collected": 2,
+          "no_action": 1
+        },
+        {
+          "account": "GitHubDaily",
+          "provider": "bestblogs",
+          "status": "read",
+          "parsed": 10,
+          "in_window": 0,
+          "query_hits": {},
+          "outside_window": 10
+        },
+        {
+          "account": "小红书技术REDtech",
+          "provider": "bestblogs",
+          "status": "read",
+          "parsed": 10,
+          "in_window": 0,
+          "query_hits": {},
+          "outside_window": 10
+        },
+        {
+          "account": "老刘说NLP",
+          "provider": "bestblogs",
+          "status": "read",
+          "parsed": 10,
+          "in_window": 2,
+          "query_hits": {
+            "Agent 工具": 1
+          },
+          "outside_window": 8,
+          "no_action": 1,
+          "already_collected": 1
+        },
+        {
+          "account": "优设",
+          "provider": "bestblogs",
+          "status": "read",
+          "parsed": 10,
+          "in_window": 0,
+          "query_hits": {},
+          "outside_window": 10
+        },
+        {
+          "account": "蚂蚁技术AntTech",
+          "provider": "bestblogs",
+          "status": "read",
+          "parsed": 10,
+          "in_window": 2,
+          "query_hits": {},
+          "outside_window": 8,
+          "already_collected": 2
+        },
+        {
+          "account": "李继刚",
+          "provider": "bestblogs",
+          "status": "read",
+          "parsed": 10,
+          "in_window": 6,
+          "query_hits": {},
+          "outside_window": 4,
+          "irrelevant": 6
+        },
+        {
+          "account": "AI寒武纪",
+          "provider": "bestblogs",
+          "status": "read",
+          "parsed": 10,
+          "in_window": 2,
+          "query_hits": {},
+          "outside_window": 8,
+          "already_collected": 1,
+          "irrelevant": 1
+        },
+        {
+          "account": "极客公园",
+          "provider": "xlab",
+          "status": "read",
+          "parsed": 20,
+          "in_window": 6,
+          "query_hits": {},
+          "irrelevant": 4,
+          "outside_window": 14,
+          "already_collected": 2
+        },
+        {
+          "account": "爱奇艺技术产品团队",
+          "provider": "xlab",
+          "status": "read",
+          "parsed": 20,
+          "in_window": 0,
+          "query_hits": {},
+          "outside_window": 20
+        },
+        {
+          "account": "滴滴技术",
+          "provider": "bestblogs",
+          "status": "read",
+          "parsed": 10,
+          "in_window": 0,
+          "query_hits": {},
+          "outside_window": 10
+        },
+        {
+          "account": "白鲸出海",
+          "provider": "bestblogs",
+          "status": "read",
+          "parsed": 10,
+          "in_window": 8,
+          "query_hits": {
+            "Agent 工具": 1,
+            "AI 工作流": 1
+          },
+          "irrelevant": 6,
+          "outside_window": 2,
+          "already_collected": 2
+        },
+        {
+          "account": "ACT 工业AI",
+          "provider": "bestblogs",
+          "status": "read",
+          "parsed": 10,
+          "in_window": 0,
+          "query_hits": {},
+          "outside_window": 10
+        },
+        {
+          "account": "硅谷科技评论",
+          "provider": "bestblogs",
+          "status": "read",
+          "parsed": 10,
+          "in_window": 0,
+          "query_hits": {},
+          "outside_window": 10
+        },
+        {
+          "account": "产品方法论集散地",
+          "provider": "bestblogs",
+          "status": "read",
+          "parsed": 10,
+          "in_window": 0,
+          "query_hits": {},
+          "outside_window": 10
+        },
+        {
+          "account": "秋芝2046",
+          "provider": "bestblogs",
+          "status": "read",
+          "parsed": 10,
+          "in_window": 0,
+          "query_hits": {},
+          "outside_window": 10
+        },
+        {
+          "account": "机器之心SOTA",
+          "provider": "bestblogs",
+          "status": "read",
+          "parsed": 10,
+          "in_window": 2,
+          "query_hits": {},
+          "irrelevant": 2,
+          "outside_window": 8
+        },
+        {
+          "account": "智能涌现",
+          "provider": "bestblogs",
+          "status": "read",
+          "parsed": 10,
+          "in_window": 1,
+          "query_hits": {
+            "智能体 开发": 1
+          },
+          "outside_window": 9,
+          "already_collected": 1
+        },
+        {
+          "account": "阿里研究院",
+          "provider": "bestblogs",
+          "status": "read",
+          "parsed": 10,
+          "in_window": 1,
+          "query_hits": {},
+          "outside_window": 9,
+          "already_collected": 1
+        },
+        {
+          "account": "葬AI",
+          "provider": "bestblogs",
+          "status": "read",
+          "parsed": 10,
+          "in_window": 2,
+          "query_hits": {},
+          "outside_window": 8,
+          "irrelevant": 2
+        },
+        {
+          "account": "Zilliz",
+          "provider": "bestblogs",
+          "status": "read",
+          "parsed": 10,
+          "in_window": 0,
+          "query_hits": {},
+          "outside_window": 10
+        },
+        {
+          "account": "安徽省科技厅",
+          "provider": "bestblogs",
+          "status": "read",
+          "parsed": 10,
+          "in_window": 10,
+          "query_hits": {},
+          "irrelevant": 10
+        },
+        {
+          "account": "深网腾讯新闻",
+          "provider": "bestblogs",
+          "status": "read",
+          "parsed": 10,
+          "in_window": 1,
+          "query_hits": {},
+          "outside_window": 9,
+          "irrelevant": 1
+        }
+      ],
+      "assigned": 77,
+      "deferred": 0,
+      "requests": 77,
+      "successful_requests": 77,
+      "queries": 40,
+      "review_rows_added": 0,
+      "parsed": 879,
+      "invalid": 2,
+      "outside_window": 725,
+      "in_window": 152,
+      "irrelevant": 73,
+      "duplicate_title": 1,
+      "duplicate_passage": 3,
+      "insufficient_detail": 0,
+      "no_action": 10,
+      "already_collected": 57,
+      "enriched": 0,
+      "history_enriched": 0,
+      "with_excerpt": 7,
+      "new_signals": 8,
+      "configured_targets": 231
+    },
+    "Google Play": {
+      "review_feeds_read": 18,
+      "review_feeds_with_rows": 17,
+      "review_rows_seen": 203,
+      "review_rows_in_window": 8,
+      "review_rows_after_dedup": 3,
+      "review_rows_sampled": 3,
+      "new_signals": 0,
+      "review_rows_added": 3,
+      "targets": [
+        {
+          "target": "com.google.android.apps.books",
+          "status": "read",
+          "pages": 6,
+          "successful_pages": 6,
+          "supplemental_regions": [
+            "FR",
+            "ES",
+            "DE"
+          ],
+          "supplemental_pages": 3,
+          "newest_visible_day": "2026-12-30",
+          "undated": 0,
+          "parsed": 18,
+          "added": 2
+        },
+        {
+          "target": "com.amazon.kindle",
+          "status": "read",
+          "pages": 4,
+          "successful_pages": 4,
+          "supplemental_regions": [
+            "JP"
+          ],
+          "supplemental_pages": 1,
+          "newest_visible_day": "2026-12-04",
+          "undated": 0,
+          "parsed": 12,
+          "added": 0
+        },
+        {
+          "target": "com.strava",
+          "status": "read",
+          "pages": 4,
+          "successful_pages": 4,
+          "supplemental_regions": [
+            "JP"
+          ],
+          "supplemental_pages": 1,
+          "newest_visible_day": "2026-12-05",
+          "undated": 0,
+          "parsed": 12,
+          "added": 0
+        },
+        {
+          "target": "net.tonysoft.bookmory",
+          "status": "read",
+          "pages": 4,
+          "successful_pages": 4,
+          "supplemental_regions": [
+            "ES"
+          ],
+          "supplemental_pages": 1,
+          "newest_visible_day": "2026-09-17",
+          "undated": 0,
+          "parsed": 9,
+          "added": 0
+        },
+        {
+          "target": "com.google.android.apps.nbu.files",
+          "status": "read",
+          "pages": 6,
+          "successful_pages": 6,
+          "recent_region": "JP",
+          "supplemental_regions": [
+            "JP",
+            "FR",
+            "ES"
+          ],
+          "supplemental_pages": 3,
+          "newest_visible_day": "2026-12-31",
+          "undated": 0,
+          "parsed": 16,
+          "added": 0
+        },
+        {
+          "target": "com.dayoneapp.dayone",
+          "status": "read",
+          "pages": 4,
+          "successful_pages": 4,
+          "supplemental_regions": [
+            "JP"
+          ],
+          "supplemental_pages": 1,
+          "newest_visible_day": "2026-12-12",
+          "undated": 0,
+          "parsed": 12,
+          "added": 0
+        },
+        {
+          "target": "com.adobe.reader",
+          "status": "read",
+          "pages": 4,
+          "successful_pages": 4,
+          "supplemental_regions": [
+            "DE"
+          ],
+          "supplemental_pages": 1,
+          "newest_visible_day": "2026-12-20",
+          "undated": 0,
+          "parsed": 12,
+          "added": 0
+        },
+        {
+          "target": "com.google.android.apps.docs",
+          "status": "read",
+          "pages": 4,
+          "successful_pages": 4,
+          "supplemental_regions": [
+            "JP"
+          ],
+          "supplemental_pages": 1,
+          "newest_visible_day": "2026-12-20",
+          "undated": 0,
+          "parsed": 12,
+          "added": 0
+        },
+        {
+          "target": "com.knitters.mobile",
+          "status": "empty",
+          "pages": 4,
+          "successful_pages": 4,
+          "supplemental_regions": [
+            "ES"
+          ],
+          "supplemental_pages": 1,
+          "newest_visible_day": "",
+          "undated": 0,
+          "parsed": 0,
+          "added": 0
+        },
+        {
+          "target": "com.canva.editor",
+          "status": "read",
+          "pages": 4,
+          "successful_pages": 4,
+          "supplemental_regions": [
+            "ES"
+          ],
+          "supplemental_pages": 1,
+          "newest_visible_day": "2026-12-15",
+          "undated": 0,
+          "parsed": 12,
+          "added": 0
+        },
+        {
+          "target": "com.quizlet.quizletandroid",
+          "status": "read",
+          "pages": 4,
+          "successful_pages": 4,
+          "supplemental_regions": [
+            "IN"
+          ],
+          "supplemental_pages": 1,
+          "newest_visible_day": "2026-12-28",
+          "undated": 0,
+          "parsed": 9,
+          "added": 0
+        },
+        {
+          "target": "com.whatsapp",
+          "status": "read",
+          "pages": 4,
+          "successful_pages": 4,
+          "supplemental_regions": [
+            "ES"
+          ],
+          "supplemental_pages": 1,
+          "newest_visible_day": "2026-12-23",
+          "undated": 0,
+          "parsed": 10,
+          "added": 0
+        },
+        {
+          "target": "lv.crochet.app",
+          "status": "read",
+          "pages": 6,
+          "successful_pages": 6,
+          "supplemental_regions": [
+            "DE",
+            "FR",
+            "ES"
+          ],
+          "supplemental_pages": 3,
+          "newest_visible_day": "2026-12-30",
+          "undated": 0,
+          "parsed": 12,
+          "added": 1
+        },
+        {
+          "target": "md.obsidian",
+          "status": "read",
+          "pages": 6,
+          "successful_pages": 6,
+          "recent_region": "DE",
+          "supplemental_regions": [
+            "DE",
+            "TW",
+            "IN"
+          ],
+          "supplemental_pages": 3,
+          "newest_visible_day": "2026-12-30",
+          "undated": 0,
+          "parsed": 12,
+          "added": 0
+        },
+        {
+          "target": "greg.io.care_app_android",
+          "status": "read",
+          "pages": 4,
+          "successful_pages": 4,
+          "supplemental_regions": [
+            "IN"
+          ],
+          "supplemental_pages": 1,
+          "newest_visible_day": "2026-11-25",
+          "undated": 0,
+          "parsed": 4,
+          "added": 0
+        },
+        {
+          "target": "com.labs.merlinbirdid.app",
+          "status": "read",
+          "pages": 6,
+          "successful_pages": 6,
+          "recent_region": "DE",
+          "supplemental_regions": [
+            "DE",
+            "FR",
+            "ES"
+          ],
+          "supplemental_pages": 3,
+          "newest_visible_day": "2026-12-30",
+          "undated": 0,
+          "parsed": 18,
+          "added": 0
+        },
+        {
+          "target": "notion.id",
+          "status": "read",
+          "pages": 4,
+          "successful_pages": 4,
+          "supplemental_regions": [
+            "JP"
+          ],
+          "supplemental_pages": 1,
+          "newest_visible_day": "2026-12-29",
+          "undated": 0,
+          "parsed": 11,
+          "added": 0
+        },
+        {
+          "target": "com.google.android.keep",
+          "status": "read",
+          "pages": 4,
+          "successful_pages": 4,
+          "supplemental_regions": [
+            "JP"
+          ],
+          "supplemental_pages": 1,
+          "newest_visible_day": "2026-11-21",
+          "undated": 0,
+          "parsed": 12,
+          "added": 0
+        }
+      ],
+      "requests": 82,
+      "successful_requests": 82,
+      "configured_targets": 57
+    },
+    "App Store": {
+      "review_feeds_read": 79,
+      "review_feeds_with_rows": 74,
+      "review_rows_seen": 2687,
+      "review_rows_in_window": 57,
+      "review_rows_after_dedup": 43,
+      "review_rows_sampled": 43,
+      "new_signals": 2,
+      "review_rows_added": 43,
+      "pagination": {
+        "pages_read": 79,
+        "overlap_stops": 0,
+        "cutoff_stops": 44
+      }
+    },
+    "微信公众号目录": {
+      "targets": [
+        {
+          "account": "AgenticAI",
+          "status": "read",
+          "discovered": 1,
+          "irrelevant": 0
+        },
+        {
+          "account": "扩展迷AIGC",
+          "status": "read",
+          "discovered": 5,
+          "irrelevant": 0
+        },
+        {
+          "account": "PriceTag发现好应用",
+          "status": "read",
+          "discovered": 1,
+          "irrelevant": 1
+        },
+        {
+          "account": "AI应用实战派PRO",
+          "archive": {
+            "requests": 3,
+            "read": 3,
+            "history_enriched": 0,
+            "rejected": 3
+          },
+          "status": "empty",
+          "discovered": 0,
+          "irrelevant": 0
+        },
+        {
+          "account": "科技美学",
+          "status": "read",
+          "discovered": 5,
+          "irrelevant": 0
+        },
+        {
+          "account": "瓜哥AI新知",
+          "status": "read",
+          "discovered": 2,
+          "irrelevant": 0
+        },
+        {
+          "account": "腾讯研究院",
+          "status": "read",
+          "discovered": 2,
+          "irrelevant": 0
+        },
+        {
+          "account": "海外独角兽",
+          "status": "read",
+          "discovered": 1,
+          "irrelevant": 0
+        },
+        {
+          "account": "白鲸出海",
+          "status": "read",
+          "discovered": 5,
+          "irrelevant": 0
+        },
+        {
+          "account": "树莓派开发者",
+          "status": "read",
+          "discovered": 1,
+          "irrelevant": 0
+        },
+        {
+          "account": "计算机视觉life",
+          "status": "read",
+          "discovered": 2,
+          "irrelevant": 0
+        },
+        {
+          "account": "皓思维度-AI视野",
+          "status": "cooldown"
+        }
+      ],
+      "assigned": 12,
+      "pending": 161,
+      "discovered": 25,
+      "irrelevant": 1,
+      "history_enriched": 0,
+      "requests": 14,
+      "successful_requests": 14,
+      "new_signals": 0,
+      "review_rows_added": 0
+    },
+    "Steam": {
+      "review_feeds_read": 4,
+      "review_feeds_with_rows": 2,
+      "review_rows_seen": 399,
+      "review_rows_in_window": 31,
+      "review_rows_after_dedup": 13,
+      "review_rows_sampled": 13,
+      "new_signals": 1,
+      "review_rows_added": 13,
+      "targets": [
+        {
+          "term": "Bongo Cat",
+          "status": "read",
+          "target": "3419430",
+          "sampled": 29
+        },
+        {
+          "term": "Spirit City",
+          "status": "read",
+          "target": "2113850",
+          "sampled": 2
+        },
+        {
+          "term": "cozy jigsaw",
+          "status": "read",
+          "target": "5365600",
+          "sampled": 0
+        },
+        {
+          "term": "virtual aquarium",
+          "status": "read",
+          "target": "1900910",
+          "sampled": 0
+        }
+      ],
+      "requests": 4,
+      "successful_requests": 4
+    },
+    "TapTap": {
+      "review_feeds_read": 4,
+      "review_feeds_with_rows": 4,
+      "review_rows_seen": 40,
+      "review_rows_in_window": 7,
+      "review_rows_after_dedup": 6,
+      "review_rows_sampled": 6,
+      "new_signals": 0,
+      "review_rows_added": 6,
+      "targets": [
+        {
+          "target": "228736",
+          "status": "read",
+          "parsed": 10,
+          "added": 0
+        },
+        {
+          "target": "45213",
+          "status": "read",
+          "parsed": 10,
+          "added": 6
+        },
+        {
+          "target": "807345",
+          "status": "read",
+          "parsed": 10,
+          "added": 0
+        },
+        {
+          "target": "85170",
+          "status": "read",
+          "parsed": 10,
+          "added": 0
+        }
+      ],
+      "requests": 4,
+      "successful_requests": 4,
+      "configured_targets": 12
+    },
+    "小众软件论坛": {
+      "review_feeds_read": 4,
+      "review_feeds_with_rows": 4,
+      "review_rows_seen": 33,
+      "review_rows_in_window": 22,
+      "review_rows_after_dedup": 16,
+      "review_rows_sampled": 16,
+      "new_signals": 1,
+      "review_rows_added": 16,
+      "targets": [
+        {
+          "status": "read",
+          "parsed": 30,
+          "eligible_details": 10
+        },
+        {
+          "status": "read",
+          "target": "latest",
+          "parsed": 18
+        },
+        {
+          "status": "read",
+          "target": "100830",
+          "new_signals": 1,
+          "comments": 6
+        },
+        {
+          "status": "read",
+          "target": "100628",
+          "new_signals": 0,
+          "comments": 6
+        },
+        {
+          "status": "read",
+          "target": "100125",
+          "new_signals": 0,
+          "comments": 2
+        },
+        {
+          "status": "read",
+          "target": "100056",
+          "new_signals": 0,
+          "comments": 2
+        }
+      ],
+      "requests": 6,
+      "successful_requests": 6
+    },
+    "V2EX": {
+      "review_feeds_read": 12,
+      "review_feeds_with_rows": 12,
+      "review_rows_seen": 42,
+      "review_rows_in_window": 41,
+      "review_rows_after_dedup": 10,
+      "review_rows_sampled": 10,
+      "new_signals": 4,
+      "review_rows_added": 10,
+      "targets": [
+        {
+          "node": "create",
+          "status": "read",
+          "parsed": 10,
+          "eligible": 9
+        },
+        {
+          "node": "programmer",
+          "status": "read",
+          "parsed": 10,
+          "eligible": 5
+        },
+        {
+          "node": "ideas",
+          "status": "read",
+          "parsed": 10,
+          "eligible": 3
+        },
+        {
+          "node": "qna",
+          "status": "read",
+          "parsed": 10,
+          "eligible": 6
+        }
+      ],
+      "requests": 4,
+      "successful_requests": 4
+    },
+    "Notion 模板": {
+      "review_feeds_read": 8,
+      "review_feeds_with_rows": 3,
+      "review_rows_seen": 3,
+      "review_rows_in_window": 0,
+      "review_rows_after_dedup": 0,
+      "review_rows_sampled": 0,
+      "new_signals": 0,
+      "review_rows_added": 0,
+      "configured_targets": 8
+    },
+    "京东服务": {
+      "review_feeds_read": 0,
+      "review_feeds_with_rows": 0,
+      "review_rows_seen": 0,
+      "review_rows_in_window": 0,
+      "review_rows_after_dedup": 0,
+      "review_rows_sampled": 0,
+      "new_signals": 3,
+      "review_rows_added": 0
+    },
+    "GitHub": {
+      "requests": 1,
+      "successful_requests": 1,
+      "new_signals": 0,
+      "review_rows_added": 0,
+      "eligible": 0,
+      "already_collected": 0,
+      "parsed": 0,
+      "status": "empty",
+      "seconds": 0.27
+    },
+    "Stack Overflow": {
+      "requests": 1,
+      "successful_requests": 1,
+      "new_signals": 0,
+      "review_rows_added": 0,
+      "eligible": 4,
+      "already_collected": 4,
+      "parsed": 4,
+      "status": "duplicate",
+      "seconds": 0.17
+    },
+    "Hacker News": {
+      "review_feeds_read": 8,
+      "review_feeds_with_rows": 8,
+      "review_rows_seen": 68,
+      "review_rows_in_window": 68,
+      "review_rows_after_dedup": 49,
+      "review_rows_sampled": 49,
+      "requests": 1,
+      "successful_requests": 1,
+      "new_signals": 2,
+      "review_rows_added": 49,
+      "eligible": 23,
+      "already_collected": 21,
+      "parsed": 80,
+      "status": "read",
+      "seconds": 4.9
+    },
+    "Elastic 社区": {
+      "requests": 1,
+      "successful_requests": 1,
+      "new_signals": 0,
+      "review_rows_added": 1,
+      "parsed": 30,
+      "status": "read",
+      "irrelevant": 3,
+      "already_collected": 2,
+      "outside_window": 25,
+      "reply_requests": 2,
+      "reply_read": 2,
+      "reply_rejected": 0,
+      "review_rows_seen": 3,
+      "review_rows_in_window": 3,
+      "review_rows_after_dedup": 1,
+      "review_rows_sampled": 1
+    },
+    "LibreOffice 社区": {
+      "requests": 1,
+      "successful_requests": 1,
+      "new_signals": 1,
+      "review_rows_added": 1,
+      "parsed": 30,
+      "status": "read",
+      "irrelevant": 15,
+      "outside_window": 14,
+      "reply_requests": 1,
+      "reply_read": 1,
+      "reply_rejected": 0,
+      "review_rows_seen": 1,
+      "review_rows_in_window": 1,
+      "review_rows_after_dedup": 1,
+      "review_rows_sampled": 1
+    },
+    "Jupyter 社区": {
+      "requests": 1,
+      "successful_requests": 1,
+      "new_signals": 0,
+      "review_rows_added": 0,
+      "parsed": 30,
+      "status": "read",
+      "irrelevant": 2,
+      "outside_window": 28,
+      "reply_requests": 0,
+      "reply_read": 0,
+      "reply_rejected": 0
+    },
+    "量子位": {
+      "requests": 1,
+      "successful_requests": 0,
+      "new_signals": 0,
+      "review_rows_added": 0,
+      "status": "network"
+    },
+    "Processing 社区": {
+      "requests": 1,
+      "successful_requests": 1,
+      "new_signals": 0,
+      "review_rows_added": 0,
+      "parsed": 30,
+      "status": "read",
+      "irrelevant": 1,
+      "outside_window": 29,
+      "reply_requests": 0,
+      "reply_read": 0,
+      "reply_rejected": 0
+    },
+    "EndeavourOS 社区": {
+      "requests": 1,
+      "successful_requests": 1,
+      "new_signals": 1,
+      "review_rows_added": 8,
+      "parsed": 30,
+      "status": "read",
+      "irrelevant": 19,
+      "already_collected": 3,
+      "outside_window": 7,
+      "reply_requests": 4,
+      "reply_read": 4,
+      "reply_rejected": 0,
+      "review_rows_seen": 30,
+      "review_rows_in_window": 30,
+      "review_rows_after_dedup": 8,
+      "review_rows_sampled": 8
+    },
+    "GNOME 社区": {
+      "requests": 1,
+      "successful_requests": 1,
+      "new_signals": 0,
+      "review_rows_added": 0,
+      "parsed": 30,
+      "status": "read",
+      "irrelevant": 3,
+      "outside_window": 27,
+      "reply_requests": 0,
+      "reply_read": 0,
+      "reply_rejected": 0
+    },
+    "Rust 社区": {
+      "requests": 1,
+      "successful_requests": 1,
+      "new_signals": 2,
+      "review_rows_added": 2,
+      "parsed": 30,
+      "status": "read",
+      "irrelevant": 15,
+      "already_collected": 4,
+      "outside_window": 9,
+      "reply_requests": 6,
+      "reply_read": 5,
+      "reply_rejected": 1,
+      "review_rows_seen": 12,
+      "review_rows_in_window": 12,
+      "review_rows_after_dedup": 2,
+      "review_rows_sampled": 2
+    },
+    "Nextcloud 社区": {
+      "requests": 1,
+      "successful_requests": 1,
+      "new_signals": 0,
+      "review_rows_added": 0,
+      "parsed": 30,
+      "status": "read",
+      "irrelevant": 4,
+      "already_collected": 4,
+      "outside_window": 22,
+      "reply_requests": 4,
+      "reply_read": 2,
+      "reply_rejected": 2,
+      "review_rows_seen": 11,
+      "review_rows_in_window": 11,
+      "review_rows_after_dedup": 0,
+      "review_rows_sampled": 0
+    },
+    "Home Assistant 社区": {
+      "requests": 0,
+      "successful_requests": 0,
+      "new_signals": 0,
+      "review_rows_added": 0,
+      "status": "cooldown"
+    },
+    "OpenWrt 社区": {
+      "requests": 1,
+      "successful_requests": 1,
+      "new_signals": 1,
+      "review_rows_added": 0,
+      "parsed": 30,
+      "status": "read",
+      "irrelevant": 21,
+      "already_collected": 8,
+      "reply_requests": 8,
+      "reply_read": 8,
+      "reply_rejected": 0,
+      "review_rows_seen": 19,
+      "review_rows_in_window": 19,
+      "review_rows_after_dedup": 0,
+      "review_rows_sampled": 0
+    },
+    "Obsidian 社区": {
+      "requests": 1,
+      "successful_requests": 1,
+      "new_signals": 11,
+      "review_rows_added": 4,
+      "parsed": 30,
+      "status": "read",
+      "irrelevant": 14,
+      "already_collected": 5,
+      "reply_requests": 8,
+      "reply_read": 8,
+      "reply_rejected": 0,
+      "review_rows_seen": 4,
+      "review_rows_in_window": 4,
+      "review_rows_after_dedup": 4,
+      "review_rows_sampled": 4
+    },
+    "开源中国": {
+      "requests": 1,
+      "successful_requests": 1,
+      "new_signals": 0,
+      "review_rows_added": 0,
+      "parsed": 50,
+      "status": "read",
+      "already_collected": 14,
+      "irrelevant": 13,
+      "invalid": 4,
+      "outside_window": 19
+    },
+    "V2EX tech": {
+      "requests": 1,
+      "successful_requests": 1,
+      "new_signals": 3,
+      "review_rows_added": 0,
+      "parsed": 50,
+      "status": "read",
+      "outside_window": 3,
+      "irrelevant": 39,
+      "already_collected": 5,
+      "seconds": 0.06
+    },
+    "V2EX qna": {
+      "requests": 1,
+      "successful_requests": 1,
+      "new_signals": 0,
+      "review_rows_added": 0,
+      "parsed": 50,
+      "status": "read",
+      "irrelevant": 27,
+      "already_collected": 19,
+      "outside_window": 4,
+      "seconds": 0.08
+    },
+    "V2EX creative": {
+      "requests": 1,
+      "successful_requests": 1,
+      "new_signals": 4,
+      "review_rows_added": 0,
+      "parsed": 50,
+      "status": "read",
+      "irrelevant": 38,
+      "already_collected": 6,
+      "outside_window": 2,
+      "seconds": 0.11
+    },
+    "微信公众号原文": {
+      "requests": 0,
+      "successful_requests": 0,
+      "new_signals": 0,
+      "review_rows_added": 0,
+      "targets": [],
+      "discovered": 161,
+      "already_collected": 0,
+      "history_candidates": 2,
+      "status": "cooldown",
+      "seconds": 0.31
+    }
+  },
+  "batch_id": "actions-53175762352",
+  "window_end": "2027-01-02T01:49:22+08:00"
+}

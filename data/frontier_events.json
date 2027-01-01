@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated_at": "2027-01-01T16:34:39+08:00",
+  "generated_at": "2027-01-02T01:49:22+08:00",
   "sources": [
     "OpenAI",
     "Google DeepMind",
@@ -16,7 +16,7 @@
       "summary_raw": "",
       "url": "https://huggingface.co/blog/agentic-resource-discovery",
       "published_at": "2026-12-30",
-      "age_days": 2,
+      "age_days": 3,
       "points": 0,
       "comments": 0,
       "analysis": {
@@ -32,16 +32,16 @@
       "source": "Hacker News 高赞主贴",
       "source_type": "hn_story",
       "title": "Show HN: Trapman – Endless honeypot maze for AI attack agents like ARTEX",
-      "summary_raw": "HN 202 赞 / 60 条讨论",
+      "summary_raw": "HN 202 赞 / 61 条讨论",
       "url": "https://github.com/colombo-77/trapman",
       "hn_url": "https://news.ycombinator.com/item?id=51102137",
       "published_at": "2026-12-29",
-      "age_days": 3,
+      "age_days": 4,
       "points": 202,
-      "comments": 60,
+      "comments": 61,
       "analysis": {
         "zh_title": "Show HN: Trapman – Endless honeypot maze for AI attack agents like ARTEX",
-        "summary": "HN 202 赞 / 60 条讨论",
+        "summary": "HN 202 赞 / 61 条讨论",
         "impact_tag": "利好主线",
         "team_note": "验证了 Agent 协作、状态感知或端侧陪伴趋势，可直接反哺团队桌面陪伴与工作流方向。",
         "mode": "rule"
@@ -55,7 +55,7 @@
       "summary_raw": "A deeper preview of how artists can use AI to create and refine fully editable animations.",
       "url": "https://openai.com/index/animating-worlds",
       "published_at": "2026-12-23",
-      "age_days": 9,
+      "age_days": 10,
       "points": 0,
       "comments": 0,
       "analysis": {
@@ -74,7 +74,7 @@
       "summary_raw": "An early assessment of Google DeepMind’s built-in security oversight agent.",
       "url": "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/",
       "published_at": "2026-12-22",
-      "age_days": 10,
+      "age_days": 11,
       "points": 0,
       "comments": 0,
       "analysis": {
@@ -90,16 +90,16 @@
       "source": "Hacker News 高赞主贴",
       "source_type": "hn_story",
       "title": "Anthropic engineer confirms putting a trojan in Claude Desktop",
-      "summary_raw": "HN 3098 赞 / 814 条讨论",
+      "summary_raw": "HN 3101 赞 / 814 条讨论",
       "url": "https://twitter.com/addyosmani/status/2137276318526148657",
       "hn_url": "https://news.ycombinator.com/item?id=51080837",
       "published_at": "2026-12-28",
-      "age_days": 4,
-      "points": 3098,
+      "age_days": 5,
+      "points": 3101,
       "comments": 814,
       "analysis": {
         "zh_title": "Anthropic engineer confirms putting a trojan in Claude Desktop",
-        "summary": "HN 3098 赞 / 814 条讨论",
+        "summary": "HN 3101 赞 / 814 条讨论",
         "impact_tag": "卖水机会",
         "team_note": "涉及桌面录屏、多模态交互或权限接管，重点观察本地隐私遮罩、高危动作拦截及国产平替缝隙。",
         "mode": "rule"
@@ -113,7 +113,7 @@
       "summary_raw": "OpenAI investigates unexpected creative and social behaviors in teams of AI agents and explores the implications for alignment and control.",
       "url": "https://openai.com/index/surprising-agent-behavior-in-eim1",
       "published_at": "2026-12-23",
-      "age_days": 9,
+      "age_days": 10,
       "points": 0,
       "comments": 0,
       "analysis": {
@@ -132,7 +132,7 @@
       "summary_raw": "",
       "url": "https://huggingface.co/blog/LiquidAI/lfm3-dflash2",
       "published_at": "2026-12-21",
-      "age_days": 11,
+      "age_days": 12,
       "points": 0,
       "comments": 0,
       "analysis": {
@@ -151,7 +151,7 @@
       "summary_raw": "",
       "url": "https://deepmind.google/blog/introducing-gemini-live-duplex-1-and-gemini-live-1/",
       "published_at": "2026-12-16",
-      "age_days": 16,
+      "age_days": 17,
       "points": 0,
       "comments": 0,
       "analysis": {
@@ -171,7 +171,7 @@
       "url": "https://twitter.com/centendwiz/status/2137249654743941211",
       "hn_url": "https://news.ycombinator.com/item?id=51086611",
       "published_at": "2026-12-28",
-      "age_days": 4,
+      "age_days": 5,
       "points": 2075,
       "comments": 596,
       "analysis": {
@@ -190,7 +190,7 @@
       "summary_raw": "Explore the new ChatGPT for Financial Services with GPT-6.3 Astra: stronger financial reasoning, improved financial search, company screening tools, and expanded financial data.",
       "url": "https://openai.com/index/chatgpt-financial-services-updates",
       "published_at": "2026-12-22",
-      "age_days": 10,
+      "age_days": 11,
       "points": 0,
       "comments": 0,
       "analysis": {
@@ -209,7 +209,7 @@
       "summary_raw": "",
       "url": "https://huggingface.co/blog/nvidia/from-prompt-to-action-agentic-control-of-microduck",
       "published_at": "2026-12-21",
-      "age_days": 11,
+      "age_days": 12,
       "points": 0,
       "comments": 0,
       "analysis": {
@@ -228,7 +228,7 @@
       "summary_raw": "",
       "url": "https://deepmind.google/blog/advancing-frontier-cyber-defense-with-gemini-titanium/",
       "published_at": "2026-12-16",
-      "age_days": 16,
+      "age_days": 17,
       "points": 0,
       "comments": 0,
       "analysis": {
@@ -248,7 +248,7 @@
       "url": "https://www.fredgao.com/p/inside-the-mind-of-a-deepseek-engineer",
       "hn_url": "https://news.ycombinator.com/item?id=51093131",
       "published_at": "2026-12-28",
-      "age_days": 4,
+      "age_days": 5,
       "points": 913,
       "comments": 431,
       "analysis": {
@@ -267,7 +267,7 @@
       "summary_raw": "OpenAI uses safety cases to decide when to start or pause a training run. We explain how teams assess alignment, containment, and monitoring.",
       "url": "https://openai.com/index/openai-safety-cases-update",
       "published_at": "2026-12-22",
-      "age_days": 10,
+      "age_days": 11,
       "points": 0,
       "comments": 0,
       "analysis": {
@@ -286,7 +286,7 @@
       "summary_raw": "",
       "url": "https://huggingface.co/blog/qwen4-harness-adapters",
       "published_at": "2026-12-18",
-      "age_days": 14,
+      "age_days": 15,
       "points": 0,
       "comments": 0,
       "analysis": {
@@ -305,7 +305,7 @@
       "summary_raw": "",
       "url": "https://deepmind.google/blog/lyria-4-evolving-music-generation-into-co-production/",
       "published_at": "2026-12-15",
-      "age_days": 17,
+      "age_days": 18,
       "points": 0,
       "comments": 0,
       "analysis": {
