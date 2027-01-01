@@ -1,6 +1,6 @@
 {
   "day": "2027-01-01",
-  "observed_at": "2026-12-31T17:36:13+00:00",
+  "observed_at": "2027-01-01T08:34:44+00:00",
   "sources": {
     "OpenAI": {
       "status": "read",
@@ -12,7 +12,7 @@
     },
     "Hugging Face": {
       "status": "read",
-      "rows": 26
+      "rows": 27
     },
     "HN OpenAI": {
       "status": "read",
@@ -47,9 +47,9 @@
   },
   "successful_requests": 9,
   "selected": 16,
-  "candidates": 137,
+  "candidates": 138,
   "retained": 0,
-  "latest_published": "2026-12-29",
+  "latest_published": "2026-12-30",
   "analysis": {
     "configured": false,
     "new": 0,
@@ -57,6 +57,6 @@
     "rules": 16,
     "fallback": 0
   },
-  "batch_id": "actions-53009544443",
-  "window_end": "2027-01-01T01:36:08+08:00"
+  "batch_id": "actions-53113754489",
+  "window_end": "2027-01-01T16:34:39+08:00"
 }

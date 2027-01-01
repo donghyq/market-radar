@@ -1,16 +1,4 @@
 {
-  "414478124": {
-    "checked": "2026-12-31T01:23:03+08:00",
-    "first": "14973465549",
-    "head": "4928e9cb152c4cf99cddaf100d5c98f79c9b78d4528dc5cab12bb0a1dcfc2ed6",
-    "stored": "6ed0b48a8a6cb30cabf5136676a06bd458c15e9e45ccf29517570245a75ff426"
-  },
-  "6466733523": {
-    "checked": "2026-12-31T01:23:03+08:00",
-    "first": "14973493623",
-    "head": "c42c3f10f2344d986bf673e1c38d1c4dad33b4ce6f6c050c4d656031875dba4b",
-    "stored": "993da45fa12cc7dea234f1c1d68a682c0be4fb3a1acb04966ae7ae542a2e3f12"
-  },
   "736536022": {
     "checked": "2027-01-01T01:36:08+08:00",
     "first": "14977105382",

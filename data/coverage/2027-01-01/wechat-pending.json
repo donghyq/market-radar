@@ -1,6 +1,6 @@
 {
   "day": "2027-01-01",
-  "observed_at": "2026-12-31T17:41:24+00:00",
+  "observed_at": "2027-01-01T08:39:38+00:00",
   "articles": {
     "https://mp.weixin.qq.com/s/zoz5RSlvArQXbHUylqjhUA": {
       "account": "智能体AI",
@@ -556,8 +556,93 @@
       "account": "瓜哥AI新知",
       "title": "Paypal黑帮成员莱夫琴：AI并非创新的终点，人类靠“提出问题”重塑.",
       "seen": "2027-01-01T01:36:08+08:00"
+    },
+    "https://mp.weixin.qq.com/s/9K-rUsalV6F4FmwhTFppcQ": {
+      "account": "游戏葡萄",
+      "title": "腾讯总办内部信：鼓励「陆军海军」联合作战",
+      "seen": "2027-01-01T16:34:39+08:00"
+    },
+    "https://mp.weixin.qq.com/s/Drs9RUJqeRP6gQ94KUJpag": {
+      "account": "游戏葡萄",
+      "title": "米哈游新推出的AI原生玩法，活人感强到让我喊妈妈",
+      "seen": "2027-01-01T16:34:39+08:00"
+    },
+    "https://mp.weixin.qq.com/s/kMAu6TI6K533G8q6aVxeiA": {
+      "account": "游戏葡萄",
+      "title": "我们用米哈游的新AI平台，做了部",
+      "seen": "2027-01-01T16:34:39+08:00"
+    },
+    "https://mp.weixin.qq.com/s/X1e53-iLzONq4PG0m0g1qg": {
+      "account": "DeepTech深科技",
+      "title": "追问2026：我们和AI如何相处？这里有36份答案",
+      "seen": "2027-01-01T16:34:39+08:00"
+    },
+    "https://mp.weixin.qq.com/s/W8wQed_xsmLZv2mLuUzzGw": {
+      "account": "DeepTech深科技",
+      "title": "虚拟细胞年度简报：造模型、做实验、抢数据，哪个更重要?",
+      "seen": "2027-01-01T16:34:39+08:00"
+    },
+    "https://mp.weixin.qq.com/s/0m-GONv3CKr9i9cr4yEH4Q": {
+      "account": "DeepTech深科技",
+      "title": "美政府五部门联合声明：AI开始威胁现行密码体系，部分算法将提前...",
+      "seen": "2027-01-01T16:34:39+08:00"
+    },
+    "https://mp.weixin.qq.com/s/woNl1m-Uqw3sXY6Ty4zV6Q": {
+      "account": "DeepTech深科技",
+      "title": "2027年AI芯片展望：谷歌产量或追平英伟达，OpenAl迎来百亿美元采...",
+      "seen": "2027-01-01T16:34:39+08:00"
+    },
+    "https://mp.weixin.qq.com/s/QBGTWHugN85Qfpgv6z-_Mw": {
+      "account": "皓思维度-AI视野",
+      "title": "GPT-Ada估算1亿账单压到2800万，订阅也买不到",
+      "seen": "2027-01-01T16:34:39+08:00"
+    },
+    "https://mp.weixin.qq.com/s/20yuKT1GPSZvHv_5E7FcRQ": {
+      "account": "少数派",
+      "title": "跨年到阿云朵仓，先逛哪一站?",
+      "seen": "2027-01-01T16:34:39+08:00"
+    },
+    "https://mp.weixin.qq.com/s/ozQ0AI6UA5CwnseCqWzSBg": {
+      "account": "少数派",
+      "title": "Trimly2.0：支持全景视频与协作管理",
+      "seen": "2027-01-01T16:34:39+08:00"
+    },
+    "https://mp.weixin.qq.com/s/xZtRA1CL-n67lUJqL1RHGg": {
+      "account": "AgenticAI",
+      "title": "Google Gemini 4 代码被偷，Anthropic员工闻着味就来了，….",
+      "seen": "2027-01-01T16:34:39+08:00"
+    },
+    "https://mp.weixin.qq.com/s/5B9QALVfSSJ56svwrnvIgQ": {
+      "account": "数字生命卡兹克",
+      "title": "2027，欢迎来到AI时代的乱纪元。",
+      "seen": "2027-01-01T16:34:39+08:00"
+    },
+    "https://mp.weixin.qq.com/s/jwwPywGDNHSb-xnyIQCnBA": {
+      "account": "爱范儿",
+      "title": "实测微信云备份：128GB iPhone 有救了？|附微信瘦身指南",
+      "seen": "2027-01-01T16:34:39+08:00"
+    },
+    "https://mp.weixin.qq.com/s/r2v6k5XP-qLJZwWMyC91Jg": {
+      "account": "爱范儿",
+      "title": "Grok蒸馏被抓包？马斯克和达里奥上演AI「无间道」",
+      "seen": "2027-01-01T16:34:39+08:00"
+    },
+    "https://mp.weixin.qq.com/s/A_92G4vaED6FDcxfWOy2KQ": {
+      "account": "爱范儿",
+      "title": "2027年，这可能是你最该为iPhone做的第一件事",
+      "seen": "2027-01-01T16:34:39+08:00"
+    },
+    "https://mp.weixin.qq.com/s/g2T2ph8e_vxchycyMxvXJg": {
+      "account": "爱范儿",
+      "title": "影石的第一台微单来了，它能成为中国的富士理光吗？",
+      "seen": "2027-01-01T16:34:39+08:00"
+    },
+    "https://mp.weixin.qq.com/s/dxRGWfa2DKpLznSGTHVsRA": {
+      "account": "爱范儿",
+      "title": "华为今年营收预计破万亿/微信聊天记录云备份曝光/超1.8万个GitHub...",
+      "seen": "2027-01-01T16:34:39+08:00"
     }
   },
-  "batch_id": "actions-53009544443",
-  "window_end": "2027-01-01T01:36:08+08:00"
+  "batch_id": "actions-53113754489",
+  "window_end": "2027-01-01T16:34:39+08:00"
 }
