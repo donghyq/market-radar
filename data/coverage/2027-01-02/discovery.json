@@ -1,0 +1,40 @@
+{
+  "day": "2027-01-02",
+  "observed_at": "2027-01-01T17:49:29+00:00",
+  "sources": {
+    "GitHub": [
+      {
+        "status": "read",
+        "parsed": 30,
+        "new_signals": 0
+      },
+      {
+        "status": "read",
+        "parsed": 30,
+        "new_signals": 0
+      }
+    ],
+    "B站": [
+      {
+        "status": "read",
+        "parsed": 20,
+        "comments": 0,
+        "new_signals": 0
+      },
+      {
+        "status": "read",
+        "parsed": 20,
+        "comments": 0,
+        "new_signals": 0
+      }
+    ],
+    "微信公众号检索": [
+      {
+        "status": "cooldown"
+      }
+    ]
+  },
+  "new_signals": 0,
+  "batch_id": "actions-53175762352",
+  "window_end": "2027-01-02T01:49:22+08:00"
+}

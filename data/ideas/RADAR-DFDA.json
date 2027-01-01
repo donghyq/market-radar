@@ -1,0 +1,55 @@
+{
+  "code": "RADAR-DFDA",
+  "pool_stage": "raw_pool",
+  "source_repo": "erkamyaman/rust-anything",
+  "source_url": "https://github.com/erkamyaman/rust-anything",
+  "stars": 10456,
+  "forks": 851,
+  "category_tag": "内部提效（团队试用）",
+  "title": "用 AI 把旧代码逐步重写为 Rust 的迁移工具（rust-anything）",
+  "score": 54,
+  "score_detail": "需求与热度 18/30 · 人群与变现 10/30 · 交付成本 16/20 · 主线契合度 10/20",
+  "plain_what_to_do": "一边对照原程序行为做回归校验，一边让 AI 把 Python/Node 代码逐模块迁移成 Rust。",
+  "why_hot": "社区热度达 10,456 Star（851 Fork），属于同类高关注项目。",
+  "ai_sharp_review": "纯程序员底层重构工具，对外变现面窄，归入研发向内提效参考。",
+  "intel": {
+    "target_audience": "纯开发者",
+    "delivery_form": "桌面GUI",
+    "compliance_risk": "无",
+    "pet_line_fit": "间接相关",
+    "plain_title": "用 AI 把旧代码逐步重写为 Rust 的迁移工具（rust-anything）",
+    "what_it_does": "一边对照原程序行为做回归校验，一边让 AI 把 Python/Node 代码逐模块迁移成 Rust。",
+    "why_hot": "社区热度达 10,456 Star（851 Fork），属于同类高关注项目。",
+    "disposal_advice": "纯程序员底层重构工具，对外变现面窄，归入研发向内提效参考。",
+    "cost_reduction": "属于通用效率或小众工具探索，尚未体现 5 倍以上明显成本跃迁，需实测验证。",
+    "fork_issue_signal": "Fork 率 8.1%（851/10,456）属中等——有一定二开尝试，建议翻看 Issue 确认是不是卡在环境配置或中文适配。",
+    "positioning": "内部提效（团队试用）",
+    "landing_gap": "面向程序员的内部效率工具，外部付费盘子窄，直接给团队接入提效即可，不花时间对外包装。",
+    "radar_channel": "internal_eff",
+    "radar_channel_label": "内部提效池",
+    "extract_mode": "rule_curated"
+  },
+  "rule_score": {
+    "total": 54,
+    "raw_total": 54,
+    "capped": false,
+    "cap_reason": "",
+    "blocked": false,
+    "block_reason": "",
+    "track": "internal_dev",
+    "track_label": "内部提效（团队试用）",
+    "pool_stage": "raw_pool",
+    "breakdown": {
+      "需求与热度": "18/30",
+      "人群与变现": "10/30",
+      "交付成本": "16/20",
+      "主线契合度": "10/20"
+    },
+    "score_detail": "需求与热度 18/30 · 人群与变现 10/30 · 交付成本 16/20 · 主线契合度 10/20"
+  },
+  "cross_signals": [],
+  "evidence_ids": [
+    143
+  ],
+  "plan_48h": "纯程序员底层重构工具，对外变现面窄，归入研发向内提效参考。"
+}
