@@ -1,30 +1,50 @@
 {
   "signals": {
-    "微信公众号": 8,
-    "V2EX": 11,
-    "Hacker News": 2,
+    "微信公众号": 31,
+    "V2EX": 29,
+    "Hacker News": 19,
     "LibreOffice 社区": 1,
     "EndeavourOS 社区": 1,
     "Rust 社区": 2,
     "OpenWrt 社区": 1,
-    "Obsidian 社区": 11
+    "Obsidian 社区": 11,
+    "GitHub": 1,
+    "B站": 7,
+    "Stack Overflow": 1,
+    "小众软件论坛": 1,
+    "少数派": 1,
+    "爱范儿": 1,
+    "Arduino 社区": 2,
+    "Ubuntu 社区": 2,
+    "openHAB 社区": 1,
+    "人人都是产品经理": 3,
+    "Cursor 社区": 8,
+    "IT之家": 10
   },
   "comments": {
     "App Store": 388,
-    "Google Play": 3,
+    "Google Play": 14,
     "Steam": 13,
-    "TapTap": 6,
-    "V2EX": 10,
+    "TapTap": 8,
+    "V2EX": 48,
     "小众软件论坛": 16,
-    "Hacker News": 49,
+    "Hacker News": 119,
     "Elastic 社区": 1,
     "LibreOffice 社区": 1,
     "EndeavourOS 社区": 8,
     "Rust 社区": 2,
-    "Obsidian 社区": 4
+    "Obsidian 社区": 4,
+    "B站": 13,
+    "Manjaro 社区": 2,
+    "Arduino 社区": 12,
+    "Ubuntu 社区": 4,
+    "openHAB 社区": 3,
+    "Bambu Lab 社区": 2,
+    "Cursor 社区": 12
   },
-  "fresh": 32,
+  "fresh": 108,
   "batches": [
-    "actions-53175762352"
+    "actions-53175762352",
+    "actions-53268636331"
   ]
 }
