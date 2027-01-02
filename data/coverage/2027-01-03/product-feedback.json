@@ -1,0 +1,48 @@
+{
+  "day": "2027-01-03",
+  "observed_at": "2027-01-02T16:47:14+00:00",
+  "source": "App Store",
+  "review_pages": 6,
+  "assigned_targets": 2,
+  "pagination": {
+    "pages_read": 4,
+    "overlap_stops": 1,
+    "cutoff_stops": 1
+  },
+  "review_window_hours": 72,
+  "review_window_end": "2027-01-03T00:41:48+08:00",
+  "reviews_per_source_day": null,
+  "targets": [
+    {
+      "product": "bilibili-ios",
+      "catalog_status": "read",
+      "review_status": "already_collected",
+      "added_comments": 0,
+      "visible_reviews": 50,
+      "reviews_in_window": 50,
+      "reviews_after_dedup": 0,
+      "sampled_reviews": 0,
+      "visible_by_source_day": {
+        "2027-01-01": 35,
+        "2026-12-31": 15
+      }
+    },
+    {
+      "product": "wechat-ios",
+      "catalog_status": "read",
+      "review_status": "sampled",
+      "added_comments": 65,
+      "visible_reviews": 150,
+      "reviews_in_window": 123,
+      "reviews_after_dedup": 65,
+      "sampled_reviews": 65,
+      "visible_by_source_day": {
+        "2027-01-01": 57,
+        "2026-12-31": 68,
+        "2026-12-30": 25
+      }
+    }
+  ],
+  "batch_id": "actions-53326346595",
+  "window_end": "2027-01-03T00:41:48+08:00"
+}

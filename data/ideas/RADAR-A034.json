@@ -1,0 +1,55 @@
+{
+  "code": "RADAR-A034",
+  "pool_stage": "raw_pool",
+  "source_repo": "indahcajames65/wan-video-cost-comparison",
+  "source_url": "https://github.com/indahcajames65/wan-video-cost-comparison",
+  "stars": 2321,
+  "forks": 6,
+  "category_tag": "内部提效（团队试用）",
+  "title": "研发提效 · wan-video-cost-compari",
+  "score": 51,
+  "score_detail": "需求与热度 13/30 · 人群与变现 10/30 · 交付成本 18/20 · 主线契合度 10/20",
+  "plain_what_to_do": "Explore AI video tools and reviews at https://aicompanionexplorer.com . Compare Wan 2.2 text-to-video and imag",
+  "why_hot": "社区热度达 2,321 Star（6 Fork），属于同类高关注项目。",
+  "ai_sharp_review": "偏底层或开发者自用工具，直接对外卖钱受众窄，归入研发向内提效参考。",
+  "intel": {
+    "target_audience": "纯开发者",
+    "delivery_form": "Web/SaaS",
+    "compliance_risk": "无",
+    "pet_line_fit": "间接相关",
+    "plain_title": "研发提效 · wan-video-cost-compari",
+    "what_it_does": "Explore AI video tools and reviews at https://aicompanionexplorer.com . Compare Wan 2.2 text-to-video and imag",
+    "why_hot": "社区热度达 2,321 Star（6 Fork），属于同类高关注项目。",
+    "disposal_advice": "偏底层或开发者自用工具，直接对外卖钱受众窄，归入研发向内提效参考。",
+    "cost_reduction": "把人工数小时剪辑/配字幕/做动画压到几分钟代码或批量出片，人力耗时降 5~10 倍。",
+    "fork_issue_signal": "Star 2,321 但 Fork 率仅 0.3%——偏“点赞收藏吃灰”型关注，慎防极客自嗨，必须有社媒需求印证再动手。",
+    "positioning": "适合封装变现（待测需求）",
+    "landing_gap": "缺中文场景模板、国内付费闭环与低门槛新手引导；先去闲鱼/B站/小红书验证是否有真实求助帖再决定封装。",
+    "radar_channel": "wrapper_biz",
+    "radar_channel_label": "封装变现池",
+    "extract_mode": "rule_fallback"
+  },
+  "rule_score": {
+    "total": 51,
+    "raw_total": 51,
+    "capped": false,
+    "cap_reason": "",
+    "blocked": false,
+    "block_reason": "",
+    "track": "internal_dev",
+    "track_label": "内部提效（团队试用）",
+    "pool_stage": "raw_pool",
+    "breakdown": {
+      "需求与热度": "13/30",
+      "人群与变现": "10/30",
+      "交付成本": "18/20",
+      "主线契合度": "10/20"
+    },
+    "score_detail": "需求与热度 13/30 · 人群与变现 10/30 · 交付成本 18/20 · 主线契合度 10/20"
+  },
+  "cross_signals": [],
+  "evidence_ids": [
+    20053
+  ],
+  "plan_48h": "偏底层或开发者自用工具，直接对外卖钱受众窄，归入研发向内提效参考。"
+}
