@@ -1,0 +1,30 @@
+{
+  "signals": {
+    "GitHub": 1,
+    "V2EX": 7,
+    "Hacker News": 3,
+    "微信公众号": 1,
+    "GNOME 社区": 2,
+    "openHAB 社区": 1,
+    "Manjaro 社区": 1,
+    "Nextcloud 社区": 2
+  },
+  "comments": {
+    "B站": 1,
+    "App Store": 115,
+    "Steam": 1,
+    "V2EX": 57,
+    "小众软件论坛": 2,
+    "Hacker News": 7,
+    "GNOME 社区": 1,
+    "Manjaro 社区": 9,
+    "Nextcloud 社区": 4,
+    "Homey 社区": 1,
+    "Blender 社区": 4,
+    "Zorin OS 社区": 1
+  },
+  "fresh": 17,
+  "batches": [
+    "actions-53326346595"
+  ]
+}
