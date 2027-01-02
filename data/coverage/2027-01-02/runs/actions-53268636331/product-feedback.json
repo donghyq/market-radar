@@ -1,0 +1,41 @@
+{
+  "day": "2027-01-02",
+  "observed_at": "2027-01-02T07:58:18+00:00",
+  "source": "App Store",
+  "review_pages": 6,
+  "assigned_targets": 2,
+  "pagination": {
+    "pages_read": 2,
+    "overlap_stops": 0,
+    "cutoff_stops": 0
+  },
+  "review_window_hours": 72,
+  "review_window_end": "2027-01-02T15:53:03+08:00",
+  "reviews_per_source_day": null,
+  "targets": [
+    {
+      "product": "doubao-study-ios",
+      "catalog_status": "read",
+      "review_status": "empty_feed",
+      "added_comments": 0,
+      "visible_reviews": 0,
+      "reviews_in_window": 0,
+      "reviews_after_dedup": 0,
+      "sampled_reviews": 0,
+      "visible_by_source_day": {}
+    },
+    {
+      "product": "duolingo-ios",
+      "catalog_status": "read",
+      "review_status": "empty_feed",
+      "added_comments": 0,
+      "visible_reviews": 0,
+      "reviews_in_window": 0,
+      "reviews_after_dedup": 0,
+      "sampled_reviews": 0,
+      "visible_by_source_day": {}
+    }
+  ],
+  "batch_id": "actions-53268636331",
+  "window_end": "2027-01-02T15:53:03+08:00"
+}

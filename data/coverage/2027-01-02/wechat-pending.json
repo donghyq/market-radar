@@ -1,6 +1,6 @@
 {
   "day": "2027-01-02",
-  "observed_at": "2027-01-01T17:54:25+00:00",
+  "observed_at": "2027-01-02T07:58:06+00:00",
   "articles": {
     "https://mp.weixin.qq.com/s/zoz5RSlvArQXbHUylqjhUA": {
       "account": "智能体AI",
@@ -806,8 +806,103 @@
       "account": "计算机视觉life",
       "title": "入选AAAI 2027I隔着车窗拍街景，一步去除玻璃反光—小米视频去...",
       "seen": "2027-01-02T01:49:22+08:00"
+    },
+    "https://mp.weixin.qq.com/s/asuDFEEWF4iRk5tRaaRfng": {
+      "account": "人人都是产品经理",
+      "title": "马化腾创办腾讯28年，又要重新创业了？",
+      "seen": "2027-01-02T15:53:03+08:00"
+    },
+    "https://mp.weixin.qq.com/s/iaNa-tWjd8aoRxlK1ItB1g": {
+      "account": "人人都是产品经理",
+      "title": "用AI写PRD后，产品经理的返工反而更多了",
+      "seen": "2027-01-02T15:53:03+08:00"
+    },
+    "https://mp.weixin.qq.com/s/bBzgwRAJQICTcpYeb_afIA": {
+      "account": "晚点LatePost",
+      "title": "什么都不做就赢过大多数人|晚点小数据2026",
+      "seen": "2027-01-02T15:53:03+08:00"
+    },
+    "https://mp.weixin.qq.com/s/yk3W5TSy2DHVPqITyNVUZw": {
+      "account": "晚点LatePost",
+      "title": "2026 年末晚点回访",
+      "seen": "2027-01-02T15:53:03+08:00"
+    },
+    "https://mp.weixin.qq.com/s/eIid6zvDYpZ8HpyYfbojYA": {
+      "account": "晚点LatePost",
+      "title": "一盒 3.9 元的鲜奶背后，中国零售正在重写零供规则",
+      "seen": "2027-01-02T15:53:03+08:00"
+    },
+    "https://mp.weixin.qq.com/s/7NCrkM9rnr2INEMYH5Ax6g": {
+      "account": "晚点LatePost",
+      "title": "在大厂做AI 改造，想尽办法换掉同事",
+      "seen": "2027-01-02T15:53:03+08:00"
+    },
+    "https://mp.weixin.qq.com/s/yXtnrDrCqJmZIFtoUGrovg": {
+      "account": "晚点LatePost",
+      "title": "BBA在华年销量少了近 50万辆，退回十年前",
+      "seen": "2027-01-02T15:53:03+08:00"
+    },
+    "https://mp.weixin.qq.com/s/Drmaq6X_4kZP9lRvHXPxiA": {
+      "account": "智能体AI",
+      "title": "一文讲透FDE行业落地：从行业认知、业务调研、真需求识别，到AI...",
+      "seen": "2027-01-02T15:53:03+08:00"
+    },
+    "https://mp.weixin.qq.com/s/_R2Qnf5OZl5-dmfT6_FDrw": {
+      "account": "TAPTAP发现好游戏",
+      "title": "2026年TapTap预约人数最多的新游戏出炉啦！",
+      "seen": "2027-01-02T15:53:03+08:00"
+    },
+    "https://mp.weixin.qq.com/s/-EgyigUQonySUEcsPKZQbw": {
+      "account": "AI前线",
+      "title": "微软给 10 亿人推了个用Claude一周vibe出来的Win11内置应用",
+      "seen": "2027-01-02T15:53:03+08:00"
+    },
+    "https://mp.weixin.qq.com/s/--zpf0o9EBVxmNWqsZmuZg": {
+      "account": "少数派",
+      "title": "用 Hoardware 给你的苹果设备做个收藏夹",
+      "seen": "2027-01-02T15:53:03+08:00"
+    },
+    "https://mp.weixin.qq.com/s/cb2k2Z-JtUgNxuwAb7r2Jg": {
+      "account": "少数派",
+      "title": "在家喝咖啡就别「卷」了，这5个低成本小动作比换磨豆机实在",
+      "seen": "2027-01-02T15:53:03+08:00"
+    },
+    "https://mp.weixin.qq.com/s/0HVsjO-y_BKxmtdSVLF6EA": {
+      "account": "少数派",
+      "title": "效率党必备Ⅰ双手不离开字母区，用组合键轻松搞定全局光标移动",
+      "seen": "2027-01-02T15:53:03+08:00"
+    },
+    "https://mp.weixin.qq.com/s/xII5KB2VPWn3MQOuCojd9A": {
+      "account": "DeepTech深科技",
+      "title": "清华聂再清谈虚拟细胞：如何利用已有数据的关联是重中之重",
+      "seen": "2027-01-02T15:53:03+08:00"
+    },
+    "https://mp.weixin.qq.com/s/KgQwZTMkl5CHTfbWkoSlqg": {
+      "account": "DeepTech深科技",
+      "title": "微软AI掌门人新年预测：“外星智能年底降临，生物学进度一年顶十年",
+      "seen": "2027-01-02T15:53:03+08:00"
+    },
+    "https://mp.weixin.qq.com/s/xsgtsbPpDKkmUEk4DjbzJw": {
+      "account": "腾讯科技",
+      "title": "OpenAI用AI挑战广义相对论两大经典猜想",
+      "seen": "2027-01-02T15:53:03+08:00"
+    },
+    "https://mp.weixin.qq.com/s/f4T-UucqB0cEicaE3acrgA": {
+      "account": "腾讯科技",
+      "title": "2027年第一天，马斯克重新坐回AI大模型牌桌",
+      "seen": "2027-01-02T15:53:03+08:00"
+    },
+    "https://mp.weixin.qq.com/s/88SYhHNaqovZBDAAGdv9hQ": {
+      "account": "腾讯科技",
+      "title": "三位网络安全专家眼中的2027：AI跑得太快，安全行业抢修围栏",
+      "seen": "2027-01-02T15:53:03+08:00"
+    },
+    "https://mp.weixin.qq.com/s/T--3xo3go95_VhBUVjyd1A": {
+      "account": "科技区角",
+      "title": "科技区角×问及祝朋友们新年快乐！",
+      "seen": "2027-01-02T15:53:03+08:00"
     }
   },
-  "batch_id": "actions-53175762352",
-  "window_end": "2027-01-02T01:49:22+08:00"
+  "batch_id": "actions-53268636331",
+  "window_end": "2027-01-02T15:53:03+08:00"
 }
